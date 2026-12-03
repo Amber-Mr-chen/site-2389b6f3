@@ -89,7 +89,7 @@ export function AboutPage({ route, content }: Props) {
 
         {blocks}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

@@ -80,7 +80,7 @@ export function ContactPage({ route, content }: Props) {
 
         {content.sections.map((s) => renderSection(s))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </div>
   );
 }

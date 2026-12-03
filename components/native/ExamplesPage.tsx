@@ -99,7 +99,7 @@ export function ExamplesPage({ route, content }: Props) {
         </section>
         {content.sections.map((s) => renderSection(s))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

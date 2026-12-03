@@ -12,7 +12,7 @@ export function CookiesPage({ route, content }: Props) {
       <main id="main" className="page-doc">
         <LegalDoc content={content} />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

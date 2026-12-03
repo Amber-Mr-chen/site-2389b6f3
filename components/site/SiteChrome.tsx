@@ -9,9 +9,6 @@ import { PageViewTracker } from "./PageViewTracker";
 
 type NavLink = { label: string; href: string };
 
-import siteConfigJson from "@/lib/site-config.json";
-const footerConfig = siteConfigJson as unknown as SiteConfig;
-
 const BRAND = "Online Memorial";
 
 const normPath = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
@@ -60,22 +57,22 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ config }: { config: SiteConfig }) {
   const t = uiStringsFor("en");
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
           <div className="brand">
-            {footerConfig.brandLogo ? (
+            {config.brandLogo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={footerConfig.brandLogo} alt="" width={26} height={26} className="brand-mark" />
+              <img src={config.brandLogo} alt="" width={26} height={26} className="brand-mark" />
             ) : null}
-            <span className="brand-name">{footerConfig.brandName ?? BRAND}</span>
+            <span className="brand-name">{config.brandName ?? BRAND}</span>
           </div>
-          {footerConfig.footerNote ? <p className="footer-note">{footerConfig.footerNote}</p> : null}
+          {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
         </div>
-        {(footerConfig.footerGroups ?? []).map((g) => (
+        {(config.footerGroups ?? []).map((g) => (
           <nav key={g.title} className="footer-group" aria-label={g.title}>
             <h2 className="footer-heading">{g.title}</h2>
             <ul className="footer-links">
@@ -89,7 +86,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="container footer-smallprint">
-        <p>© {new Date().getFullYear()} {footerConfig.brandName ?? BRAND}. {t.footerSmallprint}</p>
+        <p>© {new Date().getFullYear()} {config.brandName ?? BRAND}. {t.footerSmallprint}</p>
         <p>{t.footerPhotoCredit}</p>
         <p>
           {t.footerMadeWith}{" "}

@@ -168,7 +168,7 @@ export function HomePage({ route, content }: Props) {
           return prev && prev.id === "why-us" ? [faqBlock, node] : [node];
         })}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </div>
   );
 }

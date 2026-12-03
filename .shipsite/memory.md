@@ -20,5 +20,6 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-03 · SiteChrome is a platform contract: SiteHeader takes { config: SiteConfig; currentPath?: string } and calls usePathname(); SiteFooter takes { config: SiteConfig } and must render config.footerGroups (legal links) from the — why: The build check's site_chrome_contract names each rule every round and QA blocks release while one stays; the footer rule was hit because SiteFooter read site-config.json directly instead of the config prop. (from run_4acb4ad2-bf9)
 - 2026-12-03 · The recipe stylesheet is emitted as public/__shipsite/static/recipe.<hash>.css with the hash in lib/static-assets.json. After editing components/native/recipe-styles.ts, delete the old hashed file from public/ or it ship — why: Hit in this repair: emit regenerated a new hash but left recipe.bafaab97c5d9ee10.css behind in public/. (from run_4acb4ad2-bf9)
 - 2026-12-03 · SiteHeader's props in components/site/SiteChrome.tsx are a platform contract: config: SiteConfig is required, currentPath? is accepted, and the component itself calls usePathname() for aria-current. Never narrow or resha — why: The build check's site_chrome_contract fails the version while the signature differs; the platform compiles FrozenCopy and NativeToolHome against this exact shape. (from run_4acb4ad2-bf9)

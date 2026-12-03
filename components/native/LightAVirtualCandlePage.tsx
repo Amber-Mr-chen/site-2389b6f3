@@ -121,7 +121,7 @@ export function LightAVirtualCandlePage({ route, content }: Props) {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </div>
   );
 }
