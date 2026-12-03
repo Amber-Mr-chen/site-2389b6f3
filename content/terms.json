@@ -1,0 +1,44 @@
+{
+  "title": "Terms of Service — Online Memorial",
+  "description": "The terms that govern memorial pages, guestbook messages and paid plans on Online Memorial.",
+  "h1": "Terms of service",
+  "heroText": "By using Online Memorial you agree to the terms below. They cover what you may publish, how visitor messages are handled, and what the paid plans deliver.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "content",
+      "title": "Content you publish",
+      "body": "You are responsible for the names, stories, photos and service details you enter, and you confirm you have the right to publish them. Do not publish a page about a living person without their consent, and do not use the site for anything unlawful.",
+      "items": [
+        {
+          "title": "Moderation",
+          "body": "Guestbook messages are checked before they appear. The site removes messages that harass, spam or break the law, and a creator can ask for a message on their page to be removed."
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "title": "What the service provides",
+      "body": "The site provides memorial page building, virtual candles, an obituary writer and hosting of the published pages, as they are. It does not arrange funerals or provide bereavement services, and page availability can be interrupted for maintenance."
+    },
+    {
+      "id": "paid",
+      "title": "Paid plans",
+      "body": "Tribute and Legacy are one-time purchases that run for 31 days from purchase and include cloud generations over that period, as described on the pricing page. Refunds follow the refund policy. A plan's end does not delete the memorial page itself; it ends the plan's cloud generations."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The site is provided without warranties beyond what the law requires. To the extent the law allows, the owner is not liable for indirect losses arising from use of the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Online Memorial"
+    }
+  }
+}

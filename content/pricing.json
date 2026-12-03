@@ -1,0 +1,140 @@
+{
+  "title": "Online Memorial Cost — Free Page, One-Time Upgrades",
+  "description": "Create a free memorial page with no sign-in. Pay once for Tribute or Legacy when you want cloud obituary drafts. One-time passes, no subscription.",
+  "h1": "Online Memorial pricing",
+  "heroText": "Every family can build a memorial page here for free, with no account and no card. Two one-time passes add cloud obituary drafting for the weeks around a service — for the families who want that help, once, without a subscription.",
+  "ctas": [
+    {
+      "label": "Start free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Start free. Buy a pass only if you want the cloud drafts.",
+      "items": [
+        {
+          "title": "Remember",
+          "body": "What you feel: a complete memorial page at no cost. Photos, life story, service details, a candle wall and a moderated guestbook, shared with one link. Obituary drafts come from your own device's templates. No sign-in. $0."
+        },
+        {
+          "title": "Tribute",
+          "body": "What you feel: obituary drafts that sound like your person, not a template. A good fit when one family member is writing the page. The exact draft count is in the table below."
+        },
+        {
+          "title": "Legacy",
+          "body": "What you feel: room to write for a whole household — eulogy-length pieces, several people, several revisions. Suited to larger families spread across several cities, who expect many edits before the service."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "",
+      "table": {
+        "caption": "Tribute and Legacy, side by side",
+        "columns": [
+          "Remember",
+          "Tribute",
+          "Legacy"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$19 once"
+            ],
+            "recordKey": "price",
+            "observedAt": "2026-12-03T05:06:12.601Z"
+          },
+          {
+            "cells": [
+              "Cloud generations",
+              "None",
+              "60 over 31 days"
+            ],
+            "recordKey": "cloud-generations",
+            "observedAt": "2026-12-03T05:06:12.601Z"
+          },
+          {
+            "cells": [
+              "Pass lasts",
+              "—",
+              "31 days"
+            ],
+            "recordKey": "pass-lasts",
+            "observedAt": "2026-12-03T05:06:12.601Z"
+          },
+          {
+            "cells": [
+              "Renews?",
+              "—",
+              "Never"
+            ],
+            "recordKey": "renews",
+            "observedAt": "2026-12-03T05:06:12.601Z"
+          },
+          {
+            "cells": [
+              "Memorial page, candles, guestbook",
+              "Included",
+              "Included"
+            ],
+            "recordKey": "memorial-page",
+            "observedAt": "2026-12-03T05:06:12.601Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "What buyers ask before checkout. The refund terms live on their own page, linked below."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How am I charged?",
+      "answer": "Once, at checkout, by card through Stripe. Each pass is bought once: there is no subscription to manage and no recurring charge to watch for."
+    },
+    {
+      "question": "What happens when my generations run out?",
+      "answer": "The page tells you plainly and offers two honest next steps: buy a larger pass, or keep going with the free drafts, which are made on your own device and never run out."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow our refund policy — see the [refund policy](/refund-policy/) for the terms and how to request one before you buy."
+    },
+    {
+      "question": "Does buying a pass change who can see the memorial page?",
+      "answer": "No. Privacy is a choice you make on the page itself — public, private or invitation-only — on the free plan exactly as on a paid one."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Online Memorial plans",
+    "description": "A free memorial page builder with two one-time passes for cloud obituary drafting.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Tribute",
+        "price": "19",
+        "priceCurrency": "USD",
+        "description": "60 cloud generations over 31 days, one-time."
+      },
+      {
+        "@type": "Offer",
+        "name": "Legacy",
+        "price": "49",
+        "priceCurrency": "USD",
+        "description": "300 cloud generations over 31 days, one-time."
+      }
+    ]
+  }
+}

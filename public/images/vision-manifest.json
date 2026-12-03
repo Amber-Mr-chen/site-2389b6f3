@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T12:16:13.424Z",
+  "assets": {
+    "/images/candle-hero.png": {
+      "path": "/images/candle-hero.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Three white pillar candles burning with visible flames on a dark table in a dim room, warm orange light on the background wall, melted wax drips visible.",
+      "subjectTags": [
+        "candles",
+        "flame",
+        "dark",
+        "warm-light",
+        "interior"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T12:16:13.424Z",
+      "sourceEtag": "891d0ebaeb4362eaa6ca46a6747b9255"
+    },
+    "/images/desk-notes.png": {
+      "path": "/images/desk-notes.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A wooden desk at night lit by a small lamp, with an open laptop, a coffee cup, pen holders, and notepads with a pen.",
+      "subjectTags": [
+        "desk",
+        "laptop",
+        "lamp",
+        "coffee",
+        "night",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T12:16:13.424Z",
+      "sourceEtag": "2b29fbd3cc8e8456636060c0d141f688"
+    },
+    "/images/example-candles.png": {
+      "path": "/images/example-candles.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Lit white pillar and votive candles on a wooden board beside a mirrored wall in a dimly lit bar or restaurant interior, with a champagne glass in the background.",
+      "subjectTags": [
+        "candles",
+        "flame",
+        "interior",
+        "mirror",
+        "warm-light",
+        "bar"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T12:16:13.424Z",
+      "sourceEtag": "c6cb194bd5f097d88e70a99256ae45e1"
+    },
+    "/images/family-gathering.png": {
+      "path": "/images/family-gathering.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Four people seated around an outdoor dining table with a white tablecloth, fruit, bread and juice, in daylight in front of a dark wooden wall.",
+      "subjectTags": [
+        "family",
+        "dining-table",
+        "outdoor",
+        "daylight",
+        "people"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T12:16:13.424Z",
+      "sourceEtag": "6325b322800aca6d8091090fc45f6d73"
+    },
+    "/images/lighting-candle-hands.png": {
+      "path": "/images/lighting-candle-hands.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A hand in a red jacket sleeve lights a red glass votive candle with a match on a metal table, surrounded by other lit red candles and brass containers.",
+      "subjectTags": [
+        "hands",
+        "candle",
+        "flame",
+        "red",
+        "match",
+        "ritual"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T12:16:13.424Z",
+      "sourceEtag": "71621497d34a19b5f59247d12c83a1ac"
+    },
+    "/images/quiet-workspace.png": {
+      "path": "/images/quiet-workspace.png",
+      "width": 731,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A dark-toned desk with a lamp, books, and a cup positioned in front of a large window with sheer white curtains; blurred trees visible outside. No people present.",
+      "subjectTags": [
+        "desk",
+        "window",
+        "curtains",
+        "interior",
+        "monochrome",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T12:16:13.424Z",
+      "sourceEtag": "34a2e8ebaee5f2c2f38f5dd9a7695e2c"
+    },
+    "/images/remembering-flowers.png": {
+      "path": "/images/remembering-flowers.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A lit red candle and a bunch of red carnations lying on a stone surface, with blurred gravestones and trees in a cemetery in the background.",
+      "subjectTags": [
+        "candle",
+        "flowers",
+        "memorial",
+        "cemetery",
+        "remembrance",
+        "carnations"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 87,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T12:16:13.424Z",
+      "sourceEtag": "46053268e7d5ff663a292765b19d0b1e"
+    },
+    "/images/sympathy-card.png": {
+      "path": "/images/sympathy-card.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A hand writing calligraphy with a dip pen on dark paper cards reading 'Happy New Year 2021', beside ink bottles and stacked paper on a desk.",
+      "subjectTags": [
+        "calligraphy",
+        "pen",
+        "ink",
+        "card",
+        "handwriting",
+        "stationery"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T12:16:13.424Z",
+      "sourceEtag": "78e857be5679f519ea959681d1da3c9a"
+    },
+    "/images/votive-wall.png": {
+      "path": "/images/votive-wall.png",
+      "width": 1734,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Rows of small red votive candles in glass holders glowing with bright flames in the dark, shallow depth of field blurring background candles.",
+      "subjectTags": [
+        "votive-candles",
+        "flames",
+        "dark",
+        "warm-light",
+        "bokeh"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T12:16:13.424Z",
+      "sourceEtag": "fe314f75140699672561c48c14b5d8f9"
+    },
+    "/images/white-flowers.png": {
+      "path": "/images/white-flowers.png",
+      "width": 1733,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Clusters of small white star-shaped flowers with green stems photographed in soft light against a dark blurred background.",
+      "subjectTags": [
+        "flowers",
+        "white",
+        "blossoms",
+        "nature",
+        "close-up",
+        "soft-light"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T12:16:13.424Z",
+      "sourceEtag": "f2f58655e9e361440c16acff0c773790"
+    },
+    "/images/writing-letter.png": {
+      "path": "/images/writing-letter.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person writes with a dip pen at a desk covered with calligraphy sheets, ink bottles, and brass-handled wax seals under bright lighting.",
+      "subjectTags": [
+        "hands",
+        "writing",
+        "calligraphy",
+        "pen",
+        "ink",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T12:16:13.424Z",
+      "sourceEtag": "c37fc86b0cacb72dbd65a0a97259800b"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-03T12:16:13.424Z"
+  }
+}

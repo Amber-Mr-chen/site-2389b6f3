@@ -1,0 +1,45 @@
+{
+  "title": "Example Memorial Pages | Online Memorial — Memorial page examples",
+  "description": "See what a memorial page on Online Memorial looks like: the obituary and photo gallery, the candle wall, and the guestbook families use to leave condolences.",
+  "h1": "Example memorial pages",
+  "heroText": "These examples are sample pages built with fictional details, so you can see the shape of a finished memorial website before you build your own. Every example below is something the builder produces from ordinary input: a name, dates, photos and a story.",
+  "ctas": [
+    {
+      "label": "Build your own page",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "showcase",
+      "title": "What an example shows",
+      "body": "Each example focuses on the part families ask about most.",
+      "items": [
+        {
+          "title": "A life story with a photo gallery",
+          "body": "The obituary at the top, then photos arranged as a gallery that visitors scroll through at their own pace. This is the example most families start with, because it shows how text and pictures sit together."
+        },
+        {
+          "title": "A candle wall with condolences",
+          "body": "Visitors light a candle for the person and leave a short message in the guestbook. The example shows what a full candle wall looks like after a service, with each candle carrying the name of who lit it."
+        },
+        {
+          "title": "Service details and privacy",
+          "body": "Time, place and reception details for a funeral or a celebration of life, set on a page only invited family and friends can open."
+        }
+      ]
+    },
+    {
+      "id": "open-an-example",
+      "title": "Open one example",
+      "body": "Every example opens as a full page, the way a visitor sees it after you send the link. The showcase above carries the obituary, the photo gallery, the candle wall and the guestbook in one place, exactly as the builder produces them from your input — and [building your own](/) starts from the same three inputs."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Example memorial pages",
+    "description": "Sample memorial pages built with fictional details to show what the builder produces."
+  }
+}
