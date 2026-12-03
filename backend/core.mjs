@@ -377,6 +377,27 @@ export function parseImageSize(b) {
 // Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
 // seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
 // already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
 const SCHEMA_STATEMENTS = [
   "CREATE TABLE IF NOT EXISTS memorials (\n  id TEXT PRIMARY KEY,\n  slug TEXT NOT NULL UNIQUE,\n  name TEXT NOT NULL,\n  birth_date TEXT NOT NULL,\n  death_date TEXT NOT NULL,\n  story TEXT NOT NULL DEFAULT '',\n  service TEXT NOT NULL DEFAULT '',\n  privacy TEXT NOT NULL DEFAULT 'public',\n  password_hash TEXT,\n  manage_token_hash TEXT NOT NULL,\n  owner_email TEXT,\n  created_at TEXT NOT NULL,\n  updated_at TEXT NOT NULL\n);",
   "CREATE TABLE IF NOT EXISTS memorial_photos (\n  id TEXT PRIMARY KEY,\n  memorial_id TEXT NOT NULL REFERENCES memorials(id) ON DELETE CASCADE,\n  r2_key TEXT NOT NULL,\n  width INTEGER,\n  height INTEGER,\n  position INTEGER NOT NULL DEFAULT 0,\n  created_at TEXT NOT NULL\n);",

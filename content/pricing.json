@@ -122,23 +122,32 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Online Memorial plans",
-    "description": "A free memorial page builder with two one-time passes for cloud obituary drafting.",
-    "offers": [
+    "@graph": [
       {
-        "@type": "Offer",
-        "name": "Tribute",
-        "price": "19",
-        "priceCurrency": "USD",
-        "description": "60 cloud generations over 31 days, one-time."
+        "@type": "Product",
+        "name": "Online Memorial plans",
+        "description": "A free memorial page builder with two one-time passes for cloud obituary drafting.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Tribute",
+            "price": "19",
+            "priceCurrency": "USD",
+            "description": "60 cloud generations over 31 days, one-time."
+          },
+          {
+            "@type": "Offer",
+            "name": "Legacy",
+            "price": "49",
+            "priceCurrency": "USD",
+            "description": "300 cloud generations over 31 days, one-time."
+          }
+        ]
       },
       {
-        "@type": "Offer",
-        "name": "Legacy",
-        "price": "49",
-        "priceCurrency": "USD",
-        "description": "300 cloud generations over 31 days, one-time."
+        "@type": "WebPage",
+        "name": "Online Memorial pricing",
+        "dateModified": "2026-12-03"
       }
     ]
   }

@@ -200,6 +200,11 @@
             }
           }
         ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "Create an online memorial page",
+        "dateModified": "2026-12-03"
       }
     ]
   }
