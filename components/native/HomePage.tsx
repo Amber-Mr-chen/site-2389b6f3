@@ -9,6 +9,9 @@ import { paragraphs, renderCopy } from "@/lib/md-inline";
 import { MemorialBuilder } from "./tools/MemorialBuilder";
 import { CandleWall } from "./tools/CandleWall";
 import { CondolenceForm } from "./tools/CondolenceForm";
+import { CandleLighter } from "./tools/CandleLighter";
+import { ObituaryWriter } from "./tools/ObituaryWriter";
+import { ContactForm } from "./tools/ContactForm";
 
 
 export function HomePage({ route, content }: Props) {
@@ -59,6 +62,21 @@ export function HomePage({ route, content }: Props) {
             </Link>
           </div>
         </section>
+        <div className="section">
+          <div className="container">
+            <CandleLighter strings={t} />
+          </div>
+        </div>
+        <div className="section">
+          <div className="container">
+            <ObituaryWriter strings={t} />
+          </div>
+        </div>
+        <div className="section">
+          <div className="container">
+            <ContactForm strings={t} />
+          </div>
+        </div>
 
         {content.sections.map((s) => {
           if (s.id === "builder") {
