@@ -524,7 +524,7 @@ export async function handleMemorialRoute(request, env) {
     }
     m = path.match(/^\/m\/([a-z0-9-]+)\/gate$/i);
     if (m && request.method === "POST") return await gatePassword(request, db, m[1]);
-    m = path.match(/^\/m\/([a-z0-9-]+)\/media\/([a-z0-9]+)$/i);
+    m = path.match(/^\/m\/([a-z0-9-]+)\/media\/([a-z0-9_-]+)$/i);
     if (m && request.method === "GET") return await serveMedia(env, db, m[1], m[2]);
     m = path.match(/^\/m\/([a-z0-9-]+)\/export\/(qr_poster|booklet|keepsake_card)\.pdf$/i);
     if (m && request.method === "GET") return await serveExport(env, db, m[1], m[2].toLowerCase(), url);
