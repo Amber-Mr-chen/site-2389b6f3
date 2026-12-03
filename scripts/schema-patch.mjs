@@ -8,16 +8,50 @@ const dir = "migrations";
 const files = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
 const stmts = [];
 for (const f of files) {
-  const text = readFileSync(`${dir}/${f}`, "utf8");
-  for (const raw of text.split(";")) {
-    const body = raw
-      .split("\n")
-      .filter((l) => !l.trim().startsWith("--"))
-      .join("\n")
-      .trim();
+  // Strip "--" comment lines BEFORE splitting on ";": a comment that itself
+  // contains a semicolon would otherwise leave its tail glued to the next
+  // statement (this bug shipped once as "these two complete the directory."
+  // at the head of a seed INSERT).
+  const text = readFileSync(`${dir}/${f}`, "utf8")
+    .split("\n")
+    .filter((l) => !l.trim().startsWith("--"))
+    .join("\n");
+  // Split on ";" only outside single-quoted strings: seed text carries
+  // semicolons inside story prose ("a night class in 2003; they kept an
+  // allotment"), and a naive split cuts the INSERT in half — the batch then
+  // fails with D1_ERROR unrecognized-token and every /api route 500s.
+  for (const raw of splitStatements(text)) {
+    const body = raw.trim();
     if (!body) continue;
     stmts.push(body.replace(/INSERT INTO/g, "INSERT OR IGNORE INTO"));
   }
+}
+
+function splitStatements(text) {
+  const out = [];
+  let cur = "";
+  let inStr = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    cur += ch;
+    if (inStr) {
+      if (ch === "'") {
+        if (text[i + 1] === "'") {
+          cur += "'";
+          i++;
+        } else {
+          inStr = false;
+        }
+      }
+    } else if (ch === "'") {
+      inStr = true;
+    } else if (ch === ";") {
+      out.push(cur);
+      cur = "";
+    }
+  }
+  if (cur.trim()) out.push(cur);
+  return out;
 }
 
 const out = `
@@ -33,15 +67,32 @@ ${stmts.map((s) => "  " + JSON.stringify(s) + ",").join("\n")}
 
 let schemaReady = null;
 
+// SQLite has no ADD COLUMN IF NOT EXISTS and a D1 batch is atomic: one
+// duplicate-column failure aborts the whole bootstrap and every /api route
+// then 500s with "error code: 1101" — that outage hit every database where
+// migration 0005 had already applied. CREATE/INDEX/INSERT statements are
+// idempotent and stay in the batch; each ALTER runs alone, only when its
+// column is genuinely missing. Deliberately written without \\s escapes:
+// this text passes through a template literal, where a single backslash-s
+// collapses to "s" and the pattern never matches again.
+const ALTER_RE = /^ALTER TABLE ([A-Za-z_][A-Za-z0-9_]*) ADD COLUMN ([A-Za-z_][A-Za-z0-9_]*)/i;
+
 export function ensureSchema(db) {
   if (!db) return Promise.resolve();
   if (!schemaReady) {
-    schemaReady = db
-      .batch(SCHEMA_STATEMENTS.map((sql) => db.prepare(sql)))
-      .catch((error) => {
-        schemaReady = null;
-        throw error;
-      });
+    schemaReady = (async () => {
+      const plain = SCHEMA_STATEMENTS.filter((sql) => !ALTER_RE.test(sql));
+      await db.batch(plain.map((sql) => db.prepare(sql)));
+      for (const sql of SCHEMA_STATEMENTS) {
+        const m = sql.match(ALTER_RE);
+        if (!m) continue;
+        const cols = await db.prepare("SELECT name FROM pragma_table_info(?)").bind(m[1]).all();
+        if (!(cols.results ?? []).some((r) => r.name === m[2])) await db.prepare(sql).run();
+      }
+    })().catch((error) => {
+      schemaReady = null;
+      throw error;
+    });
   }
   return schemaReady;
 }

@@ -20,6 +20,14 @@ export function CondolenceForm({ strings: t }: { strings: S }) {
 
   const ready = condolence.trim().length > 0 && visitorName.trim().length > 0;
 
+  // The worked example: fills both inputs with the sample condolence.
+  function loadSample() {
+    setVisitorName("Cousin Ruth");
+    setCondolence(
+      "You were the heartbeat of every family Christmas. I miss you more than words can say.",
+    );
+  }
+
   async function send() {
     if (condolence.trim() === "") {
       setStatus("error");
@@ -73,6 +81,13 @@ export function CondolenceForm({ strings: t }: { strings: S }) {
       <h2 className="tool-title">{t.cfLegend}</h2>
       <p className="tool-intro">{t.cfIntro}</p>
 
+      <div className="example-row">
+        <button type="button" className="btn btn-secondary btn-small" data-shipsite-example onClick={loadSample}>
+          {t.cfExampleLoad}
+        </button>
+        <span className="example-credit" data-shipsite-example-credit>{t.cfExampleCredit}</span>
+      </div>
+
       <div className="tool-fields">
         <div className="field">
           <label htmlFor="cf-name">{t.cfNameLabel}</label>
@@ -99,7 +114,8 @@ export function CondolenceForm({ strings: t }: { strings: S }) {
 
       <div className="capability-actions">
         <button
-          type="button"
+          type="submit"
+          data-jtbd-action="post-condolence"
           className={`btn btn-primary btn-publish`}
           onClick={send}
         >

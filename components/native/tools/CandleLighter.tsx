@@ -25,6 +25,12 @@ export function CandleLighter({
 
   const ready = person.trim().length > 0;
 
+  // The worked example: fills both inputs with the sample remembrance.
+  function loadSample() {
+    setPerson("Eleanor Thompson");
+    setMessage("Always in our hearts");
+  }
+
   async function light() {
     if (!ready) {
       setStatus("error");
@@ -76,6 +82,13 @@ export function CandleLighter({
       <h2 className="tool-title">{t.clLegend}</h2>
       <p className="tool-intro">{t.clIntro}</p>
 
+      <div className="example-row">
+        <button type="button" className="btn btn-secondary btn-small" data-shipsite-example onClick={loadSample}>
+          {t.clExampleLoad}
+        </button>
+        <span className="example-credit" data-shipsite-example-credit>{t.clExampleCredit}</span>
+      </div>
+
       <div
         className="candle-stage"
         data-lit={status === "lit" ? "lit" : status === "working" ? "working" : "idle"}
@@ -111,6 +124,7 @@ export function CandleLighter({
       <div className="capability-actions">
         <button
           type="submit"
+          data-jtbd-action="light-basic"
           className="btn btn-primary btn-publish"
           aria-busy={status === "working"}
           onClick={light}

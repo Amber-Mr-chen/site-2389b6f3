@@ -491,7 +491,8 @@ export async function handleApi(request, env, ctx) {
       await db.prepare("INSERT INTO candles (id, memorial_slug, person, message, created_at) VALUES (?, ?, ?, ?, ?)")
         .bind(id, slug, person, message, lit).run();
       const count = (await db.prepare("SELECT COUNT(*) AS c FROM candles WHERE memorial_slug = ?").bind(slug).first()).c;
-      return json({ candle_id: count, id, person, message, lit: true, lit_at: lit, count }, 201);
+      const candle_url = slug === "community" ? "/light-a-virtual-candle/" : `/m/${slug}/`;
+      return json({ candle_id: count, rank: count, id, person, message, lit: true, lit_at: lit, count, candle_url }, 201);
     }    if (path === "/api/candles" && method === "GET") {
       const slug = url.searchParams.get("memorial") || url.searchParams.get("slug") || "";
       const rows = slug

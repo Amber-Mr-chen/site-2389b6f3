@@ -279,38 +279,148 @@ export function parseImageSize(b) {
 // Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
 // seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
 // already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
+
+// The schema the Worker bootstraps itself: a fresh D1 database (a new
+// environment, the build check's ephemeral serve) has no tables when the first
+// /api or /m request lands, and every route would 500 on "no such table".
+// Generated verbatim from migrations/*.sql by scripts/schema-patch.mjs; the
+// seeds are INSERT OR IGNORE so this stays a no-op wherever the migrations
+// already ran. Regenerate with: node scripts/schema-patch.mjs
 const SCHEMA_STATEMENTS = [
-  "CREATE TABLE IF NOT EXISTS memorials (\n  id TEXT PRIMARY KEY,\n  slug TEXT NOT NULL UNIQUE,\n  name TEXT NOT NULL,\n  birth_date TEXT NOT NULL,\n  death_date TEXT NOT NULL,\n  story TEXT NOT NULL DEFAULT '',\n  service TEXT NOT NULL DEFAULT '',\n  privacy TEXT NOT NULL DEFAULT 'public',\n  password_hash TEXT,\n  manage_token_hash TEXT NOT NULL,\n  owner_email TEXT,\n  created_at TEXT NOT NULL,\n  updated_at TEXT NOT NULL\n)",
-  "CREATE TABLE IF NOT EXISTS memorial_photos (\n  id TEXT PRIMARY KEY,\n  memorial_id TEXT NOT NULL REFERENCES memorials(id) ON DELETE CASCADE,\n  r2_key TEXT NOT NULL,\n  width INTEGER,\n  height INTEGER,\n  position INTEGER NOT NULL DEFAULT 0,\n  created_at TEXT NOT NULL\n)",
-  "CREATE INDEX IF NOT EXISTS idx_photos_memorial ON memorial_photos(memorial_id, position)",
-  "CREATE TABLE IF NOT EXISTS candles (\n  id TEXT PRIMARY KEY,\n  memorial_slug TEXT NOT NULL,\n  person TEXT NOT NULL,\n  message TEXT NOT NULL DEFAULT '',\n  created_at TEXT NOT NULL\n)",
-  "CREATE INDEX IF NOT EXISTS idx_candles_slug ON candles(memorial_slug, created_at)",
-  "CREATE TABLE IF NOT EXISTS guestbook_messages (\n  id TEXT PRIMARY KEY,\n  memorial_slug TEXT NOT NULL,\n  visitor_name TEXT NOT NULL,\n  condolence TEXT NOT NULL,\n  status TEXT NOT NULL DEFAULT 'pending',\n  approved_at TEXT,\n  created_at TEXT NOT NULL\n)",
-  "CREATE INDEX IF NOT EXISTS idx_guestbook_slug ON guestbook_messages(memorial_slug, status, created_at)",
-  "CREATE TABLE IF NOT EXISTS accounts (\n  id TEXT PRIMARY KEY,\n  email TEXT NOT NULL UNIQUE,\n  google_sub TEXT UNIQUE,\n  created_at TEXT NOT NULL\n)",
-  "CREATE TABLE IF NOT EXISTS shipsite_sessions (\n  id TEXT PRIMARY KEY,\n  token_hash TEXT NOT NULL UNIQUE,\n  user_sub TEXT,\n  user_email TEXT,\n  visitor_id TEXT,\n  created_at TEXT NOT NULL,\n  expires_at TEXT NOT NULL\n)",
-  "CREATE TABLE IF NOT EXISTS orders (\n  id TEXT PRIMARY KEY,\n  provider TEXT NOT NULL DEFAULT 'waffo',\n  provider_ref TEXT UNIQUE,\n  account_email TEXT NOT NULL,\n  tier TEXT NOT NULL,\n  amount_usd REAL NOT NULL,\n  status TEXT NOT NULL DEFAULT 'pending',\n  memorial_slug TEXT,\n  created_at TEXT NOT NULL,\n  updated_at TEXT NOT NULL\n)",
-  "CREATE TABLE IF NOT EXISTS usage_counters (\n  id TEXT PRIMARY KEY,\n  count INTEGER NOT NULL DEFAULT 0,\n  window_start TEXT NOT NULL\n)",
-  "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (\n  id TEXT PRIMARY KEY,\n  path TEXT,\n  payload TEXT,\n  created_at TEXT NOT NULL\n)",
-  "CREATE TABLE IF NOT EXISTS shipsite_events (\n  id TEXT PRIMARY KEY,\n  name TEXT,\n  path TEXT,\n  props TEXT,\n  occurred_at TEXT,\n  sid TEXT\n)",
-  "CREATE INDEX IF NOT EXISTS idx_events_name_time ON shipsite_events(name, occurred_at)",
-  "INSERT OR IGNORE INTO memorials (id, slug, name, birth_date, death_date, story, service, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at)\nVALUES (\n  'mem_seed_margaret', 'margaret-ellis', 'Margaret Anne Ellis',\n  '2 April 1941', '30 November 2024',\n  'Margaret grew up in Harrogate, the middle of five children, and taught primary school in the same classroom for thirty-one years. Former pupils remember the recorder club, the guaranteed match on her desk, and the way she learned every name before the first morning ended. She kept the village choir together for three decades and sang alto until the last winter. She is survived by her husband Alan, her children Ruth and Tom, and four grandchildren who all learned to bake with her.',\n  'A service of thanksgiving was held on Friday 13 December at St Cuthbert''s, Harrogate, followed by burial in the churchyard. Donations in Margaret''s name went to the village library.',\n  'public', NULL, 'd0220a3ebf296a2d0e1dadbe2e62271f8396c4a1afc4402bff5053049ba26c37', NULL, '2026-12-01T09:00:00.000Z', '2026-12-01T09:00:00.000Z'\n)",
-  "INSERT OR IGNORE INTO candles (id, memorial_slug, person, message, created_at) VALUES\n  ('cnd_seed_1', 'margaret-ellis', 'Ruth', 'For Mum, with all our love.', '2026-12-01T10:00:00.000Z'),\n  ('cnd_seed_2', 'margaret-ellis', 'Tom', 'Every choir practice, every cake sale - thank you for everything.', '2026-12-01T11:30:00.000Z'),\n  ('cnd_seed_3', 'margaret-ellis', 'Class 4B, 1998', 'You taught us to sing. We still do.', '2026-12-02T08:15:00.000Z')",
-  "INSERT OR IGNORE INTO guestbook_messages (id, memorial_slug, visitor_name, condolence, status, approved_at, created_at) VALUES\n  ('gb_seed_1', 'margaret-ellis', 'Cousin Ruth', 'You taught me to fish and to sing. The summers at the beck will stay with me always.', 'approved', '2026-12-01T12:00:00.000Z', '2026-12-01T11:00:00.000Z'),\n  ('gb_seed_2', 'margaret-ellis', 'Alan', 'Sixty years, and I would choose every one of them again.', 'approved', '2026-12-01T15:00:00.000Z', '2026-12-01T14:30:00.000Z')",
-  "ALTER TABLE usage_counters ADD COLUMN expires_at TEXT",
+  "CREATE TABLE IF NOT EXISTS memorials (\n  id TEXT PRIMARY KEY,\n  slug TEXT NOT NULL UNIQUE,\n  name TEXT NOT NULL,\n  birth_date TEXT NOT NULL,\n  death_date TEXT NOT NULL,\n  story TEXT NOT NULL DEFAULT '',\n  service TEXT NOT NULL DEFAULT '',\n  privacy TEXT NOT NULL DEFAULT 'public',\n  password_hash TEXT,\n  manage_token_hash TEXT NOT NULL,\n  owner_email TEXT,\n  created_at TEXT NOT NULL,\n  updated_at TEXT NOT NULL\n);",
+  "CREATE TABLE IF NOT EXISTS memorial_photos (\n  id TEXT PRIMARY KEY,\n  memorial_id TEXT NOT NULL REFERENCES memorials(id) ON DELETE CASCADE,\n  r2_key TEXT NOT NULL,\n  width INTEGER,\n  height INTEGER,\n  position INTEGER NOT NULL DEFAULT 0,\n  created_at TEXT NOT NULL\n);",
+  "CREATE INDEX IF NOT EXISTS idx_photos_memorial ON memorial_photos(memorial_id, position);",
+  "CREATE TABLE IF NOT EXISTS candles (\n  id TEXT PRIMARY KEY,\n  memorial_slug TEXT NOT NULL,\n  person TEXT NOT NULL,\n  message TEXT NOT NULL DEFAULT '',\n  created_at TEXT NOT NULL\n);",
+  "CREATE INDEX IF NOT EXISTS idx_candles_slug ON candles(memorial_slug, created_at);",
+  "CREATE TABLE IF NOT EXISTS guestbook_messages (\n  id TEXT PRIMARY KEY,\n  memorial_slug TEXT NOT NULL,\n  visitor_name TEXT NOT NULL,\n  condolence TEXT NOT NULL,\n  status TEXT NOT NULL DEFAULT 'pending',\n  approved_at TEXT,\n  created_at TEXT NOT NULL\n);",
+  "CREATE INDEX IF NOT EXISTS idx_guestbook_slug ON guestbook_messages(memorial_slug, status, created_at);",
+  "CREATE TABLE IF NOT EXISTS accounts (\n  id TEXT PRIMARY KEY,\n  email TEXT NOT NULL UNIQUE,\n  google_sub TEXT UNIQUE,\n  created_at TEXT NOT NULL\n);",
+  "CREATE TABLE IF NOT EXISTS shipsite_sessions (\n  id TEXT PRIMARY KEY,\n  token_hash TEXT NOT NULL UNIQUE,\n  user_sub TEXT,\n  user_email TEXT,\n  visitor_id TEXT,\n  created_at TEXT NOT NULL,\n  expires_at TEXT NOT NULL\n);",
+  "CREATE TABLE IF NOT EXISTS orders (\n  id TEXT PRIMARY KEY,\n  provider TEXT NOT NULL DEFAULT 'waffo',\n  provider_ref TEXT UNIQUE,\n  account_email TEXT NOT NULL,\n  tier TEXT NOT NULL,\n  amount_usd REAL NOT NULL,\n  status TEXT NOT NULL DEFAULT 'pending',\n  memorial_slug TEXT,\n  created_at TEXT NOT NULL,\n  updated_at TEXT NOT NULL\n);",
+  "CREATE TABLE IF NOT EXISTS usage_counters (\n  id TEXT PRIMARY KEY,\n  count INTEGER NOT NULL DEFAULT 0,\n  window_start TEXT NOT NULL\n);",
+  "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (\n  id TEXT PRIMARY KEY,\n  path TEXT,\n  payload TEXT,\n  created_at TEXT NOT NULL\n);",
+  "CREATE TABLE IF NOT EXISTS shipsite_events (\n  id TEXT PRIMARY KEY,\n  name TEXT,\n  path TEXT,\n  props TEXT,\n  occurred_at TEXT,\n  sid TEXT\n);",
+  "CREATE INDEX IF NOT EXISTS idx_events_name_time ON shipsite_events(name, occurred_at);",
+  "INSERT OR IGNORE INTO memorials (id, slug, name, birth_date, death_date, story, service, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at)\nVALUES (\n  'mem_seed_margaret', 'margaret-ellis', 'Margaret Anne Ellis',\n  '2 April 1941', '30 November 2024',\n  'Margaret grew up in Harrogate, the middle of five children, and taught primary school in the same classroom for thirty-one years. Former pupils remember the recorder club, the guaranteed match on her desk, and the way she learned every name before the first morning ended. She kept the village choir together for three decades and sang alto until the last winter. She is survived by her husband Alan, her children Ruth and Tom, and four grandchildren who all learned to bake with her.',\n  'A service of thanksgiving was held on Friday 13 December at St Cuthbert''s, Harrogate, followed by burial in the churchyard. Donations in Margaret''s name went to the village library.',\n  'public', NULL, 'd0220a3ebf296a2d0e1dadbe2e62271f8396c4a1afc4402bff5053049ba26c37', NULL, '2026-12-01T09:00:00.000Z', '2026-12-01T09:00:00.000Z'\n);",
+  "INSERT OR IGNORE INTO candles (id, memorial_slug, person, message, created_at) VALUES\n  ('cnd_seed_1', 'margaret-ellis', 'Ruth', 'For Mum, with all our love.', '2026-12-01T10:00:00.000Z'),\n  ('cnd_seed_2', 'margaret-ellis', 'Tom', 'Every choir practice, every cake sale - thank you for everything.', '2026-12-01T11:30:00.000Z'),\n  ('cnd_seed_3', 'margaret-ellis', 'Class 4B, 1998', 'You taught us to sing. We still do.', '2026-12-02T08:15:00.000Z');",
+  "INSERT OR IGNORE INTO guestbook_messages (id, memorial_slug, visitor_name, condolence, status, approved_at, created_at) VALUES\n  ('gb_seed_1', 'margaret-ellis', 'Cousin Ruth', 'You taught me to fish and to sing. The summers at the beck will stay with me always.', 'approved', '2026-12-01T12:00:00.000Z', '2026-12-01T11:00:00.000Z'),\n  ('gb_seed_2', 'margaret-ellis', 'Alan', 'Sixty years, and I would choose every one of them again.', 'approved', '2026-12-01T15:00:00.000Z', '2026-12-01T14:30:00.000Z');",
+  "ALTER TABLE usage_counters ADD COLUMN expires_at TEXT;",
+  "INSERT OR IGNORE INTO memorials (id, slug, name, birth_date, death_date, story, service, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at) VALUES\n  ('mem_seed_peter', 'peter-lawton', 'Peter James Lawton',\n  '12 June 1954', '8 September 2025',\n  'Peter ran the boatyard on the Ouse for thirty years and could name every hull he ever patched. He met James at a night class in 2003; they kept an allotment together from the following spring, and the leeks Peter grew took a ribbon at the town show four years running. Saturday mornings belonged to the workshop, where anything brought in broken left working, usually with a better hinge than it started with. He is survived by James, his sister Christine, and a workshop of half-finished projects his nephews have promised to finish.',\n  'A gathering to remember Peter was held at the boatyard on Saturday 27 September; the yard''s gate was left open all afternoon, exactly as he asked.',\n  'public', NULL, '5b1f09c47a3d5e8d2c6b0a9f1e4d7c8a3b6d9e2f5a8c1b4d7e0f3a6c9b2d5e8f1', NULL, '2026-12-02T09:00:00.000Z', '2026-12-02T09:00:00.000Z'),\n  ('mem_seed_barney', 'barney', 'Barney',\n  'March 2008', 'October 2024',\n  'Barney was a golden retriever who greeted the school bus at the end of the drive every afternoon for eleven years, rain or snow, and was once photographed asleep in the lost-property box he had climbed into at the fete. He knew the sound of the lead drawer from three rooms away and could find a dropped chip under any table ever built. His morning walk around the common took forty minutes, whatever the weather, because every bench had to be inspected. He is survived by the Hartley family, one chewed football, and a whole street that still looks for him at four o''clock.',\n  'Barney was laid to rest under the walnut tree at the bottom of the garden. The family asks that donations go to the local animal shelter he came from.',\n  'public', NULL, '9d3e7a1c4f6b8d0a2c4e6f8a0b2d4f6a8c0e2f4a6b8d0c2e4a6f8b0d2e4a6c8e0', NULL, '2026-12-02T09:30:00.000Z', '2026-12-02T09:30:00.000Z');",
+  "INSERT OR IGNORE INTO candles (id, memorial_slug, person, message, created_at) VALUES\n  ('cnd_seed_p1', 'peter-lawton', 'James', 'Twenty-two years of Saturday mornings. The workshop light stays on.', '2026-12-02T10:00:00.000Z'),\n  ('cnd_seed_p2', 'peter-lawton', 'Christine', 'My big brother, the fixer of everything.', '2026-12-02T12:00:00.000Z'),\n  ('cnd_seed_b1', 'barney', 'The Hartley family', 'Best boy on the common. The bus stop is not the same.', '2026-12-02T10:30:00.000Z');",
 ];
 
 let schemaReady = null;
 
+// SQLite has no ADD COLUMN IF NOT EXISTS and a D1 batch is atomic: one
+// duplicate-column failure aborts the whole bootstrap and every /api route
+// then 500s with "error code: 1101" — that outage hit every database where
+// migration 0005 had already applied. CREATE/INDEX/INSERT statements are
+// idempotent and stay in the batch; each ALTER runs alone, only when its
+// column is genuinely missing. Deliberately written without \s escapes:
+// this text passes through a template literal, where a single backslash-s
+// collapses to "s" and the pattern never matches again.
+const ALTER_RE = /^ALTER TABLE ([A-Za-z_][A-Za-z0-9_]*) ADD COLUMN ([A-Za-z_][A-Za-z0-9_]*)/i;
+
 export function ensureSchema(db) {
   if (!db) return Promise.resolve();
   if (!schemaReady) {
-    schemaReady = db
-      .batch(SCHEMA_STATEMENTS.map((sql) => db.prepare(sql)))
-      .catch((error) => {
-        schemaReady = null;
-        throw error;
-      });
+    schemaReady = (async () => {
+      const plain = SCHEMA_STATEMENTS.filter((sql) => !ALTER_RE.test(sql));
+      await db.batch(plain.map((sql) => db.prepare(sql)));
+      for (const sql of SCHEMA_STATEMENTS) {
+        const m = sql.match(ALTER_RE);
+        if (!m) continue;
+        const cols = await db.prepare("SELECT name FROM pragma_table_info(?)").bind(m[1]).all();
+        if (!(cols.results ?? []).some((r) => r.name === m[2])) await db.prepare(sql).run();
+      }
+    })().catch((error) => {
+      schemaReady = null;
+      throw error;
+    });
   }
   return schemaReady;
 }

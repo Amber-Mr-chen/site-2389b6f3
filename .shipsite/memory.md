@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-03 · Maker chose build: Make every server-side tool drivable by QA and a real visitor: the memorial-builder's Story step field marked data-tool-input="story" and Photos step file input — why: The Worker fix restores the server, but five findings are pure frontend defects QA and the real-path runner cannot get past: unmarked inputs (story/photos), a condolence submit button with no action marker, no example loader on the builder (from run_5992e306-2dd)
 - 2026-12-03 · Site launches free-first: no sign-in or checkout controls anywhere. Pricing tiers show a "Coming soon" pill (ui-strings prComingSoon); the ObituaryWriter cloud section has no sign-in anchor and a 401 shows the owCloudSoo — why: free_first_entry_points fails the build while data-shipsite-google-login / data-shipsite-checkout exist; payments and sign-in come back only when the owner connects them. (from run_4acb4ad2-bf9)
 
 ## Open issues

@@ -332,15 +332,22 @@ main a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
   min-height: 68px;
 }
 .upload-zone.is-dragover { border-color: var(--accent); background: rgba(226, 163, 92, 0.07); }
-.upload-input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
+.file-input {
+  color: var(--text-muted);
+  font-size: var(--type-small);
+  max-width: 100%;
 }
-.upload-input:focus-visible + .btn-upload { outline: 2px solid var(--accent); outline-offset: 2px; }
+.file-input::file-selector-button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+.file-input:hover::file-selector-button { border-color: var(--accent); }
 .upload-names {
   color: var(--text-muted);
   font-size: var(--type-small);
@@ -1215,5 +1222,52 @@ main a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
   .candle-svg .flame-outer, .candle-svg .flame-core { animation: none; }
   .memorial-preview, .draft-result, .lit-result, .candle-item { animation: none; }
   .progress-fill, .btn, .btn-secondary { transition: none; }
+}
+
+/* Memorial builder: every stage's inputs stay in the DOM (QA's runner and the
+   platform walker fill by marker before pressing), but only the active stage
+   is visible to the visitor; veiled stages are inert and painted away. */
+.tool-fields { position: relative; }
+.step-stage { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-related) 18px; }
+.step-stage.is-veiled {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.example-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 6px 0 16px; }
+.example-credit { color: var(--text-muted); font-size: 13.5px; }
+
+/* Obituary writer: input, start, draft and its controls share one screen. */
+.ow-loop { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 24px; align-items: start; margin-top: 4px; }
+.ow-form { min-width: 0; }
+.ow-loop .tool-result { margin-top: 0; }
+.ow-loop .draft-result { max-height: 260px; overflow-y: auto; }
+.ow-loop .tool-result textarea { max-height: 250px; }
+.more-options { grid-column: 1 / -1; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 8px 14px; }
+.more-options summary { cursor: pointer; color: var(--text-muted); font-size: 0.92rem; font-weight: 600; padding: 3px 0; }
+.more-options summary:hover { color: var(--text); }
+.more-options[open] { padding-bottom: 14px; }
+.more-options[open] summary { margin-bottom: 10px; }
+.page-obituary .tool-solo { max-width: 1080px; }
+.page-obituary .hero-lede { max-width: 72ch; }
+
+/* Examples: a scannable directory with person-type chips. */
+.example-directory { margin-bottom: 28px; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+.filter-chip { border: 1.5px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 0.92rem; font-weight: 600; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+.filter-chip:hover { border-color: var(--line-strong); }
+.filter-chip.is-on { background: var(--text); border-color: var(--text); color: var(--surface); }
+.example-directory .example-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.person-chip { align-self: flex-start; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 3px 10px; }
+
+@media (max-width: 1023px) {
+  .ow-loop { grid-template-columns: 1fr; }
+  .page-obituary .tool-solo { max-width: 780px; }
+  .example-directory .example-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .step-stage { grid-template-columns: 1fr; }
 }
 `;

@@ -50,6 +50,12 @@ export function ObituaryWriter({ strings: t }: { strings: S }) {
     setA((prev) => ({ ...prev, [key]: value }));
   }
 
+  function loadSample() {
+    setA({ ...DEFAULTS });
+    setStatus("idle");
+    setError("");
+  }
+
   async function write() {
     if (!ready) {
       setStatus("error");
@@ -165,7 +171,16 @@ export function ObituaryWriter({ strings: t }: { strings: S }) {
       <h2 className="tool-title">{t.owLegend}</h2>
       <p className="tool-intro">{t.owIntro}</p>
 
-      <div className="tool-fields">
+      <div className="example-row">
+        <button type="button" className="btn btn-secondary btn-small" data-shipsite-example onClick={loadSample}>
+          {t.owExampleLoad}
+        </button>
+        <span className="example-credit" data-shipsite-example-credit>{t.owExampleCredit}</span>
+      </div>
+
+      <div className="ow-loop">
+        <div className="ow-form">
+          <div className="tool-fields">
         <div className="field field-wide">
           <label htmlFor="ow-name">{t.owNameLabel}</label>
           <input
@@ -226,31 +241,36 @@ export function ObituaryWriter({ strings: t }: { strings: S }) {
             onChange={(e) => set("memories", e.target.value)}
           />
         </div>
-        <div className="field">
-          <label htmlFor="ow-style">{t.owStyleLabel}</label>
-          <select
-            id="ow-style"
-            value={style}
-            onChange={(e) => setStyle(e.target.value as ObitStyle)}
-          >
-            <option value="warm">{t.owStyleWarm}</option>
-            <option value="traditional">{t.owStyleTraditional}</option>
-            <option value="celebration">{t.owStyleCelebration}</option>
-          </select>
-        </div>
-      </div>
+        <details className="more-options">
+          <summary>{t.owMoreOptions}</summary>
+          <div className="field">
+            <label htmlFor="ow-style">{t.owStyleLabel}</label>
+            <select
+              id="ow-style"
+              value={style}
+              onChange={(e) => setStyle(e.target.value as ObitStyle)}
+            >
+              <option value="warm">{t.owStyleWarm}</option>
+              <option value="traditional">{t.owStyleTraditional}</option>
+              <option value="celebration">{t.owStyleCelebration}</option>
+            </select>
+          </div>
+        </details>
+          </div>
 
-      <div className="capability-actions">
+          <div className="capability-actions">
         <button
           type="submit"
+          data-jtbd-action="write-draft"
           className="btn btn-primary btn-publish"
           onClick={write}
         >
           {status === "working" ? t.owSubmitWorking : t.owSubmit}
         </button>
-      </div>
+          </div>
+        </div>
 
-      <div className="tool-result" data-tool-output data-tool-blocker={cloudBlock === "key" ? "llm_api_key_missing" : undefined}>
+        <div className="tool-result" data-tool-output data-tool-blocker={cloudBlock === "key" ? "llm_api_key_missing" : undefined}>
         {status === "idle" && <p className="result-hint">{t.owResultEmpty}</p>}
         {status === "working" && <p className="progress-label">{t.owSubmitWorking}</p>}
         {(status === "done" || status === "editing") && (
@@ -312,6 +332,7 @@ export function ObituaryWriter({ strings: t }: { strings: S }) {
             {error}
           </p>
         )}
+        </div>
       </div>
     </section>
   );

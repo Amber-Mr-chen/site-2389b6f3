@@ -131,6 +131,21 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
     setPortrait(fs.length > 0 ? URL.createObjectURL(fs[0]) : null);
   }
 
+  // The worked example (D25): one control that fills the builder with a real,
+  // complete person so a visitor can watch a page come together and publish it.
+  function loadExample() {
+    setName("Margaret Anne Ellis");
+    setBorn("2 April 1941");
+    setDied("30 November 2024");
+    setStory(
+      "Margaret taught the same primary-school classroom in Harrogate for thirty-one years, kept the village choir together for three decades, and made sure every new pupil knew her name before the first morning ended.",
+    );
+    setService("A service of thanksgiving at St Cuthbert's, Harrogate — donations to the village library.");
+    setStatus("idle");
+    setError("");
+    setStep(1);
+  }
+
   function advance() {
     if (step === 1) {
       if (!ready) {
@@ -254,6 +269,13 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
     >
       <h2 className="tool-title">{t.mbLegend}</h2>
 
+      <div className="example-row">
+        <button type="button" className="btn btn-secondary btn-small" data-shipsite-example onClick={loadExample}>
+          {t.mbExampleLoad}
+        </button>
+        <span className="example-credit" data-shipsite-example-credit>{t.mbExampleCredit}</span>
+      </div>
+
       <ol className="step-rail" aria-label={t.mbRailLabel}>
         {stages.map((st, i) => (
           <li
@@ -273,8 +295,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
           <p className="stage-title">{stageTitles[step - 1]}</p>
 
           <div className="tool-fields">
-            {step === 1 && (
-              <>
+            <div className={`step-stage${step === 1 ? "" : " is-veiled"}`} aria-hidden={step === 1 ? undefined : true} inert={step === 1 ? undefined : true}>
                 <div className="field field-wide">
                   <label htmlFor="mb-name">{t.mbNameLabel}</label>
                   <input
@@ -308,10 +329,9 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
                     />
                   </div>
                 </div>
-              </>
-            )}
+            </div>
 
-            {step === 2 && (
+            <div className={`step-stage${step === 2 ? "" : " is-veiled"}`} aria-hidden={step === 2 ? undefined : true} inert={step === 2 ? undefined : true}>
               <div className="field field-wide">
                 <label htmlFor="mb-story">{t.mbStoryLabel}</label>
                 <textarea
@@ -323,9 +343,9 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
                 />
                 <p className="field-hint">{t.mbStoryHint}</p>
               </div>
-            )}
+            </div>
 
-            {step === 3 && (
+            <div className={`step-stage${step === 3 ? "" : " is-veiled"}`} aria-hidden={step === 3 ? undefined : true} inert={step === 3 ? undefined : true}>
               <div className="field field-wide">
                 <span className="field-label" id="mb-photos-label">
                   {t.mbPhotosLabel}
@@ -353,27 +373,19 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
                     type="file"
                     accept="image/*"
                     multiple
-                    className="upload-input"
+                    className="file-input"
                     aria-labelledby="mb-photos-label"
                     onChange={(e) => pickPhotos(Array.from(e.target.files ?? []))}
                   />
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-upload"
-                    onClick={() => inputRef.current?.click()}
-                  >
-                    {t.mbChoose}
-                  </button>
                   <span className="upload-names">
                     {photos.length > 0 ? photos.map((f) => f.name).join(", ") : t.mbNoPhotos}
                   </span>
                 </div>
                 <p className="field-hint">{t.mbPhotosHint}</p>
               </div>
-            )}
+            </div>
 
-            {step === 4 && (
-              <>
+            <div className={`step-stage${step === 4 ? "" : " is-veiled"}`} aria-hidden={step === 4 ? undefined : true} inert={step === 4 ? undefined : true}>
                 <div className="field field-wide">
                   <label htmlFor="mb-service">{t.mbServiceLabel}</label>
                   <input
@@ -411,8 +423,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
                     <p className="field-hint">{t.mbPasswordHint}</p>
                   </div>
                 )}
-              </>
-            )}
+            </div>
           </div>
 
           <div className="capability-actions">
@@ -426,6 +437,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
               className="btn btn-primary btn-publish"
               aria-busy={status === "working"}
               onClick={advance}
+              data-jtbd-action={reviewing ? undefined : "publish-basic"}
             >
               {primaryLabel}
             </button>
@@ -549,7 +561,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
               </div>
             </div>
             <div className="dialog-actions">
-              <button ref={freeRef} type="submit" className="btn btn-primary btn-publish" onClick={doPublish}>
+              <button ref={freeRef} type="submit" className="btn btn-primary btn-publish" onClick={doPublish} data-jtbd-action="publish-basic">
                 {t.mbDialogFree}
               </button>
               <a className="quiet-action" href="/pricing/">

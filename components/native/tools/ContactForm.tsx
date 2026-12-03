@@ -19,6 +19,14 @@ export function ContactForm({ strings: t }: { strings: S }) {
   const emailOk = EMAIL_RE.test(fromEmail.trim());
   const ready = emailOk && message.trim() !== "" && fromName.trim() !== "";
 
+  // The worked example: valid from the first click.
+  function loadSample() {
+    setFromName("Sam");
+    setFromEmail("sam@example.com");
+    setTopic("memorial");
+    setMessage("How do I change the photo on our page?");
+  }
+
   async function send() {
     if (!emailOk) {
       setStatus("error");
@@ -82,6 +90,13 @@ export function ContactForm({ strings: t }: { strings: S }) {
     >
       <h2 className="tool-title">{t.ctLegend}</h2>
 
+      <div className="example-row">
+        <button type="button" className="btn btn-secondary btn-small" data-shipsite-example onClick={loadSample}>
+          {t.ctExampleLoad}
+        </button>
+        <span className="example-credit" data-shipsite-example-credit>{t.ctExampleCredit}</span>
+      </div>
+
       <div className="tool-fields">
         <div className="field">
           <label htmlFor="ct-name">{t.ctNameLabel}</label>
@@ -137,6 +152,7 @@ export function ContactForm({ strings: t }: { strings: S }) {
       <div className="capability-actions">
         <button
           type="submit"
+          data-jtbd-action="send-message"
           className={`btn btn-primary btn-publish${ready ? "" : " is-notready"}`}
           aria-disabled={ready ? undefined : "true"}
         >
