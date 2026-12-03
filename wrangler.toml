@@ -42,6 +42,20 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-b30ba5bf-01c-site-2389b6f3.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
+# The site's own data: memorial pages, candles, guestbook, sessions, orders,
+# usage counters, contact messages and events. Preview and production use
+# separate databases so QA's test rows never reach visitors' data.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "online-memorial-db-preview"
+database_id = "92717418-30a4-4077-b177-7aa99095d105"
+migrations_dir = "migrations"
+
+# Memorial photos, keyed memorials/{slug}/..., deleted with the page.
+[[env.preview.r2_buckets]]
+binding = "MEDIA"
+bucket_name = "online-memorial-media-preview"
+
 [env.production]
 name = "shipsite-site-prj-b30ba5bf-01c-site-2389b6f3"
 workers_dev = true
@@ -61,3 +75,13 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-b30ba5bf-01c-site-2389b6f3.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "online-memorial-db-production"
+database_id = "45abde66-59d8-46ba-81c0-41110f7f4f2c"
+migrations_dir = "migrations"
+
+[[env.production.r2_buckets]]
+binding = "MEDIA"
+bucket_name = "online-memorial-media-production"

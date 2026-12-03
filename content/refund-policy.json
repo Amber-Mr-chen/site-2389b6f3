@@ -16,7 +16,7 @@
         },
         {
           "title": "Refund",
-          "body": "The refund goes back to the same card through Stripe, usually within a few business days."
+          "body": "The refund goes back to the same card, usually within a few business days."
         }
       ]
     },

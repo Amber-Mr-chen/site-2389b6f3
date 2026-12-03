@@ -17,7 +17,7 @@
       "items": [
         {
           "title": "What is not sent",
-          "body": "Payment details never pass through this site. Checkout runs on Stripe, which holds your card information under its own terms."
+          "body": "Payment details never pass through this site. Checkout runs on the payment processor's own page, which holds your card information under its own terms."
         }
       ]
     },
@@ -31,6 +31,11 @@
           "body": "Guestbook messages are checked before they appear and are kept on the site's server as part of the page they belong to."
         }
       ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Photos you add to a memorial page are compressed in your browser and uploaded to the operator's own storage, where they are kept only as part of the published page and removed with it when you ask. The free obituary writer runs on your device and uploads nothing, so its answers never leave your browser."
     },
     {
       "id": "removal",
