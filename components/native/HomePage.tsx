@@ -3,6 +3,7 @@ import type { PageContent } from "@/lib/content";
 type Props = { route: { path: string }; content: PageContent };
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { paragraphs, renderCopy } from "@/lib/md-inline";
 import { MemorialBuilder } from "./tools/MemorialBuilder";
@@ -34,7 +35,7 @@ export function HomePage({ route, content }: Props) {
 
   return (
     <div className="page page-home">
-      <SiteHeader activePath={route.path} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <section className="hero">
           <div className="container hero-inner">

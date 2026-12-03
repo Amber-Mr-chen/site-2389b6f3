@@ -1,0 +1,24 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-03 · Site launches free-first: no sign-in or checkout controls anywhere. Pricing tiers show a "Coming soon" pill (ui-strings prComingSoon); the ObituaryWriter cloud section has no sign-in anchor and a 401 shows the owCloudSoo — why: free_first_entry_points fails the build while data-shipsite-google-login / data-shipsite-checkout exist; payments and sign-in come back only when the owner connects them. (from run_4acb4ad2-bf9)
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-03 · The recipe stylesheet is emitted as public/__shipsite/static/recipe.<hash>.css with the hash in lib/static-assets.json. After editing components/native/recipe-styles.ts, delete the old hashed file from public/ or it ship — why: Hit in this repair: emit regenerated a new hash but left recipe.bafaab97c5d9ee10.css behind in public/. (from run_4acb4ad2-bf9)
+- 2026-12-03 · SiteHeader's props in components/site/SiteChrome.tsx are a platform contract: config: SiteConfig is required, currentPath? is accepted, and the component itself calls usePathname() for aria-current. Never narrow or resha — why: The build check's site_chrome_contract fails the version while the signature differs; the platform compiles FrozenCopy and NativeToolHome against this exact shape. (from run_4acb4ad2-bf9)

@@ -964,6 +964,18 @@ main a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
 .tier-buy {
   margin-top: auto;
 }
+
+.tier-buy-soon {
+  margin-top: auto;
+  display: inline-block;
+  align-self: flex-start;
+  padding: 10px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+}
 .trust-line {
   margin-top: 20px;
   color: var(--sage);

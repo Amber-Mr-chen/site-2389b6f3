@@ -1,5 +1,6 @@
 import type { PageContent, PageSection } from "@/lib/content";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { paragraphs, renderCopy } from "@/lib/md-inline";
 import { ContactForm } from "./tools/ContactForm";
@@ -64,7 +65,7 @@ export function ContactPage({ route, content }: Props) {
 
   return (
     <div className="page page-contact">
-      <SiteHeader activePath={route.path} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <section className="hero">
           <div className="container hero-inner">

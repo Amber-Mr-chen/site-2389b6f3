@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { SignInButton } from "./SignInButton";
 
 type NavLink = { label: string; href: string };
+
+/* Route paths compare without their trailing slash: config hrefs carry it
+ * ("/pricing/"), usePathname may serve either form. */
+const normalize = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
 
 export function MobileNav({
   links,
@@ -43,7 +46,7 @@ export function MobileNav({
                   <Link
                     href={l.href}
                     className="mobile-menu-link"
-                    aria-current={activePath === l.href ? "page" : undefined}
+                    aria-current={activePath === normalize(l.href) ? "page" : undefined}
                     onClick={() => setOpen(false)}
                   >
                     {l.label}
@@ -52,9 +55,6 @@ export function MobileNav({
               ))}
             </ul>
           </nav>
-          <div className="mobile-menu-actions">
-            <SignInButton />
-          </div>
         </div>
       ) : null}
     </div>

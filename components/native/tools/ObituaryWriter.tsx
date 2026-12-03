@@ -20,7 +20,7 @@ type Answers = {
   memories: string;
 };
 
-type CloudBlock = "key" | "signin" | "quota" | "daily" | null;
+type CloudBlock = "key" | "quota" | "daily" | null;
 
 const DEFAULTS: Answers = {
   name: "Margaret Ellis",
@@ -66,14 +66,6 @@ export function ObituaryWriter({ strings: t }: { strings: S }) {
     track("obituary_drafted", { attempt_id: attempt, style });
   }
 
-  function saveAnswersForSignIn() {
-    try {
-      window.sessionStorage.setItem("ow_answers", JSON.stringify({ ...a, style }));
-    } catch {
-      /* storage unavailable — the visitor just re-enters after signing in */
-    }
-  }
-
   async function cloudDraft() {
     setCloudStatus("working");
     setCloudError("");
@@ -107,9 +99,7 @@ export function ObituaryWriter({ strings: t }: { strings: S }) {
       }
       const body = (await res.json().catch(() => ({}))) as { error?: string; resets_at?: string };
       if (res.status === 401) {
-        saveAnswersForSignIn();
-        setCloudBlock("signin");
-        setCloudError(t.owSaved);
+        setCloudError(t.owCloudSoon);
       } else if (res.status === 402) {
         setCloudBlock("quota");
         setCloudError(
@@ -313,11 +303,6 @@ export function ObituaryWriter({ strings: t }: { strings: S }) {
                 <p className="cloud-message" role="status">
                   {cloudError}
                 </p>
-              )}
-              {cloudBlock === "signin" && (
-                <a className="btn btn-secondary" href="/api/auth/google/start" data-shipsite-google-login="true">
-                  {t.owCloudSignIn}
-                </a>
               )}
             </div>
           </article>

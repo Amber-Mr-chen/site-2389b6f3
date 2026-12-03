@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { paragraphs, renderCopy } from "@/lib/md-inline";
 import type { PageContent, PageSection } from "@/lib/content";
@@ -30,8 +31,6 @@ export function PricingPage({ route, content }: Props) {
               {(s.items ?? []).map((item) => {
                 const figure = PRICE_FIGURES[item.title];
                 const plan = item.title === "Tribute" ? "tribute" : item.title === "Legacy" ? "legacy" : "";
-                const buyLabel =
-                  item.title === "Tribute" ? t.prBuyTribute : item.title === "Legacy" ? t.prBuyLegacy : "";
                 return (
                   <div key={item.title} className={item.title === "Tribute" ? "tier-card tier-featured" : "tier-card"}>
                     <h3>
@@ -50,14 +49,7 @@ export function PricingPage({ route, content }: Props) {
                       ))}
                     </div>
                     {plan ? (
-                      <a
-                        className="btn btn-primary tier-buy"
-                        href={`/api/pay/checkout?plan=${plan}`}
-                        data-shipsite-checkout
-                        data-product={plan}
-                      >
-                        {buyLabel}
-                      </a>
+                      <span className="tier-buy-soon">{t.prComingSoon}</span>
                     ) : primaryCta ? (
                       <Link className="btn btn-secondary tier-buy" href={primaryCta.href}>
                         {primaryCta.label}
@@ -132,7 +124,7 @@ export function PricingPage({ route, content }: Props) {
 
   return (
     <>
-      <SiteHeader activePath={route.path} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <section className="page-hero">
           <div className="container">

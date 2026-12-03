@@ -1,28 +1,27 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { uiStringsFor } from "@/lib/ui-strings";
+import type { SiteConfig } from "@/lib/site-config";
 import { MobileNav } from "./MobileNav";
-import { SignInButton } from "./SignInButton";
 import { PageViewTracker } from "./PageViewTracker";
 
 type NavLink = { label: string; href: string };
-type FooterGroup = { title: string; links: NavLink[] };
-type SiteConfigLite = {
-  nav: NavLink[];
-  navGroups?: { label: string; links: NavLink[] }[];
-  brandLogo?: string | null;
-  footerGroups: FooterGroup[];
-  footerNote?: string;
-  siteName?: string;
-};
 
 import siteConfigJson from "@/lib/site-config.json";
-const config = siteConfigJson as unknown as SiteConfigLite;
+const footerConfig = siteConfigJson as unknown as SiteConfig;
 
 const BRAND = "Online Memorial";
 
-export function SiteHeader({ activePath }: { activePath: string }) {
+const normPath = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
+
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor("en");
-  const guideLinks = config.navGroups?.[0]?.links ?? [];
+  const pathname = usePathname();
+  const activePath = normPath(pathname ?? currentPath ?? "/");
+  const isActive = (href: string) => activePath === normPath(href);
+  const guideLinks = config.navGroups?.[0]?.items ?? [];
   const menuLinks: NavLink[] = [...config.nav, ...guideLinks, { label: t.headerCta, href: "/#memorial-builder" }];
   return (
     <header className="site-header">
@@ -33,22 +32,16 @@ export function SiteHeader({ activePath }: { activePath: string }) {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={config.brandLogo} alt="" width={30} height={30} className="brand-mark" />
           ) : null}
-          <span className="brand-name">{config.siteName ?? BRAND}</span>
+          <span className="brand-name">{config.brandName ?? BRAND}</span>
         </Link>
         <nav className="header-nav" aria-label={t.navAria}>
-          {config.nav.map((l) => (
-            <Link key={l.href} href={l.href} className="header-link" aria-current={activePath === l.href ? "page" : undefined}>
-              {l.label}
-            </Link>
-          ))}
-          {guideLinks.map((l) => (
-            <Link key={l.href} href={l.href} className="header-link" aria-current={activePath === l.href ? "page" : undefined}>
+          {[...config.nav, ...guideLinks].map((l) => (
+            <Link key={l.href} href={l.href} className="header-link" aria-current={isActive(l.href) ? "page" : undefined}>
               {l.label}
             </Link>
           ))}
         </nav>
         <div className="header-actions">
-          <SignInButton />
           <Link href="/#memorial-builder" className="btn btn-primary btn-header-cta">
             {t.headerCta}
           </Link>
@@ -74,15 +67,15 @@ export function SiteFooter() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <div className="brand">
-            {config.brandLogo ? (
+            {footerConfig.brandLogo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={config.brandLogo} alt="" width={26} height={26} className="brand-mark" />
+              <img src={footerConfig.brandLogo} alt="" width={26} height={26} className="brand-mark" />
             ) : null}
-            <span className="brand-name">{config.siteName ?? BRAND}</span>
+            <span className="brand-name">{footerConfig.brandName ?? BRAND}</span>
           </div>
-          {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
+          {footerConfig.footerNote ? <p className="footer-note">{footerConfig.footerNote}</p> : null}
         </div>
-        {config.footerGroups.map((g) => (
+        {(footerConfig.footerGroups ?? []).map((g) => (
           <nav key={g.title} className="footer-group" aria-label={g.title}>
             <h2 className="footer-heading">{g.title}</h2>
             <ul className="footer-links">
@@ -96,7 +89,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="container footer-smallprint">
-        <p>© {new Date().getFullYear()} {config.siteName ?? BRAND}. {t.footerSmallprint}</p>
+        <p>© {new Date().getFullYear()} {footerConfig.brandName ?? BRAND}. {t.footerSmallprint}</p>
         <p>{t.footerPhotoCredit}</p>
         <p>
           {t.footerMadeWith}{" "}

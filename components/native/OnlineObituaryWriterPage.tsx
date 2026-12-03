@@ -1,6 +1,7 @@
 import type { PageContent, PageSection } from "@/lib/content";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderCopy } from "@/lib/md-inline";
 import { ObituaryWriter } from "./tools/ObituaryWriter";
@@ -58,7 +59,7 @@ export function OnlineObituaryWriterPage({ route, content }: Props) {
 
   return (
     <div className="page page-obituary">
-      <SiteHeader activePath={route.path} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <section className="hero">
           <div className="container hero-inner">

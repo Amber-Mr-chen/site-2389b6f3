@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { paragraphs, renderCopy } from "@/lib/md-inline";
 import type { PageContent } from "@/lib/content";
 import { GenericSection } from "./GenericSection";
@@ -72,7 +73,7 @@ export function AboutPage({ route, content }: Props) {
 
   return (
     <>
-      <SiteHeader activePath={route.path} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <section className="page-hero">
           <div className="container">

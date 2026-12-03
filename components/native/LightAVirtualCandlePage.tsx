@@ -1,5 +1,6 @@
 import type { PageContent, PageSection } from "@/lib/content";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { paragraphs, renderCopy } from "@/lib/md-inline";
 import { CandleToolWithWall } from "./tools/CandleToolWithWall";
@@ -79,7 +80,7 @@ export function LightAVirtualCandlePage({ route, content }: Props) {
 
   return (
     <div className="page page-candle">
-      <SiteHeader activePath={route.path} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <section className="hero">
           <div className="container hero-inner">
