@@ -294,6 +294,22 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
           {step === 1 && <p className="tool-intro">{t.mbIntro}</p>}
           <p className="stage-title">{stageTitles[step - 1]}</p>
 
+          {step !== 3 && (
+            <p className="stage-actions">
+              <button
+                type="button"
+                className="quiet-action"
+                aria-controls="mb-photos"
+                onClick={() => {
+                  setStep(3);
+                  window.setTimeout(() => inputRef.current?.click(), 60);
+                }}
+              >
+                {t.mbAddPhotos}
+              </button>
+            </p>
+          )}
+
           <div className="tool-fields">
             <div className={`step-stage${step === 1 ? "" : " is-veiled"}`} aria-hidden={step === 1 ? undefined : true} inert={step === 1 ? undefined : true}>
                 <div className="field field-wide">

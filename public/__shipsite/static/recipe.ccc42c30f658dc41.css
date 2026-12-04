@@ -1320,3 +1320,12 @@ main a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
   .flame .flame-canvas { display: none; }
   .flame .flame-static { display: block; }
 }
+/* Keep tool cards' titles on the page's shared content edge: bleed the card
+   back left by its own padding so its title aligns with sibling blocks. */
+@media (min-width: 900px) {
+  .page-home .section > .container > .tool-card {
+    margin-left: calc(-1 * clamp(20px, 3vw, 30px));
+    padding-left: clamp(20px, 3vw, 30px);
+  }
+}
+.stage-actions { margin: -6px 0 12px; }
