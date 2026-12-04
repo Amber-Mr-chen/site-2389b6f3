@@ -405,9 +405,10 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
                     onChange={(e) => setPrivacy(e.target.value)}
                   >
                     <option value="public">{t.mbPrivacyPublic}</option>
-                    <option value="password">{t.mbPrivacyPassword}</option>
-                    <option value="unlisted">{t.mbPrivacyUnlisted}</option>
+                    <option value="password" disabled>{t.mbPrivacyPassword}</option>
+                    <option value="unlisted" disabled>{t.mbPrivacyUnlisted}</option>
                   </select>
+                  <p className="field-hint">{t.mbPrivacyHint}</p>
                 </div>
                 {privacy === "password" && (
                   <div className="field field-wide privacy-password">

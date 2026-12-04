@@ -413,9 +413,10 @@ function editPage(slug, row, pending, token) {
 <label for="ep">Who can open the page</label>
 <select id="ep" name="privacy">
 <option value="public"${row.privacy === "public" ? " selected" : ""}>Anyone with the address</option>
-<option value="unlisted"${row.privacy === "unlisted" ? " selected" : ""}>Only people who have the exact address (not searchable)</option>
-<option value="password"${row.privacy === "password" ? " selected" : ""}>Family password</option>
+<option value="unlisted"${row.privacy === "unlisted" ? " selected" : ""} disabled>Unlisted link &mdash; comes with the Legacy pass</option>
+<option value="password"${row.privacy === "password" ? " selected" : ""} disabled>Family password &mdash; comes with the Legacy pass</option>
 </select>
+<p class="m-note" style="margin:6px 0 0">The page is public on the free plan; a family password or an unlisted link comes with the Legacy pass.</p>
 <div class="row" id="pw-row"${row.privacy === "password" ? "" : ' style="display:none"'}>
 <label for="epw">Family password${row.password_hash ? " (leave as is to keep it)" : ""}</label>
 <input id="epw" name="password" type="password" autocomplete="new-password" style="width:100%;background:#202a33;border:1px solid var(--edge);border-radius:8px;color:var(--text);padding:10px 12px;font-size:15px">

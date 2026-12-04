@@ -1032,11 +1032,11 @@
             },
             {
               "value": "password",
-              "label": "Private — family password"
+              "label": "Family password — Legacy pass"
             },
             {
               "value": "unlisted",
-              "label": "Unlisted — link only, no search"
+              "label": "Unlisted link — Legacy pass"
             }
           ]
         }

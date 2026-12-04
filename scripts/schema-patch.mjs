@@ -100,9 +100,20 @@ export function ensureSchema(db) {
 
 const p = "backend/core.mjs";
 let s = readFileSync(p, "utf8");
-let cut = s.indexOf("const SCHEMA_STATEMENTS");
-if (cut < 0) cut = s.indexOf("const SCHEMA_SQL");
-if (cut < 0) throw new Error("schema block anchor not found in backend/core.mjs");
-s = s.slice(0, cut) + out;
+let anchor = s.indexOf("const SCHEMA_STATEMENTS");
+if (anchor < 0) anchor = s.indexOf("const SCHEMA_SQL");
+if (anchor < 0) throw new Error("schema block anchor not found in backend/core.mjs");
+// The generated block OPENS with its comment: cut at the comment's first line,
+// not at the code anchor after it, or the old comment above the anchor survives
+// and every build stacks one more copy of the block (this shipped once and the
+// comment grew by seven lines per build).
+const mark = "// The schema the Worker bootstraps itself";
+let cut = s.indexOf(mark);
+if (cut < 0 || cut > anchor) cut = anchor;
+// out opens with its own leading blank line and cut sits right after the line
+// break that ends the previous text: strip the leading blank lines and end the
+// prefix at exactly one newline, or every run adds one more blank line at the
+// seam. out itself ends with a newline, so the file keeps its trailing break.
+s = s.slice(0, cut).replace(/\n*$/, "\n") + out.replace(/^\n+/, "");
 writeFileSync(p, s);
 console.log("spliced", stmts.length, "statements,", out.length, "chars");
