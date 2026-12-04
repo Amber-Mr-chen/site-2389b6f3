@@ -53,7 +53,9 @@ export function CandleLighter({
       setStatus("lit");
       onLit?.({ id: data.id, person: data.person, message: data.message, lit_at: data.lit_at });
       track("candle_lit", { attempt_id: attempt });
+      track("tool_job", { tool: "candle-lighter", attempt_id: attempt, ok: true });
     } catch {
+      track("task_error", { tool: "candle-lighter", attempt_id: attempt });
       setStatus("error");
       setError(t.clErrorNetwork);
     }

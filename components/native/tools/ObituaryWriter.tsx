@@ -70,6 +70,7 @@ export function ObituaryWriter({ strings: t }: { strings: S }) {
     setDraft(writeObituary(a, style));
     setStatus("done");
     track("obituary_drafted", { attempt_id: attempt, style });
+    track("tool_job", { tool: "obituary-writer", attempt_id: attempt, ok: true });
   }
 
   async function cloudDraft() {
@@ -124,6 +125,7 @@ export function ObituaryWriter({ strings: t }: { strings: S }) {
         setCloudError(t.owCloudError);
       }
     } catch {
+      track("task_error", { tool: "obituary-writer", attempt_id: attempt });
       setCloudError(t.owCloudError);
     }
     setCloudStatus("idle");

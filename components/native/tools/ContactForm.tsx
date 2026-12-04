@@ -56,7 +56,9 @@ export function ContactForm({ strings: t }: { strings: S }) {
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
       track("contact_sent", { attempt_id: attempt, topic });
+      track("tool_job", { tool: "contact-message", attempt_id: attempt, ok: true });
     } catch {
+      track("task_error", { tool: "contact-message", attempt_id: attempt });
       setStatus("error");
       setError(t.ctStatusError);
     }

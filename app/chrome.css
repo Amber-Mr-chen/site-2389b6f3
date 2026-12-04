@@ -147,3 +147,30 @@ a { color: var(--accent); }
 /* Overflow and prose-link rules */
 input, select, textarea { max-width: 100%; }
 p a, li a { text-decoration: underline; }
+
+/* Example directory (/examples/): chips + preview cards. */
+.example-directory { margin-top: 20px; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.filter-chip { border: 1px solid var(--border); background: transparent; color: var(--text); padding: 9px 18px; border-radius: 999px; font: inherit; cursor: pointer; min-height: 40px; }
+.filter-chip:hover { border-color: var(--accent); color: var(--gold-ink, var(--accent)); }
+.filter-chip.is-on { background: var(--accent); border-color: var(--accent); color: #161d2e; font-weight: 600; }
+.example-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.example-preview { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; color: var(--text); text-decoration: none; }
+.example-preview:hover { border-color: var(--accent); }
+.example-preview > span { display: block; }
+.person-chip { align-self: flex-start; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; color: var(--text); }
+.preview-monogram { width: 52px; height: 52px; border-radius: 50%; background: var(--secondary); color: var(--text); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.preview-name { font-size: 1.15rem; font-weight: 600; }
+.preview-dates { font-size: 0.9rem; color: var(--text-muted, var(--text)); }
+.preview-story { line-height: 1.5; }
+.preview-stats { font-size: 0.9rem; color: var(--text-muted, var(--text)); }
+.preview-open { margin-top: auto; font-weight: 600; color: var(--text); text-decoration: underline; }
+
+/* Stacked actions on a phone: one column, equal widths. */
+@media (max-width: 700px) {
+  .capability-actions { flex-direction: column; align-items: stretch; }
+  .capability-actions > * { width: 100%; }
+}
+@media (min-width: 980px) {
+  .ow-loop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+}

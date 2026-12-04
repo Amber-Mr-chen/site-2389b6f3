@@ -236,7 +236,9 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
       setResult(data);
       setStatus("published");
       track("memorial_published", { attempt_id: attempt, with_photos: photos.length });
+      track("tool_job", { tool: "memorial-builder", attempt_id: attempt, ok: true });
     } catch {
+      track("task_error", { tool: "memorial-builder", attempt_id: attempt });
       setStatus("error");
       setError(t.mbErrorNetwork);
     }
