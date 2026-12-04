@@ -100,7 +100,13 @@ export function ensureSchema(db) {
 
 const p = "backend/core.mjs";
 let s = readFileSync(p, "utf8");
-let cut = s.indexOf("const SCHEMA_STATEMENTS");
+// Cut at the generated block's own first line (its header comment), so the
+// splice REPLACES the whole previous block, header included. The old cut kept
+// everything before the code anchor, which left one more 7-line header copy
+// stacked in the file after every build. The first occurrence is the oldest
+// stacked copy, so one run also collapses copies left by earlier builds.
+let cut = s.indexOf("// The schema the Worker bootstraps itself: a fresh D1 database");
+if (cut < 0) cut = s.indexOf("const SCHEMA_STATEMENTS");
 if (cut < 0) cut = s.indexOf("const SCHEMA_SQL");
 if (cut < 0) throw new Error("schema block anchor not found in backend/core.mjs");
 s = s.slice(0, cut) + out;
