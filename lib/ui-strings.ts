@@ -48,10 +48,10 @@ const primary = {
   mbStepStory: "Story",
   mbStepPhotos: "Photos",
   mbStepPublish: "Publish",
-  mbStageName: "Their name",
-  mbStageStory: "Their story",
-  mbStagePhotos: "Photos",
-  mbStageFinish: "Service and privacy",
+  mbStageName: "Who is this page for?",
+  mbStageStory: "Write their story",
+  mbStagePhotos: "Add their photos",
+  mbStageFinish: "Service details and privacy",
   mbDialogTitle: "Before you publish",
   mbDialogLine: "{name}'s memorial page is ready to go live.",
   mbDialogFreeHeading: "Remember, free",
@@ -221,6 +221,11 @@ const primary = {
   prTrust: "One-time payment · nothing renews · refunds within 14 days",
   prCheckoutUnavailable: "Checkout isn't connected yet — the owner's payment key is still being set up.",
   prTableNote: "The exact numbers behind each pass, in one place.",
+
+  // Home: embedded surfaces
+  obituaryWriterTitle: "Draft the obituary",
+  guestbookTitle: "Leave a message of condolence",
+  contactFormTitle: "Write to us",
 
   // Legal pages
   legalFaqHeading: "Common questions",

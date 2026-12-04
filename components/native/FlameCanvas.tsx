@@ -32,17 +32,21 @@ function draw(e: Entry, t: number, animate: boolean) {
   const h = e.cv.height;
   ctx.clearRect(0, 0, w, h);
   const cx = w / 2;
-  const yBase = h * 0.82;
+  const yBase = h * 0.74;
   const flick = animate ? 0.5 + 0.5 * Math.sin(t * 6.1 + e.phase * 3) : 0.55;
   const sway = animate ? Math.sin(t * 2.2 + e.phase) : 0;
 
-  // soft glow around the flame
-  const glowR = h * (0.6 + 0.08 * flick);
-  const g = ctx.createRadialGradient(cx, yBase - h * 0.2, 1, cx, yBase - h * 0.2, glowR);
+  // soft glow around the flame, elliptical so it fades out before the canvas edges
+  const glowR = h * (0.85 + 0.08 * flick);
+  ctx.save();
+  ctx.translate(cx, yBase - h * 0.2);
+  ctx.scale(0.52, 1);
+  const g = ctx.createRadialGradient(0, 0, 1, 0, 0, glowR);
   g.addColorStop(0, `rgba(226,163,92,${0.28 + 0.12 * flick})`);
   g.addColorStop(1, "rgba(226,163,92,0)");
   ctx.fillStyle = g;
-  ctx.fillRect(0, 0, w, h);
+  ctx.fillRect(-cx / 0.52, -(yBase - h * 0.2), w / 0.52, h);
+  ctx.restore();
 
   // flame body, gently swaying and breathing
   const hh = h * (0.58 + (animate ? 0.05 * Math.sin(t * 7.3 + e.phase * 2) : 0));

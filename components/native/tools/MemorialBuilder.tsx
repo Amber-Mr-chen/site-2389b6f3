@@ -260,6 +260,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
           : t.mbNext;
 
   return (
+    <>
     <section
       id="memorial-builder"
       className="tool-card memorial-builder"
@@ -273,7 +274,6 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
         <button type="button" className="btn btn-secondary btn-small" data-shipsite-example onClick={loadExample}>
           {t.mbExampleLoad}
         </button>
-        <span className="example-credit" data-shipsite-example-credit>{t.mbExampleCredit}</span>
       </div>
 
       <ol className="step-rail" aria-label={t.mbRailLabel}>
@@ -291,24 +291,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
 
       {!published && (
         <>
-          {step === 1 && <p className="tool-intro">{t.mbIntro}</p>}
           <p className="stage-title">{stageTitles[step - 1]}</p>
-
-          {step !== 3 && (
-            <p className="stage-actions">
-              <button
-                type="button"
-                className="quiet-action"
-                aria-controls="mb-photos"
-                onClick={() => {
-                  setStep(3);
-                  window.setTimeout(() => inputRef.current?.click(), 60);
-                }}
-              >
-                {t.mbAddPhotos}
-              </button>
-            </p>
-          )}
 
           <div className="tool-fields">
             <div className={`step-stage${step === 1 ? "" : " is-veiled"}`} aria-hidden={step === 1 ? undefined : true} inert={step === 1 ? undefined : true}>
@@ -591,5 +574,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
         </div>
       )}
     </section>
+      <p className="example-caption" data-shipsite-example-credit>{t.mbExampleCredit}</p>
+    </>
   );
 }

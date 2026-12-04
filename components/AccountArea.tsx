@@ -35,11 +35,11 @@ const listeners = new Set<() => void>();
 const publish = (next: Account) => { current = next; listeners.forEach((listener) => listener()); };
 
 function hasSessionHint(): boolean {
-  return typeof document !== "undefined" && document.cookie.split(";").some((part) => part.trim().startsWith(`${HINT_COOKIE}=`));
+  try { return typeof window !== "undefined" && window.localStorage.getItem(HINT_COOKIE) !== null; } catch { return false; }
 }
 
 function clearSessionHint(): void {
-  try { document.cookie = `${HINT_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`; } catch { /* no cookie access */ }
+  try { window.localStorage.removeItem(HINT_COOKIE); } catch { /* no storage access */ }
 }
 
 /** The signed-in user in an account answer, whatever its envelope ({data: …}, signedIn or authenticated). */

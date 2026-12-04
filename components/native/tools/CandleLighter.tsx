@@ -95,7 +95,7 @@ export function CandleLighter({
         data-lit={status === "lit" ? "lit" : status === "working" ? "working" : "idle"}
         aria-hidden="true"
       >
-        <Flame height={84} />
+        <Flame height={150} />
       </div>
 
       <div className="tool-fields">

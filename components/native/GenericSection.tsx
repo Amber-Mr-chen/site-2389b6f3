@@ -63,6 +63,16 @@ export function GenericSection({
               <caption className="visually-hidden">
                 {s.table?.caption ?? s.title}
               </caption>
+              {s.table?.columns?.length ? (
+                <thead>
+                  <tr>
+                    <th scope="col" aria-label="Feature" />
+                    {s.table.columns.map((col) => (
+                      <th key={col} scope="col">{col}</th>
+                    ))}
+                  </tr>
+                </thead>
+              ) : null}
               <tbody>
                 {rows.map((row, i) => (
                   <tr key={i}>
