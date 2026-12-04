@@ -52,6 +52,7 @@ h2{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:26px;mar
 .m-msgs .who{color:var(--text);font-weight:600;font-size:15px}
 .m-msgs p{margin:6px 0 0;color:var(--soft);font-size:15px}
 .m-note{color:var(--faint);font-size:14px}
+.m-donation-link{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:12px 20px;font-weight:600;text-decoration:none}
 .m-footer{border-top:1px solid #39485a;padding:22px clamp(16px,4vw,32px);color:var(--faint);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
 .m-gate{min-height:70vh;display:grid;place-items:center;padding:24px}
 .m-card{background:var(--surface);border-radius:14px;padding:34px 32px;max-width:420px;width:100%}
@@ -215,6 +216,11 @@ ${gallery}
 ${
   row.service
     ? `<section class="m-section"><h2>The service</h2><hr class="m-rule"><div class="m-service">${e(row.service)}</div></section>`
+    : ""
+}
+${
+  row.donation_link
+    ? `<section class="m-section" id="donations"><h2>Donations</h2><hr class="m-rule"><p class="m-note">Donations go straight to the family — Online Memorial takes no cut.</p><p><a class="m-donation-link" rel="noopener" href="${e(row.donation_link)}">Give in ${e(row.name)}'s memory</a></p></section>`
     : ""
 }
 <section class="m-section" id="candles"><h2>Light a candle</h2><hr class="m-rule">
@@ -410,6 +416,7 @@ function editPage(slug, row, pending, token) {
 <form id="edit-form" class="m-form" style="max-width:none;margin-top:26px">
 <label for="es">Story</label><textarea id="es" name="story" rows="7" maxlength="4000">${e(row.story)}</textarea>
 <label for="ev">Service details</label><textarea id="ev" name="service" rows="3" maxlength="600">${e(row.service)}</textarea>
+<label for="ev-donation">Donation link (optional)</label><input id="ev-donation" name="donation_link" type="url" maxlength="2000" placeholder="https://…" value="${e(row.donation_link || "")}"><p class="field-hint">Goes straight to the family — Online Memorial takes no cut, on every plan.</p>
 <label for="ep">Who can open the page</label>
 <select id="ep" name="privacy">
 <option value="public"${row.privacy === "public" ? " selected" : ""}>Anyone with the address</option>
@@ -448,7 +455,7 @@ function editPage(slug, row, pending, token) {
     var f = ev.target;
     st.removeAttribute("data-error");
     st.textContent = "Saving...";
-    var body = { story: f.story.value, service: f.service.value, privacy: f.privacy.value };
+    var body = { story: f.story.value, service: f.service.value, donation_link: f.donation_link.value, privacy: f.privacy.value };
     if (f.password.value) body.password = f.password.value;
     try {
       var res = await fetch("/api/memorials/" + SLUG, { method: "PATCH",

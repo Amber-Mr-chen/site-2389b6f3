@@ -14,11 +14,11 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Start free. Buy a pass only if you want the cloud drafts.",
+      "body": "Start free. Buy a pass only if you want the cloud drafts. Every plan, free or paid, includes the donation-link field: the link the family chooses is paid straight to them, with no fee and no cut from Online Memorial."
       "items": [
         {
           "title": "Remember",
-          "body": "What you feel: a complete memorial page at no cost. Photos, life story, service details, a candle wall and a moderated guestbook, shared with one link. Obituary drafts come from your own device's templates. No sign-in. $0."
+          "body": "What you feel: a complete memorial page at no cost. Photos, life story, service details, a donation link that pays the family directly, a candle wall and a moderated guestbook, shared with one link. Obituary drafts come from your own device's templates. No sign-in. $0."
         },
         {
           "title": "Tribute",
@@ -80,6 +80,16 @@
               "Never"
             ],
             "recordKey": "renews",
+            "observedAt": "2026-12-03T05:06:12.601Z"
+          },
+          {
+            "cells": [
+              "Donation link (paid straight to the family, no platform cut)",
+              "Included",
+              "Included",
+              "Included"
+            ],
+            "recordKey": "donation-link",
             "observedAt": "2026-12-03T05:06:12.601Z"
           },
           {

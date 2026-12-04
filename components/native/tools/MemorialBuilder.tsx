@@ -79,6 +79,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
   const [died, setDied] = useState("");
   const [story, setStory] = useState("");
   const [service, setService] = useState("");
+  const [donationLink, setDonationLink] = useState("");
   const [privacy, setPrivacy] = useState("public");
   const [password, setPassword] = useState("");
   const [photos, setPhotos] = useState<File[]>([]);
@@ -141,6 +142,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
       "Margaret taught the same primary-school classroom in Harrogate for thirty-one years, kept the village choir together for three decades, and made sure every new pupil knew her name before the first morning ended.",
     );
     setService("A service of thanksgiving at St Cuthbert's, Harrogate — donations to the village library.");
+    setDonationLink("https://www.justgiving.com/fundraising/margaret-ellis-library");
     setStatus("idle");
     setError("");
     setStep(1);
@@ -204,6 +206,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
           died: died.trim(),
           story: story.trim(),
           service: service.trim(),
+          donation_link: donationLink.trim(),
           privacy,
           password: privacy === "password" ? password : undefined,
         }),
@@ -411,6 +414,19 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
                     onChange={(e) => setService(e.target.value)}
                     placeholder={t.mbServicePlaceholder}
                   />
+                </div>
+                <div className="field field-wide">
+                  <label htmlFor="mb-donation">{t.mbDonationLabel}</label>
+                  <input
+                    id="mb-donation"
+                    data-tool-input="donation_link"
+                    type="url"
+                    inputMode="url"
+                    value={donationLink}
+                    onChange={(e) => setDonationLink(e.target.value)}
+                    placeholder={t.mbDonationPlaceholder}
+                  />
+                  <p className="field-hint">{t.mbDonationHint}</p>
                 </div>
                 <div className="field">
                   <label htmlFor="mb-privacy">{t.mbPrivacyLabel}</label>

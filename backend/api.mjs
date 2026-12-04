@@ -336,6 +336,8 @@ export async function handleApi(request, env, ctx) {
       if (!name) return err(400, "invalid_name", "Give the page a name first.");
       const story = String(body.story || "").slice(0, 20000);
       const service = String(body.service || "").slice(0, 2000);
+      const donationLink = String(body.donation_link || "").trim().slice(0, 2000);
+      if (donationLink && !/^https?:\/\//i.test(donationLink)) return err(400, "invalid_donation_link", "The donation link needs to start with https:// .");
       const privacy = ["public", "unlisted", "password"].includes(body.privacy) ? body.privacy : "public";
       let passwordHash = null;
       if (privacy === "password") {
@@ -353,8 +355,8 @@ export async function handleApi(request, env, ctx) {
       const id = nano("mem", 8);
       const manageToken = "mtk_" + hex(24);
       await db.prepare(
-        "INSERT INTO memorials (id, slug, name, birth_date, death_date, story, service, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-      ).bind(id, slug, name, birth, death, story, service, privacy, passwordHash,
+        "INSERT INTO memorials (id, slug, name, birth_date, death_date, story, service, donation_link, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      ).bind(id, slug, name, birth, death, story, service, donationLink, privacy, passwordHash,
         await sha256Hex(manageToken), session ? session.user_email : null, nowIso(), nowIso()).run();
       return json({
         id, slug, manage_token: manageToken,
@@ -395,6 +397,11 @@ export async function handleApi(request, env, ctx) {
         if (body.name != null) updates.name = String(body.name).trim().slice(0, 120) || row.name;
         for (const f of ["birth_date", "death_date", "story", "service"]) {
           if (body[f] != null) updates[f] = String(body[f]).slice(0, f === "story" ? 20000 : 2000);
+        }
+        if (body.donation_link != null) {
+          const link = String(body.donation_link).trim().slice(0, 2000);
+          if (link && !/^https?:\/\//i.test(link)) return err(400, "invalid_donation_link", "The donation link needs to start with https:// .");
+          updates.donation_link = link;
         }
         if (body.privacy != null) {
           if (!["public", "unlisted", "password"].includes(body.privacy)) return err(400, "invalid_privacy");
