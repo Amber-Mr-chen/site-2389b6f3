@@ -79,6 +79,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
   const [died, setDied] = useState("");
   const [story, setStory] = useState("");
   const [service, setService] = useState("");
+  const [donation, setDonation] = useState("");
   const [privacy, setPrivacy] = useState("public");
   const [password, setPassword] = useState("");
   const [photos, setPhotos] = useState<File[]>([]);
@@ -141,6 +142,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
       "Margaret taught the same primary-school classroom in Harrogate for thirty-one years, kept the village choir together for three decades, and made sure every new pupil knew her name before the first morning ended.",
     );
     setService("A service of thanksgiving at St Cuthbert's, Harrogate — donations to the village library.");
+    setDonation("https://www.harrogate-community-fund.org/ellis-memorial");
     setStatus("idle");
     setError("");
     setStep(1);
@@ -204,6 +206,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
           died: died.trim(),
           story: story.trim(),
           service: service.trim(),
+          donation_link: donation.trim(),
           privacy,
           password: privacy === "password" ? password : undefined,
         }),
@@ -396,6 +399,18 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
                   />
                 </div>
                 <div className="field">
+                  <label htmlFor="mb-donation">{t.mbDonationLabel}</label>
+                  <input
+                    id="mb-donation"
+                    data-tool-input="donation_link"
+                    type="url"
+                    value={donation}
+                    onChange={(e) => setDonation(e.target.value)}
+                    placeholder="https://…"
+                  />
+                  <p className="field-hint">{t.mbDonationHint}</p>
+                </div>
+                <div className="field">
                   <label htmlFor="mb-privacy">{t.mbPrivacyLabel}</label>
                   <select
                     id="mb-privacy"
@@ -479,7 +494,6 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
                 )}
               </div>
             </div>
-            {story.trim() !== "" && <p className="preview-story">{story.trim()}</p>}
             <p className="result-intro">{t.mbResultIntro}</p>
             <div className="share-row">
               <span className="share-url">{result.memorial_url}</span>
@@ -491,6 +505,14 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
                 {copied === "share" ? t.mbCopied : t.mbCopyLink}
               </button>
             </div>
+            <a className="btn btn-primary btn-open" href={result.memorial_url}>
+              {t.mbOpenPage}
+            </a>
+            {story.trim() !== "" && (
+              <p className="preview-story">
+                {story.trim().length > 420 ? `${story.trim().slice(0, 420).replace(/\s+\S*$/, "")}…` : story.trim()}
+              </p>
+            )}
             <p className="manage-line">{t.mbKeepLink}</p>
             <div className="share-row">
               <span className="share-url">{result.edit_url}</span>
@@ -522,9 +544,6 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
                 </li>
               </ul>
             </div>
-            <a className="btn btn-primary btn-open" href={result.memorial_url}>
-              {t.mbOpenPage}
-            </a>
           </article>
         )}
         {status === "error" && (

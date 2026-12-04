@@ -217,6 +217,11 @@ ${
     ? `<section class="m-section"><h2>The service</h2><hr class="m-rule"><div class="m-service">${e(row.service)}</div></section>`
     : ""
 }
+${
+  row.donation_link
+    ? `<section class="m-section"><h2>Donations</h2><hr class="m-rule"><p>Donations go straight to the family — the platform takes no cut.</p><p><a class="m-donation" rel="nofollow noopener" target="_blank" href="${e(row.donation_link)}">${e(row.donation_link)}</a></p></section>`
+    : ""
+}
 <section class="m-section" id="candles"><h2>Light a candle</h2><hr class="m-rule">
 <ul class="m-candles">${candleItems}</ul>
 <form class="m-form" id="candle-form">
@@ -410,6 +415,7 @@ function editPage(slug, row, pending, token) {
 <form id="edit-form" class="m-form" style="max-width:none;margin-top:26px">
 <label for="es">Story</label><textarea id="es" name="story" rows="7" maxlength="4000">${e(row.story)}</textarea>
 <label for="ev">Service details</label><textarea id="ev" name="service" rows="3" maxlength="600">${e(row.service)}</textarea>
+<label for="ed">Donations link (optional)</label><input id="ed" name="donation_link" type="url" placeholder="https://…" maxlength="300" value="${e(row.donation_link || "")}">
 <label for="ep">Who can open the page</label>
 <select id="ep" name="privacy">
 <option value="public"${row.privacy === "public" ? " selected" : ""}>Anyone with the address</option>
@@ -448,7 +454,7 @@ function editPage(slug, row, pending, token) {
     var f = ev.target;
     st.removeAttribute("data-error");
     st.textContent = "Saving...";
-    var body = { story: f.story.value, service: f.service.value, privacy: f.privacy.value };
+    var body = { story: f.story.value, service: f.service.value, privacy: f.privacy.value, donation_link: f.donation_link.value };
     if (f.password.value) body.password = f.password.value;
     try {
       var res = await fetch("/api/memorials/" + SLUG, { method: "PATCH",

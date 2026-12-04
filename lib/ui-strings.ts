@@ -90,6 +90,8 @@ const primary = {
   mbNoPhotos: "No photos chosen yet",
   mbServiceLabel: "Service details (optional)",
   mbServicePlaceholder: "St Mary's Church, Friday at 2 pm — donations to the hospice",
+  mbDonationLabel: "Donations link (optional)",
+  mbDonationHint: "Donations go straight to the family — the platform takes no cut.",
   mbPrivacyLabel: "Who can visit",
   mbPrivacyPublic: "Anyone with the link",
   mbPrivacyUnlisted: "Only people the family invites",

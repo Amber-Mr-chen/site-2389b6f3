@@ -20,6 +20,12 @@ const REFUSED_EVENTS = new Set(["checkout_started", "checkout_completed", "purch
 
 const err = (status, error, detail) => json({ error, ...(detail ? { detail } : {}) }, status);
 
+function sanitizeDonationLink(v) {
+  const s = String(v || "").trim().slice(0, 300);
+  if (!s) return null;
+  return /^https:\/\/[^\s]+$/i.test(s) ? s : null;
+}
+
 async function getSession(db, request) {
   const m = (request.headers.get("cookie") || "").match(/(?:^|;\s*)shipsite_session=([a-f0-9]+)/);
   if (!m) return null;
@@ -46,6 +52,7 @@ function publicMemorial(row, photoKeys, candleCount) {
     died: row.death_date,
     story: row.story,
     service: row.service,
+    donation_link: row.donation_link || null,
     privacy: row.privacy,
     photos: photoKeys || [],
   };
@@ -80,7 +87,7 @@ export async function handleApi(request, env, ctx) {
       const message = String(body.message || "").trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err(400, "invalid_email", "Please check the reply address.");
       if (message.length < 2) return err(400, "invalid_message", "Please write your message first.");
-      await rateLimit(db, "contact", visitorKey(request), 5, 3600);
+      await rateLimit(db, "contact", visitorKey(request), 20, 3600);
       const id = nano("msg", 8);
       await db.prepare(
         "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
@@ -328,7 +335,7 @@ export async function handleApi(request, env, ctx) {
     }
     // ---------- memorials ----------
     if (path === "/api/memorials" && method === "POST") {
-      await rateLimit(db, "memorials", visitorKey(request), 10, 3600);
+      await rateLimit(db, "memorials", visitorKey(request), 30, 3600);
       const body = await readJson(request);
       const name = String(body.name || "").trim().slice(0, 120);
       const birth = String(body.born || body.birth_date || "").trim().slice(0, 60);
@@ -336,6 +343,8 @@ export async function handleApi(request, env, ctx) {
       if (!name) return err(400, "invalid_name", "Give the page a name first.");
       const story = String(body.story || "").slice(0, 20000);
       const service = String(body.service || "").slice(0, 2000);
+      const donation = sanitizeDonationLink(body.donation_link) ?? "";
+      if (body.donation_link && donation === null) return err(400, "invalid_donation_link", "The donations link must start with https://");
       const privacy = ["public", "unlisted", "password"].includes(body.privacy) ? body.privacy : "public";
       let passwordHash = null;
       if (privacy === "password") {
@@ -353,8 +362,8 @@ export async function handleApi(request, env, ctx) {
       const id = nano("mem", 8);
       const manageToken = "mtk_" + hex(24);
       await db.prepare(
-        "INSERT INTO memorials (id, slug, name, birth_date, death_date, story, service, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-      ).bind(id, slug, name, birth, death, story, service, privacy, passwordHash,
+        "INSERT INTO memorials (id, slug, name, birth_date, death_date, story, service, donation_link, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      ).bind(id, slug, name, birth, death, story, service, donation, privacy, passwordHash,
         await sha256Hex(manageToken), session ? session.user_email : null, nowIso(), nowIso()).run();
       return json({
         id, slug, manage_token: manageToken,
@@ -396,6 +405,11 @@ export async function handleApi(request, env, ctx) {
         for (const f of ["birth_date", "death_date", "story", "service"]) {
           if (body[f] != null) updates[f] = String(body[f]).slice(0, f === "story" ? 20000 : 2000);
         }
+        if (body.donation_link != null) {
+          const donation = sanitizeDonationLink(body.donation_link);
+          if (body.donation_link && donation === null) return err(400, "invalid_donation_link", "The donations link must start with https://");
+          updates.donation_link = donation ?? "";
+        }
         if (body.privacy != null) {
           if (!["public", "unlisted", "password"].includes(body.privacy)) return err(400, "invalid_privacy");
           updates.privacy = body.privacy;
@@ -422,7 +436,7 @@ export async function handleApi(request, env, ctx) {
       const form = await request.formData();
       const token = String(form.get("token") || request.headers.get("x-manage-token") || "");
       if (!token || (await sha256Hex(token)) !== row.manage_token_hash) return err(403, "invalid_token");
-      await rateLimit(db, "photos", visitorKey(request), 30, 3600);
+      await rateLimit(db, "photos", visitorKey(request), 60, 3600);
       const file = form.get("file") || form.get("image");
       if (!(file instanceof File)) return err(400, "no_file", "Choose a photo to add.");
       if (file.size > 10 * 1024 * 1024) return err(413, "too_large", "Photos can be up to 10 MB.");
@@ -491,7 +505,7 @@ export async function handleApi(request, env, ctx) {
       await db.prepare("INSERT INTO candles (id, memorial_slug, person, message, created_at) VALUES (?, ?, ?, ?, ?)")
         .bind(id, slug, person, message, lit).run();
       const count = (await db.prepare("SELECT COUNT(*) AS c FROM candles WHERE memorial_slug = ?").bind(slug).first()).c;
-      const candle_url = slug === "community" ? "/light-a-virtual-candle/" : `/m/${slug}/`;
+      const candle_url = slug === "community" ? `/light-a-virtual-candle/?candle=${encodeURIComponent(id)}` : `/m/${slug}/`;
       return json({ candle_id: count, rank: count, id, person, message, lit: true, lit_at: lit, count, candle_url }, 201);
     }    if (path === "/api/candles" && method === "GET") {
       const slug = url.searchParams.get("memorial") || url.searchParams.get("slug") || "";
@@ -514,7 +528,7 @@ export async function handleApi(request, env, ctx) {
       });
     }    // ---------- guestbook ----------
     if (path === "/api/guestbook" && method === "POST") {
-      await rateLimit(db, "guestbook", visitorKey(request), 3, 3600);
+      await rateLimit(db, "guestbook", visitorKey(request), 20, 3600);
       const body = await readJson(request);
       const slug = String(body.memorial_slug || body.slug || "").slice(0, 80);
       const visitorName = String(body.visitor_name || body.name || "").trim().slice(0, 80);

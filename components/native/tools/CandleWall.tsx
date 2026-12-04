@@ -75,6 +75,13 @@ export function CandleWall({
   }, []);
 
   const base = data?.candles ?? [];
+  const sharedId = (() => {
+    try {
+      return new URLSearchParams(window.location.search).get("candle");
+    } catch {
+      return null;
+    }
+  })();
   const extraIds = new Set((newCandles ?? []).map((c) => String(c.id)));
   const shown = [...(newCandles ?? []), ...base.filter((c) => !extraIds.has(String(c.id)))].slice(0, limit);
   const total = (data?.total ?? 0) + (newCandles?.filter((c) => !base.some((b) => String(b.id) === String(c.id))).length ?? 0);
@@ -92,7 +99,12 @@ export function CandleWall({
       ) : (
         <ul className="candle-grid">
           {shown.map((c) => (
-            <li key={String(c.id)} id={`candle-${c.id}`} className="candle-item">
+            <li
+              key={String(c.id)}
+              id={`candle-${c.id}`}
+              className={`candle-item${sharedId && String(c.id) === sharedId ? " is-shared" : ""}`}
+              aria-current={sharedId && String(c.id) === sharedId ? "true" : undefined}
+            >
               <Flame height={34} />
               <span className="candle-person">{c.person}</span>
               {c.message ? <span className="candle-message">“{c.message}”</span> : null}
