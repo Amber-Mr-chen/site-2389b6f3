@@ -107,7 +107,7 @@ const primary = {
   mbErrorNetwork: "We couldn't reach the server — check your connection and try again.",
   mbExampleLoad: "Load the worked example",
   mbExampleCredit:
-    "Worked example — Margaret Anne Ellis (1941–2024), sample details written for this site.",
+    "Worked example — Margaret Anne Ellis (1941–2024), sample details written for this site (CC0).",
 
   // Candle lighter
   clLegend: "Light a candle",
@@ -129,13 +129,13 @@ const primary = {
   clWallNote: "Your candle appears on the wall below too.",
   clEmptyResult: "Name the person, add a few words if you like, then light the candle — it joins the wall with your message.",
   clExampleLoad: "Load the worked example",
-  clExampleCredit: "Worked example — Eleanor Thompson, a fictional remembrance written for this site.",
+  clExampleCredit: "Worked example — Eleanor Thompson, a fictional remembrance written for this site (CC0).",
 
   // Condolence form (guestbook demo)
   cfLegend: "Leave a condolence",
   cfIntro: "This writes to the guestbook of our example page — messages reach the family for approval before they appear.",
   cfExampleLoad: "Load the worked example",
-  cfExampleCredit: "Worked example — Cousin Ruth's message for Margaret Ellis's guestbook, written for this site.",
+  cfExampleCredit: "Worked example — Cousin Ruth's message for Margaret Ellis's guestbook, written for this site (CC0).",
   cfNameLabel: "Your name",
   cfMessageLabel: "Your message",
   cfMessagePlaceholder: "A memory, a few kind words…",
@@ -193,9 +193,9 @@ const primary = {
   ctLegend: "Send a message",
   ctIntro: "Questions, corrections, a page that needs removing — this reaches the operator directly.",
   ctExampleLoad: "Load the worked example",
-  ctExampleCredit: "Worked example — Sam's question about a page photo, written for this site.",
+  ctExampleCredit: "Worked example — Sam's question about a page photo, written for this site (CC0).",
   owExampleLoad: "Load the worked example",
-  owExampleCredit: "Worked example — Margaret Ellis of Leeds, sample answers written for this site.",
+  owExampleCredit: "Worked example — Margaret Ellis of Leeds, sample answers written for this site (CC0).",
   ctNameLabel: "Your name",
   ctEmailLabel: "Your email",
   ctTopicLabel: "What is this about?",
