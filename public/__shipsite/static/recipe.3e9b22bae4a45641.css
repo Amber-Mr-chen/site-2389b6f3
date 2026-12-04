@@ -1267,3 +1267,56 @@ main a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 700px) {
   .step-stage { grid-template-columns: 1fr; }
 }
+
+/* ---- Visual layer (owner: pages read as one grey text block) — a calm dusk
+   treatment on the hero, line-icon cards, tinted alternation between
+   sections. Same palette and type throughout. ---- */
+.hero {
+  position: relative;
+  background:
+    radial-gradient(1100px 460px at 50% -140px, rgba(226, 163, 92, 0.13), transparent 68%),
+    radial-gradient(760px 380px at 12% -70px, rgba(157, 184, 172, 0.07), transparent 62%),
+    linear-gradient(180deg, #1d262e 0%, var(--background) 86%);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-inner { position: relative; }
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(226, 163, 92, 0.12);
+  color: var(--accent-bright);
+  margin-bottom: 12px;
+  flex: 0 0 auto;
+}
+.card-icon svg { width: 22px; height: 22px; display: block; }
+.quiet-card h3 { margin-top: 0; }
+.step-head { display: flex; align-items: center; gap: 10px; }
+.step-head .card-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  margin-bottom: 0;
+}
+.step-head .card-icon svg { width: 19px; height: 19px; }
+.step-head h3 { margin: 0; }
+
+/* ---- Live flame (canvas): one shared animation loop serves every flame on
+   the page; a static candle svg stands in under reduced motion. ---- */
+.flame { position: relative; display: inline-flex; align-items: flex-end; }
+.flame-canvas { display: block; }
+.flame .flame-static { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .flame .flame-canvas { display: none; }
+  .flame .flame-static { display: block; }
+}

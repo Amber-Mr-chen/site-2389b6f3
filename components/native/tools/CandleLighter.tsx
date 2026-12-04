@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { attemptId, track } from "@/lib/events";
-import { CandleIcon, type Candle } from "./CandleWall";
+import { Flame } from "../FlameCanvas";
+import type { Candle } from "./CandleWall";
 
 type S = ReturnType<typeof uiStringsFor>;
 
@@ -94,7 +95,7 @@ export function CandleLighter({
         data-lit={status === "lit" ? "lit" : status === "working" ? "working" : "idle"}
         aria-hidden="true"
       >
-        <CandleIcon />
+        <Flame height={84} />
       </div>
 
       <div className="tool-fields">

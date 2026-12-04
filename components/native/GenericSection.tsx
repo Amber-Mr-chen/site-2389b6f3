@@ -1,5 +1,6 @@
 import type { PageSection } from "@/lib/content";
 import { paragraphs, renderCopy } from "@/lib/md-inline";
+import { SectionIcon } from "./SectionIcon";
 
 /**
  * Fallback renderer for a content section with no page-specific layout:
@@ -29,8 +30,9 @@ export function GenericSection({
           : null}
         {s.items?.length ? (
           <ul className="quiet-list">
-            {s.items.map((it) => (
+            {s.items?.map((it) => (
               <li key={it.title} className="quiet-card">
+                <SectionIcon title={it.title} />
                 <h3>{it.title}</h3>
                 <p>{renderCopy(it.body)}</p>
               </li>
@@ -45,7 +47,10 @@ export function GenericSection({
                   {i + 1}
                 </span>
                 <div>
-                  <h3>{st.title}</h3>
+                  <div className="step-head">
+                    <SectionIcon title={st.title} />
+                    <h3>{st.title}</h3>
+                  </div>
                   <p>{renderCopy(st.body)}</p>
                 </div>
               </li>
