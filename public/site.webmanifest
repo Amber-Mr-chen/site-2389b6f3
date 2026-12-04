@@ -4,8 +4,8 @@
   "description": "Create a free online memorial page in minutes: photos, life story, guestbook, service details and a candle visitors can light. One-time upgrades, no subscription.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#1f2830",
-  "theme_color": "#1f2830",
+  "background_color": "#161d2e",
+  "theme_color": "#161d2e",
   "icons": [
     {
       "src": "/favicon.svg",

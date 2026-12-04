@@ -35,7 +35,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Photos you add to a memorial page are compressed in your browser and uploaded to the operator's own storage, where they are kept only as part of the published page and removed with it when you ask. The free obituary writer runs on your device and uploads nothing, so its answers never leave your browser."
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept page and removed with it when you ask. The free obituary writer runs on your device and uploads nothing, so its answers never leave your browser."
     },
     {
       "id": "removal",
