@@ -1,0 +1,49 @@
+{
+  "title": "Refund Policy — Online Memorial",
+  "description": "How refunds work on Online Memorial's one-time plans: when you can ask for one and how long it takes.",
+  "h1": "Refund policy",
+  "heroText": "Tribute and Legacy are one-time purchases. If a plan does not do what this site says it does, ask for your money back within 14 days of purchase and it is refunded.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "window",
+      "title": "When you can ask",
+      "body": "Write through the form on the contact page within 14 days of the payment. Include the email address you paid with and what went wrong. You do not need to prove a fault; a plan that did not fit your need is reason enough within the window.",
+      "steps": [
+        {
+          "title": "Request",
+          "body": "Use the contact form with the email you paid with."
+        },
+        {
+          "title": "Refund",
+          "body": "The refund goes back to the same card, usually within a few business days."
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "title": "After 14 days",
+      "body": "After the 14-day window a refund is not automatic. Write anyway if something broke: a genuine technical fault that the owner could not fix in reasonable time is still refunded, at the owner's judgment, while the plan is within its 31 days."
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "The plans are one-time purchases, so there is no subscription to cancel and nothing renews. When a plan's 31 days end, its cloud generations simply stop; no action is needed and no further payment is taken."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do the plans renew automatically?",
+      "answer": "No. Tribute and Legacy are charged once. Nothing renews and no second payment is taken unless you choose to buy a plan again."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Online Memorial"
+    }
+  }
+}

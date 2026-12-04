@@ -1,0 +1,174 @@
+"use client";
+
+import { useState } from "react";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { attemptId, track } from "@/lib/events";
+
+type S = ReturnType<typeof uiStringsFor>;
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function ContactForm({ strings: t }: { strings: S }) {
+  const [fromName, setFromName] = useState("Sam");
+  const [fromEmail, setFromEmail] = useState("sam@example.com");
+  const [topic, setTopic] = useState("memorial");
+  const [message, setMessage] = useState("I'd like to correct a date on my mother's page.");
+  const [status, setStatus] = useState<"idle" | "working" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
+
+  const emailOk = EMAIL_RE.test(fromEmail.trim());
+  const ready = emailOk && message.trim() !== "" && fromName.trim() !== "";
+
+  // The worked example: valid from the first click.
+  function loadSample() {
+    setFromName("Sam");
+    setFromEmail("sam@example.com");
+    setTopic("memorial");
+    setMessage("How do I change the photo on our page?");
+  }
+
+  async function send() {
+    if (!emailOk) {
+      setStatus("error");
+      setError(t.ctErrorEmail);
+      return;
+    }
+    if (fromName.trim() === "" || message.trim() === "") {
+      setStatus("error");
+      setError(t.ctErrorFields);
+      return;
+    }
+    const attempt = attemptId();
+    setStatus("working");
+    setError("");
+    try {
+      const res = await fetch("/api/_site/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          from_name: fromName.trim(),
+          email: fromEmail.trim(),
+          topic,
+          message: message.trim(),
+          page_path: window.location.pathname,
+        }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus("sent");
+      track("contact_sent", { attempt_id: attempt, topic });
+    } catch {
+      setStatus("error");
+      setError(t.ctStatusError);
+    }
+  }
+
+  const state =
+    status === "sent" ? "success" : status === "error" ? "error" : status === "working" ? "working" : "idle";
+
+  const statusLine =
+    status === "sent"
+      ? t.ctStatusSent
+      : status === "error"
+        ? error
+        : status === "working"
+          ? t.ctSubmitWorking
+          : t.ctStatusIdle;
+
+  return (
+    <form
+      id="contact-form"
+      className="tool-card contact-form"
+      data-shipsite-contact
+      data-capability="contact-message"
+      data-operation="tool-spec"
+      data-state={state}
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        send();
+      }}
+    >
+      <h2 className="tool-title">{t.ctLegend}</h2>
+
+      <div className="example-row">
+        <button type="button" className="btn btn-secondary btn-small" data-shipsite-example onClick={loadSample}>
+          {t.ctExampleLoad}
+        </button>
+        <span className="example-credit" data-shipsite-example-credit>{t.ctExampleCredit}</span>
+      </div>
+
+      <div className="tool-fields">
+        <div className="field">
+          <label htmlFor="ct-name">{t.ctNameLabel}</label>
+          <input
+            id="ct-name"
+            name="from-name"
+            data-tool-input="from-name"
+            value={fromName}
+            onChange={(e) => setFromName(e.target.value)}
+            autoComplete="name"
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="ct-email">{t.ctEmailLabel}</label>
+          <input
+            id="ct-email"
+            name="email"
+            type="email"
+            data-tool-input="from-email"
+            value={fromEmail}
+            onChange={(e) => setFromEmail(e.target.value)}
+            autoComplete="email"
+          />
+        </div>
+        <div className="field field-wide">
+          <label htmlFor="ct-topic">{t.ctTopicLabel}</label>
+          <select
+            id="ct-topic"
+            name="topic"
+            data-tool-input="topic"
+            value={topic}
+            onChange={(e) => setTopic(e.target.value)}
+          >
+            <option value="memorial">{t.ctTopicMemorial}</option>
+            <option value="obituary">{t.ctTopicObituary}</option>
+            <option value="billing">{t.ctTopicBilling}</option>
+            <option value="privacy">{t.ctTopicPrivacy}</option>
+          </select>
+        </div>
+        <div className="field field-wide">
+          <label htmlFor="ct-message">{t.ctMessageLabel}</label>
+          <textarea
+            id="ct-message"
+            name="message"
+            data-tool-input="message-body"
+            rows={5}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+          />
+        </div>
+      </div>
+
+      <div className="capability-actions">
+        <button
+          type="submit"
+          data-jtbd-action="send-message"
+          className={`btn btn-primary btn-publish${ready ? "" : " is-notready"}`}
+          aria-disabled={ready ? undefined : "true"}
+        >
+          {status === "working" ? t.ctSubmitWorking : ready ? t.ctSubmit : t.ctSubmitNeedFields}
+        </button>
+      </div>
+
+      <p
+        className="tool-result contact-status"
+        data-shipsite-status
+        data-tool-output
+        role="status"
+        aria-live="polite"
+      >
+        {statusLine}
+      </p>
+    </form>
+  );
+}

@@ -1,0 +1,211 @@
+{
+  "title": "Online Memorial — Create a Free Memorial Page",
+  "description": "Build a free online memorial page in minutes: photos, life story, funeral service details, a candle wall and a guestbook. Share one link with family.",
+  "h1": "Create an online memorial page",
+  "heroText": "Create a free online memorial page for someone you have lost — photos, their story, candles and a guestbook on one link you share. No account is needed and the page is ready in minutes.",
+  "ctas": [
+    {
+      "label": "Create the memorial page",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Light a candle instead",
+      "href": "/light-a-virtual-candle/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "builder",
+      "title": "What your memorial page includes",
+      "body": "You choose what the page holds, and you can edit any of it at any time from your own device.",
+      "items": [
+        {
+          "title": "Photos",
+          "body": "Add the photographs that belong to the story. There is no tight photo cap on the free page, because a life is not five pictures long."
+        },
+        {
+          "title": "Life story and obituary",
+          "body": "Write the story in your own words, or start from a draft: the [online obituary writer](/online-obituary-writer/) turns your answers about the person into editable text on your device, free."
+        },
+        {
+          "title": "Funeral service details",
+          "body": "List the date, time and place of the service so everyone who received the link knows where to be, without a chain of forwarded texts."
+        },
+        {
+          "title": "Candle wall and guestbook",
+          "body": "Visitors light a virtual candle or leave a condolence. Messages wait for your review before they appear, so the page stays as calm as you want it."
+        },
+        {
+          "title": "Privacy and the share memorial link",
+          "body": "Keep the page public, or restrict it, then share the memorial link by text or email. Family far away sees the same page at the same moment."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, and the first one takes a couple of minutes.",
+      "steps": [
+        {
+          "title": "Enter the details",
+          "body": "Type the person's name, their dates, and a few lines about their life. Upload the photos you want on the page. Everything you enter at this stage stays on your device."
+        },
+        {
+          "title": "Choose privacy and publish",
+          "body": "Decide whether the page is public or restricted, then publish it. You receive a permanent link that does not change and does not expire."
+        },
+        {
+          "title": "Share it, and let people respond",
+          "body": "Send the link to family and friends. They light candles, leave condolences in the guestbook, and read the service details in one place. You approve guestbook messages before they show."
+        }
+      ]
+    },
+    {
+      "id": "candle-ritual",
+      "title": "The candle at the centre",
+      "body": "Lighting a candle is one of the oldest ways to mark a life, and a virtual candle carries the same intention for a family spread across cities and time zones. Every memorial page here opens with a candle wall: anyone who visits can light a candle for the person by name, and it stays lit on the page. A candle lit on a memorial page and one lit on the standalone page count toward the same person, so the wall grows as word travels. If you only want the candle today, you can [light a virtual candle](/light-a-virtual-candle/) without building a page first."
+    },
+    {
+      "id": "why-us",
+      "title": "Why families build here",
+      "body": "Most memorial sites are free only until you reach a small photo cap, or stay free only while you keep paying a subscription. This site works the other way round: the page itself is free and permanent, and paying is a one-time choice you make only if you want more.",
+      "items": [
+        {
+          "title": "Free means the whole page",
+          "body": "Photos, story, service details, candles and guestbook are on the free page. There is no ad on a family's memorial and no photo limit designed to push you into a plan."
+        },
+        {
+          "title": "One-time payments, not subscriptions",
+          "body": "When you do pay, it is once: Tribute at $19 or Legacy at $49 for 31 days of cloud drafting and enhancements. Grief should not arrive with a monthly charge, and it does not here."
+        },
+        {
+          "title": "Priced against the market",
+          "body": "[QuickMemorial](https://www.quickmemorial.com/) charges $9–$49 one-time (read 2026-12-03), [GetMemorial](https://www.getmemorial.com/pricing) sells a $89.99 lifetime plan per page (read 2026-12-03), and [Memories.net](https://memories.net/pricing) runs $9.99 a month or one-time $149–$249 (read 2026-11-30). Those are fair references; our plans sit in the same band, with the free page carrying more."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Start the page today",
+      "body": "The kindest thing you can do for a family spread thin this week is give them one link that holds everything. Create the memorial page above, or light a candle first if that is what today calls for."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is an online memorial?",
+      "answer": "A web page dedicated to someone who has died: their photo, dates, life story, funeral service details, and a place where visitors respond. Unlike an obituary notice, which announces a death once, an online memorial stays up and keeps collecting candles and messages as family and friends return to it."
+    },
+    {
+      "question": "Do I need an account to create a page?",
+      "answer": "No. You build and publish the page without signing in or entering a payment method. An account only comes with a paid upgrade, and even then the page itself keeps working either way."
+    },
+    {
+      "question": "What does the free page cost, and what do the paid plans add?",
+      "answer": "The free page costs nothing and has no expiry. Paid plans are one-time purchases, not subscriptions: $19 or $49 for 31 days of access to cloud drafting and enhancements, such as AI help with the obituary text. The pricing page lists exactly what each plan includes."
+    },
+    {
+      "question": "Can family and friends contribute?",
+      "answer": "Yes. Anyone with the link can light a candle and write in the guestbook. Guestbook messages are moderated: you approve each one before it appears, so nothing unwelcome reaches the page."
+    },
+    {
+      "question": "How long does the page stay online?",
+      "answer": "The page and its link are permanent on the free tier. There is no trial period after which the page disappears, and no demand to pay to keep it."
+    },
+    {
+      "question": "Who runs Online Memorial?",
+      "answer": "Online Memorial is an independent site run by its owner, with no funeral-home affiliation and no connection to any of the memorial platforms named on these pages. If a page looks wrong or you need something the tool does not do, write through the contact form."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Online Memorial",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "description": "Create a free online memorial page with photos, life story, funeral service details, a virtual candle wall and a moderated guestbook, shared by one permanent link.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free memorial page",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Tribute",
+            "price": "19",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Legacy",
+            "price": "49",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is an online memorial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A web page dedicated to someone who has died: their photo, dates, life story, funeral service details, and a place where visitors respond. Unlike an obituary notice, which announces a death once, an online memorial stays up and keeps collecting candles and messages as family and friends return to it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to create a page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You build and publish the page without signing in or entering a payment method. An account only comes with a paid upgrade, and even then the page itself keeps working either way."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the free page cost, and what do the paid plans add?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free page costs nothing and has no expiry. Paid plans are one-time purchases, not subscriptions: $19 or $49 for 31 days of access to cloud drafting and enhancements, such as AI help with the obituary text."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can family and friends contribute?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Anyone with the link can light a candle and write in the guestbook. Guestbook messages are moderated: you approve each one before it appears."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does the page stay online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The page and its link are permanent on the free tier. There is no trial period after which the page disappears, and no demand to pay to keep it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who runs Online Memorial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Online Memorial is an independent site run by its owner, with no funeral-home affiliation and no connection to any of the memorial platforms named on these pages."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "Create an online memorial page",
+        "dateModified": "2026-12-03"
+      }
+    ]
+  }
+}

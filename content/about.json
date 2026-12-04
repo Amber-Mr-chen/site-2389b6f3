@@ -1,0 +1,40 @@
+{
+  "title": "About Online Memorial",
+  "description": "Online Memorial is an independent site that gives every family a free memorial page, free obituary drafts on their own device, and paid cloud drafting when wanted.",
+  "h1": "About Online Memorial",
+  "heroText": "Online Memorial gives families a free place to keep a person's story, photos, service details and candle wall together on one page they can share with a single link.",
+  "ctas": [
+    {
+      "label": "Create a free memorial page",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-it-is-for",
+      "title": "Who it is for",
+      "body": "For any family in the weeks around a loss: the person arranging the service, the relative collecting photos, the friend abroad who cannot travel but wants to leave a candle and a few words."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Building a page and writing a free obituary draft both happen on your own device, and what you type is never uploaded. The paid Tribute and Legacy passes generate drafts with a stronger cloud model on the site's server; those answers are sent only when you choose a paid draft."
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "It is not a funeral home and does not arrange funerals, sell caskets or flowers, or place notices with newspapers for you. It does the page, the candles and the writing; the rest stays with your family and your chosen funeral director."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "Online Memorial is an independent site run by its owner, with no funeral-home affiliation and no connection to any of the memorial platforms. If a result looks wrong or something you need is missing, write through the form on the [contact page](/contact/) and say what you entered and what you expected."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "About Online Memorial"
+  }
+}

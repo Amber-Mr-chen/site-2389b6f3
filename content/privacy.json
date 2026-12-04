@@ -1,0 +1,75 @@
+{
+  "title": "Privacy Policy — Online Memorial",
+  "description": "How Online Memorial handles the information you enter: device-side drafts, cloud generations on paid plans, guestbook messages and deletion requests.",
+  "h1": "Privacy policy",
+  "heroText": "This page explains what information the site collects, where it is processed, and how to have it removed. The short version: free drafts never leave your device, and what a paid cloud generation sends to the server is kept only as long as the service needs it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "device",
+      "title": "What stays on your device",
+      "body": "Free obituary drafts are generated on your device from the answers you give. That input and the draft are not uploaded to the site's server. Closing the tab clears them; the site does not keep a copy."
+    },
+    {
+      "id": "cloud",
+      "title": "What a cloud generation sends",
+      "body": "When you use AI drafting on a paid plan, the answers you gave are sent to the site's server and passed to a stronger cloud model to produce the draft. The site stores that request only as long as needed to return your editable text and to handle support questions about it.",
+      "items": [
+        {
+          "title": "What is not sent",
+          "body": "Payment details never pass through this site. Checkout runs on the payment processor's own page, which holds your card information under its own terms."
+        }
+      ]
+    },
+    {
+      "id": "memorials",
+      "title": "Memorial pages and guestbooks",
+      "body": "A memorial page shows what its creator entered: the name, dates, story, photos and service details, plus the candles and guestbook condolences visitors leave. A public page is visible to anyone with the link. The creator chose the privacy setting, and a private page asks for the family's invitation before it opens.",
+      "items": [
+        {
+          "title": "Moderated messages",
+          "body": "Guestbook messages are checked before they appear and are kept on the site's server as part of the page they belong to."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Photos you add to a memorial page are compressed in your browser and uploaded to the operator's own storage, where they are kept only as part of the published page and removed with it when you ask. The free obituary writer runs on your device and uploads nothing, so its answers never leave your browser."
+    },
+    {
+      "id": "removal",
+      "title": "Removing your information",
+      "body": "Write through the form on the contact page with the page link and what should be removed: a message, a photo, or the whole memorial page. The site does not sell data and runs no advertising trackers.",
+      "steps": [
+        {
+          "title": "Send the request",
+          "body": "Use the contact form and include the memorial page link."
+        },
+        {
+          "title": "We confirm",
+          "body": "You get a reply confirming what was removed."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to use the free tools?",
+      "answer": "No. Free memorial page building and obituary drafting work without sign-in, and free drafts are made on your own device. Signing in comes only with buying a paid plan."
+    },
+    {
+      "question": "Do you sell or share my data?",
+      "answer": "No. The site runs no advertising trackers and does not sell data. The only third parties involved are the cloud model behind paid drafts and Stripe, which processes payments under its own privacy terms."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Online Memorial"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "available": [
+    "/images/candle-hero.png",
+    "/images/desk-notes.png",
+    "/images/example-candles.png",
+    "/images/family-gathering.png",
+    "/images/lighting-candle-hands.png",
+    "/images/quiet-workspace.png",
+    "/images/remembering-flowers.png",
+    "/images/sympathy-card.png",
+    "/images/vision-manifest.json",
+    "/images/votive-wall.png",
+    "/images/white-flowers.png",
+    "/images/writing-letter.png",
+    "/images/entities/price.svg",
+    "/images/entities/cloud-generations.svg",
+    "/images/entities/pass-lasts.svg",
+    "/images/entities/renews.svg",
+    "/images/entities/memorial-page.svg"
+  ],
+  "missing": []
+}

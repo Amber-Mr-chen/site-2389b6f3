@@ -1,0 +1,107 @@
+{
+  "title": "Online Obituary Writer — Free Drafts, AI When Needed",
+  "description": "Write an obituary in minutes. Free drafts made on your own device, or a stronger cloud model on the paid plans when you want a more personal draft.",
+  "h1": "Online obituary writer: free drafts, AI when needed",
+  "heroText": "Answer a few questions about the person and get a finished obituary draft you can edit and use. Free drafts are written on your own device from proven templates, so nothing you type is uploaded. When you want a draft with more of their voice in it, the paid plans add a stronger cloud model.",
+  "ctas": [
+    {
+      "label": "Write my draft",
+      "href": "/online-obituary-writer/",
+      "primary": true
+    },
+    {
+      "label": "See what the paid plans add",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "writer-tool",
+      "title": "What this writer does",
+      "body": "This page is the site's obituary writer set up for exactly that job: a notice you can send to a newspaper, read at a service, or place on a memorial website.",
+      "items": [
+        {
+          "title": "You answer, it writes",
+          "body": "Give the person's name, dates, hometown, family members, work and the moments that defined them. The writer turns those answers into flowing obituary text, not a form to fill in."
+        },
+        {
+          "title": "Free drafts stay on your device",
+          "body": "Free drafts are generated from templates on your own device. The answers you type never leave it, and there is no sign-in and no daily limit on the free drafts."
+        },
+        {
+          "title": "A stronger cloud model when you pay",
+          "body": "The paid plans generate each draft with a stronger cloud model, which can match a tone, a length and a detail that templates cannot. Bigger memorial platforms such as Memories.net sell AI writing the same way, inside their paid tiers (as of 30 Nov 2026)."
+        },
+        {
+          "title": "Every draft is editable text",
+          "body": "Whether a draft comes from your device or the cloud model, it arrives as ordinary text you can change line by line before you publish or print it."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four steps from a blank page to a draft you can send.",
+      "steps": [
+        {
+          "title": "Answer the questions",
+          "body": "The writer asks for the facts a good obituary needs: full name, dates, places, surviving family, and two or three memories worth telling. Short answers are enough; you can be as brief or as detailed as you like."
+        },
+        {
+          "title": "Get your free draft",
+          "body": "A first draft is written on your device right away. Read it, and if it says what you wanted, you are done — nothing was uploaded and you owe nothing."
+        },
+        {
+          "title": "Refine or upgrade",
+          "body": "Change any line by hand, or start a cloud draft on a paid plan for a version that weaves your answers into a warmer, more personal piece. Each paid pass covers a fixed number of these cloud drafts."
+        },
+        {
+          "title": "Use it where it is needed",
+          "body": "Publish the finished text on a memorial page on this site, print it in a service program, or send it to your local paper. Many families also read it aloud at a celebration of life."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What should I include in my answers?",
+      "answer": "The facts only you know: nickname, dates and places, who survives them, what they did for work, and one or two specific memories — a habit, a phrase, a Saturday ritual. Specific details are what make a draft sound like them rather than like a template."
+    },
+    {
+      "question": "How long should an obituary be?",
+      "answer": "Most published obituaries run between 200 and 500 words: short enough to read at a service, long enough for the story. Newspapers often set their own length limits and charge by the line, so check your paper's submission rules if you plan to print it there."
+    },
+    {
+      "question": "Can I submit the draft to a newspaper?",
+      "answer": "Yes. The draft is plain edited text with no branding, so you can paste it into a newspaper's submission form or email it to their notices desk exactly as you would a notice you wrote yourself."
+    },
+    {
+      "question": "Where does the finished obituary go?",
+      "answer": "Wherever your family needs it: on a memorial page here, in a printed program, or in a paper. If you want one place for the text, photos and a candle wall together, a memorial page keeps it all under a single link you can share."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Online Obituary Writer",
+    "dateModified": "2026-12-03",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "description": "Free obituary drafts generated on the visitor's own device, with paid cloud drafting on the Tribute and Legacy plans.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Tribute",
+        "price": "19",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Legacy",
+        "price": "49",
+        "priceCurrency": "USD"
+      }
+    ]
+  }
+}
