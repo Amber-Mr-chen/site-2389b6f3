@@ -47,11 +47,11 @@ export const hmacHex = async (keyText, message) => {
   return bufToHex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message)));
 };
 
-// Password hashing (PBKDF2-SHA256, 120k iterations) for optional family passwords.
+// Password hashing (PBKDF2-SHA256, 100k iterations — the Workers runtime cap) for family passwords.
 export async function hashPassword(password) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
-  const key = await pbkdf2(password, salt, 120000);
-  return `pbkdf2$120000$${bufToHex(salt)}$${bufToHex(key)}`;
+  const key = await pbkdf2(password, salt, 100000);
+  return `pbkdf2$100000$${bufToHex(salt)}$${bufToHex(key)}`;
 }
 
 export async function verifyPassword(password, stored) {
@@ -265,6 +265,16 @@ export function parseImageSize(b) {
 // statements mirror migrations/0001-0003 and the example seed of 0004; real
 // environments also receive them through `wrangler d1 migrations apply`, and
 // every seed is INSERT OR IGNORE so this stays a no-op there.
+
+
+
+
+
+
+
+
+
+
 
 
 

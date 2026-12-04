@@ -148,7 +148,16 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
     setStep(1);
   }
 
+  // When every field the page needs is already filled (a visitor who came with
+  // the story ready, or the worked example), one click finishes the job: the
+  // optional stages have nothing left to ask.
+  const canFastPublish = ready && storyDone && privacy !== "password" && !reviewing && status !== "working";
+
   function advance() {
+    if (step < 4 && canFastPublish) {
+      doPublish();
+      return;
+    }
     if (step === 1) {
       if (!ready) {
         setStatus("error");
@@ -258,11 +267,13 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
   const primaryLabel =
     status === "working"
       ? t.mbSubmitWorking
-      : step === 4
+      : step < 4 && canFastPublish
         ? t.mbSubmit
-        : step === 1 && !ready
-          ? t.mbSubmitNeedName
-          : t.mbNext;
+        : step === 4
+          ? t.mbSubmit
+          : step === 1 && !ready
+            ? t.mbSubmitNeedName
+            : t.mbNext;
 
   return (
     <>
@@ -349,7 +360,8 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
               </div>
             </div>
 
-            <div className={`step-stage${step === 3 ? "" : " is-veiled"}`} aria-hidden={step === 3 ? undefined : true} inert={step === 3 ? undefined : true}>
+            {/* Photos are the heart of a memorial page: the upload stays visible at every step. */}
+            <div className="step-stage is-photos">
               <div className="field field-wide">
                 <span className="field-label" id="mb-photos-label">
                   {t.mbPhotosLabel}
@@ -370,6 +382,9 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
                     if (fs.length > 0) pickPhotos(fs);
                   }}
                 >
+                  <label htmlFor="mb-photos" className="btn btn-secondary btn-small upload-choose">
+                    {t.mbChoose}
+                  </label>
                   <input
                     ref={inputRef}
                     id="mb-photos"

@@ -91,7 +91,9 @@ export function HomePage({ content, config }: NativeRouteProps) {
               <div className="container">
                 <h2>{s.title}</h2>
                 <p>{renderCopy(s.body)}</p>
-                <CandleToolWithWall strings={t} />
+                <div className="tool-card">
+                  <CandleToolWithWall strings={t} />
+                </div>
               </div>
             </section>
           ) : s.id === "why-us" ? (

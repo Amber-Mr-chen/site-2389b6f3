@@ -159,7 +159,7 @@ p a, li a { text-decoration: underline; }
 .example-preview:hover { border-color: var(--accent); }
 .example-preview > span { display: block; }
 .person-chip { align-self: flex-start; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; color: var(--text); }
-.preview-monogram { width: 52px; height: 52px; border-radius: 50%; background: var(--secondary); color: var(--text); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.preview-monogram { width: 52px; height: 52px; border-radius: 50%; background: var(--secondary); color: var(--accent-ink, #33210b); display: flex; align-items: center; justify-content: center; font-weight: 700; }
 .preview-name { font-size: 1.15rem; font-weight: 600; }
 .preview-dates { font-size: 0.9rem; color: var(--text-muted, var(--text)); }
 .preview-story { line-height: 1.5; }

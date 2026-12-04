@@ -50,7 +50,7 @@
       "steps": [
         {
           "title": "Enter the details",
-          "body": "Type the person's name, their dates, and a few lines about their life. Upload the photos you want on the page. Everything you enter at this stage stays on your device."
+          "body": "Type the person's name, their dates, and a few lines about their life. Photos upload only when you choose to publish, and they are shown only on the memorial page."
         },
         {
           "title": "Choose privacy and publish",

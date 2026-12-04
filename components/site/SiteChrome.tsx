@@ -120,6 +120,11 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         <div className="footer-brand">
           <SiteBrand config={config} path="never" />
           <p className="footer-note">{config.footerNote}</p>
+          <p className="footer-note">
+            <a className="footer-link" href="https://shipsite.ai" rel="noopener">
+              Made with ShipSite.ai
+            </a>
+          </p>
         </div>
         <div className="footer-groups">
           {config.footerGroups?.map((group) => (

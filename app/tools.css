@@ -81,6 +81,7 @@
 .tool-fields { display: grid; gap: 14px; }
 .step-stage { display: grid; gap: 14px; }
 .step-stage.is-veiled { display: none; }
+.step-stage.is-photos { padding-top: 14px; border-top: 1px solid var(--line, rgba(0,0,0,.15)); }
 .field { display: grid; gap: 6px; align-content: start; }
 .field-duo { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
 .field label, .field-label { font-size: 0.9rem; font-weight: 600; color: var(--text); }
@@ -300,7 +301,11 @@
 /* ---- Forms (condolence, contact) --------------------------------------- */
 .contact-status { margin-top: 12px; }
 
+.upload-choose { display: inline-flex; align-items: center; cursor: pointer; }
+
 @media (max-width: 560px) {
+  .tool-card .btn { width: 100%; }
+  .tool-card .btn + .btn { margin-top: 8px; }
   .field-duo { grid-template-columns: 1fr; }
   .tool-card { padding: 18px; }
   .btn-publish { max-width: none; }

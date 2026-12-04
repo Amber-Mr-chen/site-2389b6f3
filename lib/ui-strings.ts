@@ -85,7 +85,7 @@ const primary = {
   mbStoryHint: "A few lines are plenty - you can edit any time.",
   mbPhotosLabel: "Photos",
   mbAddPhotos: "Add photos",
-  mbPhotosHint: "The first photo becomes the portrait.",
+  mbPhotosHint: "The first photo becomes the portrait. Photos are used only to display on the memorial page — never sold or reused, and the family can remove them at any time.",
   mbChoose: "Choose photos",
   mbNoPhotos: "No photos chosen yet",
   mbServiceLabel: "Service details (optional)",
