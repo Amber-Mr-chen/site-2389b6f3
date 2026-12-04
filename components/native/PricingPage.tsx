@@ -14,7 +14,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
   return (
     <>
       <a className="skip-link" href="#main">{t.skipToContent}</a>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="hero">
           <div className="container">
@@ -64,7 +64,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
           </div>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

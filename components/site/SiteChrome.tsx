@@ -1,6 +1,9 @@
-import Link from "next/link";
+"use client";
 
-import { siteConfig } from "@/lib/site-config";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+import type { SiteConfig } from "@/lib/site-config";
 
 /* The site's own chrome: SiteHeader (skip link, brand, grouped nav, phone menu)
    and SiteFooter (footer groups from config, smallprint). Free-first site per
@@ -27,38 +30,46 @@ function BrandMark() {
   );
 }
 
-function SiteBrand({ path }: { path: string }) {
+function SiteBrand({ config, path }: { config: SiteConfig; path: string }) {
   return (
     <Link className="brand" href="/" aria-current={path === "/" ? "page" : undefined}>
-      <BrandMark />
-      <span className="brand-name">{siteConfig.brandName}</span>
+      {config.brandLogo ? (
+        <img className="brand-logo" src={config.brandLogo} alt={`${config.brandName} logo`} width={30} height={30} />
+      ) : (
+        <BrandMark />
+      )}
+      <span className="brand-name">{config.brandName}</span>
     </Link>
   );
 }
 
 /** The shared header. Every page renders it with the page's own path. */
-export function SiteHeader({ path }: { path: string }) {
-  const guides = siteConfig.navGroups?.[0]?.items ?? [];
-  const pricing = siteConfig.nav;
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? "";
+  const guides = config.navGroups?.[0]?.items ?? [];
+  const navItems = config.nav ?? [];
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <SiteBrand path={path} />
+        <SiteBrand config={config} path={path} />
         <nav className="site-nav" aria-label="Main">
+          {navItems.length > 0 && (
+            <div className="nav-group">
+              {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  className="nav-link"
+                  href={item.href}
+                  aria-current={path === item.href ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          )}
           <div className="nav-group">
             {guides.map((item) => (
-              <Link
-                key={item.href}
-                className="nav-link"
-                href={item.href}
-                aria-current={path === item.href ? "page" : undefined}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-          <div className="nav-group">
-            {pricing.map((item) => (
               <Link
                 key={item.href}
                 className="nav-link"
@@ -79,6 +90,11 @@ export function SiteHeader({ path }: { path: string }) {
             <Link className="nav-menu-link" href="/" aria-current={path === "/" ? "page" : undefined}>
               Create a page
             </Link>
+            {navItems.map((item) => (
+              <Link key={item.href} className="nav-menu-link" href={item.href} aria-current={path === item.href ? "page" : undefined}>
+                {item.label}
+              </Link>
+            ))}
             {guides.map((item) => (
               <Link
                 key={item.href}
@@ -86,11 +102,6 @@ export function SiteHeader({ path }: { path: string }) {
                 href={item.href}
                 aria-current={path === item.href ? "page" : undefined}
               >
-                {item.label}
-              </Link>
-            ))}
-            {pricing.map((item) => (
-              <Link key={item.href} className="nav-menu-link" href={item.href} aria-current={path === item.href ? "page" : undefined}>
                 {item.label}
               </Link>
             ))}
@@ -102,16 +113,16 @@ export function SiteHeader({ path }: { path: string }) {
 }
 
 /** The shared footer: every published page is reachable from it. */
-export function SiteFooter() {
+export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div className="footer-brand">
-          <SiteBrand path="never" />
-          <p className="footer-note">{siteConfig.footerNote}</p>
+          <SiteBrand config={config} path="never" />
+          <p className="footer-note">{config.footerNote}</p>
         </div>
         <div className="footer-groups">
-          {siteConfig.footerGroups?.map((group) => (
+          {config.footerGroups?.map((group) => (
             <nav className="footer-group" key={group.title} aria-label={group.title}>
               <h2 className="footer-group-title">{group.title}</h2>
               <ul>

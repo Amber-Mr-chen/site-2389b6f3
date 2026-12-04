@@ -55,7 +55,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
   return (
     <>
       <a className="skip-link" href="#main">{t.skipToContent}</a>
-      <SiteHeader path="/" />
+      <SiteHeader config={config} />
       <main id="main">
         <div className="hero">
           <div className="container">
@@ -64,7 +64,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
             <MemorialBuilder strings={t} />
           </div>
         </div>
-        {sections.map((s) =>
+        {sections.filter((s) => s.id !== "start").map((s) =>
           s.id === "builder" ? (
             <section id={s.id} className="section" key={s.id}>
               <div className="container">
@@ -139,7 +139,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }
