@@ -58,16 +58,30 @@ export function GenericSection({
               <caption className="visually-hidden">
                 {s.table?.caption ?? s.title}
               </caption>
+              {s.table?.columns?.length ? (
+                <thead>
+                  <tr>
+                    <th scope="col">
+                      <span className="visually-hidden">{s.title}</span>
+                    </th>
+                    {s.table.columns.map((c) => (
+                      <th scope="col" key={c}>
+                        {c}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+              ) : null}
               <tbody>
                 {rows.map((row, i) => (
                   <tr key={i}>
                     {(row.cells ?? []).map((c, j) =>
                       j === 0 ? (
                         <th key={j} scope="row">
-                          {c}
+                          {renderCopy(c)}
                         </th>
                       ) : (
-                        <td key={j}>{c}</td>
+                        <td key={j}>{renderCopy(c)}</td>
                       ),
                     )}
                   </tr>

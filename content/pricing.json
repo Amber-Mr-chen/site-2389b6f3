@@ -1,8 +1,8 @@
 {
   "title": "Online Memorial Cost — Free Page, One-Time Upgrades",
-  "description": "Create a free memorial page with no sign-in. Pay once for Tribute or Legacy when you want cloud obituary drafts. One-time passes, no subscription.",
+  "description": "The complete memorial page is free: photos uncapped, no ads, a permanent link, no sign-in. Tribute and Legacy are one-time passes for cloud drafting — $19 or $49 once, never a subscription.",
   "h1": "Online Memorial pricing",
-  "heroText": "Every family can build a memorial page here for free, with no account and no card. Two one-time passes add cloud obituary drafting for the weeks around a service — for the families who want that help, once, without a subscription.",
+  "heroText": "The complete memorial page is free here — photos uncapped, no ads, one permanent link, the candle wall and a moderated guestbook, no account. The two passes are only for cloud obituary drafting in the weeks around a service: paid once, never renewed.",
   "ctas": [
     {
       "label": "Start free",
@@ -14,19 +14,19 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Start free. Buy a pass only if you want the cloud drafts.",
+      "body": "Start free — the page is the whole product, not a trial. A pass is only for the cloud drafts: bought once, kept 31 days, never renewed.",
       "items": [
         {
           "title": "Remember",
-          "body": "What you feel: a complete memorial page at no cost. Photos, life story, service details, a candle wall and a moderated guestbook, shared with one link. Obituary drafts come from your own device's templates. No sign-in. $0."
+          "body": "What you feel: the complete memorial page at no cost. Photos uncapped, no advertising, life story, service details, a candle wall and a moderated guestbook, shared with one permanent link. Obituary drafts are written on your own device. No sign-in. $0, forever."
         },
         {
           "title": "Tribute",
-          "body": "What you feel: obituary drafts that sound like your person, not a template. A good fit when one family member is writing the page. The exact draft count is in the table below."
+          "body": "What you feel: obituary drafts that sound like your person, not a template — 60 cloud drafts across 31 days. A good fit when one family member is writing the page. $19 once; the pass never renews."
         },
         {
           "title": "Legacy",
-          "body": "What you feel: room to write for a whole household — eulogy-length pieces, several people, several revisions. Suited to larger families spread across several cities, who expect many edits before the service."
+          "body": "What you feel: room to write for a whole household — 300 cloud drafts across 31 days, eulogy-length pieces, several people, several revisions — plus the privacy control: keep the page to invited family. Suited to larger families spread across several cities. $49 once; the pass never renews."
         }
       ]
     },
@@ -97,6 +97,63 @@
       }
     },
     {
+      "id": "market",
+      "title": "How this compares with the established sites",
+      "body": "The prices below are the named platforms' own published prices on the date read. The difference is not only the number: the page itself is free and complete here, and a pass is bought once and never renews.",
+      "table": {
+        "caption": "This site beside the long-established memorial platforms, prices as published",
+        "columns": [
+          "Site",
+          "Published price",
+          "How it charges",
+          "Read"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "This site — the free page",
+              "$0",
+              "Free, no account: photos uncapped, no ads, permanent link, candle wall and moderated guestbook",
+              "—"
+            ]
+          },
+          {
+            "cells": [
+              "This site — Tribute and Legacy",
+              "$19 / $49 once",
+              "One-time pass: 31 days of cloud drafting, never renewed",
+              "—"
+            ]
+          },
+          {
+            "cells": [
+              "[QuickMemorial](https://www.quickmemorial.com/)",
+              "$9–$49 one-time",
+              "One-time purchase",
+              "2026-12-03"
+            ]
+          },
+          {
+            "cells": [
+              "[GetMemorial](https://www.getmemorial.com/pricing)",
+              "$89.99 lifetime",
+              "One-time purchase per page",
+              "2026-12-03"
+            ]
+          },
+          {
+            "cells": [
+              "[Memories.net](https://memories.net/pricing)",
+              "$9.99 a month, or $149–$249 one-time",
+              "Monthly subscription, or one-time",
+              "2026-11-30"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      }
+    },
+    {
       "id": "faq",
       "title": "Billing questions",
       "body": "What buyers ask before checkout. The refund terms live on their own page, linked below."
@@ -108,6 +165,10 @@
       "answer": "Once, at checkout, by card. Each pass is bought once: there is no subscription to manage and no recurring charge to watch for."
     },
     {
+      "question": "Why one-time passes instead of a subscription?",
+      "answer": "Because the hard weeks have an end, and a bill that outlives them helps nobody. The established sites charge for the page itself — Memories.net runs $9.99 a month or $149–$249 one-time (read 2026-11-30) — while here the page is free and only the cloud drafting help is paid, once, with nothing to cancel."
+    },
+    {
       "question": "What happens when my generations run out?",
       "answer": "The page tells you plainly and offers two honest next steps: buy a larger pass, or keep going with the free drafts, which are made on your own device and never run out."
     },
@@ -117,7 +178,7 @@
     },
     {
       "question": "Does buying a pass change who can see the memorial page?",
-      "answer": "No. Privacy is a choice you make on the page itself — public, private or invitation-only — on the free plan exactly as on a paid one."
+      "answer": "The page itself does not move: it lives at its one permanent link. On the free plan the page is public — anyone with the link can visit. Legacy adds the privacy control: keep the page to invited family with a password, or leave it unlisted."
     }
   ],
   "schema": {

@@ -60,7 +60,7 @@
     },
     {
       "question": "Do you sell or share my data?",
-      "answer": "No. The site runs no advertising trackers and does not sell data. The only third parties involved are the cloud model behind paid drafts and Stripe, which processes payments under its own privacy terms."
+      "answer": "No. The site runs no advertising trackers and does not sell data. The only third parties involved are the cloud model behind paid drafts and Waffo, the payment provider for the one-time passes, which processes card payments under its own privacy terms."
     }
   ],
   "schema": {

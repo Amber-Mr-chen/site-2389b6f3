@@ -1,8 +1,8 @@
 {
   "title": "Online Memorial — Create a Free Memorial Page",
-  "description": "Build a free online memorial page in minutes: photos, life story, funeral service details, a candle wall and a guestbook. Share one link with family.",
+  "description": "Build a free online memorial page in minutes: uncapped photos, life story, service details, a candle wall and a guestbook on one permanent link. No ads, no account.",
   "h1": "Create an online memorial page",
-  "heroText": "Create a free online memorial page for someone you have lost — photos, their story, candles and a guestbook on one link you share. No account is needed and the page is ready in minutes.",
+  "heroText": "Create a free online memorial page — photos uncapped, no ads, their story, candles and a guestbook on one permanent link. No account needed.",
   "ctas": [
     {
       "label": "Create the memorial page",
@@ -38,8 +38,8 @@
           "body": "Visitors light a virtual candle or leave a condolence. Messages wait for your review before they appear, so the page stays as calm as you want it."
         },
         {
-          "title": "Privacy and the share memorial link",
-          "body": "Keep the page public, or restrict it, then share the memorial link by text or email. Family far away sees the same page at the same moment."
+          "title": "One permanent link",
+          "body": "Share the memorial link by text or email — family far away sees the same page at the same moment, and the link never expires. Nothing on the page is held back for a plan."
         }
       ]
     },
@@ -53,8 +53,8 @@
           "body": "Type the person's name, their dates, and a few lines about their life. Upload the photos you want on the page. Everything you enter at this stage stays on your device."
         },
         {
-          "title": "Choose privacy and publish",
-          "body": "Decide whether the page is public or restricted, then publish it. You receive a permanent link that does not change and does not expire."
+          "title": "Publish and get your link",
+          "body": "Publish the page and receive a permanent link that does not change and does not expire."
         },
         {
           "title": "Share it, and let people respond",
@@ -70,19 +70,23 @@
     {
       "id": "why-us",
       "title": "Why families build here",
-      "body": "Most memorial sites are free only until you reach a small photo cap, or stay free only while you keep paying a subscription. This site works the other way round: the page itself is free and permanent, and paying is a one-time choice you make only if you want more.",
+      "body": "The long-established memorial sites keep the real page behind a photo cap or a monthly subscription. This site works the other way round: the free page is the complete memorial — photos uncapped, no ads, a permanent link, the candle wall and a moderated guestbook, no sign-in — and paying is a one-time pass that never renews.",
       "items": [
         {
           "title": "Free means the whole page",
-          "body": "Photos, story, service details, candles and guestbook are on the free page. There is no ad on a family's memorial and no photo limit designed to push you into a plan."
+          "body": "Photos without a cap, no advertising anywhere on the page, one permanent link, the candle wall and a moderated guestbook — all free, with no account or sign-in to build any of it. The page other sites hold behind a cap or a subscription is the page you get whole, for nothing."
+        },
+        {
+          "title": "Drafts written on your own device",
+          "body": "The free obituary drafts are written on your device, from templates that never leave it — nothing uploaded, no account, no limit. A pass only adds cloud drafting on our servers, for the weeks you want that help."
         },
         {
           "title": "One-time payments, not subscriptions",
-          "body": "When you do pay, it is once: Tribute at $19 or Legacy at $49 for 31 days of cloud drafting and enhancements. Grief should not arrive with a monthly charge, and it does not here."
+          "body": "When you do pay, it is once: Tribute at $19 or Legacy at $49 for 31 days of cloud drafting and enhancements — and neither pass renews. The old guard bills month after month; grief should not arrive with a monthly charge, and it does not here."
         },
         {
           "title": "Priced against the market",
-          "body": "[QuickMemorial](https://www.quickmemorial.com/) charges $9–$49 one-time (read 2026-12-03), [GetMemorial](https://www.getmemorial.com/pricing) sells a $89.99 lifetime plan per page (read 2026-12-03), and [Memories.net](https://memories.net/pricing) runs $9.99 a month or one-time $149–$249 (read 2026-11-30). Those are fair references; our plans sit in the same band, with the free page carrying more."
+          "body": "[QuickMemorial](https://www.quickmemorial.com/) charges $9–$49 one-time (read 2026-12-03), [GetMemorial](https://www.getmemorial.com/pricing) sells a $89.99 lifetime plan per page (read 2026-12-03), and [Memories.net](https://memories.net/pricing) runs $9.99 a month or one-time $149–$249 (read 2026-11-30). Those are their published prices; our passes sit in the same band, and the free page here carries more than their paid tiers."
         }
       ]
     },
@@ -103,7 +107,7 @@
     },
     {
       "question": "What does the free page cost, and what do the paid plans add?",
-      "answer": "The free page costs nothing and has no expiry. Paid plans are one-time purchases, not subscriptions: $19 or $49 for 31 days of access to cloud drafting and enhancements, such as AI help with the obituary text. The pricing page lists exactly what each plan includes."
+      "answer": "The free page costs nothing and never expires, and it is the complete memorial: photos uncapped, no ads, the story, candles and guestbook on one permanent link. Paid plans are one-time purchases, not subscriptions: $19 or $49 once for 31 days of cloud drafting, and neither renews. The pricing page lists exactly what each plan includes."
     },
     {
       "question": "Can family and friends contribute?",
@@ -172,7 +176,7 @@
             "name": "What does the free page cost, and what do the paid plans add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free page costs nothing and has no expiry. Paid plans are one-time purchases, not subscriptions: $19 or $49 for 31 days of access to cloud drafting and enhancements, such as AI help with the obituary text."
+              "text": "The free page costs nothing and never expires, and it is the complete memorial: photos uncapped, no ads, the story, candles and guestbook on one permanent link. Paid plans are one-time purchases, not subscriptions: $19 or $49 once for 31 days of cloud drafting, and neither renews. The pricing page lists exactly what each plan includes."
             }
           },
           {
