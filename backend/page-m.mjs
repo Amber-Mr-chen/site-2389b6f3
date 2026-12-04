@@ -64,7 +64,8 @@ h2{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:26px;mar
 .m-btn2:hover{border-color:var(--accent);color:var(--accent)}
 .m-pend{list-style:none;padding:0;display:grid;gap:10px}
 .m-pend li{background:var(--surface);border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;gap:14px;align-items:center;font-size:15px}
-@media (max-width:560px){.m-candles{grid-template-columns:1fr 1fr}}`;
+@media (max-width:560px){.m-candles{grid-template-columns:1fr 1fr}}
+.m-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px} .m-gitem{margin:0} .m-gallery img{width:100%;height:210px;object-fit:cover;border-radius:10px;display:block}`;
 
 function pageResponse(body, status = 200, headers = {}) {
   return new Response(body, {
@@ -179,6 +180,16 @@ function memorialPage(slug, data) {
       }<time class="when" datetime="${e(c.created_at)}">${e(c.created_at.slice(0, 10))}</time></li>`,
     )
     .join("");
+  const gallery =
+    photos.length > 1
+      ? `<section class="m-section" id="gallery"><h2>Photo gallery</h2><hr class="m-rule"><div class="m-gallery">${photos
+          .slice(1)
+          .map(
+            (p) =>
+              `<figure class="m-gitem"><img src="/m/${e(slug)}/media/${e(p.id)}" alt="Photo of ${e(row.name)}" loading="lazy"${p.width ? ` width="${e(p.width)}"` : ""}${p.height ? ` height="${e(p.height)}"` : ""}></figure>`,
+          )
+          .join("")}</div></section>`
+      : "";
   const messagesHtml = messages.length
     ? `<ul class="m-msgs">${messages
         .map(
@@ -199,6 +210,7 @@ ${
     ? `<figure style="margin:0"><img class="m-portrait" src="/m/${e(slug)}/media/${e(portrait.id)}" alt="Photo of ${e(row.name)}"${portrait.width ? ` width="${portrait.width}"` : ""}${portrait.height ? ` height="${portrait.height}"` : ""}><figcaption>Shared by the family</figcaption></figure>`
     : ""
 }
+${gallery}
 <section class="m-section"><h2>A life remembered</h2><hr class="m-rule"><p class="m-story">${e(row.story)}</p></section>
 ${
   row.service
