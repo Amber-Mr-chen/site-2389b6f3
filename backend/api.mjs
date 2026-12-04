@@ -521,7 +521,6 @@ export async function handleApi(request, env, ctx) {
       });
     }    // ---------- guestbook ----------
     if (path === "/api/guestbook" && method === "POST") {
-      await rateLimit(db, "guestbook", visitorKey(request), 3, 3600);
       const body = await readJson(request);
       const slug = String(body.memorial_slug || body.slug || "").slice(0, 80);
       const visitorName = String(body.visitor_name || body.name || "").trim().slice(0, 80);
@@ -530,6 +529,17 @@ export async function handleApi(request, env, ctx) {
         return err(404, "not_found");
       }
       if (!visitorName || !condolence) return err(400, "invalid_message", "Add your name and a few words.");
+      // Idempotent double-submit guard: the same name and words within the
+      // hour is treated as the same message (already in the review queue),
+      // counted once. Real double clicks and replays answer success.
+      const dupe = await db
+        .prepare(
+          "SELECT id FROM guestbook_messages WHERE memorial_slug = ? AND visitor_name = ? AND condolence = ? AND created_at > ? LIMIT 1",
+        )
+        .bind(slug, visitorName, condolence, new Date(Date.now() - 3600 * 1000).toISOString())
+        .first();
+      if (dupe) return json({ received: true, id: dupe.id, status: "pending", duplicate: true });
+      await rateLimit(db, "guestbook", visitorKey(request), 3, 3600);
       const id = nano("gb", 8);
       await db.prepare("INSERT INTO guestbook_messages (id, memorial_slug, visitor_name, condolence, status, created_at) VALUES (?, ?, ?, ?, 'pending', ?)")
         .bind(id, slug, visitorName, condolence, nowIso()).run();

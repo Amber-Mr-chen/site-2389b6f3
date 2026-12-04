@@ -149,28 +149,11 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
   }
 
   function advance() {
-    if (step === 1) {
-      if (!ready) {
-        setStatus("error");
-        setError(t.mbErrorName);
-        inputRefName.current?.focus();
-        return;
-      }
-      setStatus("idle");
-      setError("");
-      setStep(2);
-      return;
-    }
-    if (step === 2) {
-      setStatus("idle");
-      setError("");
-      setStep(3);
-      return;
-    }
-    if (step === 3) {
-      setStatus("idle");
-      setError("");
-      setStep(4);
+    if (status === "working") return;
+    if (!ready) {
+      setStatus("error");
+      setError(t.mbErrorName);
+      inputRefName.current?.focus();
       return;
     }
     if (privacy === "password" && password.trim().length < 4) {
@@ -179,9 +162,9 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
       inputRefPassword.current?.focus();
       return;
     }
-    setStatus("idle");
-    setError("");
-    setReviewing(true);
+    // One main path (P19): with the name in, the primary button publishes —
+    // no second click, no intermediate step the visitor must find.
+    doPublish();
   }
 
   function back() {
@@ -196,6 +179,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
     setStatus("working");
     setError("");
     setProgress({ label: t.mbStepSaving, pct: 12 });
+    track("tool_job", { tool: "memorial-builder", action: "publish-basic", attempt_id: attempt });
     try {
       const res = await fetch("/api/memorials", {
         method: "POST",
@@ -239,6 +223,12 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
     } catch {
       setStatus("error");
       setError(t.mbErrorNetwork);
+      track("task_error", {
+        tool: "memorial-builder",
+        action: "publish-basic",
+        reason: "publish_failed",
+        attempt_id: attempt,
+      });
     }
   }
 
@@ -297,22 +287,6 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
           {step === 1 && <p className="tool-intro">{t.mbIntro}</p>}
           <p className="stage-title">{stageTitles[step - 1]}</p>
 
-          {step !== 3 && (
-            <p className="stage-actions">
-              <button
-                type="button"
-                className="quiet-action"
-                aria-controls="mb-photos"
-                onClick={() => {
-                  setStep(3);
-                  window.setTimeout(() => inputRef.current?.click(), 60);
-                }}
-              >
-                {t.mbAddPhotos}
-              </button>
-            </p>
-          )}
-
           <div className="tool-fields">
             <div className={`step-stage${step === 1 ? "" : " is-veiled"}`} aria-hidden={step === 1 ? undefined : true} inert={step === 1 ? undefined : true}>
                 <div className="field field-wide">
@@ -364,44 +338,42 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
               </div>
             </div>
 
-            <div className={`step-stage${step === 3 ? "" : " is-veiled"}`} aria-hidden={step === 3 ? undefined : true} inert={step === 3 ? undefined : true}>
-              <div className="field field-wide">
-                <span className="field-label" id="mb-photos-label">
-                  {t.mbPhotosLabel}
+            <div className="field field-wide">
+              <span className="field-label" id="mb-photos-label">
+                {t.mbPhotosLabel}
+              </span>
+              <div
+                className={`upload-zone${dragOver ? " is-dragover" : ""}`}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setDragOver(true);
+                }}
+                onDragLeave={() => setDragOver(false)}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  setDragOver(false);
+                  const fs = Array.from(e.dataTransfer.files ?? []).filter((f) =>
+                    f.type.startsWith("image/"),
+                  );
+                  if (fs.length > 0) pickPhotos(fs);
+                }}
+              >
+                <input
+                  ref={inputRef}
+                  id="mb-photos"
+                  data-tool-input="photos"
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  className="file-input"
+                  aria-labelledby="mb-photos-label"
+                  onChange={(e) => pickPhotos(Array.from(e.target.files ?? []))}
+                />
+                <span className="upload-names">
+                  {photos.length > 0 ? photos.map((f) => f.name).join(", ") : t.mbNoPhotos}
                 </span>
-                <div
-                  className={`upload-zone${dragOver ? " is-dragover" : ""}`}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setDragOver(true);
-                  }}
-                  onDragLeave={() => setDragOver(false)}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    setDragOver(false);
-                    const fs = Array.from(e.dataTransfer.files ?? []).filter((f) =>
-                      f.type.startsWith("image/"),
-                    );
-                    if (fs.length > 0) pickPhotos(fs);
-                  }}
-                >
-                  <input
-                    ref={inputRef}
-                    id="mb-photos"
-                    data-tool-input="photos"
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    className="file-input"
-                    aria-labelledby="mb-photos-label"
-                    onChange={(e) => pickPhotos(Array.from(e.target.files ?? []))}
-                  />
-                  <span className="upload-names">
-                    {photos.length > 0 ? photos.map((f) => f.name).join(", ") : t.mbNoPhotos}
-                  </span>
-                </div>
-                <p className="field-hint">{t.mbPhotosHint}</p>
               </div>
+              <p className="field-hint">{t.mbPhotosHint}</p>
             </div>
 
             <div className={`step-stage${step === 4 ? "" : " is-veiled"}`} aria-hidden={step === 4 ? undefined : true} inert={step === 4 ? undefined : true}>

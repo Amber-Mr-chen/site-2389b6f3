@@ -91,7 +91,7 @@ const primary = {
   mbServiceLabel: "Service details (optional)",
   mbServicePlaceholder: "St Mary's Church, Friday at 2 pm — donations to the hospice",
   mbDonationLabel: "Donation link (optional)",
-  mbDonationPlaceholder: "https://example.org/fund/for-the-family",
+  mbDonationPlaceholder: "https://…",
   mbDonationHint: "A link the family chooses — on every plan it goes straight to them, with no fee or cut from Online Memorial.",
   mbPrivacyLabel: "Who can visit",
   mbPrivacyPublic: "Anyone with the link",
