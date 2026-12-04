@@ -70,7 +70,7 @@
     {
       "id": "why-us",
       "title": "Why families build here",
-      "body": "The long-established memorial sites keep the real page behind a photo cap or a monthly subscription. This site works the other way round: the free page is the complete memorial — photos uncapped, no ads, a permanent link, the candle wall and a moderated guestbook, no sign-in — and paying is a one-time pass that never renews.",
+      "body": "The long-established memorial sites keep the real page behind a photo cap or a monthly subscription. This site works the other way round, and the four cards below are the differences a family feels — checked against their published prices.",
       "items": [
         {
           "title": "Free means the whole page",
@@ -107,7 +107,7 @@
     },
     {
       "question": "What does the free page cost, and what do the paid plans add?",
-      "answer": "The free page costs nothing and never expires, and it is the complete memorial: photos uncapped, no ads, the story, candles and guestbook on one permanent link. Paid plans are one-time purchases, not subscriptions: $19 or $49 once for 31 days of cloud drafting, and neither renews. The pricing page lists exactly what each plan includes."
+      "answer": "Nothing — building, publishing and keeping the page are free, and there is no card and no account to start with. The passes are bought once, not subscribed: Tribute is $19 for 60 cloud drafts across 31 days, Legacy is $49 for 300 drafts plus the privacy control (a family password or an unlisted link), and neither pass renews. The pricing page lists exactly what each pass includes."
     },
     {
       "question": "Can family and friends contribute?",
@@ -176,7 +176,7 @@
             "name": "What does the free page cost, and what do the paid plans add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free page costs nothing and never expires, and it is the complete memorial: photos uncapped, no ads, the story, candles and guestbook on one permanent link. Paid plans are one-time purchases, not subscriptions: $19 or $49 once for 31 days of cloud drafting, and neither renews. The pricing page lists exactly what each plan includes."
+              "text": "Nothing — building, publishing and keeping the page are free, and there is no card and no account to start with. The passes are bought once, not subscribed: Tribute is $19 for 60 cloud drafts across 31 days, Legacy is $49 for 300 drafts plus the privacy control (a family password or an unlisted link), and neither pass renews. The pricing page lists exactly what each pass includes."
             }
           },
           {
