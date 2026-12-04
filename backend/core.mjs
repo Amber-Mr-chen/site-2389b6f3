@@ -349,6 +349,8 @@ export function parseImageSize(b) {
 
 
 
+
+
 // The schema the Worker bootstraps itself: a fresh D1 database (a new
 // environment, the build check's ephemeral serve) has no tables when the first
 // /api or /m request lands, and every route would 500 on "no such table".

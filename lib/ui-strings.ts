@@ -107,7 +107,7 @@ const primary = {
   mbErrorNetwork: "We couldn't reach the server — check your connection and try again.",
   mbExampleLoad: "Load the worked example",
   mbExampleCredit:
-    "Worked example — Margaret Anne Ellis (1941–2024), sample details written for this site (CC0).",
+    "Worked example — Margaret Anne Ellis (1941–2024). Her details are invented for this demonstration; the text is public domain (CC0).",
 
   // Candle lighter
   clLegend: "Light a candle",
@@ -195,7 +195,7 @@ const primary = {
   ctExampleLoad: "Load the worked example",
   ctExampleCredit: "Worked example — Sam's question about a page photo, written for this site (CC0).",
   owExampleLoad: "Load the worked example",
-  owExampleCredit: "Worked example — Margaret Ellis of Leeds, sample answers written for this site (CC0).",
+  owExampleCredit: "Worked example — Margaret Ellis of Leeds. These answers are a demonstration composed by this site and released under CC0.",
   ctNameLabel: "Your name",
   ctEmailLabel: "Your email",
   ctTopicLabel: "What is this about?",
