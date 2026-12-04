@@ -31,6 +31,8 @@ export function CandleIcon() {
   );
 }
 
+import { Flame } from "../FlameCanvas";
+
 function shortDate(iso: string) {
   try {
     return new Intl.DateTimeFormat("en", { month: "short", day: "numeric" }).format(new Date(iso));
@@ -91,7 +93,7 @@ export function CandleWall({
         <ul className="candle-grid">
           {shown.map((c) => (
             <li key={String(c.id)} id={`candle-${c.id}`} className="candle-item">
-              <CandleIcon />
+              <Flame height={34} />
               <span className="candle-person">{c.person}</span>
               {c.message ? <span className="candle-message">“{c.message}”</span> : null}
               <time className="candle-when" dateTime={c.lit_at}>

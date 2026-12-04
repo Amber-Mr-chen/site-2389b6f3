@@ -12,6 +12,7 @@ import { CondolenceForm } from "./tools/CondolenceForm";
 import { CandleLighter } from "./tools/CandleLighter";
 import { ObituaryWriter } from "./tools/ObituaryWriter";
 import { ContactForm } from "./tools/ContactForm";
+import { SectionIcon } from "./SectionIcon";
 
 
 export function HomePage({ route, content }: Props) {
@@ -81,13 +82,14 @@ export function HomePage({ route, content }: Props) {
         {content.sections.map((s) => {
           if (s.id === "builder") {
             return (
-              <section key={s.id} id={s.id} className="section">
+              <section key={s.id} id={s.id} className="section section-toned">
                 <div className="container">
                   <h2>{s.title}</h2>
                   <p className="section-lede">{renderCopy(s.body)}</p>
                   <ul className="quiet-list">
                     {s.items?.map((it) => (
                       <li key={it.title} className="quiet-card">
+                        <SectionIcon title={it.title} />
                         <h3>{it.title}</h3>
                         <p>{renderCopy(it.body)}</p>
                       </li>
@@ -108,7 +110,10 @@ export function HomePage({ route, content }: Props) {
                       <li key={st.title} className="step-item">
                         <span className="step-num" aria-hidden="true">{i + 1}</span>
                         <div>
-                          <h3>{st.title}</h3>
+                          <div className="step-head">
+                            <SectionIcon title={st.title} />
+                            <h3>{st.title}</h3>
+                          </div>
                           <p>{renderCopy(st.body)}</p>
                         </div>
                       </li>
@@ -145,6 +150,7 @@ export function HomePage({ route, content }: Props) {
                   <ul className="quiet-list">
                     {s.items?.map((it) => (
                       <li key={it.title} className="quiet-card">
+                        <SectionIcon title={it.title} />
                         <h3>{it.title}</h3>
                         <p>{renderCopy(it.body)}</p>
                       </li>

@@ -5,6 +5,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { paragraphs, renderCopy } from "@/lib/md-inline";
 import { CandleToolWithWall } from "./tools/CandleToolWithWall";
 import { GenericSection } from "./GenericSection";
+import { SectionIcon } from "./SectionIcon";
 
 type Props = { route: { path: string }; content: PageContent };
 
@@ -22,6 +23,7 @@ export function LightAVirtualCandlePage({ route, content }: Props) {
             <ul className="quiet-list">
               {s.items?.map((it) => (
                 <li key={it.title} className="quiet-card">
+                  <SectionIcon title={it.title} />
                   <h3>{it.title}</h3>
                   <p>{renderCopy(it.body)}</p>
                 </li>
@@ -42,7 +44,10 @@ export function LightAVirtualCandlePage({ route, content }: Props) {
                 <li key={st.title} className="step-item">
                   <span className="step-num" aria-hidden="true">{i + 1}</span>
                   <div>
-                    <h3>{st.title}</h3>
+                    <div className="step-head">
+                      <SectionIcon title={st.title} />
+                      <h3>{st.title}</h3>
+                    </div>
                     <p>{renderCopy(st.body)}</p>
                   </div>
                 </li>

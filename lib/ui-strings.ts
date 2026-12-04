@@ -84,6 +84,7 @@ const primary = {
   mbStoryLabel: "Their story",
   mbStoryHint: "A few lines are plenty - you can edit any time.",
   mbPhotosLabel: "Photos",
+  mbAddPhotos: "Add photos",
   mbPhotosHint: "The first photo becomes the portrait.",
   mbChoose: "Choose photos",
   mbNoPhotos: "No photos chosen yet",
