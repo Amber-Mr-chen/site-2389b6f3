@@ -2047,6 +2047,10 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-JVPWRJ5V4Z"
+    "ga4": "G-JVPWRJ5V4Z",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "onlinememorial.shop"
+    }
   }
 }
