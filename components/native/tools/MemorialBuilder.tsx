@@ -326,6 +326,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
             aria-current={i === step - 1 && !published ? "step" : undefined}
           >
             <span className="rail-dot" aria-hidden="true">{st.icon}</span>
+            <span className="rail-num" aria-hidden="true">{i + 1}</span>
             <span>{st.label}</span>
           </li>
         ))}
@@ -333,7 +334,10 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
 
       {!published && (
         <>
-          <p className="stage-title">{stageTitles[step - 1]}</p>
+          <p className="stage-title">
+            <span className="stage-step">{t.mbStageStep.replace("{n}", String(step))}</span>
+            {stageTitles[step - 1]}
+          </p>
 
           <div className="tool-fields">
             <div className={`step-stage${step === 1 ? "" : " is-veiled"}`} aria-hidden={step === 1 ? undefined : true} inert={step === 1 ? undefined : true}>

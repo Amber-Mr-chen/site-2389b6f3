@@ -49,6 +49,7 @@ const primary = {
   mbStepStory: "Story",
   mbStepPhotos: "Photos",
   mbStepPublish: "Publish",
+  mbStageStep: "Step {n} of 4",
   mbStageName: "Who is this page for?",
   mbStageStory: "Write their story",
   mbStagePhotos: "Add their photos",

@@ -53,8 +53,10 @@ a { color: var(--accent); }
 @media (max-width: 720px) {
   .site-nav, .header-cta { display: none; }
   .nav-menu { display: block; }
+  .hero { padding: 20px 0 10px; }
+  h1 { margin: 0 0 0.5rem; }
   .hero .container { display: flex; flex-direction: column; }
-  .hero .lede { order: 4; margin-bottom: 0.5rem; }
+  .hero .lede { order: 4; margin-bottom: 0.5rem; font-size: 1rem; }
 }
 @media (min-width: 721px) {
   .nav-menu { display: none; }

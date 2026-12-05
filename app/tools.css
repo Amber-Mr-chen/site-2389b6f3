@@ -42,9 +42,11 @@
 .step-rail li {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   padding: 8px 14px 8px 10px;
-  border: 1px solid var(--line);
+  /* bare steps, no border: the rail reads as progress, not as buttons;
+     only the current step carries an edge (below) */
+  border: 1px solid transparent;
   border-radius: 999px;
   font-size: 0.9rem;
   color: var(--text-muted, var(--text));
@@ -74,7 +76,25 @@
   background: var(--accent-soft, rgba(240, 180, 94, 0.18));
   color: var(--accent);
 }
+/* step numerals: the rail reads as a sequence, not as tabs */
+.step-rail .rail-num {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted, var(--text));
+  min-width: 10px;
+  text-align: center;
+}
+.step-rail li.is-done .rail-num { color: var(--text); }
 .stage-title { font-family: var(--font-heading, serif); font-weight: 600; font-size: 1.05rem; margin: 0 0 0.75rem; }
+.stage-step {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted, var(--text));
+  margin: 0 0 3px;
+}
 .stage-actions { margin: 0 0 0.75rem; font-size: 0.9rem; }
 
 /* Fields: labels above, visible edges, focus, invalid */
@@ -307,6 +327,38 @@
   .tool-card .btn { width: 100%; }
   .tool-card .btn + .btn { margin-top: 8px; }
   .field-duo { grid-template-columns: 1fr; }
-  .tool-card { padding: 18px; }
+  .tool-card { padding: 16px 14px; }
   .btn-publish { max-width: none; }
+}
+
+/* Phone first screen: the builder's input and its primary button stay inside
+   the first viewport. On a phone the card flows title → rail → current stage
+   → actions, with the photo upload after the actions; no control is hidden,
+   the DOM order is unchanged, and the upload stays visible on the page. */
+@media (max-width: 700px) {
+  .tool-card { margin-top: 0.6rem; padding: 16px 14px; display: flex; flex-direction: column; }
+  .tool-title { order: 1; font-size: 1.15rem; margin-bottom: 0.25rem; }
+  .example-row { order: 2; margin-bottom: 0.5rem; }
+  .step-rail { order: 3; gap: 4px; margin-bottom: 0.6rem; }
+  .step-rail li { gap: 5px; padding: 4px 7px; font-size: 0.78rem; }
+  /* the icon dot steps aside on a phone: the numbered circle carries the rail */
+  .step-rail .rail-dot { display: none; }
+  .step-rail .rail-num {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--background);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    flex: none;
+  }
+  .step-rail li.is-active .rail-num { background: var(--accent); color: var(--on-accent, #161d2e); }
+  .stage-title { order: 4; margin-bottom: 0.4rem; }
+  .tool-fields { display: contents; }
+  .step-stage:not(.is-veiled):not(.is-photos) { order: 5; }
+  .capability-actions { order: 6; margin-top: 10px; gap: 10px; }
+  .step-stage.is-photos { order: 7; padding-top: 12px; }
+  .tool-result { order: 8; margin-top: 14px; }
 }
