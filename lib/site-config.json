@@ -335,6 +335,17 @@
       "navLabel": "Free Sites Compared",
       "lastModified": "2026-12-05",
       "canonical": "/free-online-memorial-websites/"
+    },
+    {
+      "path": "/how-to-write-an-obituary/",
+      "contentKey": "how-to-write-an-obituary",
+      "role": "guide",
+      "title": "How to Write an Obituary: Step-by-Step Guide",
+      "description": "A step-by-step guide for families: obituary structure, what to include and avoid, tone, length, examples, a fill-in template, and how to publish it online for free.",
+      "index": true,
+      "navLabel": "How to Write an Obituary",
+      "lastModified": "2026-12-05",
+      "canonical": "/how-to-write-an-obituary/"
     }
   ],
   "nav": [
@@ -354,6 +365,10 @@
         {
           "label": "Obituary Writer",
           "href": "/online-obituary-writer/"
+        },
+        {
+          "label": "How to Write an Obituary",
+          "href": "/how-to-write-an-obituary/"
         },
         {
           "label": "Free Sites Compared",
@@ -1983,6 +1998,10 @@
         {
           "label": "Obituary writer",
           "href": "/online-obituary-writer/"
+        },
+        {
+          "label": "How to write an obituary",
+          "href": "/how-to-write-an-obituary/"
         }
       ]
     },
@@ -2040,13 +2059,16 @@
   ],
   "footerNote": "Online Memorial is an independent site run by its owner, with no funeral-home affiliation and no connection to any of the memorial platforms named on these pages.",
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "live_keys_missing",
     "deferred": [
-      "own_domain",
-      "google_sign_in"
+      "live_payment_keys"
     ]
   },
   "analyticsTags": {
-    "ga4": "G-JVPWRJ5V4Z"
+    "ga4": "G-JVPWRJ5V4Z",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "onlinememorial.shop"
+    }
   }
 }

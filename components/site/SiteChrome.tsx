@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { AccountArea } from "@/components/AccountArea";
+
 import type { SiteConfig } from "@/lib/site-config";
 
-/* The site's own chrome: SiteHeader (skip link, brand, grouped nav, phone menu)
-   and SiteFooter (footer groups from config, smallprint). Free-first site per
-   the owner's decision: no sign-in and no checkout controls anywhere. */
+/* The site's own chrome: SiteHeader (skip link, brand, grouped nav, account area,
+   phone menu) and SiteFooter (footer groups from config, smallprint). No checkout
+   controls anywhere: paid plans stay "Coming soon" on /pricing/ until the owner's
+   live payment keys are saved. */
 
 export function SkipLink() {
   return (
@@ -84,6 +87,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         <Link className="btn btn-primary header-cta" href="/">
           Start a memorial page
         </Link>
+        <AccountArea />
         <details className="nav-menu">
           <summary aria-label="Open menu">Menu</summary>
           <div className="nav-menu-panel">
@@ -105,6 +109,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
                 {item.label}
               </Link>
             ))}
+            <AccountArea layout="list" />
           </div>
         </details>
       </div>
