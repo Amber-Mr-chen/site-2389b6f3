@@ -14,6 +14,17 @@ type Published = {
   manage_token: string;
 };
 
+// What this publish actually stored: the preview card and the "Coming up"
+// checklist are drawn from this snapshot, so they can never show draft state
+// the published page doesn't have.
+type PublishedPage = {
+  name: string;
+  born: string;
+  died: string;
+  story: string;
+  withPhotos: boolean;
+};
+
 async function compressImage(file: File): Promise<Blob> {
   try {
     const bitmap = await createImageBitmap(file);
@@ -88,6 +99,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
   const [progress, setProgress] = useState({ label: "", pct: 0 });
   const [error, setError] = useState("");
   const [result, setResult] = useState<Published | null>(null);
+  const [publishedPage, setPublishedPage] = useState<PublishedPage | null>(null);
   const [copied, setCopied] = useState<"share" | "edit" | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [reviewing, setReviewing] = useState(false);
@@ -101,15 +113,21 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
   const completedRef = useRef(false);
 
   const ready = name.trim().length > 0;
-  const storyDone = story.trim().length > 0;
-  const photosDone = photos.length > 0;
-  const initials = name
+  // One click publishes once their story is written (the sample path); with
+  // only the name and dates in, the primary continues into the story stage —
+  // it never fast-publishes a page the visitor hasn't reviewed (parity T1).
+  const canFinish = story.trim() !== "";
+  // A checklist step reads "done" only when its content is on the published
+  // page — never from the still-editable draft fields.
+  const storyDone = (publishedPage?.story ?? "") !== "";
+  const photosDone = publishedPage?.withPhotos === true;
+  const initials = (publishedPage?.name ?? name)
     .trim()
     .split(/\s+/)
     .slice(0, 2)
     .map((w) => w.charAt(0).toUpperCase())
     .join("");
-  const published = status === "published" && result !== null;
+  const published = status === "published" && result !== null && publishedPage !== null;
 
   useEffect(() => {
     if (!reviewing) return;
@@ -153,12 +171,13 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
     setStep(1);
   }
 
-  // The free path is one click: with the person's name in, the primary button
-  // publishes immediately — the optional stages never gate the free page (the
-  // worked example also finishes in one click). A visitor who wants to write
-  // the story or set service details first takes the visible
-  // "add the story, photos & service" path at step 1; that full-wizard path
-  // meets the pre-publish dialog (it names the person) before anything goes live.
+  // A real four-step wizard (parity T1): the person's name starts it, and the
+  // primary walks Continue through the story, photos and publish stages in
+  // order — it never fast-publishes past the stages the visitor hasn't
+  // reached. When every stage already has its content (the worked example, or
+  // a filled sample), one click still finishes and publishes. The walked path
+  // meets the pre-publish dialog (it names the person) at step 4 before
+  // anything goes live.
   function advance() {
     if (step === 1) {
       if (!ready) {
@@ -167,13 +186,21 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
         inputRefName.current?.focus();
         return;
       }
+      if (!canFinish) {
+        // Nothing behind stage 1 yet: Continue into the story stage instead
+        // of publishing a name-and-dates page the visitor hasn't reviewed.
+        setStatus("idle");
+        setError("");
+        setStep(2);
+        return;
+      }
       if (privacy === "password" && password.trim().length < 4) {
         setStatus("error");
         setError(t.mbErrorPassword);
+        setStep(4);
         inputRefPassword.current?.focus();
         return;
       }
-      // One click from the name alone is the free path: publish now.
       doPublish();
       return;
     }
@@ -223,14 +250,24 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
       // Denied or unsupported: the publish still runs, just without the screen held awake.
     }
     try {
+      // The exact values this publish stores. Everything the visitor sees
+      // after the page goes live is drawn from this snapshot, never from the
+      // live draft state, so the preview can't show what the page lacks.
+      const page: PublishedPage = {
+        name: name.trim(),
+        born: born.trim(),
+        died: died.trim(),
+        story: story.trim(),
+        withPhotos: photos.length > 0,
+      };
       const res = await fetch("/api/memorials", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          name: name.trim(),
-          born: born.trim(),
-          died: died.trim(),
-          story: story.trim(),
+          name: page.name,
+          born: page.born,
+          died: page.died,
+          story: page.story,
           service: service.trim(),
           donation_link: donation.trim(),
           privacy,
@@ -260,6 +297,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
       }
       setProgress({ label: t.mbStepDone, pct: 100 });
       setResult(data);
+      setPublishedPage(page);
       setStatus("published");
       track("memorial_published", { attempt_id: attempt, with_photos: photos.length });
       track("tool_job", { tool: "memorial-builder", attempt_id: attempt, ok: true });
@@ -296,9 +334,11 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
     status === "working"
       ? t.mbSubmitWorking
       : step === 1
-        ? ready
-          ? t.mbSubmit
-          : t.mbSubmitNeedName
+        ? !ready
+          ? t.mbSubmitNeedName
+          : canFinish
+            ? t.mbSubmit
+            : t.mbNext
         : step === 4
           ? t.mbSubmit
           : t.mbNext;
@@ -491,19 +531,6 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
           </div>
 
           <div className="capability-actions">
-            {step === 1 && (
-              <button
-                type="button"
-                className="quiet-action as-button"
-                onClick={() => {
-                  setStatus("idle");
-                  setError("");
-                  setStep(2);
-                }}
-              >
-                {t.mbAddDetails}
-              </button>
-            )}
             {step > 1 && (
               <button type="button" className="quiet-action as-button" onClick={back}>
                 {t.mbBack}
@@ -538,7 +565,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
             </div>
           </div>
         )}
-        {published && result && (
+        {published && result && publishedPage && (
           <article className="memorial-preview">
             <div className="preview-head">
               {portrait ? (
@@ -549,10 +576,10 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
                 </span>
               )}
               <div>
-                <h3 className="preview-name">{name.trim()}</h3>
-                {(born.trim() !== "" || died.trim() !== "") && (
+                <h3 className="preview-name">{publishedPage.name}</h3>
+                {(publishedPage.born !== "" || publishedPage.died !== "") && (
                   <p className="preview-dates">
-                    {[born.trim(), died.trim()].filter(Boolean).join(" – ")}
+                    {[publishedPage.born, publishedPage.died].filter(Boolean).join(" – ")}
                   </p>
                 )}
               </div>
@@ -571,9 +598,11 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
             <a className="btn btn-primary btn-open" href={result.memorial_url}>
               {t.mbOpenPage}
             </a>
-            {story.trim() !== "" && (
+            {publishedPage.story !== "" && (
               <p className="preview-story">
-                {story.trim().length > 420 ? `${story.trim().slice(0, 420).replace(/\s+\S*$/, "")}…` : story.trim()}
+                {publishedPage.story.length > 420
+                  ? `${publishedPage.story.slice(0, 420).replace(/\s+\S*$/, "")}…`
+                  : publishedPage.story}
               </p>
             )}
             <p className="manage-line">{t.mbKeepLink}</p>

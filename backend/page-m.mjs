@@ -204,7 +204,7 @@ function memorialPage(slug, data) {
     `${row.name} - Online Memorial`,
     `<header class="m-bar"><a class="m-brand" href="/">Online Memorial</a><nav><a href="/">Create a page</a></nav></header>
 <main>
-<p class="m-count"><span id="candle-count">${candleCount}</span> candles lit for ${e(row.name)}</p>
+<p class="m-count"><span id="candle-count">${candleCount}</span> <span id="candle-unit">${candleCount === 1 ? "candle" : "candles"}</span> lit for ${e(row.name)}</p>
 <h1 class="m-name">${e(row.name)}</h1>
 <p class="m-dates">${e(row.birth_date)} &ndash; ${e(row.death_date)}</p>
 ${
@@ -213,7 +213,11 @@ ${
     : ""
 }
 ${gallery}
-<section class="m-section"><h2>A life remembered</h2><hr class="m-rule"><p class="m-story">${e(row.story)}</p></section>
+${
+  row.story
+    ? `<section class="m-section"><h2>A life remembered</h2><hr class="m-rule"><p class="m-story">${e(row.story)}</p></section>`
+    : ""
+}
 ${
   row.service
     ? `<section class="m-section"><h2>The service</h2><hr class="m-rule"><div class="m-service">${e(row.service)}</div></section>`
@@ -269,6 +273,8 @@ ${messagesHtml}
         if (sec) sec.setAttribute("data-state", "success");
         var c = document.getElementById("candle-count");
         if (c && data.count) c.textContent = String(data.count);
+        var u = document.getElementById("candle-unit");
+        if (u) u.textContent = data.count === 1 ? "candle" : "candles";
         // The wall and the count read the same candles data: the just-lit
         // candle (name + flame) joins the wall here, in place, no reload.
         var wall = document.querySelector("ul.m-candles");

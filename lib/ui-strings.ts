@@ -217,8 +217,6 @@ const primary = {
   ctStatusSent: "Your message was sent. A reply usually comes within a day or two.",
   ctStatusError: "The message didn't send — please try again in a moment.",
   ctErrorEmail: "Please enter a valid email address.",
-  ctErrorSampleDomain:
-    "That address can't receive replies — example.com-style sample addresses aren't accepted. Use your own email.",
   ctErrorFields: "Add your name and a short message, then send.",
 
   // Pricing page (chrome around the approved plan copy)

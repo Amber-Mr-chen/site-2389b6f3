@@ -86,12 +86,8 @@ export async function handleApi(request, env, ctx) {
       const email = String(body.email || "").trim();
       const message = String(body.message || "").trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err(400, "invalid_email", "Please check the reply address.");
-      if (
-        /(^|\.)(example\.(com|org|net|edu)|example|test|invalid|localhost|mailinator\.com|yopmail\.com|guerrillamail\.(com|net|org)|10minutemail\.com|trashmail\.com|sharklasers\.com|temp-mail\.org|dispostable\.com|maildrop\.cc|getnada\.com|sample\.com|domain\.com|yourdomain\.com)$/i.test(
-          email.split("@")[1] || "",
-        )
-      )
-        return err(400, "invalid_email", "That reply address can't receive mail — please use your own email address.");
+      // Only the format is checked: a visitor's own sample or burner address is
+      // their choice — the message is stored either way (site decision, 2026-12-05).
       if (message.length < 2) return err(400, "invalid_message", "Please write your message first.");
       await rateLimit(db, "contact", visitorKey(request), 20, 3600);
       const id = nano("msg", 8);
@@ -522,24 +518,30 @@ export async function handleApi(request, env, ctx) {
       }
       const id = nano("cnd", 8);
       const lit = nowIso();
-      await db.prepare("INSERT INTO candles (id, memorial_slug, person, message, created_at) VALUES (?, ?, ?, ?, ?)")
+      // One primary-pinned session for the insert and its count: reads off a
+      // replica can lag the write, and the ack's "candle number N" must be the
+      // same number the wall counter shows after this candle — for the
+      // community wall the global count (what CandleWall fetches), for a
+      // memorial wall the memorial's own count. One query, one source.
+      const primary = db.withSession("first-primary");
+      await primary.prepare("INSERT INTO candles (id, memorial_slug, person, message, created_at) VALUES (?, ?, ?, ?, ?)")
         .bind(id, slug, person, message, lit).run();
-      const count = (await db.prepare("SELECT COUNT(*) AS c FROM candles WHERE memorial_slug = ?").bind(slug).first()).c;
+      const total = slug === "community"
+        ? (await primary.prepare("SELECT COUNT(*) AS c FROM candles").first()).c
+        : (await primary.prepare("SELECT COUNT(*) AS c FROM candles WHERE memorial_slug = ?").bind(slug).first()).c;
       const candle_url = slug === "community" ? `/light-a-virtual-candle/?candle=${encodeURIComponent(id)}` : `/m/${slug}/`;
-      // The number the ack quotes must be the number the wall counter shows
-      // after this candle: for the community wall that is the global count
-      // (what CandleWall fetches), for a memorial wall the memorial's own
-      // count. One source, so the ack and the wall can never disagree.
-      const total = slug === "community" ? (await db.prepare("SELECT COUNT(*) AS c FROM candles").first()).c : count;
-      return json({ candle_id: total, rank: total, id, person, message, lit: true, lit_at: lit, count, total, candle_url }, 201);
+      return json({ candle_id: total, rank: total, id, person, message, lit: true, lit_at: lit, count: total, total, candle_url }, 201);
     }    if (path === "/api/candles" && method === "GET") {
       const slug = url.searchParams.get("memorial") || url.searchParams.get("slug") || "";
+      // Same primary-pinned reads as the POST: the wall counter is the same
+      // server number the just-lit candle's ack quotes.
+      const primary = db.withSession("first-primary");
       const rows = slug
-        ? await db.prepare("SELECT id, person, message, memorial_slug, created_at FROM candles WHERE memorial_slug = ? ORDER BY created_at DESC LIMIT 60").bind(slug).all()
-        : await db.prepare("SELECT id, person, message, memorial_slug, created_at FROM candles ORDER BY created_at DESC LIMIT 60").all();
+        ? await primary.prepare("SELECT id, person, message, memorial_slug, created_at FROM candles WHERE memorial_slug = ? ORDER BY created_at DESC LIMIT 60").bind(slug).all()
+        : await primary.prepare("SELECT id, person, message, memorial_slug, created_at FROM candles ORDER BY created_at DESC LIMIT 60").all();
       const count = slug
-        ? (await db.prepare("SELECT COUNT(*) AS c FROM candles WHERE memorial_slug = ?").bind(slug).first()).c
-        : (await db.prepare("SELECT COUNT(*) AS c FROM candles").first()).c;
+        ? (await primary.prepare("SELECT COUNT(*) AS c FROM candles WHERE memorial_slug = ?").bind(slug).first()).c
+        : (await primary.prepare("SELECT COUNT(*) AS c FROM candles").first()).c;
       return json({
         count,
         total: count,
