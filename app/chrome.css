@@ -50,13 +50,13 @@ a { color: var(--accent); }
 .hero { padding: 48px 0 24px; }
 .hero .lede { text-wrap: balance; font-size: 1.1rem; color: var(--text-muted, var(--text)); max-width: 62ch; margin: 0 0 1.5rem; }
 .example-caption { margin: 12px 4px 0; font-size: 0.875rem; color: var(--text-muted, var(--text)); max-width: 62ch; }
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .site-nav, .header-cta { display: none; }
   .nav-menu { display: block; }
   .hero .container { display: flex; flex-direction: column; }
   .hero .lede { order: 4; margin-bottom: 0.5rem; }
 }
-@media (min-width: 721px) {
+@media (min-width: 901px) {
   .nav-menu { display: none; }
 }
 .anatomy-figure { margin: 2rem 0 0; }
