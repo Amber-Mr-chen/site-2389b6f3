@@ -77,7 +77,7 @@
         },
         {
           "title": "Upgrades are bought once",
-          "body": "The paid tiers add the AI writer, a custom address, a video tribute, a QR code for the funeral service and privacy controls. They are single payments that stay bought — never a monthly line on a statement."
+          "body": "If you later want an upgrade, you buy a pass once and it attaches to the page you have already built: nothing is re-entered, nothing moves, and the page keeps the address the family already has. There is no subscription to cancel later."
         }
       ]
     },
@@ -168,6 +168,10 @@
     {
       "question": "Are the competitor figures in the table exact today?",
       "answer": "They reflect what each service published on its own plan and pricing pages when this comparison was written. Services revise their plans, so confirm any figure on the service's current pricing page before deciding."
+    },
+    {
+      "question": "How up to date is this page?",
+      "answer": "This page was last updated on 2026-12-04. Every figure on it was re-checked against the services' own published plans and prices on that date; if a service changes its plans, this page says so here rather than quietly keeping a stale number."
     }
   ]
 }
