@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { attemptId, track } from "@/lib/events";
 
@@ -15,6 +15,10 @@ export function ContactForm({ strings: t }: { strings: S }) {
   const [message, setMessage] = useState("I'd like to correct a date on my mother's page.");
   const [status, setStatus] = useState<"idle" | "working" | "sent" | "error">("idle");
   const [error, setError] = useState("");
+  // Tool events: one task_start per send attempt (later ones retry), one
+  // task_complete per message sent once, through the site's one event helper.
+  const startsRef = useRef(0);
+  const completedRef = useRef(false);
 
   const emailOk = EMAIL_RE.test(fromEmail.trim());
   const ready = emailOk && message.trim() !== "" && fromName.trim() !== "";
@@ -39,6 +43,7 @@ export function ContactForm({ strings: t }: { strings: S }) {
       return;
     }
     const attempt = attemptId();
+    track("task_start", { tool: "contact-message", attempt_id: attempt, retry: startsRef.current++ > 0 });
     setStatus("working");
     setError("");
     try {
@@ -57,6 +62,10 @@ export function ContactForm({ strings: t }: { strings: S }) {
       setStatus("sent");
       track("contact_sent", { attempt_id: attempt, topic });
       track("tool_job", { tool: "contact-message", attempt_id: attempt, ok: true });
+      if (!completedRef.current) {
+        completedRef.current = true;
+        track("task_complete", { tool: "contact-message", attempt_id: attempt });
+      }
     } catch {
       track("task_error", { tool: "contact-message", attempt_id: attempt });
       setStatus("error");

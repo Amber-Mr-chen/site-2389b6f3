@@ -95,6 +95,10 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
   const freeRef = useRef<HTMLButtonElement>(null);
   const inputRefName = useRef<HTMLInputElement>(null);
   const inputRefPassword = useRef<HTMLInputElement>(null);
+  // Tool events: one task_start per attempt (later ones retry), one
+  // task_complete per page load, export on each copied link.
+  const startsRef = useRef(0);
+  const completedRef = useRef(false);
 
   const ready = name.trim().length > 0;
   const storyDone = story.trim().length > 0 || born.trim() !== "" || died.trim() !== "";
@@ -121,6 +125,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(which);
+      track("export", { tool: "memorial-builder", format: `${which}_url_copy`, attempt_id: attemptId() });
       window.setTimeout(() => setCopied(null), 2000);
     } catch {
       /* clipboard unavailable — the url stays selectable on screen */
@@ -201,6 +206,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
 
   async function doPublish() {
     const attempt = attemptId();
+    track("task_start", { tool: "memorial-builder", attempt_id: attempt, retry: startsRef.current++ > 0 });
     setReviewing(false);
     setStatus("working");
     setError("");
@@ -255,6 +261,10 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
       setStatus("published");
       track("memorial_published", { attempt_id: attempt, with_photos: photos.length });
       track("tool_job", { tool: "memorial-builder", attempt_id: attempt, ok: true });
+      if (!completedRef.current) {
+        completedRef.current = true;
+        track("task_complete", { tool: "memorial-builder", attempt_id: attempt });
+      }
     } catch {
       track("task_error", { tool: "memorial-builder", attempt_id: attempt });
       setStatus("error");

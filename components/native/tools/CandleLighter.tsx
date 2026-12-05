@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { attemptId, track } from "@/lib/events";
 import { Flame } from "../FlameCanvas";
@@ -23,6 +23,10 @@ export function CandleLighter({
   const [error, setError] = useState("");
   const [lit, setLit] = useState<LitResult | null>(null);
   const [copied, setCopied] = useState(false);
+  // The tool events the plan requires: one start per attempt (later ones retry),
+  // one complete per page load, and one export per copy of the result.
+  const startsRef = useRef(0);
+  const completedRef = useRef(false);
 
   const ready = person.trim().length > 0;
 
@@ -39,6 +43,7 @@ export function CandleLighter({
       return;
     }
     const attempt = attemptId();
+    track("task_start", { tool: "candle-lighter", attempt_id: attempt, retry: startsRef.current++ > 0 });
     setStatus("working");
     setError("");
     try {
@@ -54,6 +59,10 @@ export function CandleLighter({
       onLit?.({ id: data.id, person: data.person, message: data.message, lit_at: data.lit_at });
       track("candle_lit", { attempt_id: attempt });
       track("tool_job", { tool: "candle-lighter", attempt_id: attempt, ok: true });
+      if (!completedRef.current) {
+        completedRef.current = true;
+        track("task_complete", { tool: "candle-lighter", attempt_id: attempt });
+      }
     } catch {
       track("task_error", { tool: "candle-lighter", attempt_id: attempt });
       setStatus("error");
@@ -65,6 +74,7 @@ export function CandleLighter({
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
+      track("export", { tool: "candle-lighter", format: "link_copy", attempt_id: attemptId() });
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       /* the link stays visible and selectable */

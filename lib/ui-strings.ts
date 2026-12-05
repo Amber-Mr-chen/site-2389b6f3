@@ -79,8 +79,8 @@ const primary = {
   mbNext: "Continue",
   mbBack: "Back",
   mbNameLabel: "Their name",
-  mbBornLabel: "Born",
-  mbDiedLabel: "Died",
+  mbBornLabel: "Birth year (e.g. 1941)",
+  mbDiedLabel: "Year they died (optional)",
   mbStoryLabel: "Their story",
   mbStoryHint: "A few lines are plenty - you can edit any time.",
   mbPhotosLabel: "Photos",
@@ -105,7 +105,7 @@ const primary = {
   mbKeepLink: "Keep this link — it is the only way to edit the page:",
   mbErrorName: "Enter the person's name to create the page.",
   mbErrorNetwork: "We couldn't reach the server — check your connection and try again.",
-  mbExampleLoad: "Load the worked example",
+  mbExampleLoad: "Load the worked example (fills the fields below)",
   mbExampleCredit:
     "Worked example — Margaret Anne Ellis (1941–2024). Her details are invented for this demonstration; the text is public domain (CC0).",
 

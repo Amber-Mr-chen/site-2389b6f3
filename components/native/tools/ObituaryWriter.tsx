@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import { attemptId, track } from "@/lib/events";
 import {
@@ -43,6 +43,10 @@ export function ObituaryWriter({ strings: t }: { strings: S }) {
   const [cloudError, setCloudError] = useState("");
   const [cloudBlock, setCloudBlock] = useState<CloudBlock>(null);
   const [allowance, setAllowance] = useState("");
+  // Tool events: one task_start per attempt (later ones retry), one
+  // task_complete per page load, and export on each copy or download.
+  const startsRef = useRef(0);
+  const completedRef = useRef(false);
 
   const ready = a.name.trim().length > 0;
 
@@ -65,12 +69,17 @@ export function ObituaryWriter({ strings: t }: { strings: S }) {
     setStatus("working");
     setError("");
     const attempt = attemptId();
+    track("task_start", { tool: "obituary-writer", attempt_id: attempt, retry: startsRef.current++ > 0 });
     // A short, honest beat: the draft is composed on the device.
     await new Promise((r) => window.setTimeout(r, 450));
     setDraft(writeObituary(a, style));
     setStatus("done");
     track("obituary_drafted", { attempt_id: attempt, style });
     track("tool_job", { tool: "obituary-writer", attempt_id: attempt, ok: true });
+    if (!completedRef.current) {
+      completedRef.current = true;
+      track("task_complete", { tool: "obituary-writer", attempt_id: attempt });
+    }
   }
 
   async function cloudDraft() {
@@ -136,6 +145,7 @@ export function ObituaryWriter({ strings: t }: { strings: S }) {
       .writeText(draft)
       .then(() => {
         setCopied(true);
+        track("export", { tool: "obituary-writer", format: "txt_copy", attempt_id: attemptId() });
         window.setTimeout(() => setCopied(false), 2000);
       })
       .catch(() => {});
@@ -149,6 +159,7 @@ export function ObituaryWriter({ strings: t }: { strings: S }) {
     link.download = `${slugifyName(a.name)}-obituary.txt`;
     link.click();
     URL.revokeObjectURL(url);
+    track("export", { tool: "obituary-writer", format: "txt", attempt_id: attemptId() });
   }
 
   const state =
