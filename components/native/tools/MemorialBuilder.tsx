@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { attemptId, track } from "@/lib/events";
+import { LimitCard } from "@/components/Paywall";
 
 type S = ReturnType<typeof uiStringsFor>;
 
@@ -13,6 +14,12 @@ type Published = {
   edit_url: string;
   manage_token: string;
 };
+
+// The free plan's page allowance, counted per browser (site facts:
+// LIMITS.free.memorial_pages in backend/api.mjs — every tier keeps one page;
+// the paid passes add drafting and keepsakes, not pages).
+const FREE_PAGE_LIMIT = 1;
+const PAGES_PUBLISHED_KEY = "shipsite_pages_published";
 
 async function compressImage(file: File): Promise<Blob> {
   try {
@@ -91,6 +98,8 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
   const [copied, setCopied] = useState<"share" | "edit" | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [reviewing, setReviewing] = useState(false);
+  const [limitMet, setLimitMet] = useState(false);
+  const pagesPublishedRef = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const freeRef = useRef<HTMLButtonElement>(null);
   const inputRefName = useRef<HTMLInputElement>(null);
@@ -110,6 +119,14 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
     .map((w) => w.charAt(0).toUpperCase())
     .join("");
   const published = status === "published" && result !== null;
+
+  useEffect(() => {
+    try {
+      pagesPublishedRef.current = Math.max(0, Number.parseInt(window.localStorage.getItem(PAGES_PUBLISHED_KEY) || "0", 10) || 0);
+    } catch {
+      /* storage unavailable (private mode): this visit's count only */
+    }
+  }, []);
 
   useEffect(() => {
     if (!reviewing) return;
@@ -205,6 +222,22 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
   }
 
   async function doPublish() {
+    if (pagesPublishedRef.current >= FREE_PAGE_LIMIT) {
+      // The free tier's limit moment: this browser has published its page.
+      // Point at the $19 one-time pass and report the hit; nothing is
+      // published and nothing the family already has is lost.
+      setReviewing(false);
+      setStatus("idle");
+      setError("");
+      setLimitMet(true);
+      track("limit_hit", {
+        tool: "memorial-builder",
+        limit: "memorial_pages",
+        allowance: FREE_PAGE_LIMIT,
+        attempt_id: attemptId(),
+      });
+      return;
+    }
     const attempt = attemptId();
     track("task_start", { tool: "memorial-builder", attempt_id: attempt, retry: startsRef.current++ > 0 });
     setReviewing(false);
@@ -259,6 +292,12 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
       setProgress({ label: t.mbStepDone, pct: 100 });
       setResult(data);
       setStatus("published");
+      pagesPublishedRef.current += 1;
+      try {
+        window.localStorage.setItem(PAGES_PUBLISHED_KEY, String(pagesPublishedRef.current));
+      } catch {
+        /* storage unavailable: the count stays for this visit only */
+      }
       track("memorial_published", { attempt_id: attempt, with_photos: photos.length });
       track("tool_job", { tool: "memorial-builder", attempt_id: attempt, ok: true });
       if (!completedRef.current) {
@@ -500,6 +539,20 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
               {primaryLabel}
             </button>
           </div>
+
+          {limitMet && (
+            <LimitCard
+              id="mb-limit-card"
+              offer={{ id: "tribute-onetime", tierId: "tribute", button: t.mbLimitCta, terms: t.mbLimitTerms, href: "/pricing/" }}
+              title={t.mbLimitTitle}
+              limit={{ free: FREE_PAGE_LIMIT, paid: 1, unit: "memorial page" }}
+              rows={[
+                { name: t.mbLimitFreeName, value: t.mbLimitFreeValue },
+                { name: t.mbLimitPaidName, value: t.mbLimitPaidValue },
+              ]}
+              workaround={t.mbLimitWorkaround}
+            />
+          )}
         </>
       )}
 

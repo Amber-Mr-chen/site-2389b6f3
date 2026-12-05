@@ -106,17 +106,25 @@ export async function rateLimit(db, scope, key, limit, windowSeconds) {
   const winMs = windowSeconds * 1000;
   const winStart = Math.floor(Date.now() / winMs) * winMs;
   const id = `${scope}:${key}:${winStart}`;
-  const row = await db
-    .prepare(
-      `INSERT INTO usage_counters (id, count, window_start, expires_at)
-       VALUES (?, 1, ?, ?)
-       ON CONFLICT(id) DO UPDATE SET count = count + 1
-       RETURNING count`,
-    )
-    .bind(id, new Date(winStart).toISOString(), new Date(Date.now() + winMs * 2).toISOString())
-    .first();
-  if (row && row.count > limit) throw new RateLimitError(limit, windowSeconds);
-  return row ? row.count : 1;
+  try {
+    const row = await db
+      .prepare(
+        `INSERT INTO usage_counters (id, count, window_start, expires_at)
+         VALUES (?, 1, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET count = count + 1
+         RETURNING count`,
+      )
+      .bind(id, new Date(winStart).toISOString(), new Date(Date.now() + winMs * 2).toISOString())
+      .first();
+    if (row && row.count > limit) throw new RateLimitError(limit, windowSeconds);
+    return row ? row.count : 1;
+  } catch (e) {
+    // The meter is a flood guard, not a feature: a brief D1 failure here must
+    // never 500 the visitor's real action (their candle, message or page) —
+    // let it through and let the real route handle its own errors.
+    if (e instanceof RateLimitError) throw e;
+    return 1;
+  }
 }
 
 // ---- sessions (Google sign-in). The cookie token's SHA-256 is stored, never the token. ----
@@ -265,6 +273,10 @@ export function parseImageSize(b) {
 // statements mirror migrations/0001-0003 and the example seed of 0004; real
 // environments also receive them through `wrangler d1 migrations apply`, and
 // every seed is INSERT OR IGNORE so this stays a no-op there.
+
+
+
+
 
 
 

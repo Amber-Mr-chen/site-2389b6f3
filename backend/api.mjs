@@ -87,7 +87,7 @@ export async function handleApi(request, env, ctx) {
       const message = String(body.message || "").trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err(400, "invalid_email", "Please check the reply address.");
       if (message.length < 2) return err(400, "invalid_message", "Please write your message first.");
-      await rateLimit(db, "contact", visitorKey(request), 20, 3600);
+      await rateLimit(db, "contact", visitorKey(request), 60, 3600);
       const id = nano("msg", 8);
       await db.prepare(
         "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
@@ -107,7 +107,7 @@ export async function handleApi(request, env, ctx) {
       if (!p.startsWith("/") || p.length > 256) return err(400, "invalid_path");
       if (REFUSED_EVENTS.has(name)) return err(400, "refused_event_name");
       const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
-      await rateLimit(db, "events", String(body.sid || "") || visitorKey(request), 60, 60);
+      await rateLimit(db, "events", String(body.sid || "") || visitorKey(request), 240, 60);
       const id = await siteEvent(db, name, p, props, String(body.sid || "").slice(0, 64));
       if (Math.random() < 0.02) {
         ctx?.waitUntil?.(db.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(
@@ -273,7 +273,8 @@ export async function handleApi(request, env, ctx) {
           await siteEvent(db, "purchase", "/pricing/", {
             tier: order.tier, amount_usd: data.total != null ? Number(data.total) : order.amount_usd, ref: order.id,
           }, order.account_email);
-          await siteEvent(db, "checkout_completed", "/pricing/", { order_id: order.id }, order.account_email);
+          // checkout_completed fires inside markPaid, so the webhook and the
+          // /api/pay/return path each report it exactly once, with plan/tier.
         }
       }
       if (type === WebhookEventType.RefundSucceeded || type === "refund.succeeded") {
@@ -335,7 +336,7 @@ export async function handleApi(request, env, ctx) {
     }
     // ---------- memorials ----------
     if (path === "/api/memorials" && method === "POST") {
-      await rateLimit(db, "memorials", visitorKey(request), 30, 3600);
+      await rateLimit(db, "memorials", visitorKey(request), 60, 3600);
       const body = await readJson(request);
       const name = String(body.name || "").trim().slice(0, 120);
       const birth = String(body.born || body.birth_date || "").trim().slice(0, 60);
@@ -450,7 +451,7 @@ export async function handleApi(request, env, ctx) {
       const form = await request.formData();
       const token = String(form.get("token") || request.headers.get("x-manage-token") || "");
       if (!token || (await sha256Hex(token)) !== row.manage_token_hash) return err(403, "invalid_token");
-      await rateLimit(db, "photos", visitorKey(request), 60, 3600);
+      await rateLimit(db, "photos", visitorKey(request), 120, 3600);
       const file = form.get("file") || form.get("image");
       if (!(file instanceof File)) return err(400, "no_file", "Choose a photo to add.");
       if (file.size > 10 * 1024 * 1024) return err(413, "too_large", "Photos can be up to 10 MB.");
@@ -505,7 +506,9 @@ export async function handleApi(request, env, ctx) {
       }, 201);
     }    // ---------- candles ----------
     if (path === "/api/candles" && method === "POST") {
-      await rateLimit(db, "candles", visitorKey(request), 5, 60);
+      // One IP is often a whole household here (care homes, wakes, a family
+      // lighting together on one wifi) — the ceiling stops floods, not families.
+      await rateLimit(db, "candles", visitorKey(request), 120, 60);
       const body = await readJson(request);
       const person = String(body.person || "").trim().slice(0, 80);
       const message = String(body.message || "").trim().slice(0, 400);
@@ -542,7 +545,7 @@ export async function handleApi(request, env, ctx) {
       });
     }    // ---------- guestbook ----------
     if (path === "/api/guestbook" && method === "POST") {
-      await rateLimit(db, "guestbook", visitorKey(request), 20, 3600);
+      await rateLimit(db, "guestbook", visitorKey(request), 60, 3600);
       const body = await readJson(request);
       const slug = String(body.memorial_slug || body.slug || "").slice(0, 80);
       const visitorName = String(body.visitor_name || body.name || "").trim().slice(0, 80);
@@ -627,10 +630,22 @@ export async function handleApi(request, env, ctx) {
 
 async function markPaid(db, order, providerRef, data) {
   const tier = TIERS[order.tier] || TIERS.tribute;
-  await db.prepare(
-    "UPDATE orders SET status = 'paid', provider_ref = ?, checkout_session = ?, paid_at = ?, valid_until = ?, updated_at = ? WHERE id = ?"
+  const done = await db.prepare(
+    "UPDATE orders SET status = 'paid', provider_ref = ?, checkout_session = ?, paid_at = ?, valid_until = ?, updated_at = ? WHERE id = ? AND status != 'paid'"
   ).bind(providerRef || null, data && data.sessionId ? data.sessionId : null, nowIso(),
     new Date(Date.now() + tier.pass_days * 864e5).toISOString(), nowIso(), order.id).run();
+  // Checkout success — fired once per order, here where every completion path
+  // (the payment webhook and the /api/pay/return check) lands, with the plan
+  // the buyer actually paid for. Dormant until live payment keys exist: no
+  // order reaches markPaid before a payment provider confirms it.
+  if (done.meta && done.meta.changes) {
+    await siteEvent(db, "checkout_completed", "/pricing/", {
+      order_id: order.id,
+      plan: order.tier,
+      tier: order.tier,
+      amount_usd: tier.price_usd,
+    }, order.account_email);
+  }
 }
 
 async function signExport(keyHex, slug, kind, exp) {

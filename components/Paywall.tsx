@@ -24,7 +24,9 @@
 //
 // Every word is a prop (lib/ui-strings.ts and the contract), never a literal here, and every price comes from the
 // pricing contract's entry offer: offer.button, offer.terms and offer.href are the contract's own (Shipsite's brief
-// gives them). The button links /api/pay/checkout only. There is no slot for counts, reviews or deadlines.
+// gives them). While selling is closed the button links the pricing page; once
+// the site's payment keys are live (CHECKOUT_OPEN below) it links
+// /api/pay/checkout only. There is no slot for counts, reviews or deadlines.
 //
 // Funnel and experiment marks (selling funnel contract): each card carries data-shipsite-paywall with
 // data-shipsite-moment, data-shipsite-offer and, when given, data-shipsite-variant; its button carries
@@ -33,6 +35,7 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { track } from "@/lib/events";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -46,7 +49,7 @@ export type PaywallOffer = {
   button: string;
   /** The terms line under it: "then $9/month"; null when nothing follows today's price. */
   terms: string | null;
-  /** Straight to the plan's checkout: "/api/pay/checkout?plan=studio". */
+  /** To the plan: its checkout ("/api/pay/checkout?plan=studio") once selling is open, else the pricing page ("/pricing/"). */
   href: string;
 };
 
@@ -61,9 +64,21 @@ type Marks = {
 
 const TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 
-/** Whether an offer can be shown: words for its button, a funnel id, and a link straight to checkout. */
+// Payments are not open on this site yet: the owner launches free-first and
+// the live payment keys are not saved (GET /api/pay/status answers
+// keysBound:false), so a card's button must not be a checkout control. While
+// CHECKOUT_OPEN is false a showable offer points at the pricing page — no
+// data-shipsite-checkout mark, no /api/pay link. Flip it to true when the
+// keys land and every card points straight at its plan's checkout again.
+const CHECKOUT_OPEN = false;
+
+const CHECKOUT_HREF = /^\/api\/pay\/checkout(?:[/?#]|$)/;
+const INFO_HREF = /^\/pricing(?:[/?#]|$)/;
+
+/** Whether an offer can be shown: words for its button, a funnel id, and a link to the plan — its checkout when selling is open, else the pricing page. */
 export function offerIsShowable(offer: PaywallOffer | null | undefined): offer is PaywallOffer {
-  return Boolean(offer && TAG.test(offer.id) && TAG.test(offer.tierId) && offer.button.trim() && /^\/api\/pay\/checkout(?:[/?#]|$)/.test(offer.href));
+  const hrefOk = offer ? (CHECKOUT_OPEN ? CHECKOUT_HREF.test(offer.href) : INFO_HREF.test(offer.href)) : false;
+  return Boolean(offer && TAG.test(offer.id) && TAG.test(offer.tierId) && offer.button.trim() && hrefOk);
 }
 
 // ---- One offer per moment: the page-level registry ----
@@ -154,7 +169,10 @@ function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Re
 }
 
 function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
-  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-shipsite-checkout": "", "data-product": offer.tierId };
+  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-product": offer.tierId };
+  // The checkout control only exists once selling is open (see CHECKOUT_OPEN):
+  // while it is closed the button is an ordinary link to the pricing page.
+  if (CHECKOUT_OPEN) out["data-shipsite-checkout"] = "";
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
   return out;
 }
@@ -203,6 +221,43 @@ function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: Payw
   );
 }
 
+// ---- paywall_shown (the site's own analytics pipeline; once per page load) ----
+
+let paywallShownSent = false;
+
+/**
+ * Fires `paywall_shown` through the site's event pipeline the first time one
+ * of the paywall cards is visible in the viewport — once per page load, no
+ * matter how many cards mount or scroll past later.
+ */
+function usePaywallShown(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): (node: HTMLElement | null) => void {
+  const observerRef = useRef<IntersectionObserver | null>(null);
+  const sentRef = useRef(false);
+  return (node: HTMLElement | null) => {
+    observerRef.current?.disconnect();
+    observerRef.current = null;
+    if (!node || sentRef.current || paywallShownSent) return;
+    const fire = () => {
+      if (sentRef.current || paywallShownSent) return;
+      sentRef.current = true;
+      paywallShownSent = true;
+      const props: Record<string, string | number | boolean> = { moment, offer: offer.id, tier: offer.tierId };
+      if (marks.variant) props.variant = marks.variant;
+      if (marks.experiment) { props.experiment = marks.experiment.id; props.experiment_variant = marks.experiment.variant; }
+      void track("paywall_shown", props);
+    };
+    if (typeof IntersectionObserver === "undefined") { fire(); return; }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) { fire(); io.disconnect(); }
+      },
+      { threshold: 0 },
+    );
+    io.observe(node);
+    observerRef.current = io;
+  };
+}
+
 // ---- OfferCard ----
 
 export type OfferCardProps = Marks & {
@@ -221,10 +276,11 @@ export type OfferCardProps = Marks & {
 export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
+  const shownRef = usePaywallShown(moment, offer, marks);
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
   const shown = bullets.map((line) => line.trim()).filter(Boolean).slice(0, 3);
   return (
-    <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
+    <section ref={shownRef} aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
       <Checkout moment={moment} offer={offer} marks={marks} />
@@ -271,12 +327,13 @@ export type WaitCompareProps = Marks & {
 export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, ...marks }: WaitCompareProps) {
   const mine = useMomentSlot("wait", marks.experiment);
   const titleId = useTitleId();
+  const shownRef = usePaywallShown("wait", offer, marks);
   if (!mine || !offerIsShowable(offer) || !title.trim() || !waitIsComparable(freeSeconds, paidSeconds)) return null;
   const free = freeSeconds as number;
   const paid = paidSeconds as number;
   const say = formatSeconds ?? ((seconds: number) => formatWait(seconds, lang));
   return (
-    <section aria-labelledby={titleId} {...cardMarks("wait", offer, marks)} style={look.card}>
+    <section ref={shownRef} aria-labelledby={titleId} {...cardMarks("wait", offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       <dl style={look.facts}>
         <div style={look.fact}>
@@ -320,9 +377,11 @@ export type LimitCardProps = Marks & {
   /** What just happened at the control, in one line, with the visitor's number. */
   title: string;
   limit: PlanAllowance;
-  /** The two rows' names: "Free" and "Studio". */
-  freeLabel: string;
-  paidLabel: string;
+  /** The two rows' names: "Free" and "Studio". Required when the card compares allowances (no rows given). */
+  freeLabel?: string;
+  paidLabel?: string;
+  /** Fact rows in the contract's own words, replacing the free/paid allowance pair when the paid tier does not raise this number (the upgrade is real, along its other entitlements). */
+  rows?: readonly { name: string; value: string }[];
   /** The words for an unlimited paid allowance; required when limit.paid is null. */
   unlimitedLabel?: string;
   /** The free path that still works ("Trim it to 20 MB and blend for free"), one secondary line. */
@@ -333,25 +392,41 @@ export type LimitCardProps = Marks & {
   id?: string;
 };
 
-export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
+export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, rows, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
   const mine = useMomentSlot("limit", marks.experiment);
   const titleId = useTitleId();
-  if (!mine || !offerIsShowable(offer) || !title.trim() || !allowanceIsComparable(limit)) return null;
-  if (limit.paid === null && !unlimitedLabel?.trim()) return null;
+  const shownRef = usePaywallShown("limit", offer, marks);
+  const rowFacts = (rows ?? []).map((row) => ({ name: row.name.trim(), value: row.value.trim() })).filter((row) => row.name && row.value);
+  if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
+  // Without explicit fact rows the card compares allowances, and only a real
+  // comparison renders: the paid allowance above the free one (or unlimited).
+  if (!rowFacts.length && !allowanceIsComparable(limit)) return null;
+  if (!rowFacts.length && limit.paid === null && !unlimitedLabel?.trim()) return null;
   const say = formatValue ?? ((value: number) => formatAllowance(value, limit.unit, lang));
   return (
-    <div id={id} role="group" aria-labelledby={titleId} {...cardMarks("limit", offer, marks)} style={look.card}>
+    <div ref={shownRef} id={id} role="group" aria-labelledby={titleId} {...cardMarks("limit", offer, marks)} style={look.card}>
       <p id={titleId} role="alert" style={look.title}>{title}</p>
-      <dl style={look.facts}>
-        <div style={look.fact}>
-          <dt style={look.factName}>{freeLabel}</dt>
-          <dd style={look.factValue}>{say(limit.free)}</dd>
-        </div>
-        <div style={look.fact}>
-          <dt style={look.factName}>{paidLabel}</dt>
-          <dd style={look.factValue}>{limit.paid === null ? unlimitedLabel : say(limit.paid)}</dd>
-        </div>
-      </dl>
+      {rowFacts.length ? (
+        <dl style={look.facts}>
+          {rowFacts.map((row) => (
+            <div key={row.name} style={look.fact}>
+              <dt style={look.factName}>{row.name}</dt>
+              <dd style={look.factValue}>{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <dl style={look.facts}>
+          <div style={look.fact}>
+            <dt style={look.factName}>{freeLabel}</dt>
+            <dd style={look.factValue}>{say(limit.free)}</dd>
+          </div>
+          <div style={look.fact}>
+            <dt style={look.factName}>{paidLabel}</dt>
+            <dd style={look.factValue}>{limit.paid === null ? unlimitedLabel : say(limit.paid)}</dd>
+          </div>
+        </dl>
+      )}
       <Checkout moment="limit" offer={offer} marks={marks} />
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
     </div>
