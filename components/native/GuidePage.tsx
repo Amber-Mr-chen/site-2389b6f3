@@ -8,6 +8,21 @@ import type { NativeRouteProps } from "./registry";
 /** The how-to-write-an-obituary guide: a document page in the same family as
  *  the memorial-websites comparison — same header, footer, narrow hero,
  *  GenericSection body, FAQ and closing band, with no tool of its own. */
+
+// The route contract records when the guide was last revised
+// (route.lastModified); the page shows it to the reader as a real <time>.
+// Rendered from the ISO date by hand — no Date/locale — so the static export
+// is byte-identical everywhere.
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+function longDate(iso: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match || !match[1] || !match[2] || !match[3]) return iso;
+  const month = MONTHS[Number(match[2]) - 1];
+  if (!month) return iso;
+  return `${month} ${Number(match[3])}, ${match[1]}`;
+}
+
 export function GuidePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = content.sections ?? [];
@@ -20,6 +35,11 @@ export function GuidePage({ route, content, config }: NativeRouteProps) {
           <div className="container narrow">
             <h1>{content.h1}</h1>
             <p className="lede">{renderCopy(content.heroText)}</p>
+            {route.lastModified ? (
+              <p className="page-updated">
+                Last updated: <time dateTime={route.lastModified}>{longDate(route.lastModified)}</time>
+              </p>
+            ) : null}
           </div>
         </div>
         {sections.map((s, i) => (
