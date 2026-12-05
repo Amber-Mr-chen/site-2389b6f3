@@ -24,6 +24,7 @@ const primary = {
   faqHeading: "Questions families ask",
   clFaqHeading: "Questions about lighting a candle",
   owFaqHeading: "Questions about writing an obituary",
+  cmFaqHeading: "Questions about free memorial websites",
   signIn: "Sign in",
   signInSoon: "Sign-in coming soon",
   signOut: "Sign out",

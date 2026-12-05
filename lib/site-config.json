@@ -324,6 +324,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/free-online-memorial-websites/",
+      "contentKey": "free-online-memorial-websites",
+      "role": "compare",
+      "title": "Free Online Memorial Websites Compared: What's Really Free",
+      "description": "Compare free plans of major memorial websites: trial limits, watermarks, subscription vs one-time pricing, and where a free full-page memorial fits.",
+      "index": true,
+      "navLabel": "Free Sites Compared",
+      "lastModified": "2026-12-05",
+      "canonical": "/free-online-memorial-websites/"
     }
   ],
   "nav": [
@@ -343,6 +354,10 @@
         {
           "label": "Obituary Writer",
           "href": "/online-obituary-writer/"
+        },
+        {
+          "label": "Free Sites Compared",
+          "href": "/free-online-memorial-websites/"
         },
         {
           "label": "Examples",
@@ -1974,6 +1989,10 @@
     {
       "title": "See it first",
       "links": [
+        {
+          "label": "Free sites compared",
+          "href": "/free-online-memorial-websites/"
+        },
         {
           "label": "Example pages",
           "href": "/examples/"

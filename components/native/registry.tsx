@@ -11,6 +11,7 @@ import { ExamplesPage } from "./ExamplesPage";
 import { CandlePage } from "./CandlePage";
 import { ObituaryPage } from "./ObituaryPage";
 import { PricingPage } from "./PricingPage";
+import { ComparePage } from "./ComparePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -30,6 +31,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/examples/": ExamplesPage,
   "/light-a-virtual-candle/": CandlePage,
   "/online-obituary-writer/": ObituaryPage,
+  "/free-online-memorial-websites/": ComparePage,
   "/pricing/": PricingPage,
   "/privacy/": DocPage,
   "/refund-policy/": DocPage,
