@@ -24,7 +24,7 @@ function AnatomySvg() {
       <path d="M62 92 a34 34 0 0 1 56 0" fill={muted} opacity="0.7" />
       {/* name and dates */}
       <text x="140" y="60" fill={ink} fontSize="20" fontFamily="Spectral, serif">Margaret Ellis</text>
-      <text x="140" y="84" fill={muted} fontSize="13">1938 – 2024</text>
+      <text x="140" y="84" fill={muted} fontSize="13">1941 – 2024</text>
       {/* story lines */}
       {[0, 1, 2].map((i) => (
         <rect key={i} x="30" y={126 + i * 16} width={i === 2 ? 320 : 400} height="7" rx="3.5" fill={muted} opacity="0.45" />

@@ -205,6 +205,15 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
     setStatus("working");
     setError("");
     setProgress({ label: t.mbStepSaving, pct: 12 });
+    // Keep the screen awake while the publish loop uploads photos (owner principle P26).
+    let wakeLockSentinel: unknown = null;
+    try {
+      const wls = await (navigator as Navigator & { wakeLock?: { request: (t: "screen") => Promise<unknown> } })
+        .wakeLock?.request("screen");
+      wakeLockSentinel = wls ?? null;
+    } catch {
+      // Denied or unsupported: the publish still runs, just without the screen held awake.
+    }
     try {
       const res = await fetch("/api/memorials", {
         method: "POST",
@@ -250,6 +259,13 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
       track("task_error", { tool: "memorial-builder", attempt_id: attempt });
       setStatus("error");
       setError(t.mbErrorNetwork);
+    } finally {
+      const wl = wakeLockSentinel as { release?: () => Promise<void> } | null;
+      try {
+        await wl?.release?.();
+      } catch {
+        // Already released (e.g. the tab was hidden).
+      }
     }
   }
 
