@@ -190,7 +190,8 @@ try {
     const { ctx, page } = await newPage(browser, { viewport: { width: 1440, height: 900 } });
     await page.goto(new URL("/contact/", URL_).href, { waitUntil: "domcontentloaded" });
     const fillContact = async () => {
-      await page.fill('input[name="email"]', "visitor@example.org");
+      await page.fill('input[name="from-name"]', "June Parker");
+      await page.fill('input[name="email"]', "june.parker.1948@gmail.com");
       await page.fill('textarea[name="message"]', "Testing the contact form end to end.");
     };
     await page.waitForTimeout(1000); // let React hydrate so the click uses the app's handler
@@ -209,9 +210,17 @@ try {
         stored = true;
       } catch {}
     }
-    const statusTxt = ((await page.locator("[data-shipsite-status]").first().textContent()) || "").trim();
     const status = (await page.textContent('[data-shipsite-status]')) || "";
     ctl("contact form stores message", /stored|sent|received|thank/i.test(status) && !/error|failed/i.test(status), `status: "${status.trim().slice(0, 120)}"`);
+    // A sample-domain reply address must be refused with a visible error,
+    // never stored and confirmed as sent.
+    await page.fill('input[name="from-name"]', "June Parker");
+    await page.fill('input[name="email"]', "visitor@example.org");
+    await page.fill('textarea[name="message"]', "Testing the contact form end to end.");
+    await page.locator('form[data-shipsite-contact] button[type="submit"], form[data-shipsite-contact] button').first().click();
+    await page.waitForTimeout(2000);
+    const refused = ((await page.textContent('[data-shipsite-status]')) || "").trim();
+    ctl("contact refuses sample-domain address", /receive|example|valid/i.test(refused), `status: "${refused.slice(0, 120)}"`);
     await ctx.close();
   }
 

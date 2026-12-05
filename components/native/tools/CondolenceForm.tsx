@@ -11,12 +11,13 @@ type S = ReturnType<typeof uiStringsFor>;
 const EXAMPLE_SLUG = "margaret-ellis";
 
 export function CondolenceForm({ strings: t }: { strings: S }) {
-  const [visitorName, setVisitorName] = useState("Cousin Ruth");
-  const [condolence, setCondolence] = useState(
-    "You were the heartbeat of every family Christmas. I miss you more than words can say.",
-  );
+  const [visitorName, setVisitorName] = useState("");
+  const [condolence, setCondolence] = useState("");
   const [status, setStatus] = useState<"idle" | "working" | "done" | "error">("idle");
   const [error, setError] = useState("");
+  // The name the visitor's condolence was filed under, shown in the done line
+  // after a successful send (the fields themselves reset to empty).
+  const [doneName, setDoneName] = useState("");
 
   const ready = condolence.trim().length > 0 && visitorName.trim().length > 0;
 
@@ -39,6 +40,7 @@ export function CondolenceForm({ strings: t }: { strings: S }) {
       setError(t.cfErrorName);
       return;
     }
+    setDoneName(visitorName.trim());
     const attempt = attemptId();
     setStatus("working");
     setError("");
@@ -59,6 +61,11 @@ export function CondolenceForm({ strings: t }: { strings: S }) {
       }
       if (!res.ok) throw new Error(String(res.status));
       setStatus("done");
+      // Real condolences carry the visitor's own name: the worked example
+      // values exist only behind "Load the worked example" and are cleared
+      // again after a send.
+      setVisitorName("");
+      setCondolence("");
       track("condolence_sent", { attempt_id: attempt });
     } catch {
       setStatus("error");
@@ -128,7 +135,7 @@ export function CondolenceForm({ strings: t }: { strings: S }) {
         {status === "working" && <p className="progress-label">{t.cfSubmitWorking}</p>}
         {status === "done" && (
           <p className="done-line" role="status">
-            {formatMessage(t.cfDone, { name: visitorName.trim() })}
+            {formatMessage(t.cfDone, { name: doneName })}
           </p>
         )}
         {status === "error" && (

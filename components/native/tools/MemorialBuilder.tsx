@@ -101,7 +101,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
   const completedRef = useRef(false);
 
   const ready = name.trim().length > 0;
-  const storyDone = story.trim().length > 0 || born.trim() !== "" || died.trim() !== "";
+  const storyDone = story.trim().length > 0;
   const photosDone = photos.length > 0;
   const initials = name
     .trim()
@@ -153,16 +153,13 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
     setStep(1);
   }
 
-  // When every field the page needs is already filled (a visitor who came with
-  // the story ready, or the worked example), one click finishes the job: the
-  // optional stages have nothing left to ask.
-  const canFastPublish = ready && storyDone && privacy !== "password" && !reviewing && status !== "working";
-
+  // The free path is one click: with the person's name in, the primary button
+  // publishes immediately — the optional stages never gate the free page (the
+  // worked example also finishes in one click). A visitor who wants to write
+  // the story or set service details first takes the visible
+  // "add the story, photos & service" path at step 1; that full-wizard path
+  // meets the pre-publish dialog (it names the person) before anything goes live.
   function advance() {
-    if (step < 4 && canFastPublish) {
-      doPublish();
-      return;
-    }
     if (step === 1) {
       if (!ready) {
         setStatus("error");
@@ -170,9 +167,14 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
         inputRefName.current?.focus();
         return;
       }
-      setStatus("idle");
-      setError("");
-      setStep(2);
+      if (privacy === "password" && password.trim().length < 4) {
+        setStatus("error");
+        setError(t.mbErrorPassword);
+        inputRefPassword.current?.focus();
+        return;
+      }
+      // One click from the name alone is the free path: publish now.
+      doPublish();
       return;
     }
     if (step === 2) {
@@ -293,13 +295,13 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
   const primaryLabel =
     status === "working"
       ? t.mbSubmitWorking
-      : step < 4 && canFastPublish
-        ? t.mbSubmit
+      : step === 1
+        ? ready
+          ? t.mbSubmit
+          : t.mbSubmitNeedName
         : step === 4
           ? t.mbSubmit
-          : step === 1 && !ready
-            ? t.mbSubmitNeedName
-            : t.mbNext;
+          : t.mbNext;
 
   return (
     <>
@@ -311,6 +313,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
       data-state={state}
     >
       <h2 className="tool-title">{t.mbLegend}</h2>
+      <p className="tool-intro">{t.mbFreeLine}</p>
 
       <div className="example-row">
         <button type="button" className="btn btn-secondary btn-small" data-shipsite-example onClick={loadExample}>
@@ -488,6 +491,19 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
           </div>
 
           <div className="capability-actions">
+            {step === 1 && (
+              <button
+                type="button"
+                className="quiet-action as-button"
+                onClick={() => {
+                  setStatus("idle");
+                  setError("");
+                  setStep(2);
+                }}
+              >
+                {t.mbAddDetails}
+              </button>
+            )}
             {step > 1 && (
               <button type="button" className="quiet-action as-button" onClick={back}>
                 {t.mbBack}
@@ -498,7 +514,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
               className="btn btn-primary btn-publish"
               aria-busy={status === "working"}
               onClick={advance}
-              data-jtbd-action={reviewing ? undefined : "publish-basic"}
+              data-jtbd-action={step === 1 && !reviewing ? "publish-basic" : undefined}
             >
               {primaryLabel}
             </button>

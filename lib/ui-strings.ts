@@ -44,6 +44,8 @@ const primary = {
 
   // Memorial builder
   mbLegend: "Create the memorial page",
+  mbFreeLine:
+    "The page is free and stays online forever — no subscription, just one-time upgrades if you ever want more.",
   mbRailLabel: "Progress",
   mbStepName: "Name",
   mbStepStory: "Story",
@@ -80,6 +82,7 @@ const primary = {
   mbEmptyResult: "Their page preview and your share link appear here.",  mbIntro: "Only their name is needed to begin.",
   mbNext: "Continue",
   mbBack: "Back",
+  mbAddDetails: "Add the story, photos & service",
   mbNameLabel: "Their name",
   mbBornLabel: "Birth year (e.g. 1941)",
   mbDiedLabel: "Year they died (optional)",
@@ -87,7 +90,8 @@ const primary = {
   mbStoryHint: "A few lines are plenty - you can edit any time.",
   mbPhotosLabel: "Photos",
   mbAddPhotos: "Add photos",
-  mbPhotosHint: "The first photo becomes the portrait. Photos are used only to display on the memorial page — never sold or reused, and the family can remove them at any time.",
+  mbPhotosHint:
+    "Add as many photos as you want — free, no cap. The first photo becomes the portrait, and photos are used only to display on the page — never sold or reused, removed any time.",
   mbChoose: "Choose photos",
   mbNoPhotos: "No photos chosen yet",
   mbServiceLabel: "Service details (optional)",
@@ -213,6 +217,8 @@ const primary = {
   ctStatusSent: "Your message was sent. A reply usually comes within a day or two.",
   ctStatusError: "The message didn't send — please try again in a moment.",
   ctErrorEmail: "Please enter a valid email address.",
+  ctErrorSampleDomain:
+    "That address can't receive replies — example.com-style sample addresses aren't accepted. Use your own email.",
   ctErrorFields: "Add your name and a short message, then send.",
 
   // Pricing page (chrome around the approved plan copy)

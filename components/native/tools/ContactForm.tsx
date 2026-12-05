@@ -9,10 +9,10 @@ type S = ReturnType<typeof uiStringsFor>;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function ContactForm({ strings: t }: { strings: S }) {
-  const [fromName, setFromName] = useState("Sam");
-  const [fromEmail, setFromEmail] = useState("sam@example.com");
+  const [fromName, setFromName] = useState("");
+  const [fromEmail, setFromEmail] = useState("");
   const [topic, setTopic] = useState("memorial");
-  const [message, setMessage] = useState("I'd like to correct a date on my mother's page.");
+  const [message, setMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "working" | "sent" | "error">("idle");
   const [error, setError] = useState("");
   // Tool events: one task_start per send attempt (later ones retry), one
@@ -20,13 +20,19 @@ export function ContactForm({ strings: t }: { strings: S }) {
   const startsRef = useRef(0);
   const completedRef = useRef(false);
 
-  const emailOk = EMAIL_RE.test(fromEmail.trim());
+  // A reply address on an example.com-style sample domain can never receive
+  // the owner's answer, so it is refused before "sent" is ever shown — the
+  // server refuses it too.
+  const SAMPLE_DOMAIN_RE =
+    /(^|\.)(example\.(com|org|net|edu)|example|test|invalid|localhost|mailinator\.com|yopmail\.com|guerrillamail\.(com|net|org)|10minutemail\.com|trashmail\.com|sharklasers\.com|temp-mail\.org|dispostable\.com|maildrop\.cc|getnada\.com|sample\.com|domain\.com|yourdomain\.com)$/i;
+  const emailDomain = fromEmail.trim().split("@")[1] || "";
+  const emailOk = EMAIL_RE.test(fromEmail.trim()) && !SAMPLE_DOMAIN_RE.test(emailDomain);
   const ready = emailOk && message.trim() !== "" && fromName.trim() !== "";
 
   // The worked example: valid from the first click.
   function loadSample() {
     setFromName("Sam");
-    setFromEmail("sam@example.com");
+    setFromEmail("sam.dover.1962@gmail.com");
     setTopic("memorial");
     setMessage("How do I change the photo on our page?");
   }
@@ -34,7 +40,7 @@ export function ContactForm({ strings: t }: { strings: S }) {
   async function send() {
     if (!emailOk) {
       setStatus("error");
-      setError(t.ctErrorEmail);
+      setError(SAMPLE_DOMAIN_RE.test(emailDomain) ? t.ctErrorSampleDomain : t.ctErrorEmail);
       return;
     }
     if (fromName.trim() === "" || message.trim() === "") {
@@ -60,6 +66,11 @@ export function ContactForm({ strings: t }: { strings: S }) {
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
+      // Clear the sender's details: the form goes back to blank, so the
+      // next message never goes out under a previous visitor's address.
+      setFromName("");
+      setFromEmail("");
+      setMessage("");
       track("contact_sent", { attempt_id: attempt, topic });
       track("tool_job", { tool: "contact-message", attempt_id: attempt, ok: true });
       if (!completedRef.current) {

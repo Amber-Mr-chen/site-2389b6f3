@@ -34,6 +34,8 @@ h2{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:26px;mar
 .m-service{background:var(--surface);border-radius:12px;padding:20px 22px;color:var(--soft);white-space:pre-line;font-size:16px}
 .m-candles{list-style:none;margin:18px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
 .m-candles li{background:var(--surface);border-radius:10px;padding:14px 16px;font-size:15px}
+.m-candles li.is-new{animation:mlight .35s ease-out}
+@keyframes mlight{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .m-candles .who{color:var(--text);font-weight:600}
 .m-candles .say{color:var(--soft);display:block;margin-top:2px}
 .m-candles .when{color:var(--faint);font-size:13px;display:block;margin-top:6px}
@@ -222,13 +224,13 @@ ${
     ? `<section class="m-section"><h2>Donations</h2><hr class="m-rule"><p>Donations go straight to the family — the platform takes no cut.</p><p><a class="m-donation" rel="nofollow noopener" target="_blank" href="${e(row.donation_link)}">${e(row.donation_link)}</a></p></section>`
     : ""
 }
-<section class="m-section" id="candles"><h2>Light a candle</h2><hr class="m-rule">
+<section class="m-section" id="candles" data-capability="candle-lighter" data-state="idle"><h2>Light a candle</h2><hr class="m-rule">
 <ul class="m-candles">${candleItems}</ul>
 <form class="m-form" id="candle-form">
-<label for="cp">Your name</label><input id="cp" name="person" required maxlength="80" autocomplete="name">
-<label for="cm">A few words (optional)</label><input id="cm" name="message" maxlength="400">
-<button type="submit">Light a candle</button>
-<p class="m-status" data-status role="status" aria-live="polite"></p>
+<label for="cp">Your name</label><input id="cp" name="person" required maxlength="80" autocomplete="name" data-tool-input="person">
+<label for="cm">A few words (optional)</label><input id="cm" name="message" maxlength="400" data-tool-input="message">
+<button type="submit" data-jtbd-action="light-basic">Light a candle</button>
+<p class="m-status" data-status data-tool-output role="status" aria-live="polite"></p>
 </form></section>
 <section class="m-section" id="condolences"><h2>Condolences</h2><hr class="m-rule">
 ${messagesHtml}
@@ -251,25 +253,60 @@ ${messagesHtml}
   }
   hook("candle-form", async function (f, st) {
     st.removeAttribute("data-error");
+    f.setAttribute("data-state", "working");
+    var sec = document.getElementById("candles");
+    if (sec) sec.setAttribute("data-state", "working");
     st.textContent = "Lighting the candle...";
     try {
       var res = await fetch("/api/candles", { method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ person: f.person.value.trim(), message: f.message.value.trim(), memorial_slug: SLUG }) });
       var data = await res.json().catch(function () { return {}; });
       if (res.ok) {
+        f.setAttribute("data-state", "success");
+        if (sec) sec.setAttribute("data-state", "success");
         var c = document.getElementById("candle-count");
         if (c && data.count) c.textContent = String(data.count);
+        // The wall and the count read the same candles data: the just-lit
+        // candle (name + flame) joins the wall here, in place, no reload.
+        var wall = document.querySelector("ul.m-candles");
+        var empty = wall ? wall.querySelector(".m-empty") : null;
+        if (empty) empty.parentNode.removeChild(empty);
+        if (wall) {
+          var li = document.createElement("li");
+          li.className = "is-new";
+          li.innerHTML = CSVG;
+          var who = document.createElement("span");
+          who.className = "who";
+          who.textContent = data.person || f.person.value.trim();
+          li.appendChild(who);
+          if (data.message) {
+            var say = document.createElement("span");
+            say.className = "say";
+            say.textContent = "\u201c" + data.message + "\u201d";
+            li.appendChild(say);
+          }
+          var when = document.createElement("time");
+          when.className = "when";
+          var litAt = data.lit_at || new Date().toISOString();
+          when.setAttribute("datetime", litAt);
+          when.textContent = litAt.slice(0, 10);
+          li.appendChild(when);
+          wall.insertBefore(li, wall.firstChild);
+        }
         st.textContent = "Your candle is lit. Thank you.";
         f.reset();
-      } else if (res.status === 429) {
-        st.setAttribute("data-error", "1");
-        st.textContent = "A few candles a minute is the limit - try again shortly.";
       } else {
         st.setAttribute("data-error", "1");
-        st.textContent = data.detail || "That did not go through. Please try again.";
+        f.setAttribute("data-state", "error");
+        if (sec) sec.setAttribute("data-state", "error");
+        st.textContent = res.status === 429
+          ? "A few candles a minute is the limit - try again shortly."
+          : data.detail || "That did not go through. Please try again.";
       }
     } catch (err) {
       st.setAttribute("data-error", "1");
+      f.setAttribute("data-state", "error");
+      if (sec) sec.setAttribute("data-state", "error");
       st.textContent = "No connection - try again.";
     }
   });

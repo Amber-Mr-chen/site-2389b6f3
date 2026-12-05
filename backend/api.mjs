@@ -86,13 +86,19 @@ export async function handleApi(request, env, ctx) {
       const email = String(body.email || "").trim();
       const message = String(body.message || "").trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err(400, "invalid_email", "Please check the reply address.");
+      if (
+        /(^|\.)(example\.(com|org|net|edu)|example|test|invalid|localhost|mailinator\.com|yopmail\.com|guerrillamail\.(com|net|org)|10minutemail\.com|trashmail\.com|sharklasers\.com|temp-mail\.org|dispostable\.com|maildrop\.cc|getnada\.com|sample\.com|domain\.com|yourdomain\.com)$/i.test(
+          email.split("@")[1] || "",
+        )
+      )
+        return err(400, "invalid_email", "That reply address can't receive mail — please use your own email address.");
       if (message.length < 2) return err(400, "invalid_message", "Please write your message first.");
       await rateLimit(db, "contact", visitorKey(request), 20, 3600);
       const id = nano("msg", 8);
       await db.prepare(
         "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
-      ).bind(id, String(body.path || "/contact/"), JSON.stringify({
-        name: String(body.name || "").slice(0, 120), email, topic: String(body.topic || ""),
+      ).bind(id, String(body.path || body.page_path || "/contact/"), JSON.stringify({
+        name: String(body.name || body.from_name || "").slice(0, 120), email, topic: String(body.topic || ""),
         message: message.slice(0, 8000),
       }), nowIso()).run();
       return json({ ok: true, id });
@@ -520,7 +526,12 @@ export async function handleApi(request, env, ctx) {
         .bind(id, slug, person, message, lit).run();
       const count = (await db.prepare("SELECT COUNT(*) AS c FROM candles WHERE memorial_slug = ?").bind(slug).first()).c;
       const candle_url = slug === "community" ? `/light-a-virtual-candle/?candle=${encodeURIComponent(id)}` : `/m/${slug}/`;
-      return json({ candle_id: count, rank: count, id, person, message, lit: true, lit_at: lit, count, candle_url }, 201);
+      // The number the ack quotes must be the number the wall counter shows
+      // after this candle: for the community wall that is the global count
+      // (what CandleWall fetches), for a memorial wall the memorial's own
+      // count. One source, so the ack and the wall can never disagree.
+      const total = slug === "community" ? (await db.prepare("SELECT COUNT(*) AS c FROM candles").first()).c : count;
+      return json({ candle_id: total, rank: total, id, person, message, lit: true, lit_at: lit, count, total, candle_url }, 201);
     }    if (path === "/api/candles" && method === "GET") {
       const slug = url.searchParams.get("memorial") || url.searchParams.get("slug") || "";
       const rows = slug
