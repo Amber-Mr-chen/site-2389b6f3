@@ -246,6 +246,9 @@ ${messagesHtml}
 <script>
 (function () {
   var SLUG = ${JSON.stringify(slug)};
+  // Same flame markup the server-rendered candles use (candleSvg() above),
+  // so a just-lit candle looks like every other candle on this wall.
+  var CSVG = ${JSON.stringify(candleSvg())};
   function hook(id, fn) {
     var f = document.getElementById(id);
     if (!f) return;
