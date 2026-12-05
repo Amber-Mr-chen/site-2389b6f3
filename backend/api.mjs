@@ -361,10 +361,24 @@ export async function handleApi(request, env, ctx) {
       }
       const id = nano("mem", 8);
       const manageToken = "mtk_" + hex(24);
-      await db.prepare(
-        "INSERT INTO memorials (id, slug, name, birth_date, death_date, story, service, donation_link, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-      ).bind(id, slug, name, birth, death, story, service, donation, privacy, passwordHash,
-        await sha256Hex(manageToken), session ? session.user_email : null, nowIso(), nowIso()).run();
+      // The clash pre-check above can miss an existing slug (a D1 read replica
+      // serving stale data, or the schema bootstrap's seed INSERT landing with
+      // this same request), so the UNIQUE constraint on memorials.slug is the
+      // real authority: on it, bump the suffix and insert again.
+      let attempt = slug;
+      for (let i = 2; i <= 60; i++) {
+        try {
+          await db.prepare(
+            "INSERT INTO memorials (id, slug, name, birth_date, death_date, story, service, donation_link, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+          ).bind(id, attempt, name, birth, death, story, service, donation, privacy, passwordHash,
+            await sha256Hex(manageToken), session ? session.user_email : null, nowIso(), nowIso()).run();
+          slug = attempt;
+          break;
+        } catch (e) {
+          if (!/UNIQUE constraint failed: memorials\.slug/.test(String(e))) throw e;
+          attempt = i <= 49 ? `${slugify(name)}-${i}` : `${slugify(name)}-${Date.now().toString(36)}`;
+        }
+      }
       return json({
         id, slug, manage_token: manageToken,
         edit_url: `/m/${slug}/edit/?token=${encodeURIComponent(manageToken)}`,
