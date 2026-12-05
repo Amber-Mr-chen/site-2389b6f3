@@ -77,6 +77,7 @@ const primary = {
   mbStepDone: "Their page is ready",
   mbCandlesEmpty: "No candles lit yet - family and friends can light the first one.",
   mbEmptyResult: "Their page preview and your share link appear here.",  mbIntro: "Only their name is needed to begin.",
+  mbFirstUseHint: "No account is needed. The page is public unless you choose private or a family password in the last step.",
   mbNext: "Continue",
   mbBack: "Back",
   mbNameLabel: "Their name",

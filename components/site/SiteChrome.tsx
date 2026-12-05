@@ -88,7 +88,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           Start a memorial page
         </Link>
         <AccountArea />
-        <details className="nav-menu">
+        <details className="nav-menu mobile-nav">
           <summary aria-label="Open menu">Menu</summary>
           <div className="nav-menu-panel">
             <Link className="nav-menu-link" href="/" aria-current={path === "/" ? "page" : undefined}>

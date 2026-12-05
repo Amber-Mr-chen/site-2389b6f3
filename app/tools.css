@@ -60,7 +60,7 @@
   color: var(--text-muted, var(--text));
   flex: none;
 }
-.step-rail .rail-dot svg { width: 15px; height: 15px; }
+.step-rail .rail-dot { font-size: 0.8rem; font-weight: 700; }
 .step-rail li.is-active {
   border-color: var(--accent);
   color: var(--text);
@@ -134,6 +134,7 @@
 
 /* ---- Progress and result ---------------------------------------------- */
 .capability-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+.first-use-hint { margin: 10px 0 0; font-size: 0.85rem; color: var(--text-muted, var(--text)); }
 .tool-result { margin-top: 18px; }
 .tool-result:empty { display: none; }
 .progress-block { display: grid; gap: 8px; }
@@ -307,6 +308,21 @@
   .tool-card .btn { width: 100%; }
   .tool-card .btn + .btn { margin-top: 8px; }
   .field-duo { grid-template-columns: 1fr; }
-  .tool-card { padding: 18px; }
+  .tool-card { padding: 18px 16px; margin-top: 0.7rem; }
   .btn-publish { max-width: none; }
+  /* Phone first screen (390x844): the name fields, the hint and the primary
+     action must sit above the fold. Flatten the card and lay the always
+     visible photos stage after the action: it stays reachable at every step,
+     just below the fold, so the visitor's first click is never pushed away. */
+  .tool-card { display: flex; flex-direction: column; align-items: stretch; }
+  .tool-fields { display: contents; }
+  .first-use-hint { order: 19; margin-top: 8px; font-size: 0.85rem; }
+  .capability-actions { order: 20; }
+  .step-stage.is-photos { order: 30; }
+  .tool-result { order: 40; }
+  .step-rail { gap: 4px; margin: 0 0 0.6rem; }
+  .step-rail li { padding: 4px 8px 4px 6px; gap: 5px; font-size: 0.8rem; }
+  .step-rail .rail-dot { width: 20px; height: 20px; font-size: 0.72rem; }
+  .example-row { margin: 0 0 0.5rem; }
+  .upload-zone { padding: 10px; }
 }

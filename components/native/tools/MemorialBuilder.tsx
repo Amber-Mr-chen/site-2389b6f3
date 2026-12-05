@@ -325,7 +325,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
             className={published || i < step - 1 ? "is-done" : i === step - 1 ? "is-active" : ""}
             aria-current={i === step - 1 && !published ? "step" : undefined}
           >
-            <span className="rail-dot" aria-hidden="true">{st.icon}</span>
+            <span className="rail-dot" aria-hidden="true">{i + 1}</span>
             <span>{st.label}</span>
           </li>
         ))}
@@ -483,6 +483,7 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
             </div>
           </div>
 
+          <p className="first-use-hint">{t.mbFirstUseHint}</p>
           <div className="capability-actions">
             {step > 1 && (
               <button type="button" className="quiet-action as-button" onClick={back}>
