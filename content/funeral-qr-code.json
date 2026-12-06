@@ -1,0 +1,82 @@
+{
+  "title": "Funeral QR Code: Link a QR Code to a Memorial Page",
+  "description": "What a funeral QR code is, how to link one to an online memorial page, and where to place it on memorial cards, headstone plaques and funeral programs.",
+  "h1": "Funeral QR Codes: Link a QR Code to an Online Memorial Page",
+  "heroText": "A funeral QR code is a small square that carries a whole memorial page in it: a guest holds up their phone, scans, and lands on your person's page — the photos, the life story, the candles lit by family and friends far away. It has quietly become one of the most useful details on a memorial card or a headstone plaque, and setting one up is far simpler than most families expect. This page walks you through what these codes are, how to make one for free, where each kind belongs, and what to decide before you print or engrave it.",
+  "ctas": [
+    {
+      "label": "Create your memorial page free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Light a virtual candle",
+      "href": "/light-a-virtual-candle/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What a funeral QR code is, and where it belongs",
+      "body": "A funeral QR code is simply a printed or engraved code that opens an online memorial page when scanned. That is the whole idea: the guest never has to type a web address, remember a name spelling, or search for anything. One scan, and they are standing in front of the page. You will see these codes in three places above all. On memorial cards handed out at the service, so every guest carries the page home in their pocket. In funeral programs, where a line beside the code can invite guests to light a candle or leave a message during the service itself. And on headstone plaques, so a visitor at the graveside years from now — a cousin passing through, a grandchild too young to have known them — can still reach the story. The pages guests reach this way tend to stay alive longer than the printed pieces do: messages keep arriving, candles keep being lit, and that is precisely the point."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works: nothing more than a link",
+      "body": "Here is the part that surprises most families: there is no special funeral technology involved. A QR code is nothing but your memorial page's share link, encoded into a picture. Any free QR generator on the web can turn a link into a code in seconds — no subscription, no account with a code company, no fee per scan. The code does not store the memorial itself; it stores an address. Which means two things worth knowing. First, the quality of what guests find depends entirely on the page behind the code, not the code. Second, because the code only carries a link, the link itself needs to be permanent — that is the one thing to think carefully about before anything goes to print."
+    },
+    {
+      "id": "steps",
+      "title": "Making one, step by step",
+      "body": "The whole process takes minutes, and none of it costs money. Work through it in this order and nothing goes wrong at the printing stage.",
+      "items": [
+        {
+          "title": "1. Create the memorial page",
+          "body": "Build the page first, before any code exists — the QR code is generated from its link, so the page has to come first. Add the story, a few photos, and the service details if the page will double as your funeral notice. If you have not written the obituary yet, the online obituary writer at /online-obituary-writer/ can help you draft it before you build the page around it."
+        },
+        {
+          "title": "2. Copy the share link",
+          "body": "Every memorial page has a share link — the plain web address the page lives at. Find it in the page's sharing options and copy it. This link is the raw material for everything: it is what you would text to relatives, and it is what the QR code will encode."
+        },
+        {
+          "title": "3. Generate the code from that link",
+          "body": "Paste the link into any free QR code generator and download the image it produces. Save the highest-resolution version available; you want it sharp enough to survive shrinking onto a card or scaling up onto a plaque. There is nothing to configure beyond the link itself."
+        },
+        {
+          "title": "4. Test it before you print anything",
+          "body": "This is the step people skip, and it is the only one that matters. Open the code on your screen or a test print and scan it with a real phone — several phones if you can, in normal indoor light. Confirm it opens the right page, and that the page looks right to someone who has never seen it. Only when the scan works cleanly from the test copy should the code go anywhere permanent."
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "title": "Where the code goes, by use",
+      "body": "The same code serves every placement — the difference is the material it lands on, and how much thought each one deserves beforehand.",
+      "items": [
+        {
+          "title": "Memorial cards and funeral programs",
+          "body": "These carry the code to the people at the service, which makes them the most forgiving placement: they are printed in quantity, handed out once, and if a card is lost nothing is permanently broken. Give the code a comfortable size — roughly a couple of centimetres square is enough to scan reliably — and a short line beside it, such as \"Scan to visit [Name]'s memorial page\". A quiet invitation to light a candle works well here too."
+        },
+        {
+          "title": "Headstone plaques",
+          "body": "Durable plaques designed for gravestones let the code outlive the funeral by decades: anyone visiting the grave can reach the page on the spot. These use weatherproof materials — enamel, ceramic, or stainless steel made for outdoor memorial use — supplied by memorial masons, not printed on paper. Order far more of these than you think you need, and place them where a standing visitor can comfortably reach and scan them."
+        },
+        {
+          "title": "Before anything goes on stone",
+          "body": "A code engraved or fired onto a plaque cannot be corrected. Before committing it: verify the link works on the first scan, every time, from several phones; check the page's privacy setting is the one the family wants for the long term; and satisfy yourself the link itself will not change. A memorial page on a service committed to permanence, like the pages here, keeps its address indefinitely — that promise is what makes a stone-embedded code safe to make."
+        }
+      ]
+    },
+    {
+      "id": "etiquette",
+      "title": "Etiquette and privacy before you print",
+      "body": "A printed code is a door, and once it is printed you cannot un-invite the people who walk through it. Three things deserve a family conversation before anything goes to the printer. First, check the page's privacy setting as it will stand on the day of the funeral, not as you plan to change it later — a page set private the week after the service will greet scan-holding strangers with a locked door, which is a worse outcome than either alternative. Second, involve the family: whoever builds the page is rarely the only person with a view on who should reach it, and a decision this visible should not surprise anyone. Third, be honest with yourselves about what a printed code means: anyone who scans it reaches the page. On a card at the service that is guests you chose; on a headstone plaque it is every future visitor to the grave. If some of the page's contents are for family eyes only, either keep them behind a password or leave them off the page entirely."
+    },
+    {
+      "id": "your-page",
+      "title": "How a memorial page here works with a QR code",
+      "body": "The pages on this site were built with exactly this use in mind. Creating a memorial page is free, the page is permanent, and each one has a shareable link you can encode the moment it exists — so a QR-linked memorial costs nothing to set up, on any generator you like. Privacy is in your hands throughout, with settings for public pages, password-protected pages, and unlisted pages, so the code on the card and the code on the stone can point to exactly the level of openness your family has chosen. And once guests arrive, the page gives them somewhere to stay: they can light a virtual candle, leave a message in the guest book, and come back on anniversaries — which is a great deal more than a code on a card could promise on its own."
+    }
+  ],
+  "faq": []
+}

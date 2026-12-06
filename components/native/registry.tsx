@@ -34,6 +34,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/online-obituary-writer/": ObituaryPage,
   "/free-online-memorial-websites/": ComparePage,
   "/how-to-write-an-obituary/": GuidePage,
+  "/funeral-qr-code/": GuidePage,
   "/pricing/": PricingPage,
   "/privacy/": DocPage,
   "/refund-policy/": DocPage,

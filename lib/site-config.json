@@ -346,6 +346,17 @@
       "navLabel": "How to Write an Obituary",
       "lastModified": "2026-12-05",
       "canonical": "/how-to-write-an-obituary/"
+    },
+    {
+      "path": "/funeral-qr-code/",
+      "contentKey": "funeral-qr-code",
+      "role": "guide",
+      "title": "Funeral QR Code: Link a QR Code to a Memorial Page",
+      "description": "What a funeral QR code is, how to link one to an online memorial page, and where to place it on memorial cards, headstone plaques and funeral programs.",
+      "index": true,
+      "navLabel": "Funeral QR Code",
+      "lastModified": "2026-12-06",
+      "canonical": "/funeral-qr-code/"
     }
   ],
   "nav": [
@@ -2002,6 +2013,10 @@
         {
           "label": "How to write an obituary",
           "href": "/how-to-write-an-obituary/"
+        },
+        {
+          "label": "Funeral QR code",
+          "href": "/funeral-qr-code/"
         }
       ]
     },
@@ -2066,6 +2081,7 @@
   },
   "analyticsTags": {
     "ga4": "G-JVPWRJ5V4Z",
+    "cloudflare": "0dc4bf82fafe49ff89173376c6e7a40e",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "onlinememorial.shop"
