@@ -357,6 +357,17 @@
       "navLabel": "Funeral QR Code",
       "lastModified": "2026-12-06",
       "canonical": "/funeral-qr-code/"
+    },
+    {
+      "path": "/create-a-memorial-page/",
+      "contentKey": "create-a-memorial-page",
+      "role": "landing_variant",
+      "title": "How to Create an Online Memorial Page (Step by Step)",
+      "description": "Create an online memorial page in five steps: start the free page, light the first candle, add photos and a life story, set privacy, and share the link with family.",
+      "index": true,
+      "navLabel": "Create a Memorial Page",
+      "lastModified": "2026-12-06",
+      "canonical": "/create-a-memorial-page/"
     }
   ],
   "nav": [
@@ -384,6 +395,10 @@
         {
           "label": "Free Sites Compared",
           "href": "/free-online-memorial-websites/"
+        },
+        {
+          "label": "Create a Memorial Page",
+          "href": "/create-a-memorial-page/"
         },
         {
           "label": "Examples",
@@ -2013,6 +2028,10 @@
         {
           "label": "How to write an obituary",
           "href": "/how-to-write-an-obituary/"
+        },
+        {
+          "label": "How to create a memorial page",
+          "href": "/create-a-memorial-page/"
         },
         {
           "label": "Funeral QR code",

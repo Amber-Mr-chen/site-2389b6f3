@@ -27,6 +27,9 @@ export function ComparePage({ route, content, config }: NativeRouteProps) {
         ))}
         <div className="closing-band">
           <div className="container">
+            <p className="related-links">
+              Chosen where to build? <a href="/create-a-memorial-page/">How to Create an Online Memorial Page</a> is the step-by-step walkthrough of building one here, free.
+            </p>
             {content.faq && content.faq.length > 0 ? (
               <div className="faq-list">
                 <h2>{t.cmFaqHeading}</h2>

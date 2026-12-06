@@ -28,7 +28,7 @@ export function CandlePage({ route, content, config }: NativeRouteProps) {
         <div className="closing-band">
           <div className="container">
             <p className="related-links">
-              Comparing what free memorial sites actually give you? Read <a href="/free-online-memorial-websites/">Free Online Memorial Websites, Compared</a>.
+              Comparing what free memorial sites actually give you? Read <a href="/free-online-memorial-websites/">Free Online Memorial Websites, Compared</a>. Ready for a full page, not just a candle? Follow <a href="/create-a-memorial-page/">How to Create an Online Memorial Page</a>, step by step.
             </p>
             {content.faq && content.faq.length > 0 ? (
               <div className="faq-list">

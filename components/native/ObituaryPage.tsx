@@ -26,7 +26,7 @@ export function ObituaryPage({ route, content, config }: NativeRouteProps) {
         <div className="closing-band">
           <div className="container">
             <p className="related-links">
-              Deciding what a free memorial site should give you? Read <a href="/free-online-memorial-websites/">Free Online Memorial Websites, Compared</a> — the facts in one table.
+              Deciding what a free memorial site should give you? Read <a href="/free-online-memorial-websites/">Free Online Memorial Websites, Compared</a> — the facts in one table. Written the draft and need somewhere to put it? <a href="/create-a-memorial-page/">How to Create an Online Memorial Page</a> walks through building the free page it belongs on.
             </p>
             {content.faq && content.faq.length > 0 ? (
               <div className="faq-list">
