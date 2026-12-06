@@ -80,6 +80,57 @@ function e(v) {
   return escapeHtml(String(v ?? ""));
 }
 
+// The page_view every visit records. The Next app fires it from the
+// PageViewTracker mounted in app/layout.tsx (lib/events.ts → trackPageView),
+// but /m/ pages are rendered here by the Worker, outside that layout, so the
+// same behavior is inlined below and appended by shell() to every /m/ HTML
+// response. Keep it in step with lib/events.ts: DNT/GPC visitors are not
+// counted, the StoredEvent shape of track(), one POST per page load. The
+// script sits at the end of the body, so it never blocks rendering.
+const PAGE_VIEW_SCRIPT = `<script>
+(function () {
+  if (window.__shipsitePageViewSent) return;
+  window.__shipsitePageViewSent = true;
+  var nav = navigator;
+  if (nav.globalPrivacyControl === true || nav.doNotTrack === "1") return;
+  var path = location.pathname;
+  var props = { path: path, entrance: true };
+  try {
+    window.__shipsiteEvents = window.__shipsiteEvents || [];
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "page_view", path: path, entrance: true });
+    if (typeof window.gtag === "function") window.gtag("event", "page_view", props);
+    if (typeof window.plausible === "function") window.plausible("page_view", { props: props });
+    if (typeof window.clarity === "function") window.clarity("event", "page_view");
+  } catch (err) {}
+  var mode = document.documentElement.dataset.analyticsMode || "aggregate";
+  function uuid(prefix) {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  }
+  var sid = null;
+  try {
+    var store = mode === "aggregate" ? window.sessionStorage : window.localStorage;
+    sid = store.getItem("shipsite_sid");
+    if (!sid) { sid = uuid("s"); store.setItem("shipsite_sid", sid); }
+  } catch (err) { sid = null; }
+  var stored = {
+    name: "page_view",
+    props: props,
+    sid: sid,
+    attempt_id: uuid("a"),
+    page_path: path,
+    ts: new Date().toISOString()
+  };
+  try { window.__shipsiteEvents.push(stored); } catch (err) {}
+  try {
+    var blob = new Blob([JSON.stringify(stored)], { type: "application/json" });
+    if (typeof nav.sendBeacon === "function") nav.sendBeacon("/api/_site/events", blob);
+    else fetch("/api/_site/events", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(stored), keepalive: true });
+  } catch (err) {}
+})();
+</script>`;
+
 function shell(title, body, status = 200) {
   return pageResponse(
     `<!doctype html>
@@ -92,6 +143,7 @@ function shell(title, body, status = 200) {
 </head>
 <body>
 ${body}
+${PAGE_VIEW_SCRIPT}
 </body>
 </html>`,
     status,

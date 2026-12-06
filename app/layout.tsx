@@ -6,6 +6,7 @@
 import "./globals.css";
 import "./tools.css";
 import { AnalyticsTags } from "@/components/site/AnalyticsTags";
+import { PageViewTracker } from "@/components/site/PageViewTracker";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -18,6 +19,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {children}
       {/* The owner's measurement, production builds only (see the component). */}
       <AnalyticsTags />
+      {/* The page_view every visit records, once per page load (see the component). */}
+      <PageViewTracker />
     </>
   );
 }
