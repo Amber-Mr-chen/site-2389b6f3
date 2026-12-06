@@ -15,7 +15,7 @@ export function ComparePage({ route, content, config }: NativeRouteProps) {
     <>
       <a className="skip-link" href="#main">{t.skipToContent}</a>
       <SiteHeader config={config} currentPath={route.path} />
-      <main id="main">
+      <main id="main" className="doc-page">
         <div className="hero">
           <div className="container narrow">
             <h1>{content.h1}</h1>

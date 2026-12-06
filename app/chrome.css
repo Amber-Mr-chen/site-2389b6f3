@@ -68,6 +68,14 @@ a { color: var(--accent); }
 .section { padding: 56px 0; }
 .section.alt { background: var(--surface); }
 .section .container.narrow p { max-width: 68ch; }
+
+/* Document pages (guides and comparisons): reading text gets one measure
+   across the page, as a centered reading column, so lines stay scannable. */
+.doc-page .section .container > p,
+.doc-page .section .quiet-list,
+.doc-page .section .steps-list { max-width: 68ch; margin-left: auto; margin-right: auto; }
+.doc-page .closing-band .faq-list { max-width: 68ch; margin-left: auto; margin-right: auto; }
+.doc-page .section .container > h2 { max-width: 68ch; margin-left: auto; margin-right: auto; }
 .items-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 1.2rem; }
 .steps-list { display: grid; gap: 16px; margin-top: 1.2rem; }
 .tool-card { border: 1px solid var(--line); border-radius: var(--radius, 14px); background: var(--surface); padding: 24px; margin-top: 1.4rem; }
@@ -107,6 +115,10 @@ a { color: var(--accent); }
 .table-scroll td:first-of-type, .table-scroll thead th + th { border-left: 1px solid var(--line); }
 @media (max-width: 700px) {
   .table-scroll table { min-width: 480px; }
+  /* Header cells keep room for their words: a squeezed column stacks one
+     word per line, so each label column gets a real width and the table
+     scrolls instead. */
+  .table-scroll thead th + th { min-width: 180px; }
 }
 .faq-list { display: grid; gap: 20px; max-width: 72ch; margin-top: 1.2rem; }
 .example-directory { margin-top: 1.4rem; }

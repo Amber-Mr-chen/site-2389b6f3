@@ -1,8 +1,8 @@
 {
-  "title": "Free Online Memorial Websites Compared: What's Really Free",
-  "description": "Compare free plans of major memorial websites: trial limits, watermarks, subscription vs one-time pricing, and where a free full-page memorial fits.",
-  "h1": "Free Online Memorial Websites, Compared",
-  "heroText": "\"Free\" means different things on different memorial websites: a trial that expires, a page with a watermark and a small photo cap, or genuinely the whole product. This page lays out what the leading services' free tiers actually include, what a memorial costs to keep online for years, and where a free full-page memorial fits — honestly, including where the alternatives win.",
+  "title": "What Is an Online Memorial? Meaning, Parts, Examples",
+  "description": "What an online memorial is, the parts a good one includes, and real examples — plus how the free online memorial websites compare, side by side.",
+  "h1": "What Is an Online Memorial? Meaning, Parts, Examples",
+  "heroText": "An online memorial is a web page dedicated to someone who has died: their photo, dates, life story, funeral service details, and a place where visitors respond. Unlike an obituary notice, which announces a death once, it stays up and keeps collecting candles and messages as family and friends return to it. This page explains what that means in practice, walks through the parts a good memorial page is made of, and shows examples of each kind — then compares what the leading free online memorial websites actually give you for nothing, including where the alternatives win.",
   "ctas": [
     {
       "label": "Create a free memorial page",
@@ -16,9 +16,77 @@
   ],
   "sections": [
     {
-      "id": "answer",
-      "title": "The short answer",
-      "body": "Most free memorial pages are trials in disguise: the page lives for a limited number of days, the photos are capped, a watermark marks it as unfinished, and the features that carry the most feeling — candles, tributes, guestbooks — sit behind the paywall. The services that avoid a subscription charge a single fee instead, and the size of that fee varies enormously. A genuinely free full-page memorial does exist: here, the free page is the entire page, with no watermark and no clock, and the paid tiers are one-time purchases rather than a monthly bill. The table below shows the differences in one look."
+      "id": "what-is",
+      "title": "What is an online memorial?",
+      "body": "In one sentence: an online memorial is a page on the internet dedicated to one person who has died, owned and shaped by their family. It gathers what used to be scattered — the printed notice, the phone calls, the [book of condolence](https://en.wikipedia.org/wiki/Book_of_condolence) at the door — into one place, and it keeps working after the funeral: family far away visit on the month after, the first anniversary, and the tenth, without travelling, and anyone with the link can reach it at any hour with no account. Three comparisons show what it is by what it is not:",
+      "items": [
+        {
+          "title": "Not an obituary",
+          "body": "An obituary is the written notice — who died, when, and what the service will be — and it is read once, around the funeral. A memorial page carries the obituary inside it and keeps going afterwards. If the notice is what you need today, [how to write an obituary](/how-to-write-an-obituary/) walks you through it."
+        },
+        {
+          "title": "Not a social media post",
+          "body": "A tribute posted to a feed sinks below everything published after it, and the replies scatter across other people's profiles. On a memorial page nothing moves: the story stays where the family put it, and every message lands on the family's page rather than a platform's."
+        },
+        {
+          "title": "Not a one-day event",
+          "body": "A funeral lasts a day. The page's whole purpose is to outlast the weeks around the service — which is why a trial clock or a monthly bill sits so badly on one."
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "title": "The parts of an online memorial",
+      "body": "Nearly every memorial page, on every service, is built from the same seven parts. Read the list as a checklist: each part answers a different visitor's need, and together they are the difference between a page that feels finished and one that feels like a form.",
+      "items": [
+        {
+          "title": "Photograph and dates",
+          "body": "A portrait and the years they lived. This is what a visitor sees first, and what makes the page theirs rather than a form filled in."
+        },
+        {
+          "title": "Life story",
+          "body": "A short biography: where they lived, what they did, what they were like to be around. Written once, carefully, and read by everyone who arrives later."
+        },
+        {
+          "title": "Service details",
+          "body": "The time and place of the funeral, and what to do instead of flowers if the family prefers. Kept current as the plans settle."
+        },
+        {
+          "title": "Guestbook",
+          "body": "Where visitors leave a message. On a well-made page the messages are checked before they appear, so the family never opens it to find spam."
+        },
+        {
+          "title": "Candles",
+          "body": "A small ritual anyone can join from anywhere: a candle lit for the person, left burning on a wall with the visitor's name beside it."
+        },
+        {
+          "title": "Donation link",
+          "body": "One button to the fund the family chooses — a charity, or the funeral's costs — paid straight to them, with no platform cut."
+        },
+        {
+          "title": "Privacy",
+          "body": "Who can see the page: public, private behind a password, or unlisted. A choice you make on the page itself, not a paid unlock."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "What an online memorial looks like: examples",
+      "body": "The same seven parts appear in different shapes depending on how a service charges. Three examples cover most of what you will meet — and the first is the kind this site builds, so you can look at a finished page before writing a word.",
+      "items": [
+        {
+          "title": "A full family-built page",
+          "body": "The [example memorials on this site](/examples/) are the real thing: portrait, life story, service details, a candle wall with a live count and a checked guestbook, on one shareable link. Open one and read it as a visitor would."
+        },
+        {
+          "title": "A one-time purchase page",
+          "body": "Services such as [Memories](https://memories.net/pricing) sell the page itself for a single fee — $99 — plus $12 a year to keep each story hosted, with builders for video tributes, orders of service and memory books around it."
+        },
+        {
+          "title": "A subscription page",
+          "body": "The established names let you start free and ask a few pounds a month to keep the page complete and watermark-free once the trial ends. The pages can be good; the bill is the part to do the maths on."
+        }
+      ]
     },
     {
       "id": "free-tier-reality",
@@ -63,6 +131,68 @@
       ]
     },
     {
+      "id": "answer",
+      "title": "The short answer",
+      "body": "Most free memorial pages are trials in disguise: the page lives for a limited number of days, the photos are capped, a watermark marks it as unfinished, and the features that carry the most feeling — candles, tributes, guestbooks — sit behind the paywall. The services that avoid a subscription charge a single fee instead, and the size of that fee varies enormously. A genuinely free full-page memorial does exist: here, the free page is the entire page, with no watermark and no clock, and the paid tiers are one-time purchases rather than a monthly bill. The table below shows the differences in one look."
+    },
+    {
+      "id": "comparison-table",
+      "title": "Side by side",
+      "body": "The deciding facts, in one look. Each row is one kind of service; the columns follow what you probably came here to compare.",
+      "items": [
+        {
+          "title": "Subscription-based memorial sites",
+          "body": "Free plan: a trial page with a clock measured in days, a 5–10 photo cap, and a watermark on the page or its photos. Paid price: about £3.99 a month. Billing: subscription, for as long as the page stays up. Custom domain: upper tiers only. Candles and tributes: often paywalled or capped."
+        },
+        {
+          "title": "One-time payment memorial sites",
+          "body": "Free plan: a preview you can look at but not properly share. Paid price: a single payment from $9 to $199, depending on the tier. Billing: one-time. Custom domain: available on some tiers. Candles and tributes: vary by service."
+        },
+        {
+          "title": "Everlight — free",
+          "body": "Free plan: the full page — life story, timeline, guestbook, photos with no tight cap, and candles with a real count. Paid price: none. Billing: none, and no trial clock. Custom domain: not offered; your page has its own permanent shareable address. Candles and tributes: included free."
+        },
+        {
+          "title": "Everlight — paid",
+          "body": "Paid price: $19 or $49, once. Billing: one-time, never monthly. What it unlocks: cloud obituary drafting — 60 drafts for $19 or 300 for $49 over 31 days — a funeral QR code download on Tribute, and a printed memory book and plaque on Legacy. Custom domain: not offered. Candles and tributes: already included on the free page."
+        }
+      ],
+      "table": {
+        "caption": "What a page costs as the years pass",
+        "columns": [
+          "Subscription sites",
+          "One-time sites",
+          "A page built here"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "First year",
+              "About £48, and billed again the next",
+              "One payment, from $9 to $199",
+              "Free"
+            ]
+          },
+          {
+            "cells": [
+              "Five years on",
+              "About £240, for one page",
+              "Still the same one payment",
+              "Still free — or $19 or $49 once, if you ever want drafting help"
+            ]
+          },
+          {
+            "cells": [
+              "Ten years on",
+              "About £480, if a card kept paying",
+              "Still the same one payment",
+              "Still free"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "where-everlight-fits",
       "title": "Where Everlight fits",
       "body": "This site takes a different position from both camps: the free page is the full page, and the paid tiers are one-time purchases. If you only want to light a candle for someone today, you can do that on its own too — [light a virtual candle](/light-a-virtual-candle/) free, with no page-building needed. And once you have chosen, the writing has its own guide: [How to Write an Obituary](/how-to-write-an-obituary/) walks the family through the notice step by step.",
@@ -97,32 +227,9 @@
       ]
     },
     {
-      "id": "comparison-table",
-      "title": "Side by side",
-      "body": "The deciding facts, in one look. Each row is one kind of service; the columns follow what you probably came here to compare.",
-      "items": [
-        {
-          "title": "Subscription-based memorial sites",
-          "body": "Free plan: a trial page with a clock measured in days, a 5–10 photo cap, and a watermark on the page or its photos. Paid price: about £3.99 a month. Billing: subscription, for as long as the page stays up. Custom domain: upper tiers only. Candles and tributes: often paywalled or capped."
-        },
-        {
-          "title": "One-time payment memorial sites",
-          "body": "Free plan: a preview you can look at but not properly share. Paid price: a single payment from $9 to $199, depending on the tier. Billing: one-time. Custom domain: available on some tiers. Candles and tributes: vary by service."
-        },
-        {
-          "title": "Everlight — free",
-          "body": "Free plan: the full page — life story, timeline, guestbook, at least six photos, and candles with a real count. Paid price: none. Billing: none, and no trial clock. Custom domain: not offered; your page has its own permanent shareable address. Candles and tributes: included free."
-        },
-        {
-          "title": "Everlight — paid",
-          "body": "Paid price: $19 or $49, once. Billing: one-time, never monthly. What it unlocks: the AI writer, a custom address, a video tribute, a funeral QR code and privacy controls. Custom domain: not offered. Candles and tributes: already included on the free page."
-        }
-      ]
-    },
-    {
       "id": "how-to-choose",
       "title": "How to choose before you build",
-      "body": "Whichever website you choose, ask these questions before you upload a single photo. Every service should be able to answer them from its pricing page in under a minute — and if the answer is hard to find, that itself is an answer. If the obituary itself is still unwritten, our [online obituary writer](/online-obituary-writer/) can draft it from your answers while you decide.",
+      "body": "Whichever of the free online memorial websites you choose, ask these questions before you upload a single photo. Every service should be able to answer them from its pricing page in under a minute — and if the answer is hard to find, that itself is an answer. If the obituary itself is still unwritten, our [online obituary writer](/online-obituary-writer/) can draft it from your answers while you decide.",
       "items": [
         {
           "title": "What happens to the free page after the trial?",
@@ -149,7 +256,7 @@
     {
       "id": "methodology",
       "title": "How this comparison was made",
-      "body": "Every fact in the table comes from the publicly listed plan and pricing pages of the services compared, at the prices and limits each service publishes. Where a service does not publish a limit, this page does not guess one. Figures change, and services revise their plans: check the service's own pricing page before you rely on any single number here."
+      "body": "Every fact in the table comes from the publicly listed plan and pricing pages of the services compared, at the prices and limits each service publishes — the one-time and hosting figures for [Memories](https://memories.net/pricing), for example, come from its own pricing page, and the description of what a memorial page does follows [Wikipedia's overview of online memorials](https://en.wikipedia.org/wiki/Online_memorial). Where a service does not publish a limit, this page does not guess one. Figures change, and services revise their plans: check the service's own pricing page before you rely on any single number here."
     }
   ],
   "faq": [
@@ -163,7 +270,7 @@
     },
     {
       "question": "What happens to my page if this site ever closes?",
-      "answer": "The commitment to host memorial pages for good is written into the terms of service, not just the marketing. It is a promise the site is held to, in writing."
+      "answer": "The terms of service say the site provides hosting of published pages as they are, and that availability can be interrupted for maintenance — no honest service can promise more than that. What the terms do make plain: when a paid pass ends, the memorial page itself is not deleted; only the pass's cloud drafting stops. Read the [terms of service](/terms/) yourself."
     },
     {
       "question": "Are the competitor figures in the table exact today?",
@@ -171,7 +278,7 @@
     },
     {
       "question": "How up to date is this page?",
-      "answer": "This page was last updated on 2026-12-04. Every figure on it was re-checked against the services' own published plans and prices on that date; if a service changes its plans, this page says so here rather than quietly keeping a stale number."
+      "answer": "This page was last updated on 2026-12-06, when the definition, parts and examples sections were added and the comparison was set out side by side with its costs table. How current the competitor figures are is covered in the question above."
     }
   ]
 }
