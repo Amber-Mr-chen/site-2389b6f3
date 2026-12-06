@@ -357,6 +357,17 @@
       "navLabel": "Funeral QR Code",
       "lastModified": "2026-12-06",
       "canonical": "/funeral-qr-code/"
+    },
+    {
+      "path": "/memorial-website-templates/",
+      "contentKey": "memorial-website-templates",
+      "role": "landing_variant",
+      "title": "Memorial Website Templates & Designs — Online Memorial",
+      "description": "Browse memorial website templates and designs, see real examples, and learn how to choose the right layout for a free, permanent online memorial page.",
+      "index": true,
+      "navLabel": "Templates",
+      "lastModified": "2026-12-06",
+      "canonical": "/memorial-website-templates/"
     }
   ],
   "nav": [
@@ -388,6 +399,10 @@
         {
           "label": "Examples",
           "href": "/examples/"
+        },
+        {
+          "label": "Templates",
+          "href": "/memorial-website-templates/"
         }
       ]
     }
@@ -2030,6 +2045,10 @@
         {
           "label": "Example pages",
           "href": "/examples/"
+        },
+        {
+          "label": "Memorial templates",
+          "href": "/memorial-website-templates/"
         },
         {
           "label": "Pricing",

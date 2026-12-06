@@ -13,6 +13,7 @@ import { ObituaryPage } from "./ObituaryPage";
 import { PricingPage } from "./PricingPage";
 import { ComparePage } from "./ComparePage";
 import { GuidePage } from "./GuidePage";
+import { TemplatesPage } from "./TemplatesPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -34,6 +35,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/online-obituary-writer/": ObituaryPage,
   "/free-online-memorial-websites/": ComparePage,
   "/how-to-write-an-obituary/": GuidePage,
+  "/memorial-website-templates/": TemplatesPage,
   "/funeral-qr-code/": GuidePage,
   "/pricing/": PricingPage,
   "/privacy/": DocPage,
