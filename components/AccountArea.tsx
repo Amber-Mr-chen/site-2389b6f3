@@ -46,15 +46,21 @@ function clearSessionHint(): void {
 export function accountOf(body: unknown): { user: AccountUser; plan: string; subscription: boolean } | null {
   const outer = body && typeof body === "object" ? body as Record<string, unknown> : null;
   const data = outer && outer.data && typeof outer.data === "object" ? outer.data as Record<string, unknown> : outer;
-  if (!data || data.signedIn === false || data.authenticated === false) return null;
+  if (!data || data.signedIn === false || data.authenticated === false || data.signed_in === false) return null;
   const raw = data.user && typeof data.user === "object" ? data.user as Record<string, unknown> : null;
   const email = String(raw?.email ?? data.email ?? "").trim();
   if (!email && !raw?.name) return null;
-  const plan = String(data.plan ?? raw?.plan ?? "free").trim() || "free";
+  // The Worker's own answer carries the pass ({signed_in, email,
+  // pass: {tier, validUntil}}): the plan a visitor paid for shows in
+  // their account, not a bare "Free".
+  const pass = data.pass && typeof data.pass === "object" ? data.pass as Record<string, unknown> : null;
+  const plan = String(data.plan ?? raw?.plan ?? pass?.tier ?? "free").trim() || "free";
   return {
     user: { email, name: raw?.name ? String(raw.name) : null, picture: typeof raw?.picture === "string" && /^https:\/\//.test(raw.picture) ? raw.picture : null },
     plan,
-    subscription: data.subscription === true || (data.subscription === undefined && plan !== "free"),
+    // One-time passes have nothing to manage in a billing portal: the
+    // manage link appears only when the answer explicitly says subscription.
+    subscription: data.subscription === true,
   };
 }
 
@@ -210,14 +216,14 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   );
   if (layout === "list") {
     return (
-      <div ref={root} className={className} data-shipsite-account="signed-in" style={look.list}>
+      <div ref={root} className={className} data-shipsite-account="signed-in" data-shipsite-plan={plan} style={look.list}>
         <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}><Avatar user={user} /><span style={look.name}>{displayName(user)}</span></span>
         {items}
       </div>
     );
   }
   return (
-    <div ref={root} className={className} data-shipsite-account="signed-in" style={look.area}>
+    <div ref={root} className={className} data-shipsite-account="signed-in" data-shipsite-plan={plan} style={look.area}>
       <button type="button" aria-expanded={open} aria-controls={menuId} aria-label={`${words.account}: ${displayName(user)}`} onClick={() => setOpen((was) => !was)} style={look.trigger}>
         <Avatar user={user} />
         <span style={look.name}>{displayName(user)}</span>

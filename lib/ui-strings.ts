@@ -114,7 +114,7 @@ const primary = {
   mbLimitPaidName: "Tribute — $19 once",
   mbLimitPaidValue: "60 cloud drafts over 31 days",
   mbLimitCta: "See the Tribute pass — $19 once",
-  mbLimitTerms: "One-time pass, no subscription — coming soon",
+  mbLimitTerms: "One-time pass, no subscription.",
   mbLimitWorkaround: "Your page stays online free — share its link with the family.",
   mbExampleLoad: "Load the worked example (fills the fields below)",
   mbExampleCredit:
@@ -229,10 +229,13 @@ const primary = {
   prOnce: "once",
   prFreeNote: "free forever",
   prBuyTribute: "Get Tribute — $19 once",
-  prBuyLegacy: "Legacy $49 once",
+  prBuyLegacy: "Get Legacy — $49 once",
   prComingSoon: "Coming soon",
   prTrust: "One-time payment · nothing renews · refunds within 14 days",
   prCheckoutUnavailable: "Checkout isn't connected yet — the owner's payment key is still being set up.",
+  prNotePaid: "Payment received — your pass is active. Everything it unlocks is ready below.",
+  prNotePending: "We haven't received the payment confirmation yet — give it a moment, then reload this page.",
+  prNoteUnknown: "We couldn't find that order — if you just paid, give it a moment and reload this page.",
   prTableNote: "The exact numbers behind each pass, in one place.",
 
   // Home: embedded surfaces

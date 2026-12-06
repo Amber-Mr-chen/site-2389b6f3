@@ -60,9 +60,32 @@ function publicMemorial(row, photoKeys, candleCount) {
   return out;
 }
 
+// The keys the checkout charges with are picked by the environment the Worker
+// runs in (owner-accounts.md: the preview takes test payments, production
+// real ones) — never by which key happens to be bound. The PAYMENT_TEST_*
+// secrets go on the preview Worker only; production carries the live keys or
+// nothing, so a production checkout stays payment_not_configured until the
+// owner saves them.
 function waffo(env) {
-  if (!env.PAYMENT_MERCHANT_ID || !env.PAYMENT_PRIVATE_KEY) return null;
-  return new WaffoPancake({ merchantId: env.PAYMENT_MERCHANT_ID, privateKey: env.PAYMENT_PRIVATE_KEY });
+  const test = env.SHIPSITE_ENVIRONMENT === "preview";
+  const merchantId = test ? env.PAYMENT_TEST_MERCHANT_ID : env.PAYMENT_MERCHANT_ID;
+  const privateKey = test ? env.PAYMENT_TEST_PRIVATE_KEY : env.PAYMENT_PRIVATE_KEY;
+  if (!merchantId || !privateKey) return null;
+  return new WaffoPancake({ merchantId, privateKey });
+}
+
+// Selling readiness: GET /api/pay/status answers {"keysBound":bool,"mode":...} —
+// mode is read from the key the checkout charges with (test on the preview,
+// live in production), and keysBound is true only when a checkout in this
+// environment can actually charge: the key pair, the store and both tier
+// products bound in wrangler.toml. It names no key, id or secret.
+function paymentReadiness(env) {
+  const test = env.SHIPSITE_ENVIRONMENT === "preview";
+  const merchantId = test ? env.PAYMENT_TEST_MERCHANT_ID : env.PAYMENT_MERCHANT_ID;
+  const privateKey = test ? env.PAYMENT_TEST_PRIVATE_KEY : env.PAYMENT_PRIVATE_KEY;
+  const keysBound = !!(merchantId && privateKey && env.WOFFO_STORE_ID &&
+    env.WOFFO_PRODUCT_TRIBUTE && env.WOFFO_PRODUCT_LEGACY);
+  return { keysBound, mode: test ? "test" : "live" };
 }
 
 async function siteEvent(db, name, path, props, sid) {
@@ -190,6 +213,9 @@ export async function handleApi(request, env, ctx) {
       });
     }
     // ---------- payments ----------
+    if (path === "/api/pay/status") {
+      return json(paymentReadiness(env));
+    }
     if (path === "/api/pay/checkout") {
       const plan = url.searchParams.get("plan") || "";
       const tier = TIERS[plan];
@@ -207,9 +233,28 @@ export async function handleApi(request, env, ctx) {
         return err(503, "payment_not_configured");
       }
       const orderId = nano("ord", 8);
+      // Funnel marks (selling funnel contract): keep each query mark only
+      // when short and plain, store them on the order so the purchase event
+      // carries the same keys from either completion path, and put them in
+      // the provider's checkout metadata.
+      const TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
+      const mark = (key) => {
+        const value = String(url.searchParams.get(key) || "");
+        return TAG.test(value) ? value : null;
+      };
+      const sfr = String(url.searchParams.get("sfr") || "");
+      const funnel = {
+        offer: mark("offer"),
+        variant: mark("variant"),
+        moment: ["wait", "limit", "result", "export", "return"].includes(url.searchParams.get("moment") || "")
+          ? url.searchParams.get("moment")
+          : null,
+        ref: /^[a-f0-9]{16}$/.test(sfr) ? sfr : null,
+      };
+      const funnelJson = JSON.stringify(Object.fromEntries(Object.entries(funnel).filter(([, v]) => v)));
       await db.prepare(
-        "INSERT INTO orders (id, provider, account_email, tier, amount_usd, status, created_at, updated_at) VALUES (?, 'waffo', ?, ?, ?, 'pending', ?, ?)"
-      ).bind(orderId, session.user_email, plan, tier.price_usd, nowIso(), nowIso()).run();
+        "INSERT INTO orders (id, provider, account_email, tier, amount_usd, status, funnel, created_at, updated_at) VALUES (?, 'waffo', ?, ?, ?, 'pending', ?, ?, ?)"
+      ).bind(orderId, session.user_email, plan, tier.price_usd, funnelJson, nowIso(), nowIso()).run();
       let checkout;
       try {
         checkout = await client.checkout.authenticated.create({
@@ -218,12 +263,31 @@ export async function handleApi(request, env, ctx) {
           buyerIdentity: session.user_sub || session.user_email,
           buyerEmail: session.user_email,
           orderMerchantExternalId: orderId,
+          // Back on this site after paying, where /api/pay/return polls the
+          // order and grants the pass.
+          successUrl: `${url.origin}/api/pay/return?order=${orderId}`,
+          metadata: {
+            shipsite_plan: plan,
+            shipsite_account_id: session.user_sub || session.user_email,
+            ...(funnel.offer ? { shipsite_offer: funnel.offer } : {}),
+            ...(funnel.variant ? { shipsite_variant: funnel.variant } : {}),
+            ...(funnel.moment ? { shipsite_moment: funnel.moment } : {}),
+            ...(funnel.ref ? { shipsite_ref: funnel.ref } : {}),
+          },
         });
       } catch (e) {
         await db.prepare("UPDATE orders SET status = 'failed', updated_at = ? WHERE id = ?").bind(nowIso(), orderId).run();
         return err(502, "checkout_failed", "The payment provider did not return a checkout. Nothing was charged.");
       }
-      await siteEvent(db, "checkout_started", "/pricing/", { plan, order_id: orderId, provider: "waffo" }, session.user_email);
+      await siteEvent(db, "checkout_started", "/pricing/", {
+        plan_id: plan,
+        order_id: orderId,
+        provider: "waffo",
+        ...(funnel.offer ? { offer_id: funnel.offer } : {}),
+        ...(funnel.variant ? { variant: funnel.variant } : {}),
+        ...(funnel.moment ? { moment: funnel.moment } : {}),
+        ...(funnel.ref ? { ref: funnel.ref } : {}),
+      }, session.user_email);
       return redirect(checkout.checkoutUrl, 303);
     }
     if (path === "/api/pay/return" && method === "GET") {
@@ -238,7 +302,7 @@ export async function handleApi(request, env, ctx) {
           try {
             const found = await client.graphql.query(`query($ref: String!) { payments(filter: { orderMerchantExternalId: { eq: $ref } }) { id orderId status orderMerchantExternalId } }`, { ref: order.id });
             const pay = found && found.payments && found.payments.find((p) => p.status === "COMPLETED" || p.status === "paid");
-            if (pay) await markPaid(db, order, pay.orderId || pay.id);
+            if (pay) await markPaid(db, order, pay.orderId || pay.id, env, pay);
           } catch { /* status stays pending; the webhook remains authoritative */ }
         }
       }
@@ -269,12 +333,11 @@ export async function handleApi(request, env, ctx) {
           ? await db.prepare("SELECT * FROM orders WHERE id = ?").bind(ref).first()
           : (data.orderId ? await db.prepare("SELECT * FROM orders WHERE provider_ref = ?").bind(data.orderId).first() : null);
         if (order && order.status !== "paid") {
-          await markPaid(db, order, data.orderId || data.sessionId || null, data);
-          await siteEvent(db, "purchase", "/pricing/", {
-            tier: order.tier, amount_usd: data.total != null ? Number(data.total) : order.amount_usd, ref: order.id,
-          }, order.account_email);
-          // checkout_completed fires inside markPaid, so the webhook and the
-          // /api/pay/return path each report it exactly once, with plan/tier.
+          // markPaid grants the pass and fires checkout_completed AND the
+          // purchase event exactly once per order — the webhook and the
+          // /api/pay/return path both land here, and whichever arrives first
+          // wins (the UPDATE is guarded on status != 'paid').
+          await markPaid(db, order, data.orderId || data.sessionId || null, env, data);
         }
       }
       if (type === WebhookEventType.RefundSucceeded || type === "refund.succeeded") {
@@ -628,22 +691,42 @@ export async function handleApi(request, env, ctx) {
 }
 
 
-async function markPaid(db, order, providerRef, data) {
+async function markPaid(db, order, providerRef, env, data) {
   const tier = TIERS[order.tier] || TIERS.tribute;
   const done = await db.prepare(
     "UPDATE orders SET status = 'paid', provider_ref = ?, checkout_session = ?, paid_at = ?, valid_until = ?, updated_at = ? WHERE id = ? AND status != 'paid'"
   ).bind(providerRef || null, data && data.sessionId ? data.sessionId : null, nowIso(),
     new Date(Date.now() + tier.pass_days * 864e5).toISOString(), nowIso(), order.id).run();
-  // Checkout success — fired once per order, here where every completion path
-  // (the payment webhook and the /api/pay/return check) lands, with the plan
-  // the buyer actually paid for. Dormant until live payment keys exist: no
-  // order reaches markPaid before a payment provider confirms it.
+  // Checkout success and purchase — fired once per order, here where every
+  // completion path (the payment webhook and the /api/pay/return check)
+  // lands, with the plan the buyer actually paid for. Nothing reaches
+  // markPaid before the payment provider confirms the order (the webhook's
+  // verified event, or the return check's own poll of the payment API).
   if (done.meta && done.meta.changes) {
+    let funnel = {};
+    try {
+      funnel = order.funnel ? JSON.parse(order.funnel) : {};
+    } catch {
+      funnel = {};
+    }
+    const isTest = !!(env && env.SHIPSITE_ENVIRONMENT === "preview");
+    const amount = data && data.total != null ? Number(data.total) : order.amount_usd;
+    await siteEvent(db, "purchase", "/pricing/", {
+      plan: order.tier,
+      tier: order.tier,
+      amount_usd: amount,
+      ...(funnel.offer ? { offer_id: funnel.offer } : {}),
+      ...(funnel.variant ? { variant: funnel.variant } : {}),
+      ...(funnel.moment ? { moment: funnel.moment } : {}),
+      ...(funnel.ref ? { ref: funnel.ref } : {}),
+      ...(isTest ? { test: true } : {}),
+    }, order.account_email);
     await siteEvent(db, "checkout_completed", "/pricing/", {
       order_id: order.id,
       plan: order.tier,
       tier: order.tier,
-      amount_usd: tier.price_usd,
+      amount_usd: amount,
+      ...(isTest ? { test: true } : {}),
     }, order.account_email);
   }
 }

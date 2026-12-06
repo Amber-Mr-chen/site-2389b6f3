@@ -76,6 +76,8 @@ a { color: var(--accent); }
 .tier-card { border: 1px solid var(--line); border-radius: var(--radius, 14px); padding: 24px; display: flex; flex-direction: column; gap: 12px; background: var(--background); }
 .tier-card.recommended { border-color: var(--accent); }
 .tier-pill { font-size: 0.85rem; border: 1px solid var(--accent-line, var(--line)); color: var(--accent); border-radius: 999px; padding: 4px 12px; align-self: flex-start; }
+.checkout-note { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--accent-line, var(--line)); border-radius: var(--radius, 14px); background: var(--surface); font-size: 0.95rem; }
+.checkout-note.is-paid { border-color: var(--accent); }
 .tier-price { font-size: 2rem; font-family: var(--font-heading, serif); font-weight: 600; }
 .tier-price small { font-size: 0.95rem; color: var(--text-muted, var(--text)); font-family: var(--font-text, sans-serif); font-weight: 400; }
 .tier-card ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; }

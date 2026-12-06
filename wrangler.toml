@@ -41,6 +41,12 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-b30ba5bf-01c-site-2389b6f3.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+# The Waffo test store and the two tier products (test mode; created with the
+# PAYMENT_TEST_* keys, tagged shipsite_project_id / shipsite_tier_id). The
+# live products for production are made when the owner's live keys land.
+WOFFO_STORE_ID = "STO_2zx5A5RX03C3TFeJ2PQTAf"
+WOFFO_PRODUCT_TRIBUTE = "PROD_60Mxk1mLE4z3hAn5S6JmX7"
+WOFFO_PRODUCT_LEGACY = "PROD_1eVpk9EuR4Ksoc23u4LbLp"
 
 # The site's own data: memorial pages, candles, guestbook, sessions, orders,
 # usage counters, contact messages and events. Preview and production use

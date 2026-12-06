@@ -1,5 +1,6 @@
 import { renderCopy } from "@/lib/md-inline";
 import { MemorialBuilder } from "./tools/MemorialBuilder";
+import { CheckoutNote } from "./CheckoutNote";
 import { CandleToolWithWall } from "./tools/CandleToolWithWall";
 import { ObituaryWriter } from "./tools/ObituaryWriter";
 import { CondolenceForm } from "./tools/CondolenceForm";
@@ -61,6 +62,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
           <div className="container">
             <h1>{content.h1}</h1>
             <p className="lede">{renderCopy(content.heroText)}</p>
+            <CheckoutNote paid={t.prNotePaid} pending={t.prNotePending} unknown={t.prNoteUnknown} unavailable={t.prCheckoutUnavailable} />
             <MemorialBuilder strings={t} />
           </div>
         </div>

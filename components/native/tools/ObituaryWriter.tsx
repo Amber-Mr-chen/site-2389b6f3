@@ -22,6 +22,11 @@ type Answers = {
 
 type CloudBlock = "key" | "quota" | "daily" | null;
 
+// first_paid_use fires once per page load (the paid funnel): the first job
+// the paid lane runs after the purchase. The cloud route answers only with a
+// pass (402 plan_required without one), so a success there is the paid lane.
+let firstPaidUseSent = false;
+
 const DEFAULTS: Answers = {
   name: "Margaret Ellis",
   years: "1941 – 2024",
@@ -111,6 +116,10 @@ export function ObituaryWriter({ strings: t }: { strings: S }) {
         if (data.draft) setDraft(data.draft);
         setCloudStatus("idle");
         track("obituary_cloud", { attempt_id: attempt, ok: true });
+        if (!firstPaidUseSent) {
+          firstPaidUseSent = true;
+          track("first_paid_use", { tool: "obituary-writer", attempt_id: attempt });
+        }
         return;
       }
       const body = (await res.json().catch(() => ({}))) as { error?: string; resets_at?: string };

@@ -36,6 +36,7 @@
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
 import { track } from "@/lib/events";
+import { CHECKOUT_OPEN } from "@/lib/checkout";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -64,13 +65,13 @@ type Marks = {
 
 const TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 
-// Payments are not open on this site yet: the owner launches free-first and
-// the live payment keys are not saved (GET /api/pay/status answers
-// keysBound:false), so a card's button must not be a checkout control. While
-// CHECKOUT_OPEN is false a showable offer points at the pricing page — no
-// data-shipsite-checkout mark, no /api/pay link. Flip it to true when the
-// keys land and every card points straight at its plan's checkout again.
-const CHECKOUT_OPEN = false;
+// The selling switch: CHECKOUT_OPEN (lib/checkout.ts — a plain module, so
+// the server-rendered pricing page can import it too; this file is
+// "use client", whose exports are client references to a server component).
+// While it is false a showable offer points at the pricing page — no
+// data-shipsite-checkout mark, no /api/pay link. Since 2026-12-06 it is true
+// (the owner opened test-mode checkout, request orq_rao3c41ext) and every
+// card points straight at its plan's checkout.
 
 const CHECKOUT_HREF = /^\/api\/pay\/checkout(?:[/?#]|$)/;
 const INFO_HREF = /^\/pricing(?:[/?#]|$)/;
@@ -170,7 +171,7 @@ function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Re
 
 function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
   const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-product": offer.tierId };
-  // The checkout control only exists once selling is open (see CHECKOUT_OPEN):
+  // The checkout control only exists once selling is open (lib/checkout.ts):
   // while it is closed the button is an ordinary link to the pricing page.
   if (CHECKOUT_OPEN) out["data-shipsite-checkout"] = "";
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
@@ -215,7 +216,7 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
   return (
     <>
-      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button} onClick={CHECKOUT_OPEN ? () => track("checkout", { tier: offer.tierId, moment }) : undefined}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );

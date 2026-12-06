@@ -2092,12 +2092,6 @@
     }
   ],
   "footerNote": "Online Memorial is an independent site run by its owner, with no funeral-home affiliation and no connection to any of the memorial platforms named on these pages.",
-  "freeFirstLaunch": {
-    "reason": "live_keys_missing",
-    "deferred": [
-      "live_payment_keys"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-JVPWRJ5V4Z",
     "cloudflare": "0dc4bf82fafe49ff89173376c6e7a40e",
@@ -2105,5 +2099,11 @@
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "onlinememorial.shop"
     }
+  },
+  "freeFirstLaunch": {
+    "reason": "live_keys_missing",
+    "deferred": [
+      "live_payment_keys"
+    ]
   }
 }

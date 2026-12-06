@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { attemptId, track } from "@/lib/events";
 import { LimitCard } from "@/components/Paywall";
+import { CHECKOUT_OPEN } from "@/lib/checkout";
 
 type S = ReturnType<typeof uiStringsFor>;
 
@@ -543,7 +544,15 @@ export function MemorialBuilder({ strings: t }: { strings: S }) {
           {limitMet && (
             <LimitCard
               id="mb-limit-card"
-              offer={{ id: "tribute-onetime", tierId: "tribute", button: t.mbLimitCta, terms: t.mbLimitTerms, href: "/pricing/" }}
+              offer={{
+                id: "tribute-onetime",
+                tierId: "tribute",
+                button: t.mbLimitCta,
+                terms: t.mbLimitTerms,
+                href: CHECKOUT_OPEN
+                  ? "/api/pay/checkout?plan=tribute&offer=tribute-onetime&moment=limit"
+                  : "/pricing/",
+              }}
               title={t.mbLimitTitle}
               limit={{ free: FREE_PAGE_LIMIT, paid: 1, unit: "memorial page" }}
               rows={[

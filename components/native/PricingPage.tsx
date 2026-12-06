@@ -3,6 +3,9 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { GenericSection } from "./GenericSection";
 import { resolveHref } from "@/lib/content";
+import { CHECKOUT_OPEN } from "@/lib/checkout";
+import { TierCta } from "./TierCta";
+import { CheckoutNote } from "./CheckoutNote";
 import type { NativeRouteProps } from "./registry";
 
 export function PricingPage({ route, content, config }: NativeRouteProps) {
@@ -26,14 +29,26 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
           <div className="container">
             <h2>{plans?.title}</h2>
             {plans?.body ? <p>{renderCopy(plans.body)}</p> : null}
+            <CheckoutNote paid="" pending={t.prNotePending} unknown={t.prNoteUnknown} unavailable={t.prCheckoutUnavailable} />
             <div className="tier-cards">
-              {(plans?.items ?? []).map((item) => (
-                <div className="tier-card" key={item.title}>
-                  <h3>{item.title}</h3>
-                  <span className="tier-pill">{t.prComingSoon}</span>
-                  <p>{renderCopy(item.body)}</p>
-                </div>
-              ))}
+              {(plans?.items ?? []).map((item) => {
+                const plan = item.title === "Tribute" ? "tribute" : item.title === "Legacy" ? "legacy" : "";
+                return (
+                  <div className="tier-card" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <TierCta
+                      plan={plan}
+                      checkOpen={CHECKOUT_OPEN}
+                      buyLabel={plan === "legacy" ? t.prBuyLegacy : t.prBuyTribute}
+                      comingSoon={t.prComingSoon}
+                      startLabel={content.ctas[0]?.label ?? ""}
+                      startHref={content.ctas[0]?.href ?? ""}
+                      routes={config.routes}
+                    />
+                    <p>{renderCopy(item.body)}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
