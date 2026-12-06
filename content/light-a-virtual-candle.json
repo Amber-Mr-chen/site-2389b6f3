@@ -1,93 +1,126 @@
 {
-  "title": "Light a Virtual Candle — Free Online Memorial Candle",
-  "description": "Light a virtual candle for someone you are remembering. Free, no account needed: your candle stays lit, the count is real, and family can add theirs.",
-  "h1": "Light a virtual candle",
-  "heroText": "Light a virtual candle for someone you are remembering, in a few seconds and without an account. Give the person's name, add a short message if you want one, and your candle is lit: it stays burning on the page, the count next to it is real, and you can send the page to family so they can light one too.",
+  "title": "Light a Virtual Candle Online — Free | Everlight Memorial",
+  "description": "Light a virtual candle online, free, with no account. Leave a name with your candle and it stays lit on Everlight Memorial.",
+  "h1": "Light a Virtual Candle Online",
+  "heroText": "Light a virtual candle for someone who has died. It takes a few seconds, it is free, and no account is needed: you give a name, the candle lights, and it stays lit with that name. Family and friends can add their own candles beside it.",
   "ctas": [
     {
-      "label": "Light the candle",
+      "label": "Light a Candle",
       "href": "/light-a-virtual-candle/",
       "primary": true
     },
     {
-      "label": "Build a full memorial page",
-      "href": "/",
+      "label": "Create a Memorial Page",
+      "href": "/create-a-memorial-page/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "candle-tool",
-      "title": "What lighting a candle does",
-      "body": "A candle here is a real record, not a decoration that fades when you close the tab.",
+      "title": "Light a candle for someone",
+      "body": "The candle page is ready above. Everything it asks for is one name. Everything it gives back is one steady flame that does not go out when you close the tab.",
       "items": [
         {
-          "title": "It carries a name",
-          "body": "Your candle is lit for the person you name, so a family can see every candle burning for their person in one wall."
+          "title": "You give one name",
+          "body": "The name of the person the candle is for. Nothing else is required, and you do not sign in to light it."
+        },
+        {
+          "title": "The candle lights at once",
+          "body": "No waiting, no download. The flame appears as soon as you confirm the name."
+        },
+        {
+          "title": "The count is real",
+          "body": "The page counts every candle actually lit, and the count rises as others add theirs. It is not a decoration."
         },
         {
           "title": "It stays lit",
-          "body": "The candle keeps burning on the page. There is no timer that snuffs it out overnight and no fee to keep it lit."
-        },
-        {
-          "title": "The count is honest",
-          "body": "Each candle is counted once, on the server, so the number beside the wall is the true number of people who have lit one."
-        },
-        {
-          "title": "A message is welcome, not required",
-          "body": "Add a line with your candle if you want to say why, or light it silently."
+          "body": "Candles here do not burn down at midnight. A candle lit today is still burning next year."
         }
       ]
     },
     {
       "id": "how-it-works",
-      "title": "How to light your candle",
-      "body": "The whole thing takes less than a minute.",
+      "title": "How lighting works",
+      "body": "Four short steps, start to finish in under a minute.",
       "steps": [
         {
-          "title": "Name the person",
-          "body": "Type the name of the person you are remembering. If they already have a memorial page here, your candle joins that page's wall automatically."
+          "title": "Write the person's name",
+          "body": "Type the name exactly as you want it to appear beside the flame. Many visitors write a first name and, if the candle is public, a family name; a single name such as \"Mom\" or \"Grandpa\" is just as welcome. The name is the only required field, so there is nothing else to prepare before you start."
         },
         {
-          "title": "Add your message, or don't",
-          "body": "Write a line if you want it beside your candle, such as a memory or a wish for the family. An empty candle is just as welcome."
+          "title": "Light the candle",
+          "body": "Confirm the name and the flame lights immediately in the tool above. Nothing waits in a queue and nothing needs approval; what you light is what shows."
         },
         {
-          "title": "Light it",
-          "body": "One tap and the candle is burning. It is saved with your name, the count rises by one, and the candle stays lit."
+          "title": "Your candle joins the count",
+          "body": "Every candle is recorded with the name attached to it, and the page's total counts real candles one by one. When someone else visits tonight or next month, the number they see includes yours, which is the quiet point of the ritual: many small flames, one person remembered."
         },
         {
-          "title": "Share it with the family",
-          "body": "Copy the page's link and send it to whoever should see it. Everyone who opens it can light their own candle beside yours."
+          "title": "Leave it burning",
+          "body": "You can close the tab and go on with your day. The candle stays lit with the name you gave it, and the count keeps its place among the others."
         }
       ]
     },
     {
-      "id": "why-a-candle",
-      "title": "Why people light candles online",
-      "body": "The ritual is old; the setting is new. Families are spread across cities and countries, and a funeral service cannot hold everyone who wants to be there. Lighting a candle from wherever you are puts a small, visible act of remembrance in one shared place, at any hour. Guides on memorial candles describe exactly this shift: the same intention, carried by a flame on a screen, when [the grave or the service is out of reach](https://www.us-funerals.com/memorial-candles). A candle wall also gives the family something to look at on hard evenings: a quiet count of everyone who stopped by."
+      "id": "moments",
+      "title": "When people light one",
+      "body": "A virtual candle marks a moment that has no other place to happen. Most candles here are lit for one of these reasons.",
+      "items": [
+        {
+          "title": "The first days",
+          "body": "When the news arrives, before any service is planned, and there is nothing yet to do with your hands."
+        },
+        {
+          "title": "An anniversary or birthday",
+          "body": "The dates that still arrive every year, whether or not anyone around you still says the name out loud."
+        },
+        {
+          "title": "A vigil or hard night",
+          "body": "Some visitors light one at the same hour the loss happened, or on the night before a funeral they cannot travel to."
+        },
+        {
+          "title": "Thinking of someone",
+          "body": "No occasion needed. A candle is a small, acceptable way to say a name again."
+        }
+      ]
+    },
+    {
+      "id": "candles-on-a-memorial-page",
+      "title": "Candles on a memorial page",
+      "body": "A candle lit here stands alone. For a longer remembrance, a memorial website holds the story, the photos and a candle wall together, and one share memorial link brings every guest to the same flames.",
+      "items": [
+        {
+          "title": "The candle wall",
+          "body": "Pages built here include a candle wall of their own, so guests light candles in the same place they read the story and sign the guestbook. For the words beside the photos, the [obituary writer](/online-obituary-writer/) drafts them; the [guide to writing an obituary](/how-to-write-an-obituary/) covers each part in depth."
+        },
+        {
+          "title": "Guests add their own",
+          "body": "Everyone who opens the page can light a candle for the person, so the wall fills with names from across the family's circles. Start yours with the [memorial page builder](/create-a-memorial-page/)."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Is lighting a candle here free?",
-      "answer": "Yes. Lighting a candle costs nothing and needs no account or payment method. Paid plans on this site buy page upgrades and cloud drafting help, never the candle itself."
+      "question": "Do I need an account to light a candle?",
+      "answer": "No. A candle needs only a name, and no sign-in, email address or payment stands between you and the flame. Accounts come into play only if you later build a full memorial page or buy a plan."
     },
     {
-      "question": "What happens to the name and message I enter?",
-      "answer": "They are saved with your candle and shown beside it on the candle wall, nothing more. Your details are not added to any mailing list, and you can ask for them to be removed through the contact form at any time."
+      "question": "Will my candle go out?",
+      "answer": "No. A candle on Everlight Memorial stays lit once you confirm it. It does not burn down after a set time, and it is still burning whenever anyone opens the page next."
     },
     {
-      "question": "Can I light a candle without creating a memorial page first?",
-      "answer": "Yes. This page works on its own: name the person and light the candle. If a memorial page for that person exists here, your candle joins its wall; if not, your candle stands on the shared candle page."
+      "question": "What does the candle counter show?",
+      "answer": "The number of candles actually lit through the page, counted as each one is confirmed and kept on the site's own records. It is a real tally of visitors who lit one, not a fixed display number."
     },
     {
-      "question": "Can my family light candles too?",
-      "answer": "Yes. Send them the page link and each person lights their own candle, optionally with a short message. The wall and the count grow as each one arrives."
+      "question": "Is a virtual candle tied to any religion?",
+      "answer": "No. Candle-lighting is part of many traditions, and here it carries none of them in particular. Anyone can light one for any person, in whatever sense of remembrance they mean it."
     },
     {
-      "question": "Is this the same as lighting a candle at a church or a funeral?",
-      "answer": "It carries the same intention in a different place. Nothing here replaces a service or a graveside visit; it is a way for people who cannot be there, or who want to mark an anniversary, to take part from home."
+      "question": "Can I write more than a name with my candle?",
+      "answer": "Not on the candle page itself; a candle here is a name and a flame, kept simple on purpose. For words, photos and a guestbook, build a memorial page and light candles there instead."
     }
   ],
   "schema": {
@@ -95,10 +128,10 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Online Memorial — virtual candle",
+        "name": "Everlight Memorial — Virtual Candle",
         "applicationCategory": "LifestyleApplication",
-        "operatingSystem": "Web",
-        "description": "Light a free virtual memorial candle for a named person, optionally with a short message; candles stay lit and are counted once on the server.",
+        "operatingSystem": "Any",
+        "url": "https://onlinememorial.shop/light-a-virtual-candle/",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -110,43 +143,53 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is lighting a candle here free?",
+            "name": "Do I need an account to light a candle?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Lighting a candle costs nothing and needs no account or payment method."
+              "text": "No. A candle needs only a name, and no sign-in, email address or payment stands between you and the flame. Accounts come into play only if you later build a full memorial page or buy a plan."
             }
           },
           {
             "@type": "Question",
-            "name": "What happens to the name and message I enter?",
+            "name": "Will my candle go out?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "They are saved with your candle and shown beside it on the candle wall, nothing more. You can ask for them to be removed through the contact form at any time."
+              "text": "No. A candle on Everlight Memorial stays lit once you confirm it. It does not burn down after a set time, and it is still burning whenever anyone opens the page next."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I light a candle without creating a memorial page first?",
+            "name": "What does the candle counter show?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Name the person and light the candle; if a memorial page for them exists here, your candle joins its wall."
+              "text": "The number of candles actually lit through the page, counted as each one is confirmed and kept on the site's own records. It is a real tally of visitors who lit one, not a fixed display number."
             }
           },
           {
             "@type": "Question",
-            "name": "Can my family light candles too?",
+            "name": "Is a virtual candle tied to any religion?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Send them the page link and each person lights their own candle, optionally with a short message."
+              "text": "No. Candle-lighting is part of many traditions, and here it carries none of them in particular. Anyone can light one for any person, in whatever sense of remembrance they mean it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I write more than a name with my candle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not on the candle page itself; a candle here is a name and a flame, kept simple on purpose. For words, photos and a guestbook, build a memorial page and light candles there instead."
             }
           }
         ]
-      },
-      {
-        "@type": "WebPage",
-        "name": "Light a virtual candle",
-        "dateModified": "2026-12-03"
       }
     ]
+  },
+  "hero": {
+    "src": "/images/candle-hero.png",
+    "alt": "A row of small lit candles glowing in the dark",
+    "caption": "A candle lit for one person, seen by everyone who loved them.",
+    "credit": "Nothing Ahead via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/lighted-candles-in-close-up-photography-8564630/"
   }
 }

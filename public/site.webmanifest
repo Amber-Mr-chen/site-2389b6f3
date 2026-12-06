@@ -1,11 +1,11 @@
 {
-  "name": "Online Memorial",
-  "short_name": "Online Memorial",
-  "description": "Create a free online memorial page in minutes: photos, life story, guestbook, service details and a candle visitors can light. One-time upgrades, no subscription.",
+  "name": "Everlight Memorial",
+  "short_name": "Everlight Memorial",
+  "description": "Create a free online memorial page with photos, a candle wall and a moderated guestbook. Light a virtual candle or draft an obituary in minutes.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#1f2830",
-  "theme_color": "#1f2830",
+  "background_color": "#1e1613",
+  "theme_color": "#1e1613",
   "icons": [
     {
       "src": "/favicon.svg",

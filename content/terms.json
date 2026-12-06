@@ -1,44 +1,71 @@
 {
-  "title": "Terms of Service — Online Memorial",
-  "description": "The terms that govern memorial pages, guestbook messages and paid plans on Online Memorial.",
-  "h1": "Terms of service",
-  "heroText": "By using Online Memorial you agree to the terms below. They cover what you may publish, how visitor messages are handled, and what the paid plans deliver.",
-  "ctas": [],
+  "title": "Terms of Service | Everlight Memorial",
+  "description": "The terms for using Everlight Memorial: accounts, memorial pages, guestbooks, one-time plans, acceptable use and your rights to your own content.",
+  "h1": "Terms of Service",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "content",
-      "title": "Content you publish",
-      "body": "You are responsible for the names, stories, photos and service details you enter, and you confirm you have the right to publish them. Do not publish a page about a living person without their consent, and do not use the site for anything unlawful.",
-      "items": [
-        {
-          "title": "Moderation",
-          "body": "Guestbook messages are checked before they appear. The site removes messages that harass, spam or break the law, and a creator can ask for a message on their page to be removed."
-        }
-      ]
+      "id": "the-service",
+      "title": "What the service does",
+      "body": "Everlight Memorial lets you build a shareable online memorial page, light a virtual candle for a named person, and draft an obituary. Free drafting runs on your own device from templates; the cloud draft that personalises tone, length and detail is part of the paid plans and runs on our server."
     },
     {
-      "id": "service",
-      "title": "What the service provides",
-      "body": "The site provides memorial page building, virtual candles, an obituary writer and hosting of the published pages, as they are. It does not arrange funerals or provide bereavement services, and page availability can be interrupted for maintenance."
+      "id": "plans",
+      "title": "Plans and what they include",
+      "body": "Plans are one-time purchases, not subscriptions. Tribute costs $19 and Legacy costs $49; each lasts 31 days from purchase and does not renew. Photo limits: the free builder allows 10 photos, Tribute allows 100, and Legacy sets no stated cap. The comparison on our pricing page states every difference between the plans."
     },
     {
-      "id": "paid",
-      "title": "Paid plans",
-      "body": "Tribute and Legacy are one-time purchases that run for 31 days from purchase and include cloud generations over that period, as described on the pricing page. Refunds follow the refund policy. A plan's end does not delete the memorial page itself; it ends the plan's cloud generations."
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Build memorials only for real people you have a connection to, or with permission from their family. Do not impersonate a living or deceased person, upload images you have no right to share, or post hateful, abusive or misleading content. Guestbooks are moderated: the memorial's owner and the site can remove entries that break these terms."
+    },
+    {
+      "id": "your-content",
+      "title": "Your content stays yours",
+      "body": "You keep all rights to the text and photos you upload. By publishing a memorial page you give us the permission we need to store and display that content on your page for as long as it exists. If you delete content, it is removed from the site."
+    },
+    {
+      "id": "our-content",
+      "title": "Our content and tools",
+      "body": "The site, its builder, its candle page and its drafting tools belong to the site's owner. You may use them to create and share memorials; you may not resell the service, scrape it, or use it to send spam or automated bulk requests."
+    },
+    {
+      "id": "availability",
+      "title": "Availability and changes",
+      "body": "We aim to keep published pages reachable, but we cannot guarantee uninterrupted service. If a feature must change or a page must be taken down — for a legal reason, or at a family's request — we do what the situation requires and explain where we can."
     },
     {
       "id": "liability",
       "title": "Liability",
-      "body": "The site is provided without warranties beyond what the law requires. To the extent the law allows, the owner is not liable for indirect losses arising from use of the site."
+      "body": "The service is provided as is. Everlight Memorial is not liable for indirect losses arising from its use. Nothing here limits liability that cannot be limited by law. Disputes are handled under the law that applies to the site's owner."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "If these terms change materially, we note the change on this page. Continued use of the service after a change means you accept the updated terms."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a plan renew automatically?",
+      "answer": "No. Tribute and Legacy are one-time purchases that run for 31 days and never renew. If you want another period, you buy the plan again; nothing is charged without your action."
+    },
+    {
+      "question": "Can I move a memorial page off Everlight Memorial?",
+      "answer": "Yes. The story, obituary text and photos are yours. You can copy them out of the builder at any time and take them to another service, and you can delete the page when you no longer want it here."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Terms of Service",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Online Memorial"
-    }
+    "url": "https://onlinememorial.shop/terms/"
   }
 }

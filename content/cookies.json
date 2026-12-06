@@ -1,25 +1,42 @@
 {
-  "title": "Cookie Policy — Online Memorial",
-  "description": "Cookie Policy for Online Memorial: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Online Memorial. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Cookie Policy | Everlight Memorial",
+  "description": "Everlight Memorial uses only the cookies the site needs: your sign-in session and your builder draft. No advertising or cross-site tracking cookies.",
+  "h1": "Cookies",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Back to Everlight Memorial",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-cookies-we-use",
+      "title": "The cookies we use",
+      "body": "This site sets only essential cookies. When you sign in with Google, a session cookie keeps you signed in. When you build a memorial page or draft an obituary without signing in, your work in progress is kept in your own browser so it survives a page reload; that draft stays on your device and is not sent to us."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "no-tracking",
+      "title": "No advertising cookies",
+      "body": "We run no advertising and no cross-site tracking, so there are no ad cookies, no retargeting pixels and nothing to opt out of beyond the essentials listed above."
+    },
+    {
+      "id": "managing",
+      "title": "Managing cookies",
+      "body": "You can clear or block cookies in your browser at any time. Blocking the session cookie means you cannot stay signed in; the free tools on your own device still work without it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you show me a cookie banner?",
+      "answer": "No. Because this site sets only the essential cookies the service needs and nothing for advertising, there is nothing to consent to and no banner."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "dateModified": "2026-12-03"
+    "url": "https://onlinememorial.shop/cookies/"
   }
 }

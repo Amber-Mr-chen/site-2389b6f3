@@ -1,49 +1,47 @@
 {
-  "title": "Refund Policy — Online Memorial",
-  "description": "How refunds work on Online Memorial's one-time plans: when you can ask for one and how long it takes.",
-  "h1": "Refund policy",
-  "heroText": "Tribute and Legacy are one-time purchases. If a plan does not do what this site says it does, ask for your money back within 14 days of purchase and it is refunded.",
-  "ctas": [],
+  "title": "Refund Policy | Everlight Memorial",
+  "description": "Everlight Memorial's plans are one-time purchases that never renew. How to request a refund and what we refund, plainly stated.",
+  "h1": "Refund Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "window",
-      "title": "When you can ask",
-      "body": "Write through the form on the contact page within 14 days of the payment. Include the email address you paid with and what went wrong. You do not need to prove a fault; a plan that did not fit your need is reason enough within the window.",
-      "steps": [
-        {
-          "title": "Request",
-          "body": "Use the contact form with the email you paid with."
-        },
-        {
-          "title": "Refund",
-          "body": "The refund goes back to the same card, usually within a few business days."
-        }
-      ]
+      "id": "one-time-purchases",
+      "title": "One-time purchases, no renewals",
+      "body": "Tribute ($19) and Legacy ($49) are one-time purchases that give 31 days of access and never auto-renew. Nothing is charged again unless you buy a plan yourself. Because nothing renews, there are no recurring charges to cancel."
     },
     {
-      "id": "after",
-      "title": "After 14 days",
-      "body": "After the 14-day window a refund is not automatic. Write anyway if something broke: a genuine technical fault that the owner could not fix in reasonable time is still refunded, at the owner's judgment, while the plan is within its 31 days."
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Write to us through the form on our contact page within 7 days of your purchase. Include the email address you signed in with and what went wrong. We read every request and reply by email — the address on your account is the only one we can reply to, so check it is one you use."
     },
     {
-      "id": "cancelling",
-      "title": "Cancelling",
-      "body": "The plans are one-time purchases, so there is no subscription to cancel and nothing renews. When a plan's 31 days end, its cloud generations simply stop; no action is needed and no further payment is taken."
+      "id": "what-we-refund",
+      "title": "What we refund",
+      "body": "If you bought a plan and have not used its paid features, we refund it in full. If you have used the plan and something did not work as described, we refund the part that failed or the whole purchase, depending on what happened. We do not refund a working plan simply because the 31 days have passed."
+    },
+    {
+      "id": "when-refund",
+      "title": "When you get the money",
+      "body": "Approved refunds go back through the payment provider to the card you paid with. The provider usually completes the return within a few business days; we cannot make it faster than their processing takes."
     }
   ],
   "faq": [
     {
-      "question": "Do the plans renew automatically?",
-      "answer": "No. Tribute and Legacy are charged once. Nothing renews and no second payment is taken unless you choose to buy a plan again."
+      "question": "What if I bought the wrong plan?",
+      "answer": "Write to us through the contact page within 7 days. If you bought Tribute but needed Legacy, we can apply what you paid to the larger plan and charge only the difference, or refund the purchase — tell us which you prefer."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Refund Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Online Memorial"
-    }
+    "url": "https://onlinememorial.shop/refund-policy/"
   }
 }

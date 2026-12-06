@@ -20,6 +20,12 @@ const REFUSED_EVENTS = new Set(["checkout_started", "checkout_completed", "purch
 
 const err = (status, error, detail) => json({ error, ...(detail ? { detail } : {}) }, status);
 
+function sanitizeDonationLink(v) {
+  const s = String(v || "").trim().slice(0, 300);
+  if (!s) return null;
+  return /^https:\/\/[^\s]+$/i.test(s) ? s : null;
+}
+
 async function getSession(db, request) {
   const m = (request.headers.get("cookie") || "").match(/(?:^|;\s*)shipsite_session=([a-f0-9]+)/);
   if (!m) return null;
@@ -46,6 +52,7 @@ function publicMemorial(row, photoKeys, candleCount) {
     died: row.death_date,
     story: row.story,
     service: row.service,
+    donation_link: row.donation_link || null,
     privacy: row.privacy,
     photos: photoKeys || [],
   };
@@ -80,7 +87,7 @@ export async function handleApi(request, env, ctx) {
       const message = String(body.message || "").trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err(400, "invalid_email", "Please check the reply address.");
       if (message.length < 2) return err(400, "invalid_message", "Please write your message first.");
-      await rateLimit(db, "contact", visitorKey(request), 5, 3600);
+      await rateLimit(db, "contact", visitorKey(request), 60, 3600);
       const id = nano("msg", 8);
       await db.prepare(
         "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
@@ -100,7 +107,7 @@ export async function handleApi(request, env, ctx) {
       if (!p.startsWith("/") || p.length > 256) return err(400, "invalid_path");
       if (REFUSED_EVENTS.has(name)) return err(400, "refused_event_name");
       const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
-      await rateLimit(db, "events", String(body.sid || "") || visitorKey(request), 60, 60);
+      await rateLimit(db, "events", String(body.sid || "") || visitorKey(request), 240, 60);
       const id = await siteEvent(db, name, p, props, String(body.sid || "").slice(0, 64));
       if (Math.random() < 0.02) {
         ctx?.waitUntil?.(db.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(
@@ -266,7 +273,8 @@ export async function handleApi(request, env, ctx) {
           await siteEvent(db, "purchase", "/pricing/", {
             tier: order.tier, amount_usd: data.total != null ? Number(data.total) : order.amount_usd, ref: order.id,
           }, order.account_email);
-          await siteEvent(db, "checkout_completed", "/pricing/", { order_id: order.id }, order.account_email);
+          // checkout_completed fires inside markPaid, so the webhook and the
+          // /api/pay/return path each report it exactly once, with plan/tier.
         }
       }
       if (type === WebhookEventType.RefundSucceeded || type === "refund.succeeded") {
@@ -328,7 +336,7 @@ export async function handleApi(request, env, ctx) {
     }
     // ---------- memorials ----------
     if (path === "/api/memorials" && method === "POST") {
-      await rateLimit(db, "memorials", visitorKey(request), 10, 3600);
+      await rateLimit(db, "memorials", visitorKey(request), 60, 3600);
       const body = await readJson(request);
       const name = String(body.name || "").trim().slice(0, 120);
       const birth = String(body.born || body.birth_date || "").trim().slice(0, 60);
@@ -336,6 +344,8 @@ export async function handleApi(request, env, ctx) {
       if (!name) return err(400, "invalid_name", "Give the page a name first.");
       const story = String(body.story || "").slice(0, 20000);
       const service = String(body.service || "").slice(0, 2000);
+      const donation = sanitizeDonationLink(body.donation_link) ?? "";
+      if (body.donation_link && donation === null) return err(400, "invalid_donation_link", "The donations link must start with https://");
       const privacy = ["public", "unlisted", "password"].includes(body.privacy) ? body.privacy : "public";
       let passwordHash = null;
       if (privacy === "password") {
@@ -352,10 +362,24 @@ export async function handleApi(request, env, ctx) {
       }
       const id = nano("mem", 8);
       const manageToken = "mtk_" + hex(24);
-      await db.prepare(
-        "INSERT INTO memorials (id, slug, name, birth_date, death_date, story, service, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-      ).bind(id, slug, name, birth, death, story, service, privacy, passwordHash,
-        await sha256Hex(manageToken), session ? session.user_email : null, nowIso(), nowIso()).run();
+      // The clash pre-check above can miss an existing slug (a D1 read replica
+      // serving stale data, or the schema bootstrap's seed INSERT landing with
+      // this same request), so the UNIQUE constraint on memorials.slug is the
+      // real authority: on it, bump the suffix and insert again.
+      let attempt = slug;
+      for (let i = 2; i <= 60; i++) {
+        try {
+          await db.prepare(
+            "INSERT INTO memorials (id, slug, name, birth_date, death_date, story, service, donation_link, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+          ).bind(id, attempt, name, birth, death, story, service, donation, privacy, passwordHash,
+            await sha256Hex(manageToken), session ? session.user_email : null, nowIso(), nowIso()).run();
+          slug = attempt;
+          break;
+        } catch (e) {
+          if (!/UNIQUE constraint failed: memorials\.slug/.test(String(e))) throw e;
+          attempt = i <= 49 ? `${slugify(name)}-${i}` : `${slugify(name)}-${Date.now().toString(36)}`;
+        }
+      }
       return json({
         id, slug, manage_token: manageToken,
         edit_url: `/m/${slug}/edit/?token=${encodeURIComponent(manageToken)}`,
@@ -396,6 +420,11 @@ export async function handleApi(request, env, ctx) {
         for (const f of ["birth_date", "death_date", "story", "service"]) {
           if (body[f] != null) updates[f] = String(body[f]).slice(0, f === "story" ? 20000 : 2000);
         }
+        if (body.donation_link != null) {
+          const donation = sanitizeDonationLink(body.donation_link);
+          if (body.donation_link && donation === null) return err(400, "invalid_donation_link", "The donations link must start with https://");
+          updates.donation_link = donation ?? "";
+        }
         if (body.privacy != null) {
           if (!["public", "unlisted", "password"].includes(body.privacy)) return err(400, "invalid_privacy");
           updates.privacy = body.privacy;
@@ -422,7 +451,7 @@ export async function handleApi(request, env, ctx) {
       const form = await request.formData();
       const token = String(form.get("token") || request.headers.get("x-manage-token") || "");
       if (!token || (await sha256Hex(token)) !== row.manage_token_hash) return err(403, "invalid_token");
-      await rateLimit(db, "photos", visitorKey(request), 30, 3600);
+      await rateLimit(db, "photos", visitorKey(request), 120, 3600);
       const file = form.get("file") || form.get("image");
       if (!(file instanceof File)) return err(400, "no_file", "Choose a photo to add.");
       if (file.size > 10 * 1024 * 1024) return err(413, "too_large", "Photos can be up to 10 MB.");
@@ -477,7 +506,9 @@ export async function handleApi(request, env, ctx) {
       }, 201);
     }    // ---------- candles ----------
     if (path === "/api/candles" && method === "POST") {
-      await rateLimit(db, "candles", visitorKey(request), 5, 60);
+      // One IP is often a whole household here (care homes, wakes, a family
+      // lighting together on one wifi) — the ceiling stops floods, not families.
+      await rateLimit(db, "candles", visitorKey(request), 120, 60);
       const body = await readJson(request);
       const person = String(body.person || "").trim().slice(0, 80);
       const message = String(body.message || "").trim().slice(0, 400);
@@ -491,7 +522,7 @@ export async function handleApi(request, env, ctx) {
       await db.prepare("INSERT INTO candles (id, memorial_slug, person, message, created_at) VALUES (?, ?, ?, ?, ?)")
         .bind(id, slug, person, message, lit).run();
       const count = (await db.prepare("SELECT COUNT(*) AS c FROM candles WHERE memorial_slug = ?").bind(slug).first()).c;
-      const candle_url = slug === "community" ? "/light-a-virtual-candle/" : `/m/${slug}/`;
+      const candle_url = slug === "community" ? `/light-a-virtual-candle/?candle=${encodeURIComponent(id)}` : `/m/${slug}/`;
       return json({ candle_id: count, rank: count, id, person, message, lit: true, lit_at: lit, count, candle_url }, 201);
     }    if (path === "/api/candles" && method === "GET") {
       const slug = url.searchParams.get("memorial") || url.searchParams.get("slug") || "";
@@ -514,7 +545,7 @@ export async function handleApi(request, env, ctx) {
       });
     }    // ---------- guestbook ----------
     if (path === "/api/guestbook" && method === "POST") {
-      await rateLimit(db, "guestbook", visitorKey(request), 3, 3600);
+      await rateLimit(db, "guestbook", visitorKey(request), 60, 3600);
       const body = await readJson(request);
       const slug = String(body.memorial_slug || body.slug || "").slice(0, 80);
       const visitorName = String(body.visitor_name || body.name || "").trim().slice(0, 80);
@@ -599,10 +630,22 @@ export async function handleApi(request, env, ctx) {
 
 async function markPaid(db, order, providerRef, data) {
   const tier = TIERS[order.tier] || TIERS.tribute;
-  await db.prepare(
-    "UPDATE orders SET status = 'paid', provider_ref = ?, checkout_session = ?, paid_at = ?, valid_until = ?, updated_at = ? WHERE id = ?"
+  const done = await db.prepare(
+    "UPDATE orders SET status = 'paid', provider_ref = ?, checkout_session = ?, paid_at = ?, valid_until = ?, updated_at = ? WHERE id = ? AND status != 'paid'"
   ).bind(providerRef || null, data && data.sessionId ? data.sessionId : null, nowIso(),
     new Date(Date.now() + tier.pass_days * 864e5).toISOString(), nowIso(), order.id).run();
+  // Checkout success — fired once per order, here where every completion path
+  // (the payment webhook and the /api/pay/return check) lands, with the plan
+  // the buyer actually paid for. Dormant until live payment keys exist: no
+  // order reaches markPaid before a payment provider confirms it.
+  if (done.meta && done.meta.changes) {
+    await siteEvent(db, "checkout_completed", "/pricing/", {
+      order_id: order.id,
+      plan: order.tier,
+      tier: order.tier,
+      amount_usd: tier.price_usd,
+    }, order.account_email);
+  }
 }
 
 async function signExport(keyHex, slug, kind, exp) {

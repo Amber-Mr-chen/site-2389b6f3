@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T12:16:13.424Z",
+  "updatedAt": "2026-12-06T21:57:08.027Z",
   "assets": {
     "/images/candle-hero.png": {
       "path": "/images/candle-hero.png",
@@ -197,6 +197,35 @@
       "annotatedAt": "2026-12-03T12:16:13.424Z",
       "sourceEtag": "46053268e7d5ff663a292765b19d0b1e"
     },
+    "/images/remembrance-table.png": {
+      "path": "/images/remembrance-table.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A wooden table with a lace runner holds a framed vintage portrait photograph and a brass candlestick with a candle, in front of a window with red and white geraniums.",
+      "subjectTags": [
+        "candle",
+        "flowers",
+        "portrait photograph",
+        "remembrance",
+        "table",
+        "window"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T21:57:08.027Z",
+      "sourceEtag": "12f148336a84ec48a8020c6a1dfe04fb"
+    },
     "/images/sympathy-card.png": {
       "path": "/images/sympathy-card.png",
       "width": 1880,
@@ -310,6 +339,6 @@
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-12-03T12:16:13.424Z"
+    "lastVlmSuccessAt": "2026-12-06T21:57:08.027Z"
   }
 }
