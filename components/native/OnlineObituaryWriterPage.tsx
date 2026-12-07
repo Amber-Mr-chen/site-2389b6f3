@@ -1,109 +1,63 @@
-import type { PageContent, PageSection } from "@/lib/content";
-import Link from "next/link";
-import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { siteConfig } from "@/lib/site-config";
+import { withLinks } from "./parts";
+// Online obituary writer: the writer fills the first screen on a paper-toned
+// panel, then the sections walk a family through the draft, with the FAQ and
+// a close back at the writer.
+import type { PageContent, Route, SiteConfig } from "@/lib/content";
+import { resolveHref } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { renderCopy } from "@/lib/md-inline";
-import { ObituaryWriter } from "./tools/ObituaryWriter";
-import { GenericSection } from "./GenericSection";
+import ObituaryWriter from "@/components/site/ObituaryWriter";
+import { Container } from "@/components/Layout";
+import { BodySection } from "./CreateAMemorialPagePage";
 
-type Props = { route: { path: string }; content: PageContent };
-
-export function OnlineObituaryWriterPage({ route, content }: Props) {
-  const t = uiStringsFor("en");
-  const faq = content.faq ?? [];
-  const secondaryCta = content.ctas?.find((c) => !c.primary);
-
-  const renderSection = (s: PageSection) => {
-    if (s.id === "writer-tool") {
-      return (
-        <section key={s.id} id={s.id} className="section">
-          <div className="container">
-            <h2>{s.title}</h2>
-            <p className="section-lede">{renderCopy(s.body)}</p>
-            <ul className="quiet-list">
-              {s.items?.map((it) => (
-                <li key={it.title} className="quiet-card">
-                  <h3>{it.title}</h3>
-                  <p>{renderCopy(it.body)}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      );
-    }
-    if (s.id === "how-it-works") {
-      return (
-        <section key={s.id} id={s.id} className="section section-toned">
-          <div className="container">
-            <h2>{s.title}</h2>
-            <p className="section-lede">{renderCopy(s.body)}</p>
-            <ol className="steps-list">
-              {s.steps?.map((st, i) => (
-                <li key={st.title} className="step-item">
-                  <span className="step-num" aria-hidden="true">{i + 1}</span>
-                  <div>
-                    <h3>{st.title}</h3>
-                    <p>{renderCopy(st.body)}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      );
-    }
-    return <GenericSection key={s.id} s={s} />;
-  };
-
+export default function OnlineObituaryWriterPage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
+  const t = uiStringsFor(config.language);
   return (
-    <div className="page page-obituary">
-      <SiteHeader config={siteConfig} />
-      <main id="main">
-        <section className="hero">
-          <div className="container hero-inner">
-            <h1 className="hero-title">{content.h1}</h1>
-            <p className="hero-lede">{renderCopy(content.heroText)}</p>
+    <main id="main">
+      <Container>
+        <div className="page-head">
+          <h1>{content.h1}</h1>
+          <p className="lede">{withLinks(content.heroText)}</p>
+          <div className="cta-row">
+            {content.ctas.map((cta) => (
+              <a key={cta.href} className={cta.primary ? "btn btn-primary" : "btn btn-secondary"} href={resolveHref(cta.href, config.routes)}>
+                {cta.label}
+              </a>
+            ))}
           </div>
-        </section>
-
-        <section className="container tool-solo" aria-label={t.owLegend}>
+        </div>
+        <div id="writer-tool">
           <ObituaryWriter strings={t} />
+        </div>
+      </Container>
+      {content.sections.map((s) => (
+        <BodySection key={s.id} s={s} routes={config.routes} />
+      ))}
+      {content.faq?.length ? (
+        <section className="band">
+          <Container>
+            <h2>{t.faqHeading}</h2>
+            <dl className="faq-list">
+              {content.faq.map((entry) => (
+                <div key={entry.question} className="faq-item">
+                  <dt>{entry.question}</dt>
+                  <dd>{withLinks(entry.answer)}</dd>
+                </div>
+              ))}
+            </dl>
+          </Container>
         </section>
-
-        {content.sections.map((s) => renderSection(s))}
-
-        {faq.length > 0 && (
-          <section id="faq" className="section">
-            <div className="container">
-              <h2>{t.owFaqHeading}</h2>
-              <div className="faq-list">
-                {faq.map((f) => (
-                  <details key={f.question} className="faq-item">
-                    <summary>{f.question}</summary>
-                    <div className="faq-answer">
-                      <p>{renderCopy(f.answer)}</p>
-                    </div>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        <section className="section section-closing">
-          <div className="container closing-inner">
-            <div className="closing-actions">
-              <a className="btn btn-primary" href="#obituary-writer">{t.owSubmit}</a>
-              {secondaryCta ? (
-                <Link className="quiet-action" href={secondaryCta.href}>{secondaryCta.label}</Link>
-              ) : null}
-            </div>
+      ) : null}
+      <section className="band band-warm">
+        <Container>
+          <div className="closing">
+            <h2>{t.toolClosingHeading}</h2>
+            <p>{t.toolClosingBody}</p>
+            <a className="btn btn-primary" href="#writer-tool">
+              {t.owClosingCta}
+            </a>
           </div>
-        </section>
-      </main>
-      <SiteFooter config={siteConfig} />
-    </div>
+        </Container>
+      </section>
+    </main>
   );
 }

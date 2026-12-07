@@ -1,152 +1,109 @@
-// The site's own event plane (client side). One helper every interactive
-// component imports: it fans the event out to whatever analytics the site's
-// config connected (gtag / plausible / clarity) and POSTs the same event to
-// this site's own Worker (POST /api/_site/events) as a fallback record.
-//
-// Privacy follows lib/site-config.json → runtimePrivacy.analytics:
-//   "aggregate"  — a session-scoped anonymous id, never persisted
-//   "logged_out" — a first-party anonymous id in localStorage
-//   "full"       — the signed-in user id joins the event when present
-// The id lives in localStorage under "shipsite_sid" only in the logged_out
-// and full modes; aggregate reads it from sessionStorage, so a closed tab
-// forgets it.
+// The site's client event tracking. Same shape as the platform's /m/ page_view
+// script (backend/page-m.mjs): one POST (sendBeacon when available) to
+// /api/_site/events with { name, props, sid, attempt_id, page_path, ts }, the
+// session id in storage keyed by the page's analytics mode, DNT/GPC respected,
+// and a mirror to whatever analytics tags the page carries (dataLayer, gtag,
+// plausible, clarity). `path` is sent as well because that is the field the
+// event endpoint records. Used by components/Paywall.tsx for the selling
+// funnel measurement (paywall_shown, cta_click).
 
-type EventPayload = {
+type StoredEvent = {
   name: string;
-  props?: Record<string, string | number | boolean | null | undefined>;
-};
-
-type StoredEvent = EventPayload & {
+  props: Record<string, unknown>;
   sid: string | null;
   attempt_id: string;
   page_path: string;
+  path: string;
   ts: string;
 };
 
 declare global {
   interface Window {
     __shipsiteEvents?: StoredEvent[];
-    dataLayer?: unknown[];
+    dataLayer?: Record<string, unknown>[];
     gtag?: (...args: unknown[]) => void;
     plausible?: (name: string, options?: { props?: Record<string, unknown> }) => void;
-    clarity?: (action: string, name: string) => void;
+    clarity?: (action: string, ...rest: unknown[]) => void;
+  }
+  interface Navigator {
+    globalPrivacyControl?: boolean;
   }
 }
 
-const MODE_AGGREGATE = "aggregate";
-
-let attempt: string | null = null;
-
-/** One id per page load, used to tie a visitor's events on this page together. */
-export function attemptId(): string {
-  if (!attempt) {
-    attempt =
-      typeof crypto !== "undefined" && "randomUUID" in crypto
-        ? crypto.randomUUID()
-        : `a-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-  }
-  return attempt;
+function uuid(prefix: string): string {
+  if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+  return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-function analyticsMode(): string {
-  if (typeof document === "undefined") return MODE_AGGREGATE;
-  const mode = document.documentElement.dataset.analyticsMode;
-  return mode || MODE_AGGREGATE;
-}
-
-function sessionId(): string | null {
-  if (typeof window === "undefined") return null;
-  const key = "shipsite_sid";
-  const mode = analyticsMode();
-  const store = mode === MODE_AGGREGATE ? window.sessionStorage : window.localStorage;
+function sessionId(mode: string): string | null {
   try {
-    const existing = store.getItem(key);
-    if (existing) return existing;
-    const fresh =
-      typeof crypto !== "undefined" && "randomUUID" in crypto
-        ? crypto.randomUUID()
-        : `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-    store.setItem(key, fresh);
-    return fresh;
+    const store = mode === "aggregate" ? window.sessionStorage : window.localStorage;
+    let sid = store.getItem("shipsite_sid");
+    if (!sid) {
+      sid = uuid("s");
+      store.setItem("shipsite_sid", sid);
+    }
+    return sid;
   } catch {
-    return null;
+    return null; // storage blocked: the event still goes out, without a session id
   }
 }
 
-function pushToAnalytics(name: string, props: Record<string, unknown>): void {
-  if (typeof window === "undefined") return;
+function mirror(name: string, props: Record<string, unknown>): void {
   try {
-    window.__shipsiteEvents = window.__shipsiteEvents || [];
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: name, ...props });
     if (typeof window.gtag === "function") window.gtag("event", name, props);
     if (typeof window.plausible === "function") window.plausible(name, { props });
     if (typeof window.clarity === "function") window.clarity("event", name);
   } catch {
-    // Analytics must never break the tool.
+    /* the tags are optional */
   }
 }
 
-function postToWorker(event: StoredEvent): void {
-  if (typeof navigator === "undefined") return;
+function privacyDeclined(): boolean {
   try {
-    const blob = new Blob([JSON.stringify(event)], { type: "application/json" });
-    if (typeof navigator.sendBeacon === "function") {
-      navigator.sendBeacon("/api/_site/events", blob);
-      return;
-    }
-    void fetch("/api/_site/events", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(event),
-      keepalive: true,
-    });
+    return navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
   } catch {
-    // The fallback record is best-effort.
+    return false;
   }
 }
 
-/** Browsers that send Do Not Track or Global Privacy Control are not counted. */
-function trackingRefused(): boolean {
-  if (typeof navigator === "undefined") return false;
-  const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
-  if (nav.globalPrivacyControl === true) return true;
-  return nav.doNotTrack === "1";
-}
-
-/** Track one event. Fire-and-forget; never throws into the tool's flow. */
-export function track(name: string, props: EventPayload["props"] = {}): void {
-  if (typeof window === "undefined") return;
-  if (trackingRefused()) return;
-  const payload: Record<string, unknown> = { ...props };
-  if (analyticsMode() === "full") {
-    try {
-      const signedIn = window.sessionStorage.getItem("shipsite_uid");
-      if (signedIn) payload.user_id = signedIn;
-    } catch {
-      // leave the event anonymous
-    }
-  }
-  pushToAnalytics(name, payload);
+export function trackEvent(name: string, props: Record<string, unknown> = {}): void {
+  if (typeof window === "undefined" || privacyDeclined()) return;
+  const path = window.location.pathname;
+  const mode = document.documentElement.dataset.analyticsMode || "aggregate";
   const stored: StoredEvent = {
     name,
-    props: props as StoredEvent["props"],
-    sid: sessionId(),
-    attempt_id: attemptId(),
-    page_path: typeof location !== "undefined" ? location.pathname : "/",
+    props: { path, ...props },
+    sid: sessionId(mode),
+    attempt_id: uuid("a"),
+    page_path: path,
+    path,
     ts: new Date().toISOString(),
   };
+  mirror(name, stored.props);
   try {
-    window.__shipsiteEvents = window.__shipsiteEvents || [];
-    window.__shipsiteEvents.push(stored);
+    (window.__shipsiteEvents = window.__shipsiteEvents || []).push(stored);
   } catch {
-    // window write is best-effort
+    /* the queue is a debugging aid */
   }
-  postToWorker(stored);
+  try {
+    const blob = new Blob([JSON.stringify(stored)], { type: "application/json" });
+    if (typeof navigator.sendBeacon === "function") navigator.sendBeacon("/api/_site/events", blob);
+    else {
+      void fetch("/api/_site/events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(stored),
+        keepalive: true,
+      });
+    }
+  } catch {
+    /* a lost event must never break the page */
+  }
 }
 
-/** The page_view each entrance counts once. Call from a client component
- *  that mounts once per route. */
-export function trackPageView(path: string): void {
-  track("page_view", { path, entrance: true });
+export function trackPageView(props: Record<string, unknown> = {}): void {
+  trackEvent("page_view", { entrance: false, ...props });
 }

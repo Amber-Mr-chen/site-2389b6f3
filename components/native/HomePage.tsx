@@ -1,198 +1,238 @@
-import type { PageContent } from "@/lib/content";
-
-type Props = { route: { path: string }; content: PageContent };
-import Link from "next/link";
-import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { siteConfig } from "@/lib/site-config";
+// The home page: the builder is the first screen, the candle strip breathes
+// beneath it, then the page's own sections in the approved order, ending back
+// at the builder.
+import type { PageContent, PageSection, Route, SiteConfig } from "@/lib/content";
+import { resolveHref } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { paragraphs, renderCopy } from "@/lib/md-inline";
-import { MemorialBuilder } from "./tools/MemorialBuilder";
-import { CandleWall } from "./tools/CandleWall";
-import { CondolenceForm } from "./tools/CondolenceForm";
-import { CandleLighter } from "./tools/CandleLighter";
-import { ObituaryWriter } from "./tools/ObituaryWriter";
-import { ContactForm } from "./tools/ContactForm";
-import { SectionIcon } from "./SectionIcon";
+import MemorialBuilder from "@/components/site/MemorialBuilder";
+import { withLinks } from "./parts";
+import CandleStrip from "@/components/site/CandleStrip";
+import { Container } from "@/components/Layout";
 
-
-export function HomePage({ route, content }: Props) {
-  const t = uiStringsFor("en");
-  const faq = content.faq ?? [];
-
-  const faqBlock = (
-    <section id="faq" className="section">
-      <div className="container">
-        <h2>{t.faqHeading}</h2>
-        <div className="faq-list">
-          {faq.map((f) => (
-            <details key={f.question} className="faq-item">
-              <summary>{f.question}</summary>
-              <div className="faq-answer">
-                <p>{renderCopy(f.answer)}</p>
-              </div>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+export default function HomePage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
+  const t = uiStringsFor(config.language);
+  const section = (id: string) => content.sections.find((s) => s.id === id);
+  const builder = section("builder");
+  const how = section("how-it-works");
+  const ritual = section("candle-ritual");
+  const why = section("why-us");
 
   return (
-    <div className="page page-home">
-      <SiteHeader config={siteConfig} />
-      <main id="main">
-        <section className="hero">
-          <div className="container hero-inner">
-            <h1 className="hero-title">{content.h1}</h1>
-            <p className="hero-lede">{renderCopy(content.heroText)}</p>
+    <main id="main">
+      <Container>
+        <div className="home-hero">
+          <div className="home-hero-copy">
+            <h1>{content.h1}</h1>
+            <p className="lede">{withLinks(content.heroText)}</p>
+            <div className="cta-row">
+              {content.ctas.map((cta) => (
+                <a key={cta.href} className={cta.primary ? "btn btn-primary" : "btn btn-secondary"} href={resolveHref(cta.href, config.routes)}>
+                  {cta.label}
+                </a>
+              ))}
+            </div>
           </div>
-        </section>
+          <div className="home-hero-tool" id="builder-tool">
+            <MemorialBuilder strings={t} />
+          </div>
+        </div>
+      </Container>
 
-        <section className="container tool-row" aria-label={t.mbLegend}>
-          <MemorialBuilder strings={t} />
-          <div className="tool-under">
-            <CandleWall
-              heading={t.cwLabel}
-              countTemplate={t.cwCount}
-              emptyLine={t.cwEmpty}
-              errorLine={t.cwError}
-              limit={8}
-            />
-            <Link className="wall-link" href="/light-a-virtual-candle/">
-              {t.cwLightYours}
-            </Link>
-          </div>
-        </section>
-        <div className="section">
-          <div className="container">
-            <CandleLighter strings={t} />
-          </div>
-        </div>
-        <div className="section">
-          <div className="container">
-            <ObituaryWriter strings={t} />
-          </div>
-        </div>
-        <div className="section">
-          <div className="container">
-            <ContactForm strings={t} />
-          </div>
-        </div>
+      <section className="band band-warm" aria-label={t.vcWallHeading}>
+        <Container>
+          <CandleStrip strings={t} moreLabel={t.homeStripMore} />
+        </Container>
+      </section>
 
-        {content.sections.map((s) => {
-          if (s.id === "builder") {
-            return (
-              <section key={s.id} id={s.id} className="section section-toned">
-                <div className="container">
-                  <h2>{s.title}</h2>
-                  <p className="section-lede">{renderCopy(s.body)}</p>
-                  <ul className="quiet-list">
-                    {s.items?.map((it) => (
-                      <li key={it.title} className="quiet-card">
-                        <SectionIcon title={it.title} />
-                        <h3>{it.title}</h3>
-                        <p>{renderCopy(it.body)}</p>
-                      </li>
+      {builder ? <PartsSection s={builder} routes={config.routes} /> : null}
+      {how ? <StepsSection s={how} routes={config.routes} /> : null}
+      {ritual ? <RitualSection s={ritual} routes={config.routes} /> : null}
+      {why ? <WhySection s={why} routes={config.routes} /> : null}
+
+      {content.faq?.length ? (
+        <section className="band">
+          <Container>
+            <h2>{t.faqHeading}</h2>
+            <dl className="faq-list">
+              {content.faq.map((entry) => (
+                <div key={entry.question} className="faq-item">
+                  <dt>{entry.question}</dt>
+                  <dd>{withLinks(entry.answer)}</dd>
+                </div>
+              ))}
+            </dl>
+          </Container>
+        </section>
+      ) : null}
+
+      <section className="band band-warm">
+        <Container>
+          <div className="closing">
+            <h2>{t.toolClosingHeading}</h2>
+            <p>{t.toolClosingBody}</p>
+            <a className="btn btn-primary" href="#builder-tool">
+              {t.mbClosingCta}
+            </a>
+          </div>
+        </Container>
+      </section>
+    </main>
+  );
+}
+
+function Rich({ text, routes }: { text: string; routes: Route[] }) {
+  // Approved copy carries [label](/href/) links; render them as anchors.
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (!m) return <span key={i}>{part}</span>;
+        return (
+          <a key={i} href={resolveHref(m[2], routes)}>
+            {m[1]}
+          </a>
+        );
+      })}
+    </>
+  );
+}
+
+function PartsSection({ s, routes }: { s: PageSection; routes: Route[] }) {
+  return (
+    <section className="band" id={s.id}>
+      <Container>
+        <div className="split">
+          <div>
+            <h2>{s.title}</h2>
+            <p className="lede">{withLinks(s.body)}</p>
+            <ul className="point-list">
+              {(s.items ?? []).map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>
+                    <Rich text={item.body} routes={routes} />
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {s.image ? (
+            <figure className="side-figure">
+              <img src={s.image.src} alt={s.image.alt} loading="lazy" />
+              <figcaption>{s.image.alt}</figcaption>
+            </figure>
+          ) : null}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function StepsSection({ s, routes }: { s: PageSection; routes: Route[] }) {
+  return (
+    <section className="band" id={s.id}>
+      <Container>
+        <h2>{s.title}</h2>
+        <p className="lede">{withLinks(s.body)}</p>
+        <div className="split">
+          <ol className="step-list">
+            {(s.steps ?? []).map((step) => (
+              <li key={step.title}>
+                <h3>{step.title}</h3>
+                <p>
+                  <Rich text={step.body} routes={routes} />
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function RitualSection({ s, routes }: { s: PageSection; routes: Route[] }) {
+  return (
+    <section className="band band-warm" id={s.id}>
+      <Container>
+        <div className="split">
+          <div>
+            <h2>{s.title}</h2>
+            <p className="lede">{withLinks(s.body)}</p>
+            <ul className="point-list">
+              {(s.items ?? []).map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>
+                    <Rich text={item.body} routes={routes} />
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {s.image ? (
+            <figure className="side-figure">
+              <img src={s.image.src} alt={s.image.alt} loading="lazy" />
+              <figcaption>{s.image.caption ?? s.image.alt}</figcaption>
+            </figure>
+          ) : null}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function WhySection({ s, routes }: { s: PageSection; routes: Route[] }) {
+  const table = s.table;
+  return (
+    <section className="band" id={s.id}>
+      <Container>
+        <h2>{s.title}</h2>
+        <p className="lede">{withLinks(s.body)}</p>
+        <ul className="point-list point-cols">
+          {(s.items ?? []).map((item) => (
+            <li key={item.title}>
+              <h3>{item.title}</h3>
+              <p>
+                <Rich text={item.body} routes={routes} />
+              </p>
+            </li>
+          ))}
+        </ul>
+        {table ? (
+          <div className="table-wrap">
+            <table className="compare-table">
+              <caption>{table.caption}</caption>
+              <thead>
+                <tr>
+                  {table.columns.map((col) => (
+                    <th key={col} scope="col">
+                      {col}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {table.rows.map((row) => (
+                  <tr key={row.cells[0]}>
+                    {row.cells.map((cell, i) => (
+                      <td key={i} data-label={table.columns[i]}>
+                        {i === 0 && row.sourceUrl ? <a href={row.sourceUrl}>{cell}</a> : cell}
+                      </td>
                     ))}
-                  </ul>
-                </div>
-              </section>
-            );
-          }
-          if (s.id === "how-it-works") {
-            return (
-              <section key={s.id} id={s.id} className="section">
-                <div className="container">
-                  <h2>{s.title}</h2>
-                  <p className="section-lede">{renderCopy(s.body)}</p>
-                  <ol className="steps-list">
-                    {s.steps?.map((st, i) => (
-                      <li key={st.title} className="step-item">
-                        <span className="step-num" aria-hidden="true">{i + 1}</span>
-                        <div>
-                          <div className="step-head">
-                            <SectionIcon title={st.title} />
-                            <h3>{st.title}</h3>
-                          </div>
-                          <p>{renderCopy(st.body)}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              </section>
-            );
-          }
-          if (s.id === "candle-ritual") {
-            return (
-              <section key={s.id} id={s.id} className="section section-toned">
-                <div className="container guestbook-demo">
-                  <div className="guestbook-prose">
-                    <h2>{s.title}</h2>
-                    {paragraphs(s.body).map((p, i) => (
-                      <p key={i}>{renderCopy(p)}</p>
-                    ))}
-                    <Link className="quiet-action" href="/light-a-virtual-candle/">
-                      {t.cwLightYours}
-                    </Link>
-                  </div>
-                  <CondolenceForm strings={t} />
-                </div>
-              </section>
-            );
-          }
-          if (s.id === "why-us") {
-            return (
-              <section key={s.id} id={s.id} className="section">
-                <div className="container">
-                  <h2>{s.title}</h2>
-                  <p className="section-lede">{renderCopy(s.body)}</p>
-                  <ul className="quiet-list">
-                    {s.items?.map((it) => (
-                      <li key={it.title} className="quiet-card">
-                        <SectionIcon title={it.title} />
-                        <h3>{it.title}</h3>
-                        <p>{renderCopy(it.body)}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </section>
-            );
-          }
-          if (s.id === "start") {
-            return (
-              <section key={s.id} id={s.id} className="section section-closing">
-                <div className="container closing-inner">
-                  <h2>{s.title}</h2>
-                  <p className="section-lede">{renderCopy(s.body)}</p>
-                  <div className="closing-actions">
-                    <a className="btn btn-primary" href="#memorial-builder">{t.mbSubmit}</a>
-                    <Link className="quiet-action" href="/light-a-virtual-candle/">
-                      {t.cwLightYours}
-                    </Link>
-                  </div>
-                </div>
-              </section>
-            );
-          }
-          return (
-            <section key={s.id} id={s.id} className="section">
-              <div className="container">
-                <h2>{s.title}</h2>
-                {paragraphs(s.body).map((p, i) => (
-                  <p key={i}>{renderCopy(p)}</p>
+                  </tr>
                 ))}
-              </div>
-            </section>
-          );
-        }).flatMap((node, i, arr) => {
-          // The FAQ sits between the last argument section and the close.
-          const prev = content.sections[i - 1];
-          return prev && prev.id === "why-us" ? [faqBlock, node] : [node];
-        })}
-      </main>
-      <SiteFooter config={siteConfig} />
-    </div>
+              </tbody>
+            </table>
+            {table.lastCheckedAt ? (
+              <p className="table-note">
+                Checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time> on each company&apos;s own pricing page.
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+      </Container>
+    </section>
   );
 }

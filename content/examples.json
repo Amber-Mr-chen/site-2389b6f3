@@ -1,45 +1,90 @@
 {
-  "title": "Example Memorial Pages | Online Memorial — Memorial page examples",
-  "description": "See what a memorial page on Online Memorial looks like: the obituary and photo gallery, the candle wall, and the guestbook families use to leave condolences.",
-  "h1": "Example memorial pages",
-  "heroText": "These examples are sample pages built with fictional details, so you can see the shape of a finished memorial website before you build your own. Every example below is something the builder produces from ordinary input: a name, dates, photos and a story.",
+  "title": "Memorial Page Examples | Everlight Memorial",
+  "description": "See finished memorial page examples built with Everlight Memorial: life story, photo gallery, candle wall, funeral service details and a guestbook. Start yours today.",
+  "h1": "Memorial Page Examples",
+  "heroText": "These example pages show what an Everlight Memorial page looks like when it is finished: the life story, the photo gallery, a candle wall where visitors light a candle, funeral service details and a moderated guestbook. Each one is an illustrative demo built with the page builder, so you can see the finished result before you start.",
   "ctas": [
     {
-      "label": "Build your own page",
-      "href": "/",
+      "label": "Start a memorial page",
+      "href": "/create-a-memorial-page/",
       "primary": true
+    },
+    {
+      "label": "See plans and pricing",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "showcase",
-      "title": "What an example shows",
-      "body": "Each example focuses on the part families ask about most.",
+      "title": "Four examples, four ways to tell a life",
+      "body": "Each example below is a complete page you can open and read. They are demo memorials with fictional people, built from the same builder you will use, so everything you see is something your page can do.",
       "items": [
         {
-          "title": "A life story with a photo gallery",
-          "body": "The obituary at the top, then photos arranged as a gallery that visitors scroll through at their own pace. This is the example most families start with, because it shows how text and pictures sit together."
+          "title": "Margaret “Peggy” Alvarez, 1948–2025",
+          "body": "A warm classic layout: a short obituary, 12 family photos, and a guestbook where grandchildren added their own memories. Her family shared the link by text message before the service."
         },
         {
-          "title": "A candle wall with condolences",
-          "body": "Visitors light a candle for the person and leave a short message in the guestbook. The example shows what a full candle wall looks like after a service, with each candle carrying the name of who lit it."
+          "title": "James Okonkwo, 1951–2024",
+          "body": "A candle-led page: the candle wall sits at the top, and visitors lit a candle with their name before reading his life story. Good for a family spread across several countries."
         },
         {
-          "title": "Service details and privacy",
-          "body": "Time, place and reception details for a funeral or a celebration of life, set on a page only invited family and friends can open."
+          "title": "Elena Rossi, 1939–2026",
+          "body": "A story-first page: a long life story in chapters, with photos placed inside the story rather than in a separate gallery. Suits a life with a lot of written material."
+        },
+        {
+          "title": "Thomas “Tom” Harper, 1955–2025",
+          "body": "A service-focused page: funeral service details (date, time, place, parking) are set out plainly at the top for guests arriving from the announcement link."
         }
       ]
     },
     {
-      "id": "open-an-example",
-      "title": "Open one example",
-      "body": "Every example opens as a full page, the way a visitor sees it after you send the link. The showcase above carries the obituary, the photo gallery, the candle wall and the guestbook in one place, exactly as the builder produces them from your input — and [building your own](/) starts from the same three inputs."
+      "id": "what-every-example-includes",
+      "title": "Every example carries the same core",
+      "body": "Whichever layout a family chooses, the finished page keeps the same working parts, and so will yours.",
+      "items": [
+        {
+          "title": "Life story and photos",
+          "body": "The obituary or life story in the family's words, with the photos the family chose and ordered."
+        },
+        {
+          "title": "Candle wall and guestbook",
+          "body": "Visitors light a candle with their name, and leave messages the family approves before they appear."
+        },
+        {
+          "title": "One shareable link",
+          "body": "The page publishes at its own address, ready to send by text, email or a printed program."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are these real people?",
+      "answer": "No. Each example is an illustrative demo with a fictional person, built with the Everlight Memorial page builder. Nothing on them is a real family's page, and no personal information belongs to anyone. They exist so you can read a finished page before you build one."
+    },
+    {
+      "question": "Can my page look like one of these examples?",
+      "answer": "Yes. Every element an example uses — life story, photo gallery, candle wall, guestbook, funeral service details and a shareable link — is part of the standard page builder. Start from the [memorial page builder](/create-a-memorial-page/) and follow whichever example is closest to what you want."
+    },
+    {
+      "question": "How many photos can I put on my own page?",
+      "answer": "It depends on your plan. The free page carries a set number of photos, the Tribute plan raises the limit well above that, and the Legacy plan is not stated with a cap. The builder shows your plan's photo limit while you upload, and the [pricing page](/pricing/) lists the numbers per plan."
+    },
+    {
+      "question": "What do visitors see when they open the link?",
+      "answer": "They see the page exactly as these examples do: the story and photos, a candle wall where they can light a candle and leave their name, funeral service details if the family added them, and a moderated guestbook. Nothing a guest writes appears until the family approves it. You can try the candle part now on the [virtual candle page](/light-a-virtual-candle/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Example memorial pages",
-    "description": "Sample memorial pages built with fictional details to show what the builder produces."
+    "@type": "CollectionPage",
+    "name": "Memorial Page Examples",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Everlight Memorial",
+      "url": "https://onlinememorial.shop/"
+    }
   }
 }

@@ -1,0 +1,111 @@
+{
+  "title": "Create a Memorial Page Online — Free Builder | Everlight",
+  "description": "Create a memorial page online in minutes with Everlight Memorial's free builder: add photos, a life story, service details and a guestbook, then share one link.",
+  "h1": "Create a memorial page online",
+  "heroText": "Create a memorial page online with Everlight Memorial's free builder. Add the person's name, dates, photos and life story, publish, and share one link that gathers candles, guestbook condolences and service details in one place. The builder is free to start and runs right here on the page.",
+  "ctas": [
+    {
+      "label": "Start building the page",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "How to create the page",
+      "body": "Six steps take you from a blank page to a published memorial your family can visit and contribute to. Most people finish the first version in under half an hour. If you would like to see the layouts the finished page can take first, the [memorial website templates](/memorial-website-templates/) gallery shows what each one carries.",
+      "steps": [
+        {
+          "title": "Enter the name and dates",
+          "body": "Start with the person's full name, and the birth and death dates if you want them shown. This becomes the page's heading and the address your relatives type or scan to find it."
+        },
+        {
+          "title": "Add photos",
+          "body": "Upload the photos you want on the page. The free plan holds up to 10 photos, which is enough for a portrait and a small gallery; the paid plans raise that allowance when a fuller photo gallery is wanted. Choose a clear favourite for the main picture."
+        },
+        {
+          "title": "Write the life story",
+          "body": "Paste or type an obituary, eulogy or life story. If you are starting from nothing, the [obituary writer](/online-obituary-writer/) drafts one from a few answers about the person, free on your own device, and you edit the result here."
+        },
+        {
+          "title": "Add the service details",
+          "body": "Enter the date, time and place of the funeral or celebration of life, and any requests such as a charity to donate to. Visitors see these details at the top of the page without digging."
+        },
+        {
+          "title": "Choose privacy",
+          "body": "Decide whether anyone with the link can visit or only people you invite. A public page lets friends from across a lifetime leave condolences; a private one keeps the circle to family."
+        },
+        {
+          "title": "Publish and share the link",
+          "body": "Publish to get the page's link. Send it by message or email, or print it as a [funeral QR code](/funeral-qr-code/) on the order of service so guests at the service can open the page and light a candle."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "What makes a memorial page good to visit",
+      "body": "A page works when a grieving visitor can take something from it in one visit. These habits separate a page people return to from one they glance at once. If you are still working out what a memorial page is, the [plain guide to online memorials](/what-is-an-online-memorial/) starts from the definition.",
+      "items": [
+        {
+          "title": "Write it as a celebration of life",
+          "body": "Lead with what the person loved and did, not only the dates. One specific story — the workshop he never stopped building in, the choir she sang in for forty years — tells more than a list of jobs and places."
+        },
+        {
+          "title": "Keep the life timeline short",
+          "body": "A handful of dated moments reads better than a complete biography. Pick the turns: where they grew up, whom they married, what they built, where they ended up."
+        },
+        {
+          "title": "Invite guestbook condolences",
+          "body": "Say on the page that visitors are welcome to leave a message. People hesitate to write first; an invitation gets the guestbook started, and the messages become part of the memorial."
+        },
+        {
+          "title": "Share the memorial link early",
+          "body": "Send the link before the funeral, not after. Guests read the story beforehand and arrive knowing what to say, and relatives far away can light a virtual candle during the service itself."
+        },
+        {
+          "title": "Choose photos people can see",
+          "body": "One large clear portrait beats a grid of small thumbnails. Group the rest of the gallery so each picture has room, and skip photos where faces are hard to make out."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the memorial page builder really free?",
+      "answer": "Yes. Building and publishing a memorial page is free, with up to 10 photos, a candle wall and a moderated guestbook, and no card is needed. The paid plans exist for larger photo collections and for AI-drafted tributes written by the site's server."
+    },
+    {
+      "question": "Can visitors leave messages on the page?",
+      "answer": "Yes. Every page carries a moderated guestbook: visitors leave condolences and you approve them before they appear. Visitors can also [light a virtual candle](/light-a-virtual-candle/) for the person, and each candle keeps its count."
+    },
+    {
+      "question": "Do I need an account to build a page?",
+      "answer": "No. You can build and publish a free page without signing up. The paid plans are tied to the email you use at checkout, so paying for Tribute or Legacy also creates the account that reaches what you bought."
+    },
+    {
+      "question": "How do guests open the page at the service?",
+      "answer": "Share the page's link before the day, or print it as a QR code on the order of service with the free generator. Scanning it opens the memorial page straight away, ready for candles and messages."
+    },
+    {
+      "question": "What is the difference between this page and the examples?",
+      "answer": "This page takes you into the builder set up for a full memorial page. [The examples page](/examples/) shows finished memorial pages built with the same tool, so you can see what a published page looks like before you start your own."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Create a memorial page online",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Everlight Memorial",
+      "url": "https://onlinememorial.shop/"
+    },
+    "mainEntityOfPage": "https://onlinememorial.shop/create-a-memorial-page/"
+  }
+}

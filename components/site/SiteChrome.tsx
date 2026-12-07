@@ -1,98 +1,147 @@
+// The site's shared header and footer.
+//
+// The platform's FrozenCopy and NativeToolHome render these against the site
+// config, so their props take the whole SiteConfig: the header carries the
+// brand (config.brandLogo when it is set, the drawn candle mark otherwise),
+// config.nav as the visible header strip and the one primary action; the
+// footer carries config.footerGroups, the smallprint and config.footerNote.
+// Their whole look is the site's own design (a candlelit ground with one gold
+// accent), styled in app/globals.css.
+
 "use client";
 
-import Link from "next/link";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { Container } from "../Layout";
+import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
+import { AccountArea } from "../AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
-import { MobileNav } from "./MobileNav";
-import { PageViewTracker } from "./PageViewTracker";
 
-type NavLink = { label: string; href: string };
+export type ChromeLink = { label: string; href: string };
+export type ChromeGroup = { title: string; links: ChromeLink[] };
 
-const BRAND = "Online Memorial";
+export type SiteHeaderProps = {
+  config: SiteConfig;
+  language?: string;
+  /** Optional override; without it the header reads the real pathname. */
+  currentPath?: string;
+};
 
-const normPath = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
+export type SiteFooterProps = {
+  config: SiteConfig;
+  language?: string;
+  currentPath?: string;
+};
 
-export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
-  const t = uiStringsFor("en");
+function BrandMark() {
+  return (
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+      <circle cx="15" cy="15" r="14" fill="var(--accent-soft)" />
+      <path
+        d="M15 5c2.6 3 4.4 5 4.4 8a4.4 4.4 0 0 1-8.8 0c0-3 1.8-5 4.4-8Z"
+        fill="var(--accent)"
+      />
+      <rect x="11.5" y="16.5" width="7" height="8.5" rx="1.6" fill="#efe3cf" />
+    </svg>
+  );
+}
+
+function brandImage(config: SiteConfig) {
+  return config.brandLogo ? (
+    <img className="brand-logo" src={config.brandLogo} alt="" width={30} height={30} />
+  ) : (
+    <BrandMark />
+  );
+}
+
+function normalizeHref(link: ChromeLink) {
+  return link.href.startsWith("/") ? link.href : "/";
+}
+
+function isCurrentPath(current: string, href: string) {
+  return current === href || (href !== "/" && current.startsWith(href));
+}
+
+export function SiteHeader({ config, language, currentPath }: SiteHeaderProps) {
+  const t: UiStrings = uiStringsFor(language ?? config.language ?? "en");
   const pathname = usePathname();
-  const activePath = normPath(pathname ?? currentPath ?? "/");
-  const isActive = (href: string) => activePath === normPath(href);
-  const guideLinks = config.navGroups?.[0]?.items ?? [];
-  const menuLinks: NavLink[] = [...config.nav, ...guideLinks, { label: t.headerCta, href: "/#memorial-builder" }];
+  const current = currentPath ?? pathname ?? "/";
+  const [open, setOpen] = useState(false);
+  const links = config.nav.map((link) => (
+    <a
+      key={link.href}
+      href={normalizeHref(link)}
+      aria-current={isCurrentPath(current, normalizeHref(link)) ? "page" : undefined}
+    >
+      {link.label}
+    </a>
+  ));
   return (
     <header className="site-header">
-      <a className="skip-link" href="#main">{t.skipToContent}</a>
-      <div className="container header-bar">
-        <Link href="/" className="brand">
-          {config.brandLogo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={config.brandLogo} alt="" width={30} height={30} className="brand-mark" />
-          ) : null}
-          <span className="brand-name">{config.brandName ?? BRAND}</span>
-        </Link>
-        <nav className="header-nav" aria-label={t.navAria}>
-          {[...config.nav, ...guideLinks].map((l) => (
-            <Link key={l.href} href={l.href} className="header-link" aria-current={isActive(l.href) ? "page" : undefined}>
-              {l.label}
-            </Link>
-          ))}
+      <Container className="site-header-inner">
+        <a className="brand" href="/">
+          {brandImage(config)}
+          {config.brandName}
+        </a>
+        <nav className="main-nav" aria-label={t.navLabel}>
+          {links}
         </nav>
         <div className="header-actions">
-          <Link href="/#memorial-builder" className="btn btn-primary btn-header-cta">
-            {t.headerCta}
-          </Link>
+          <a className="header-cta" href="/create-a-memorial-page/">
+            {t.startMemorial}
+          </a>
+          <AccountArea />
+          <button type="button" className="menu-btn" aria-expanded={open} aria-controls="phone-menu" onClick={() => setOpen(!open)}>
+            {open ? t.close : t.menu}
+          </button>
         </div>
-        <MobileNav
-          links={menuLinks}
-          activePath={activePath}
-          menuLabel={t.navMenu}
-          closeLabel={t.navClose}
-          ctaLabel={t.headerCta}
-          navAria={t.navMenuAria}
-        />
-      </div>
-      <PageViewTracker route={activePath} />
+      </Container>
+      {open ? (
+        <div className="phone-menu" id="phone-menu">
+          <Container>
+            <nav aria-label={t.navLabel}>
+              <a href="/create-a-memorial-page/">{t.startMemorial}</a>
+              {links}
+              <AccountArea layout="list" />
+            </nav>
+          </Container>
+        </div>
+      ) : null}
     </header>
   );
 }
 
-export function SiteFooter({ config }: { config: SiteConfig }) {
-  const t = uiStringsFor("en");
+export function SiteFooter({ config, language }: SiteFooterProps) {
+  const t: UiStrings = uiStringsFor(language ?? config.language ?? "en");
+  const footerGroups: ChromeGroup[] = config.footerGroups ?? [];
   return (
     <footer className="site-footer">
-      <div className="container footer-grid">
-        <div className="footer-brand">
-          <div className="brand">
-            {config.brandLogo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={config.brandLogo} alt="" width={26} height={26} className="brand-mark" />
-            ) : null}
-            <span className="brand-name">{config.brandName ?? BRAND}</span>
+      <Container>
+        <div className="footer-grid">
+          <div>
+            <a className="brand" href="/">
+              {brandImage(config)}
+              {config.brandName}
+            </a>
+            <p className="smallprint footer-note">{config.footerNote}</p>
           </div>
-          {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
+          {footerGroups.map((group) => (
+            <div className="footer-group" key={group.title}>
+              <h3>{group.title}</h3>
+              <ul>
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <a href={normalizeHref(link)}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        {(config.footerGroups ?? []).map((g) => (
-          <nav key={g.title} className="footer-group" aria-label={g.title}>
-            <h2 className="footer-heading">{g.title}</h2>
-            <ul className="footer-links">
-              {g.links.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="footer-link">{l.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
-      </div>
-      <div className="container footer-smallprint">
-        <p>© {new Date().getFullYear()} {config.brandName ?? BRAND}. {t.footerSmallprint}</p>
-        <p>{t.footerPhotoCredit}</p>
-        <p>
-          {t.footerMadeWith}{" "}
-          <a href="https://shipsite.ai" className="footer-link">ShipSite.ai</a>
+        <p className="smallprint" style={{ marginTop: "var(--space-group)" }}>
+          {t.skipToContent === "Skip to content" ? `© ${new Date().getFullYear()} ${config.brandName}. Written for the people remembering.` : ""}
         </p>
-      </div>
+      </Container>
     </footer>
   );
 }

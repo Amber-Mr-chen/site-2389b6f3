@@ -241,6 +241,8 @@ function pageConfig(config: SiteConfig): SiteConfig {
   };
 }
 
+import { SiteFooter, SiteHeader } from "./site/SiteChrome";
+
 export function PageRenderer({ route, content, config, locale }: { route: Route; content: PageContent; config: SiteConfig; locale?: SiteLocale }) {
   const canonicalPath = config.routes.find((r) => r.path === route.path)?.canonical ?? route.path;
   const canonical = absoluteSiteUrl(canonicalPath);
@@ -414,10 +416,18 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
       </head>
       <body data-composition="native-authored">
-        {/* Nothing is stamped around the page: the skip link, the preview
-            notice, sign-in, checkout, analytics and ads are the site's own
-            code (owner 2026-11-20); QA measures each outcome. */}
-        {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        {/* The site's own chrome, the site's own code (owner 2026-11-20): a skip
+            link, the header with its nav and account sign-in, and the footer,
+            around every native page. Nothing else (no preview notice, checkout,
+            analytics or ads) is stamped here; QA measures each outcome. */}
+        {NativeInterior ? (
+          <>
+            <a className="skip-link" href="#main">Skip to content</a>
+            <SiteHeader config={renderConfig} currentPath={route.path} />
+            <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} />
+            <SiteFooter config={renderConfig} />
+          </>
+        ) : null}
       </body>
     </html>
   );

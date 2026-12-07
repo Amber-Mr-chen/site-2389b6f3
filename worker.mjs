@@ -87,6 +87,31 @@ export function httpsRedirectStatus(method) {
   return method === "GET" || method === "HEAD" ? 301 : 308;
 }
 
+// - The owner's domain is the site's address (NEXT_PUBLIC_SITE_URL in
+//   [env.production.vars]). The production Worker stays reachable on its
+//   workers.dev host too, and that host answered 200 — a second, live copy
+//   of every page that search engines could index and visitors could
+//   bookmark or share (deploy refusal, 2026-12-05). In production, a
+//   request on a workers.dev host that is not already the site's own host
+//   is moved to the same path and query on NEXT_PUBLIC_SITE_URL with 301
+//   for GET and HEAD, 308 for any other method (a webhook keeps its method
+//   and body). The preview never redirects: QA measures the preview on its
+//   workers.dev address and keeps it out of search with X-Robots-Tag
+//   instead. A missing or unparsable NEXT_PUBLIC_SITE_URL, or a request
+//   already on the site's own host, fails open: no redirect, no loop.
+export function canonicalHostRedirectFor(requestUrl, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  let siteUrl;
+  try { siteUrl = new URL(String(env.NEXT_PUBLIC_SITE_URL ?? "")); } catch { return null; }
+  const siteHost = siteUrl.hostname.toLowerCase();
+  const host = url.hostname.toLowerCase();
+  if (host === siteHost) return null;
+  if (host !== "workers.dev" && !host.endsWith(".workers.dev")) return null;
+  return siteUrl.origin + url.pathname + url.search;
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -167,12 +192,24 @@ export default {
       if (env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(null, { status: httpsRedirectStatus(request.method), headers });
     }
+    const canonicalUrl = canonicalHostRedirectFor(request.url, env);
+    if (canonicalUrl) {
+      const headers = new Headers({ Location: canonicalUrl, "Cache-Control": "public, max-age=3600" });
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers });
+    }
     const { pathname } = new URL(request.url);
     // The site's own API and its memorial pages: served by the Worker from
     // D1/R2 (backend/api.mjs, backend/page-m.mjs), never by the asset layer.
     if (pathname === "/api" || pathname.startsWith("/api/")) {
       const { ensureSchema } = await import("./backend/core.mjs");
-      await ensureSchema(env.DB);
+      // A transient D1 failure during the bootstrap must never turn a route
+      // that needs no database (sign-in start, pay status) into a 500: log
+      // and serve the route; one that touches the DB answers its own error.
+      try {
+        await ensureSchema(env.DB);
+      } catch (error) {
+        console.error("schema bootstrap failed; serving the route without it:", error);
+      }
       const { handleApi } = await import("./backend/api.mjs");
       const { headers, preview } = finalize(request, env, new Response(null, { status: 200 }));
       const response = await handleApi(request, env);

@@ -20,6 +20,12 @@ const REFUSED_EVENTS = new Set(["checkout_started", "checkout_completed", "purch
 
 const err = (status, error, detail) => json({ error, ...(detail ? { detail } : {}) }, status);
 
+function sanitizeDonationLink(v) {
+  const s = String(v || "").trim().slice(0, 300);
+  if (!s) return null;
+  return /^https:\/\/[^\s]+$/i.test(s) ? s : null;
+}
+
 async function getSession(db, request) {
   const m = (request.headers.get("cookie") || "").match(/(?:^|;\s*)shipsite_session=([a-f0-9]+)/);
   if (!m) return null;
@@ -46,6 +52,7 @@ function publicMemorial(row, photoKeys, candleCount) {
     died: row.death_date,
     story: row.story,
     service: row.service,
+    donation_link: row.donation_link || null,
     privacy: row.privacy,
     photos: photoKeys || [],
   };
@@ -53,9 +60,22 @@ function publicMemorial(row, photoKeys, candleCount) {
   return out;
 }
 
-function waffo(env) {
+// The Worker picks its keys by the environment it runs in (SHIPSITE_ENVIRONMENT
+// from wrangler.toml), never by which keys it happens to find: the preview
+// charges Waffo's test keys, production the live keys.
+function payConfig(env) {
+  if (env.SHIPSITE_ENVIRONMENT === "preview") {
+    if (!env.PAYMENT_TEST_MERCHANT_ID || !env.PAYMENT_TEST_PRIVATE_KEY) return null;
+    return { merchantId: env.PAYMENT_TEST_MERCHANT_ID, privateKey: env.PAYMENT_TEST_PRIVATE_KEY, mode: "test" };
+  }
   if (!env.PAYMENT_MERCHANT_ID || !env.PAYMENT_PRIVATE_KEY) return null;
-  return new WaffoPancake({ merchantId: env.PAYMENT_MERCHANT_ID, privateKey: env.PAYMENT_PRIVATE_KEY });
+  return { merchantId: env.PAYMENT_MERCHANT_ID, privateKey: env.PAYMENT_PRIVATE_KEY, mode: "live" };
+}
+
+function waffo(env) {
+  const cfg = payConfig(env);
+  if (!cfg) return null;
+  return new WaffoPancake({ merchantId: cfg.merchantId, privateKey: cfg.privateKey });
 }
 
 async function siteEvent(db, name, path, props, sid) {
@@ -80,7 +100,7 @@ export async function handleApi(request, env, ctx) {
       const message = String(body.message || "").trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err(400, "invalid_email", "Please check the reply address.");
       if (message.length < 2) return err(400, "invalid_message", "Please write your message first.");
-      await rateLimit(db, "contact", visitorKey(request), 5, 3600);
+      await rateLimit(db, "contact", visitorKey(request), 60, 3600);
       const id = nano("msg", 8);
       await db.prepare(
         "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
@@ -95,12 +115,12 @@ export async function handleApi(request, env, ctx) {
       const body = await readJson(request);
       const name = String(body.name || "");
       if (!/^[a-z][a-z0-9_]{2,39}$/.test(name)) return err(400, "invalid_event_name");
-      if (!REFUSED_EVENTS.has(name) === false) return err(400, "refused_event_name");
+      // Server-only funnel events (checkout_started, purchase, …) are never accepted from the client.
+      if (REFUSED_EVENTS.has(name)) return err(400, "refused_event_name");
       const p = String(body.path || "/");
       if (!p.startsWith("/") || p.length > 256) return err(400, "invalid_path");
-      if (REFUSED_EVENTS.has(name)) return err(400, "refused_event_name");
       const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
-      await rateLimit(db, "events", String(body.sid || "") || visitorKey(request), 60, 60);
+      await rateLimit(db, "events", String(body.sid || "") || visitorKey(request), 240, 60);
       const id = await siteEvent(db, name, p, props, String(body.sid || "").slice(0, 64));
       if (Math.random() < 0.02) {
         ctx?.waitUntil?.(db.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(
@@ -165,8 +185,10 @@ export async function handleApi(request, env, ctx) {
       ).bind(nano("sess", 8), await sha256Hex(token), sub, email, visitorKey(request), nowIso(),
         new Date(Date.now() + 30 * 864e5).toISOString()).run();
       const returnTo = secureOrigin(url, url.searchParams.get("return") || "/");
+      // Two cookies: the HttpOnly session the Worker reads, plus a JS-readable hint so the
+      // page knows a session is stored before it asks /api/auth/me.
       return redirect(returnTo, 302, {
-        "set-cookie": `shipsite_session=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000`,
+        "set-cookie": `shipsite_session=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000, shipsite_session_hint=1; Secure; SameSite=Lax; Path=/; Max-Age=2592000`,
       });
     }
     if (path === "/api/auth/me") {
@@ -179,17 +201,26 @@ export async function handleApi(request, env, ctx) {
       const session = await getSession(db, request);
       if (session) await db.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(session.id).run();
       return json({ ok: true }, 200, {
-        "set-cookie": "shipsite_session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
+        "set-cookie": "shipsite_session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0, shipsite_session_hint=; Secure; SameSite=Lax; Path=/; Max-Age=0",
       });
     }
     // ---------- payments ----------
+    if (path === "/api/pay/status") {
+      const client = waffo(env);
+      const bound = Boolean(client && env.WOFFO_STORE_ID && env.WOFFO_PRODUCT_TRIBUTE && env.WOFFO_PRODUCT_LEGACY);
+      const cfg = payConfig(env);
+      const mode = cfg ? cfg.mode : "test";
+      return json({ keysBound: bound, mode, provider: "waffo" });
+    }
     if (path === "/api/pay/checkout") {
       const plan = url.searchParams.get("plan") || "";
+      const offer = String(url.searchParams.get("offer") || "").slice(0, 64);
       const tier = TIERS[plan];
       if (!tier) return err(400, "invalid_plan", "Choose the Tribute or Legacy pass.");
       const session = await getSession(db, request);
       if (!session) {
-        const back = `/api/auth/google/start?return=${encodeURIComponent(`/api/pay/checkout?plan=${plan}`)}`;
+        const backQuery = offer ? `plan=${plan}&offer=${encodeURIComponent(offer)}` : `plan=${plan}`;
+        const back = `/api/auth/google/start?return=${encodeURIComponent(`/api/pay/checkout?${backQuery}`)}`;
         if (htmlPlease) return redirect(back, 302);
         return err(401, "auth_required", "Sign in first — buying needs an account so your pass follows you.");
       }
@@ -216,7 +247,13 @@ export async function handleApi(request, env, ctx) {
         await db.prepare("UPDATE orders SET status = 'failed', updated_at = ? WHERE id = ?").bind(nowIso(), orderId).run();
         return err(502, "checkout_failed", "The payment provider did not return a checkout. Nothing was charged.");
       }
-      await siteEvent(db, "checkout_started", "/pricing/", { plan, order_id: orderId, provider: "waffo" }, session.user_email);
+      await siteEvent(db, "checkout_started", "/pricing/", {
+        plan_id: plan,
+        offer_id: offer || null,
+        plan,
+        order_id: orderId,
+        provider: "waffo",
+      }, session.user_email);
       return redirect(checkout.checkoutUrl, 303);
     }
     if (path === "/api/pay/return" && method === "GET") {
@@ -266,7 +303,8 @@ export async function handleApi(request, env, ctx) {
           await siteEvent(db, "purchase", "/pricing/", {
             tier: order.tier, amount_usd: data.total != null ? Number(data.total) : order.amount_usd, ref: order.id,
           }, order.account_email);
-          await siteEvent(db, "checkout_completed", "/pricing/", { order_id: order.id }, order.account_email);
+          // checkout_completed fires inside markPaid, so the webhook and the
+          // /api/pay/return path each report it exactly once, with plan/tier.
         }
       }
       if (type === WebhookEventType.RefundSucceeded || type === "refund.succeeded") {
@@ -328,7 +366,7 @@ export async function handleApi(request, env, ctx) {
     }
     // ---------- memorials ----------
     if (path === "/api/memorials" && method === "POST") {
-      await rateLimit(db, "memorials", visitorKey(request), 10, 3600);
+      await rateLimit(db, "memorials", visitorKey(request), 60, 3600);
       const body = await readJson(request);
       const name = String(body.name || "").trim().slice(0, 120);
       const birth = String(body.born || body.birth_date || "").trim().slice(0, 60);
@@ -336,6 +374,8 @@ export async function handleApi(request, env, ctx) {
       if (!name) return err(400, "invalid_name", "Give the page a name first.");
       const story = String(body.story || "").slice(0, 20000);
       const service = String(body.service || "").slice(0, 2000);
+      const donation = sanitizeDonationLink(body.donation_link) ?? "";
+      if (body.donation_link && donation === null) return err(400, "invalid_donation_link", "The donations link must start with https://");
       const privacy = ["public", "unlisted", "password"].includes(body.privacy) ? body.privacy : "public";
       let passwordHash = null;
       if (privacy === "password") {
@@ -352,14 +392,36 @@ export async function handleApi(request, env, ctx) {
       }
       const id = nano("mem", 8);
       const manageToken = "mtk_" + hex(24);
-      await db.prepare(
-        "INSERT INTO memorials (id, slug, name, birth_date, death_date, story, service, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-      ).bind(id, slug, name, birth, death, story, service, privacy, passwordHash,
-        await sha256Hex(manageToken), session ? session.user_email : null, nowIso(), nowIso()).run();
+      // The clash pre-check above can miss an existing slug (a D1 read replica
+      // serving stale data, or the schema bootstrap's seed INSERT landing with
+      // this same request), so the UNIQUE constraint on memorials.slug is the
+      // real authority: on it, bump the suffix and insert again.
+      let attempt = slug;
+      for (let i = 2; i <= 60; i++) {
+        try {
+          await db.prepare(
+            "INSERT INTO memorials (id, slug, name, birth_date, death_date, story, service, donation_link, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+          ).bind(id, attempt, name, birth, death, story, service, donation, privacy, passwordHash,
+            await sha256Hex(manageToken), session ? session.user_email : null, nowIso(), nowIso()).run();
+          slug = attempt;
+          break;
+        } catch (e) {
+          if (!/UNIQUE constraint failed: memorials\.slug/.test(String(e))) throw e;
+          attempt = i <= 49 ? `${slugify(name)}-${i}` : `${slugify(name)}-${Date.now().toString(36)}`;
+        }
+      }
+      // Echo the stored fields back: the builder's result block is driven by
+      // the server's answer (name, dates, story, service as recorded), never
+      // by the form's local state.
       return json({
         id, slug, manage_token: manageToken,
         edit_url: `/m/${slug}/edit/?token=${encodeURIComponent(manageToken)}`,
         memorial_url: `/m/${slug}/`,
+        memorial: {
+          slug, name,
+          born: birth, died: death,
+          story, service, privacy,
+        },
       }, 201);
     }
     let m = path.match(/^\/api\/memorials\/([^/]+)$/);
@@ -396,6 +458,11 @@ export async function handleApi(request, env, ctx) {
         for (const f of ["birth_date", "death_date", "story", "service"]) {
           if (body[f] != null) updates[f] = String(body[f]).slice(0, f === "story" ? 20000 : 2000);
         }
+        if (body.donation_link != null) {
+          const donation = sanitizeDonationLink(body.donation_link);
+          if (body.donation_link && donation === null) return err(400, "invalid_donation_link", "The donations link must start with https://");
+          updates.donation_link = donation ?? "";
+        }
         if (body.privacy != null) {
           if (!["public", "unlisted", "password"].includes(body.privacy)) return err(400, "invalid_privacy");
           updates.privacy = body.privacy;
@@ -415,6 +482,17 @@ export async function handleApi(request, env, ctx) {
       }
     }
     m = path.match(/^\/api\/memorials\/([^/]+)\/photos$/);
+    if (m && method === "GET") {
+      const slug = decodeURIComponent(m[1]);
+      const row = await db.prepare("SELECT * FROM memorials WHERE slug = ? OR id = ?").bind(slug, slug).first();
+      if (!row) return err(404, "not_found");
+      if (row.privacy === "password") {
+        const cookieOk = await memorialCookieOk(request, row);
+        if (!cookieOk) return err(403, "password_required", "This page is for family and friends.");
+      }
+      const photos = await photosFor(db, row.id);
+      return json({ slug: row.slug, count: photos.length, photos: photos.map((p) => ({ id: p.id, url: `/m/${row.slug}/media/${p.id}` })) });
+    }
     if (m && method === "POST") {
       const slug = decodeURIComponent(m[1]);
       const row = await db.prepare("SELECT * FROM memorials WHERE slug = ? OR id = ?").bind(slug, slug).first();
@@ -422,7 +500,19 @@ export async function handleApi(request, env, ctx) {
       const form = await request.formData();
       const token = String(form.get("token") || request.headers.get("x-manage-token") || "");
       if (!token || (await sha256Hex(token)) !== row.manage_token_hash) return err(403, "invalid_token");
-      await rateLimit(db, "photos", visitorKey(request), 30, 3600);
+      await rateLimit(db, "photos", visitorKey(request), 120, 3600);
+      // Owner request (orq_rrnq9pyuhm): the free plan's photo allowance is
+      // enforced here on the server, not just in the builder's UI. Tribute
+      // lifts it to 100 photos, Legacy has no fixed cap (pricing contract).
+      const session = await getSession(db, request);
+      const pass = session ? await passFor(db, session.user_email) : null;
+      const photoCap = pass ? (pass.tier === "legacy" ? 1000 : 100) : 10;
+      const existingPhotos = (await db.prepare("SELECT COUNT(*) AS c FROM memorial_photos WHERE memorial_id = ?").bind(row.id).first()).c;
+      if (existingPhotos >= photoCap) {
+        return err(402, "photo_limit", pass
+          ? "This pass allows up to 100 photos."
+          : "Free memorial pages keep up to 10 photos. A Tribute pass ($19) lifts the cap to 100, and Legacy has no fixed cap.");
+      }
       const file = form.get("file") || form.get("image");
       if (!(file instanceof File)) return err(400, "no_file", "Choose a photo to add.");
       if (file.size > 10 * 1024 * 1024) return err(413, "too_large", "Photos can be up to 10 MB.");
@@ -477,7 +567,9 @@ export async function handleApi(request, env, ctx) {
       }, 201);
     }    // ---------- candles ----------
     if (path === "/api/candles" && method === "POST") {
-      await rateLimit(db, "candles", visitorKey(request), 5, 60);
+      // One IP is often a whole household here (care homes, wakes, a family
+      // lighting together on one wifi) — the ceiling stops floods, not families.
+      await rateLimit(db, "candles", visitorKey(request), 120, 60);
       const body = await readJson(request);
       const person = String(body.person || "").trim().slice(0, 80);
       const message = String(body.message || "").trim().slice(0, 400);
@@ -491,7 +583,7 @@ export async function handleApi(request, env, ctx) {
       await db.prepare("INSERT INTO candles (id, memorial_slug, person, message, created_at) VALUES (?, ?, ?, ?, ?)")
         .bind(id, slug, person, message, lit).run();
       const count = (await db.prepare("SELECT COUNT(*) AS c FROM candles WHERE memorial_slug = ?").bind(slug).first()).c;
-      const candle_url = slug === "community" ? "/light-a-virtual-candle/" : `/m/${slug}/`;
+      const candle_url = slug === "community" ? `/light-a-virtual-candle/?candle=${encodeURIComponent(id)}` : `/m/${slug}/`;
       return json({ candle_id: count, rank: count, id, person, message, lit: true, lit_at: lit, count, candle_url }, 201);
     }    if (path === "/api/candles" && method === "GET") {
       const slug = url.searchParams.get("memorial") || url.searchParams.get("slug") || "";
@@ -514,7 +606,7 @@ export async function handleApi(request, env, ctx) {
       });
     }    // ---------- guestbook ----------
     if (path === "/api/guestbook" && method === "POST") {
-      await rateLimit(db, "guestbook", visitorKey(request), 3, 3600);
+      await rateLimit(db, "guestbook", visitorKey(request), 60, 3600);
       const body = await readJson(request);
       const slug = String(body.memorial_slug || body.slug || "").slice(0, 80);
       const visitorName = String(body.visitor_name || body.name || "").trim().slice(0, 80);
@@ -599,10 +691,22 @@ export async function handleApi(request, env, ctx) {
 
 async function markPaid(db, order, providerRef, data) {
   const tier = TIERS[order.tier] || TIERS.tribute;
-  await db.prepare(
-    "UPDATE orders SET status = 'paid', provider_ref = ?, checkout_session = ?, paid_at = ?, valid_until = ?, updated_at = ? WHERE id = ?"
+  const done = await db.prepare(
+    "UPDATE orders SET status = 'paid', provider_ref = ?, checkout_session = ?, paid_at = ?, valid_until = ?, updated_at = ? WHERE id = ? AND status != 'paid'"
   ).bind(providerRef || null, data && data.sessionId ? data.sessionId : null, nowIso(),
     new Date(Date.now() + tier.pass_days * 864e5).toISOString(), nowIso(), order.id).run();
+  // Checkout success — fired once per order, here where every completion path
+  // (the payment webhook and the /api/pay/return check) lands, with the plan
+  // the buyer actually paid for. Dormant until live payment keys exist: no
+  // order reaches markPaid before a payment provider confirms it.
+  if (done.meta && done.meta.changes) {
+    await siteEvent(db, "checkout_completed", "/pricing/", {
+      order_id: order.id,
+      plan: order.tier,
+      tier: order.tier,
+      amount_usd: tier.price_usd,
+    }, order.account_email);
+  }
 }
 
 async function signExport(keyHex, slug, kind, exp) {

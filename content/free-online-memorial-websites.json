@@ -1,0 +1,213 @@
+{
+  "title": "Free Online Memorial Websites Compared (2026) | Everlight Memorial",
+  "description": "Compare free online memorial websites side by side: photo limits on free plans, what paid tiers cost, and which site fits your family. Prices checked Dec 2026.",
+  "h1": "Free Online Memorial Sites Compared (2026)",
+  "heroText": "Most families comparing memorial sites want the same three things: a page that is free to start, enough photos to tell the story, and no surprise expiry date. This comparison shows what the free plans of the best-known memorial websites actually include, what their paid tiers cost, and where Everlight Memorial fits. Prices and limits below were read from each company's own pricing page on the dates shown.",
+  "ctas": [
+    {
+      "label": "Build your free memorial page",
+      "href": "/create-a-memorial-page/",
+      "primary": true
+    },
+    {
+      "label": "See plans from $19",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "Which free memorial website should you choose?",
+      "body": "There is no single best free memorial website; the right one depends on how many photos you need and whether you want to pay once or every month. [GetMemorial](https://www.getmemorial.com/pricing) gives the most generous free photo allowance we found (50 photos, free forever, as of 3 Dec 2026). [QuickMemorial](https://www.quickmemorial.com/) lets you publish a page without an account and without a card, which suits a family that needs something live today. [Memories.net](https://memories.net/pricing) is the strongest choice if you want AI help writing the tribute, because its AI obituary and eulogy writer sits inside its paid tiers (read 30 Nov 2026). [ForeverMissed](https://www.forevermissed.com/) works on a lifetime-subscription model with email reminders on birthdays and anniversaries; its site confirms the model but not a free tier, so treat any free claim about it as unverified (read 3 Dec 2026).",
+      "items": [
+        {
+          "title": "Everlight Memorial",
+          "body": "Free builder for a shareable memorial page with photos, a life story, service details, a candle wall and a moderated guestbook. Virtual candle lighting and template-written tributes run on your own device, with no sign-in. Paid plans add cloud AI drafting, more photos and keepsakes."
+        },
+        {
+          "title": "What free always includes here",
+          "body": "A public link you can send by message or email, an in loving memory page you can edit any time, a guestbook family can moderate, and a virtual candle visitors can light for the person. No card, no trial timer."
+        }
+      ]
+    },
+    {
+      "id": "comparison-table",
+      "title": "Free plans and paid prices, side by side",
+      "body": "Compare the free plan, the photo limit and the starting paid price at each site in the table below, then follow the link to the company's own page before you buy.",
+      "table": {
+        "caption": "Free online memorial websites compared, December 2026",
+        "columns": [
+          "Site",
+          "Free plan",
+          "Photos on free",
+          "Paid starts at",
+          "Best for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "GetMemorial",
+              "Free forever, no card, no time limit",
+              "50 photos",
+              "Premium $4.99/mo or $89.99 lifetime per page",
+              "Families who want the most free photos"
+            ],
+            "status": "working",
+            "recordKey": "getmemorial-free",
+            "evidenceRefs": [
+              "ev_215"
+            ],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://www.getmemorial.com/pricing"
+          },
+          {
+            "cells": [
+              "QuickMemorial",
+              "Publish without an account or card",
+              "Not stated on the page we read",
+              "Upgrades from $9 one-time (QR, privacy, keepsakes)",
+              "Families who need a page live today, no sign-up"
+            ],
+            "status": "working",
+            "recordKey": "quickmemorial-free",
+            "evidenceRefs": [
+              "ev_078",
+              "ev_079"
+            ],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://www.quickmemorial.com/"
+          },
+          {
+            "cells": [
+              "Memories.net",
+              "Free to start",
+              "Not stated on the pricing page we read",
+              "Paid tiers include the AI obituary and eulogy writer",
+              "Families who want AI help writing"
+            ],
+            "status": "working",
+            "recordKey": "memoriesnet-free",
+            "evidenceRefs": [
+              "ev_083"
+            ],
+            "observedAt": "2026-11-30",
+            "sourceUrl": "https://memories.net/pricing"
+          },
+          {
+            "cells": [
+              "ForeverMissed",
+              "Lifetime subscription model; free tier not confirmed on the page we read",
+              "Not confirmed",
+              "Lifetime subscription price set at checkout",
+              "Long-term keeping, birthday and anniversary reminders"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "forevermissed-free",
+            "evidenceRefs": [
+              "ev_181"
+            ],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://www.forevermissed.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      }
+    },
+    {
+      "id": "what-free-should-include",
+      "title": "What a good free memorial site includes",
+      "body": "Before you pick, check the free plan against this list. Each item is something families tell us they needed within the first week.",
+      "items": [
+        {
+          "title": "A shareable link",
+          "body": "The page must publish to a web address you can paste into a group chat, so relatives do not need an account to read it."
+        },
+        {
+          "title": "A guestbook for condolences",
+          "body": "Visitors should be able to leave a short message, and you should be able to review entries before they show publicly."
+        },
+        {
+          "title": "A photo gallery",
+          "body": "Free plans cap photos differently: 5 at CreateMemorial's Basic tier, 50 at GetMemorial, 10 here. Count your album before you choose, because the cap is the limit most families hit first."
+        },
+        {
+          "title": "A virtual candle",
+          "body": "A candle visitors can light gives distant relatives a small ritual. You can try the ritual on our [virtual candle page](/light-a-virtual-candle/) before building a full page."
+        },
+        {
+          "title": "Privacy control",
+          "body": "Some families want the page open to everyone; some want it shared by link only. Check that the free plan lets you choose."
+        }
+      ]
+    },
+    {
+      "id": "when-paying-is-worth-it",
+      "title": "When paying for a memorial site is worth it",
+      "body": "Free plans cover the page itself, and for many families that is all the funeral window needs. Paying earns its keep when the free cap meets your family first.",
+      "items": [
+        {
+          "title": "You need many photos or media",
+          "body": "Photo caps are the usual reason to upgrade. Here, Tribute ($19 once, 31 days) raises the allowance well above the free tier; Legacy ($49 once, 31 days) removes the stated cap and adds keepsake printing. Full plan details sit on the [pricing page](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "methodology",
+      "title": "How we compared these sites",
+      "body": "We read each company's own pricing or home page on 30 Nov 2026 (Memories.net) and 3 Dec 2026 (GetMemorial, QuickMemorial, ForeverMissed) and recorded the prices and limits exactly as they appear there. Ever Loved's site refused our visit, so it is not compared here. Prices and plan limits change often; check the company's own page before you buy. If a figure here no longer matches, tell us through the contact page and we will correct the table.",
+      "steps": [
+        {
+          "title": "Check the free plan first",
+          "body": "Read the free tier's photo cap, expiry and privacy options on the company's own page before comparing prices."
+        },
+        {
+          "title": "Price the whole funeral window",
+          "body": "Compare what each plan costs across the weeks you will actually use it, not just its headline monthly figure."
+        },
+        {
+          "title": "Test with a real page",
+          "body": "Build the page with the free tools before paying anything. Every site in this table lets you start free."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do guests find the page at the service?",
+      "answer": "Most families print the page's web address in the order of service and share it in the family group chat. A QR code next to the address lets guests open the page from their phone in one scan, so nobody has to type a long link at the door. You can make one free on our [funeral QR code page](/funeral-qr-code/)."
+    },
+    {
+      "question": "Can an AI write the obituary for me?",
+      "answer": "At some sites, yes, but almost never free. Memories.net keeps its AI writer inside its paid tiers, and our template drafts are free while cloud drafting is a paid feature here. If you want to write it yourself, our [free guide](/how-to-write-an-obituary/) walks through the steps and gives worked examples."
+    },
+    {
+      "question": "Can family members and friends post together?",
+      "answer": "On most of the sites compared, visitors leave messages in a public guestbook without an account of their own, so nobody needs a login to add a tribute. What matters more is who reviews those entries: keep the moderation in one family member's hands so nothing appears on the page before someone has read it."
+    },
+    {
+      "question": "Do free memorial pages carry ads or a watermark?",
+      "answer": "Some do, and it is worth checking before you commit, because a banner on the page you print for the service looks poor. CreateMemorial states its free tier is ad-free; the others compared here do not say clearly on their free-tier pages. Our free page carries no advertising."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Free Online Memorial Websites Compared (2026)",
+    "description": "Comparison of free online memorial websites: free plan limits, photo caps and paid prices, checked December 2026.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Everlight Memorial",
+      "url": "https://onlinememorial.shop/"
+    },
+    "datePublished": "2026-12-03",
+    "mainEntityOfPage": "https://onlinememorial.shop/free-online-memorial-websites/"
+  },
+  "hero": {
+    "src": "/images/candle-hero.png",
+    "alt": "Candles glowing in memory of a loved one",
+    "caption": "Photo: Nothing Ahead via Pexels",
+    "credit": "Nothing Ahead via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/lighted-candles-in-close-up-photography-8564630/"
+  }
+}

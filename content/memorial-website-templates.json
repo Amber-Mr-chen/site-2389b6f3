@@ -1,0 +1,110 @@
+{
+  "title": "Memorial Website Templates: Pick a Layout & What It Includes",
+  "description": "Compare memorial website templates and see what each layout carries — timeline, photo gallery, candle wall, guestbook — then pick one and build your page free.",
+  "h1": "Memorial Website Templates",
+  "heroText": "A memorial website template is a ready-made page layout — the candle ritual, photo gallery, life timeline, guestbook, and service details already arranged for you — that you fill in with your person's life rather than design from scratch. Every template on this page can be started free from the [memorial page builder](/create-a-memorial-page/), and none of them asks you to sign up before you can see what you're getting. Below, each layout is shown with exactly what it carries, so you can compare before you build.",
+  "ctas": [
+    {
+      "label": "Pick a template and start free",
+      "href": "/create-a-memorial-page/",
+      "primary": true
+    },
+    {
+      "label": "See finished pages",
+      "href": "/examples/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "templates",
+      "title": "The template gallery",
+      "body": "Every template below is a complete page, not a skin. Each one carries the candle ritual on the first screen — the difference between them is what they lead with and how the rest of the life is arranged. You can read this gallery without an account, and whatever you choose, the page you publish stays up permanently.",
+      "items": [
+        {
+          "title": "The Classic Tribute",
+          "body": "The full layout, and the one most families start with. It leads with the first-screen candle ritual, then carries a life timeline that walks visitors through the years, a photo gallery, a guestbook for condolences, and a service details block for the funeral window. Choose it when you have a bit of everything: some photos, some stories, and a service to announce."
+        },
+        {
+          "title": "The Gallery Remembrance",
+          "body": "A photo-led layout. The candle ritual still opens the page, but the gallery sits directly beneath it, large and unhurried, with the timeline and guestbook following. This suits the family whose archive is the story — boxes of prints, decades of snapshots, a person who was always behind or in front of the camera."
+        },
+        {
+          "title": "The Story & Timeline",
+          "body": "A words-led layout for the life best told in order. The timeline runs deep here — chapters rather than dates — with the photo gallery, candle wall, and guestbook supporting it. Choose it when the stories outshine the images: a long career, a wartime service, a life with turning points the family wants to walk visitors through."
+        },
+        {
+          "title": "The Service Page",
+          "body": "The layout for the days before the funeral, when the urgent job is telling people where and when to gather. Service details sit at the top beside the candle ritual, with the guestbook right below so distant relatives can leave a message the moment they hear the news. The gallery and timeline still follow, so the page grows into a full memorial after the service."
+        }
+      ]
+    },
+    {
+      "id": "sections",
+      "title": "What each section does for your visitors",
+      "body": "Whichever template you pick, the sections do the same jobs. Knowing them makes the choice simpler, because you are really choosing their order.",
+      "items": [
+        {
+          "title": "The candle ritual",
+          "body": "The first screen invites every visitor to light a candle for your person. The count beside it is real — a server-side number of actual candles lit, never a figure invented to flatter — so each flame is a genuine act of remembrance, and distant family can see the mourning growing day by day."
+        },
+        {
+          "title": "The guestbook",
+          "body": "Visitors leave condolences in their own words. Nothing appears on the page until you have reviewed it, so the page stays as you would want it during a week when you have no energy to moderate anything."
+        },
+        {
+          "title": "Service details",
+          "body": "The date, time, place, and any reception or charity note, held in one clear block for the funeral window. Visitors checking from their phones on the way to the service find the answer without scrolling through the whole life story."
+        },
+        {
+          "title": "Timeline and gallery",
+          "body": "The timeline arranges a life in order; the gallery lets the pictures do it instead. Together they are the part of the page people return to on anniversaries, long after the service details have done their work."
+        }
+      ]
+    },
+    {
+      "id": "how-to-choose",
+      "title": "How to choose a template",
+      "body": "Choose by what you actually have, not by how a template looks in a screenshot. Start with your photos. If the albums are full, the Gallery Remembrance puts them to work; if the free tier's generous photo allowance means you are not rationing pictures, that layout rewards you. If you have more stories than scans — a shoebox rather than a hard drive — the Story & Timeline carries the weight, and you can add photographs as relatives send them.",
+      "items": [
+        {
+          "title": "Consider who will visit",
+          "body": "A page shared in the days before a funeral gets a different crowd from one revisited for years. If most visitors are arriving this week to find times and directions, the Service Page answers them first. If the visitors are spread across time zones and generations, the Classic Tribute gives each of them somewhere to land."
+        },
+        {
+          "title": "Match the privacy to the layout",
+          "body": "All templates work with all three privacy levels, but they suit them differently. A public page fits the Classic Tribute and the Service Page, whose job is to be found and shared widely. A password or unlisted page fits the Gallery Remembrance and the Story & Timeline, whose photographs and stories are meant for the family circle first. You can change the level later from the page settings."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-unlock",
+      "title": "What is free, and what the one-time unlock adds",
+      "body": "Every template on this page is free to start, and the page you build on the free tier is permanent — there is no trial period after which it disappears. The free page carries the full layout you chose: the candle ritual, the timeline, the photo gallery, the guestbook, and the service details, with a photo allowance generous enough that you are not choosing between pictures, and none of the harsh five-to-ten photo caps other sites impose. Public pages are free too; the free tier does not promise instant publishing, but the page is usable throughout.",
+      "items": [
+        {
+          "title": "What the one-time unlock adds",
+          "body": "A single payment — never a subscription — unlocks unlimited media, a QR code for the printed program, and the advanced privacy levels. These extras are page features, not template features: no template is locked behind payment, and unlocking one page does not change what any template includes. The full breakdown of what is in and out sits on the [pricing page](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "templates-vs-examples",
+      "title": "Templates and examples: the difference",
+      "body": "Templates are the empty layouts you choose; [examples](/examples/) are finished, real pages built on them by families who agreed to share their pages publicly. If a template card tells you what a layout carries, an example shows you what a life does with it — how the timeline reads when it is filled in, what a guestbook accumulates after a year. Looking at one example alongside the template it was built from is the fastest way to picture your own page in it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I switch templates after I have built the page?",
+      "answer": "Yes. The template arranges your content; it does not trap it. Candles, messages, photographs, and stories move with you, so you can start on the Service Page this week and move to the Story & Timeline once the funeral is behind you without rebuilding anything."
+    },
+    {
+      "question": "Can I take one part from one template and another part from a different one?",
+      "answer": "In practice, yes: the sections — candle ritual, timeline, gallery, guestbook, service details — are shared across every template, and what you are choosing is their order and emphasis. So if you start with the Gallery Remembrance but decide the service details should sit higher during the funeral week, you are rearranging sections rather than starting over."
+    },
+    {
+      "question": "Will a template work on a phone?",
+      "answer": "Every template is built for the small screen first, because that is where most visitors arrive — from a link someone texted, or from the QR code on a printed program. The candle ritual, guestbook, and service details are all usable one-handed at a funeral, which is where they get used most."
+    }
+  ]
+}

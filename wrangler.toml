@@ -41,6 +41,11 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-b30ba5bf-01c-site-2389b6f3.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+# Waffo (payment platform): the store and the two one-time products the
+# checkout charges, tagged shipsite_project_id / shipsite_tier_id there.
+WOFFO_STORE_ID = "STO_1KsQ2RsLISFZjAzzCtnZuU"
+WOFFO_PRODUCT_TRIBUTE = "PROD_38thClx77lJl8AHjeVQIfG"
+WOFFO_PRODUCT_LEGACY = "PROD_1DfqC7aHiJa4w1gOmYshNn"
 
 # The site's own data: memorial pages, candles, guestbook, sessions, orders,
 # usage counters, contact messages and events. Preview and production use
@@ -73,8 +78,13 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-b30ba5bf-01c-site-2389b6f3.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://onlinememorial.shop"
 SHIPSITE_ENVIRONMENT = "production"
+# Same Waffo store and products; the live PAYMENT_* keys (secrets) charge real
+# buyers against their production versions, the preview its test keys.
+WOFFO_STORE_ID = "STO_1KsQ2RsLISFZjAzzCtnZuU"
+WOFFO_PRODUCT_TRIBUTE = "PROD_38thClx77lJl8AHjeVQIfG"
+WOFFO_PRODUCT_LEGACY = "PROD_1DfqC7aHiJa4w1gOmYshNn"
 
 [[env.production.d1_databases]]
 binding = "DB"

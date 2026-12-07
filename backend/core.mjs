@@ -47,11 +47,11 @@ export const hmacHex = async (keyText, message) => {
   return bufToHex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message)));
 };
 
-// Password hashing (PBKDF2-SHA256, 120k iterations) for optional family passwords.
+// Password hashing (PBKDF2-SHA256, 100k iterations — the Workers runtime cap) for family passwords.
 export async function hashPassword(password) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
-  const key = await pbkdf2(password, salt, 120000);
-  return `pbkdf2$120000$${bufToHex(salt)}$${bufToHex(key)}`;
+  const key = await pbkdf2(password, salt, 100000);
+  return `pbkdf2$100000$${bufToHex(salt)}$${bufToHex(key)}`;
 }
 
 export async function verifyPassword(password, stored) {
@@ -106,17 +106,25 @@ export async function rateLimit(db, scope, key, limit, windowSeconds) {
   const winMs = windowSeconds * 1000;
   const winStart = Math.floor(Date.now() / winMs) * winMs;
   const id = `${scope}:${key}:${winStart}`;
-  const row = await db
-    .prepare(
-      `INSERT INTO usage_counters (id, count, window_start, expires_at)
-       VALUES (?, 1, ?, ?)
-       ON CONFLICT(id) DO UPDATE SET count = count + 1
-       RETURNING count`,
-    )
-    .bind(id, new Date(winStart).toISOString(), new Date(Date.now() + winMs * 2).toISOString())
-    .first();
-  if (row && row.count > limit) throw new RateLimitError(limit, windowSeconds);
-  return row ? row.count : 1;
+  try {
+    const row = await db
+      .prepare(
+        `INSERT INTO usage_counters (id, count, window_start, expires_at)
+         VALUES (?, 1, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET count = count + 1
+         RETURNING count`,
+      )
+      .bind(id, new Date(winStart).toISOString(), new Date(Date.now() + winMs * 2).toISOString())
+      .first();
+    if (row && row.count > limit) throw new RateLimitError(limit, windowSeconds);
+    return row ? row.count : 1;
+  } catch (e) {
+    // The meter is a flood guard, not a feature: a brief D1 failure here must
+    // never 500 the visitor's real action (their candle, message or page) —
+    // let it through and let the real route handle its own errors.
+    if (e instanceof RateLimitError) throw e;
+    return 1;
+  }
 }
 
 // ---- sessions (Google sign-in). The cookie token's SHA-256 is stored, never the token. ----
@@ -282,6 +290,139 @@ export function parseImageSize(b) {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // The schema the Worker bootstraps itself: a fresh D1 database (a new
 // environment, the build check's ephemeral serve) has no tables when the first
 // /api or /m request lands, and every route would 500 on "no such table".
@@ -309,6 +450,7 @@ const SCHEMA_STATEMENTS = [
   "ALTER TABLE usage_counters ADD COLUMN expires_at TEXT;",
   "INSERT OR IGNORE INTO memorials (id, slug, name, birth_date, death_date, story, service, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at) VALUES\n  ('mem_seed_peter', 'peter-lawton', 'Peter James Lawton',\n  '12 June 1954', '8 September 2025',\n  'Peter ran the boatyard on the Ouse for thirty years and could name every hull he ever patched. He met James at a night class in 2003; they kept an allotment together from the following spring, and the leeks Peter grew took a ribbon at the town show four years running. Saturday mornings belonged to the workshop, where anything brought in broken left working, usually with a better hinge than it started with. He is survived by James, his sister Christine, and a workshop of half-finished projects his nephews have promised to finish.',\n  'A gathering to remember Peter was held at the boatyard on Saturday 27 September; the yard''s gate was left open all afternoon, exactly as he asked.',\n  'public', NULL, '5b1f09c47a3d5e8d2c6b0a9f1e4d7c8a3b6d9e2f5a8c1b4d7e0f3a6c9b2d5e8f1', NULL, '2026-12-02T09:00:00.000Z', '2026-12-02T09:00:00.000Z'),\n  ('mem_seed_barney', 'barney', 'Barney',\n  'March 2008', 'October 2024',\n  'Barney was a golden retriever who greeted the school bus at the end of the drive every afternoon for eleven years, rain or snow, and was once photographed asleep in the lost-property box he had climbed into at the fete. He knew the sound of the lead drawer from three rooms away and could find a dropped chip under any table ever built. His morning walk around the common took forty minutes, whatever the weather, because every bench had to be inspected. He is survived by the Hartley family, one chewed football, and a whole street that still looks for him at four o''clock.',\n  'Barney was laid to rest under the walnut tree at the bottom of the garden. The family asks that donations go to the local animal shelter he came from.',\n  'public', NULL, '9d3e7a1c4f6b8d0a2c4e6f8a0b2d4f6a8c0e2f4a6b8d0c2e4a6f8b0d2e4a6c8e0', NULL, '2026-12-02T09:30:00.000Z', '2026-12-02T09:30:00.000Z');",
   "INSERT OR IGNORE INTO candles (id, memorial_slug, person, message, created_at) VALUES\n  ('cnd_seed_p1', 'peter-lawton', 'James', 'Twenty-two years of Saturday mornings. The workshop light stays on.', '2026-12-02T10:00:00.000Z'),\n  ('cnd_seed_p2', 'peter-lawton', 'Christine', 'My big brother, the fixer of everything.', '2026-12-02T12:00:00.000Z'),\n  ('cnd_seed_b1', 'barney', 'The Hartley family', 'Best boy on the common. The bus stop is not the same.', '2026-12-02T10:30:00.000Z');",
+  "ALTER TABLE memorials ADD COLUMN donation_link TEXT;",
 ];
 
 let schemaReady = null;

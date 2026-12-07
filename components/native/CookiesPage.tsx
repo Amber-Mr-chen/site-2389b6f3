@@ -1,18 +1,18 @@
-import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { siteConfig } from "@/lib/site-config";
-import { LegalDoc } from "@/components/site/LegalDoc";
-import type { PageContent } from "@/lib/content";
+// Cookie policy: the legal page's own sections, one after another.
+import type { PageContent, Route, SiteConfig } from "@/lib/content";
+import { Container } from "@/components/Layout";
+import { PageHead, FaqSection, LegalSection } from "./parts";
 
-type Props = { route: { path: string }; content: PageContent };
-
-export function CookiesPage({ route, content }: Props) {
+export default function CookiesPage({ content, config }: { route?: Route; content: PageContent; config: SiteConfig }) {
   return (
-    <>
-      <SiteHeader config={siteConfig} />
-      <main id="main" className="page-doc">
-        <LegalDoc content={content} />
-      </main>
-      <SiteFooter config={siteConfig} />
-    </>
+    <main id="main">
+      <Container>
+        <PageHead content={content} config={config} ledeOnly />
+      </Container>
+      {content.sections.map((s) => (
+        <LegalSection key={s.id} s={s} />
+      ))}
+      {content.faq?.length ? <FaqSection faq={content.faq} config={config} /> : null}
+    </main>
   );
 }

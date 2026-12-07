@@ -1,32 +1,41 @@
 {
-  "title": "Online Memorial Cost — Free Page, One-Time Upgrades",
-  "description": "Create a free memorial page with no sign-in. Pay once for Tribute or Legacy when you want cloud obituary drafts. One-time passes, no subscription.",
-  "h1": "Online Memorial pricing",
-  "heroText": "Every family can build a memorial page here for free, with no account and no card. Two one-time passes add cloud obituary drafting for the weeks around a service — for the families who want that help, once, without a subscription.",
+  "title": "Online memorial cost — plans from $19 | Everlight Memorial",
+  "description": "Everlight Memorial plans: Remember free, Tribute at $19 and Legacy at $49, all paid once. Choose your plan and buy it at checkout today.",
+  "h1": "Everlight Memorial pricing",
+  "heroText": "You are planning a memorial and want to know what it costs before you commit. Every plan below is paid once — no subscription, no monthly bill. Choose a plan and buy it in a minute; Remember stays free.",
   "ctas": [
     {
-      "label": "Start free",
-      "href": "/",
-      "primary": true
+      "label": "Buy Tribute — $19 once",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "tribute"
+    },
+    {
+      "label": "Buy Legacy — $49 once",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "legacy"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Start free. Buy a pass only if you want the cloud drafts.",
+      "body": "Every plan includes the memorial page builder, a candle wall and a moderated guestbook. The plans differ in how many photos you can publish, how many AI-drafted tributes the site's server can write for you, and the extras that come with the page. Not sure what a memorial page is? The [plain guide to online memorials](/what-is-an-online-memorial/) covers the format before you pick a plan. Still choosing the shape of the page? The [memorial website templates](/memorial-website-templates/) gallery compares the layouts section by section.",
       "items": [
         {
           "title": "Remember",
-          "body": "What you feel: a complete memorial page at no cost. Photos, life story, service details, a candle wall and a moderated guestbook, shared with one link. Obituary drafts come from your own device's templates. No sign-in. $0."
+          "body": "$0. Build and publish a memorial page with up to 10 photos, a candle wall and a moderated guestbook. No sign-up needed to start; no card required."
         },
         {
           "title": "Tribute",
-          "body": "What you feel: obituary drafts that sound like your person, not a template. A good fit when one family member is writing the page. The exact draft count is in the table below."
+          "body": "$19 once, lasts 31 days. Up to 100 photos, 60 AI-drafted tributes over the 31 days, and memorial page themes. For a service this month with family and friends contributing."
         },
         {
           "title": "Legacy",
-          "body": "What you feel: room to write for a whole household — eulogy-length pieces, several people, several revisions. Suited to larger families spread across several cities, who expect many edits before the service."
+          "body": "$49 once, lasts 31 days. No fixed photo cap, 300 AI-drafted tributes over the 31 days, a printable keepsake of the page, and priority support. For a lasting family memorial."
         }
       ]
     },
@@ -35,7 +44,7 @@
       "title": "What separates the plans",
       "body": "",
       "table": {
-        "caption": "Tribute and Legacy, side by side",
+        "caption": "Everlight Memorial plans compared",
         "columns": [
           "Remember",
           "Tribute",
@@ -48,106 +57,98 @@
               "$0",
               "$19 once",
               "$49 once"
-            ],
-            "recordKey": "price",
-            "observedAt": "2026-12-03T05:06:12.601Z"
+            ]
           },
           {
             "cells": [
-              "Cloud generations",
+              "Photos on the page",
+              "Up to 10",
+              "Up to 100",
+              "No fixed cap"
+            ]
+          },
+          {
+            "cells": [
+              "AI-drafted tributes",
               "None",
               "60 over 31 days",
               "300 over 31 days"
-            ],
-            "recordKey": "cloud-generations",
-            "observedAt": "2026-12-03T05:06:12.601Z"
+            ]
           },
           {
             "cells": [
-              "Pass lasts",
-              "—",
-              "31 days",
-              "31 days"
-            ],
-            "recordKey": "pass-lasts",
-            "observedAt": "2026-12-03T05:06:12.601Z"
-          },
-          {
-            "cells": [
-              "Renews?",
-              "—",
-              "Never",
-              "Never"
-            ],
-            "recordKey": "renews",
-            "observedAt": "2026-12-03T05:06:12.601Z"
-          },
-          {
-            "cells": [
-              "Memorial page, candles, guestbook",
-              "Included",
+              "Page themes",
+              "Standard",
               "Included",
               "Included"
-            ],
-            "recordKey": "memorial-page",
-            "observedAt": "2026-12-03T05:06:12.601Z"
+            ]
+          },
+          {
+            "cells": [
+              "Printable keepsake",
+              "—",
+              "—",
+              "Included"
+            ]
+          },
+          {
+            "cells": [
+              "Support",
+              "Help pages",
+              "Email support",
+              "Priority email support"
+            ]
           }
-        ],
-        "lastCheckedAt": "2026-12-03"
+        ]
       }
     },
     {
       "id": "faq",
-      "title": "Billing questions",
-      "body": "What buyers ask before checkout. The refund terms live on their own page, linked below."
+      "title": "Pricing questions",
+      "body": "The cards above carry the prices and limits; these are the questions people ask about the plans that the cards do not answer."
     }
   ],
   "faq": [
     {
-      "question": "How am I charged?",
-      "answer": "Once, at checkout, by card. Each pass is bought once: there is no subscription to manage and no recurring charge to watch for."
+      "question": "Do the plans renew automatically?",
+      "answer": "No. Each plan is bought once. Nothing renews automatically, and no second charge happens unless you buy a plan again yourself."
     },
     {
-      "question": "What happens when my generations run out?",
-      "answer": "The page tells you plainly and offers two honest next steps: buy a larger pass, or keep going with the free drafts, which are made on your own device and never run out."
+      "question": "How do refunds work?",
+      "answer": "Refunds are handled under our published refund terms. Read them on the [refund policy page](/refund-policy/), and write to us through the form on the [contact page](/contact/) if a charge does not match the plan you chose."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "Refunds follow our refund policy — see the [refund policy](/refund-policy/) for the terms and how to request one before you buy."
+      "question": "How do I buy a plan?",
+      "answer": "Press the buy button next to Tribute or Legacy, sign in with Google, and checkout opens. Checkout runs over an encrypted connection, and the plan is tied to your account email so what you paid for follows you. The free plan needs no purchase."
     },
     {
-      "question": "Does buying a pass change who can see the memorial page?",
-      "answer": "No. Privacy is a choice you make on the page itself — public, private or invitation-only — on the free plan exactly as on a paid one."
+      "question": "How do I get help choosing a plan?",
+      "answer": "Write to us through the form on the contact page and say what the memorial is for and roughly how many photos you have. We will point you at the plan that fits, or tell you honestly that the free plan is enough."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "Product",
+    "name": "Everlight Memorial Tribute and Legacy plans",
+    "description": "One-time plans for building an online memorial page on Everlight Memorial.",
+    "brand": {
+      "@type": "Brand",
+      "name": "Everlight Memorial"
+    },
+    "offers": [
       {
-        "@type": "Product",
-        "name": "Online Memorial plans",
-        "description": "A free memorial page builder with two one-time passes for cloud obituary drafting.",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Tribute",
-            "price": "19",
-            "priceCurrency": "USD",
-            "description": "60 cloud generations over 31 days, one-time."
-          },
-          {
-            "@type": "Offer",
-            "name": "Legacy",
-            "price": "49",
-            "priceCurrency": "USD",
-            "description": "300 cloud generations over 31 days, one-time."
-          }
-        ]
+        "@type": "Offer",
+        "name": "Tribute",
+        "price": "19.00",
+        "priceCurrency": "USD",
+        "url": "https://onlinememorial.shop/pricing/"
       },
       {
-        "@type": "WebPage",
-        "name": "Online Memorial pricing",
-        "dateModified": "2026-12-03"
+        "@type": "Offer",
+        "name": "Legacy",
+        "price": "49.00",
+        "priceCurrency": "USD",
+        "url": "https://onlinememorial.shop/pricing/"
       }
     ]
   }

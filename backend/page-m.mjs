@@ -80,6 +80,57 @@ function e(v) {
   return escapeHtml(String(v ?? ""));
 }
 
+// The page_view every visit records. The Next app fires it from the
+// PageViewTracker mounted in app/layout.tsx (lib/events.ts → trackPageView),
+// but /m/ pages are rendered here by the Worker, outside that layout, so the
+// same behavior is inlined below and appended by shell() to every /m/ HTML
+// response. Keep it in step with lib/events.ts: DNT/GPC visitors are not
+// counted, the StoredEvent shape of track(), one POST per page load. The
+// script sits at the end of the body, so it never blocks rendering.
+const PAGE_VIEW_SCRIPT = `<script>
+(function () {
+  if (window.__shipsitePageViewSent) return;
+  window.__shipsitePageViewSent = true;
+  var nav = navigator;
+  if (nav.globalPrivacyControl === true || nav.doNotTrack === "1") return;
+  var path = location.pathname;
+  var props = { path: path, entrance: true };
+  try {
+    window.__shipsiteEvents = window.__shipsiteEvents || [];
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "page_view", path: path, entrance: true });
+    if (typeof window.gtag === "function") window.gtag("event", "page_view", props);
+    if (typeof window.plausible === "function") window.plausible("page_view", { props: props });
+    if (typeof window.clarity === "function") window.clarity("event", "page_view");
+  } catch (err) {}
+  var mode = document.documentElement.dataset.analyticsMode || "aggregate";
+  function uuid(prefix) {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  }
+  var sid = null;
+  try {
+    var store = mode === "aggregate" ? window.sessionStorage : window.localStorage;
+    sid = store.getItem("shipsite_sid");
+    if (!sid) { sid = uuid("s"); store.setItem("shipsite_sid", sid); }
+  } catch (err) { sid = null; }
+  var stored = {
+    name: "page_view",
+    props: props,
+    sid: sid,
+    attempt_id: uuid("a"),
+    page_path: path,
+    ts: new Date().toISOString()
+  };
+  try { window.__shipsiteEvents.push(stored); } catch (err) {}
+  try {
+    var blob = new Blob([JSON.stringify(stored)], { type: "application/json" });
+    if (typeof nav.sendBeacon === "function") nav.sendBeacon("/api/_site/events", blob);
+    else fetch("/api/_site/events", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(stored), keepalive: true });
+  } catch (err) {}
+})();
+</script>`;
+
 function shell(title, body, status = 200) {
   return pageResponse(
     `<!doctype html>
@@ -92,6 +143,7 @@ function shell(title, body, status = 200) {
 </head>
 <body>
 ${body}
+${PAGE_VIEW_SCRIPT}
 </body>
 </html>`,
     status,
@@ -217,6 +269,11 @@ ${
     ? `<section class="m-section"><h2>The service</h2><hr class="m-rule"><div class="m-service">${e(row.service)}</div></section>`
     : ""
 }
+${
+  row.donation_link
+    ? `<section class="m-section"><h2>Donations</h2><hr class="m-rule"><p>Donations go straight to the family — the platform takes no cut.</p><p><a class="m-donation" rel="nofollow noopener" target="_blank" href="${e(row.donation_link)}">${e(row.donation_link)}</a></p></section>`
+    : ""
+}
 <section class="m-section" id="candles"><h2>Light a candle</h2><hr class="m-rule">
 <ul class="m-candles">${candleItems}</ul>
 <form class="m-form" id="candle-form">
@@ -225,7 +282,7 @@ ${
 <button type="submit">Light a candle</button>
 <p class="m-status" data-status role="status" aria-live="polite"></p>
 </form></section>
-<section class="m-section" id="condolences"><h2>Condolences</h2><hr class="m-rule">
+<section class="m-section" id="condolences"><h2>Guestbook</h2><hr class="m-rule">
 ${messagesHtml}
 <form class="m-form" id="guest-form">
 <label for="gn">Your name</label><input id="gn" name="visitor_name" required maxlength="80" autocomplete="name">
@@ -410,6 +467,7 @@ function editPage(slug, row, pending, token) {
 <form id="edit-form" class="m-form" style="max-width:none;margin-top:26px">
 <label for="es">Story</label><textarea id="es" name="story" rows="7" maxlength="4000">${e(row.story)}</textarea>
 <label for="ev">Service details</label><textarea id="ev" name="service" rows="3" maxlength="600">${e(row.service)}</textarea>
+<label for="ed">Donations link (optional)</label><input id="ed" name="donation_link" type="url" placeholder="https://…" maxlength="300" value="${e(row.donation_link || "")}">
 <label for="ep">Who can open the page</label>
 <select id="ep" name="privacy">
 <option value="public"${row.privacy === "public" ? " selected" : ""}>Anyone with the address</option>
@@ -448,7 +506,7 @@ function editPage(slug, row, pending, token) {
     var f = ev.target;
     st.removeAttribute("data-error");
     st.textContent = "Saving...";
-    var body = { story: f.story.value, service: f.service.value, privacy: f.privacy.value };
+    var body = { story: f.story.value, service: f.service.value, privacy: f.privacy.value, donation_link: f.donation_link.value };
     if (f.password.value) body.password = f.password.value;
     try {
       var res = await fetch("/api/memorials/" + SLUG, { method: "PATCH",

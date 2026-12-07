@@ -1,57 +1,59 @@
 {
-  "title": "Contact Us — Online Memorial",
-  "description": "Write to the Online Memorial team about a memorial page, an obituary draft, billing or privacy. The message form reaches the site's owner directly.",
-  "h1": "Contact Online Memorial",
-  "heroText": "The message form below reaches the owner of this site directly, and every message is read. Tell us what you need and what you have already tried; a reply usually comes within a couple of days.",
+  "title": "Contact Everlight Memorial",
+  "description": "Reach Everlight Memorial through the message form: wrong results, missing features, billing and plan questions, or privacy and deletion requests.",
+  "h1": "Contact Everlight Memorial",
+  "heroText": "The message form on this page reaches the person who runs Everlight Memorial directly. Write about a result that looks wrong, a feature that is missing, a plan or billing question, or a privacy request, and include what the section below asks for so your message can be acted on straight away.",
   "ctas": [
     {
-      "label": "Write a message",
-      "href": "/contact/",
+      "label": "Build a memorial page",
+      "href": "/create-a-memorial-page/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "topics",
-      "title": "What you can write about",
-      "body": "Most messages fall into one of the groups below. Whichever yours is, include the page link or the plan name so the reply can be specific.",
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "One form covers every kind of message. Whatever yours is, the details listed with each kind below are what make an answer possible on the first reply.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "If a memorial page or an obituary draft came out wrong, include what you entered, what you expected, and what you got. That is enough to reproduce and fix it."
+          "body": "Tell us what you entered into the tool and what you expected instead. With the input and the expected result, the problem can usually be found and fixed."
         },
         {
-          "title": "A missing feature",
-          "body": "Say what you were trying to do and what you expected the site to offer. Requests go into the same list the owner reads when planning."
+          "title": "A feature that is missing",
+          "body": "Say what you were trying to do and where the tool fell short. Requests from families shape what gets built next."
         },
         {
-          "title": "Billing and plans",
-          "body": "For a question about the Tribute or Legacy plan, a payment, or its 31-day window, include the email address you paid with. Stripe handles the card payment; the owner handles the answer."
+          "title": "A plan or billing question",
+          "body": "Ask about a purchase, a renewal or what a plan includes, and mention the plan you used. Refund terms live on the [refund policy](/refund-policy/) page, and the plans themselves on the [pricing page](/pricing/)."
         },
         {
-          "title": "Privacy and deletion",
-          "body": "To remove a guestbook message, a photo or a whole memorial page, send the page link. Deletion requests are carried out, not argued with."
+          "title": "A privacy or deletion request",
+          "body": "Ask to see, correct or delete a memorial page or its data, and name the page. Deletion requests are carried out on the page you name."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "What this site cannot help with",
-      "body": "Online Memorial provides the pages and the writing tools. It does not arrange funerals, contact funeral homes on your behalf, or verify facts in an obituary you wrote. For a death certificate, an estate matter or grief counselling, the right place is your local authorities and support services."
+      "id": "how-to-write",
+      "title": "How to write so it can be acted on",
+      "body": "Replies go to the address you give in the form, usually within a few business days. A message that names the page or the tool, includes what went in and what came out, and says what you expected, gets answered first."
     },
     {
-      "id": "how",
-      "title": "How to reach us",
-      "body": "Use the form on this page. There is no phone line and no public office; the site is run by one person, which is why answers can take a day or two. A message that includes the page link and what you expected gets the fastest reply."
+      "id": "cannot-help-with",
+      "title": "What the site cannot help with",
+      "body": "Everlight Memorial supports the pages and tools it makes. It does not arrange funerals, connect families with providers, or offer grief support, and it cannot speak for any funeral home or other memorial platform. For anything outside the site itself, another service is the right place to ask."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact Online Memorial",
+    "name": "Contact Everlight Memorial",
+    "url": "https://onlinememorial.shop/contact/",
     "publisher": {
       "@type": "Organization",
-      "name": "Online Memorial"
+      "name": "Everlight Memorial",
+      "url": "https://onlinememorial.shop/"
     }
   }
 }

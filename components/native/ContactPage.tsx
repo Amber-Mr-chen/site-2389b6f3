@@ -1,86 +1,40 @@
-import type { PageContent, PageSection } from "@/lib/content";
-import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { siteConfig } from "@/lib/site-config";
+// Contact: the form is the page's first object, the reply address beside it,
+// then what to write about and the FAQ.
+import type { PageContent, Route, SiteConfig } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { paragraphs, renderCopy } from "@/lib/md-inline";
-import { ContactForm } from "./tools/ContactForm";
-import { GenericSection } from "./GenericSection";
+import { Container } from "@/components/Layout";
+import { PageHead, FaqSection, ClosingSection, withLinks } from "./parts";
+import { BodySection } from "./CreateAMemorialPagePage";
+import ContactForm from "@/components/site/ContactForm";
 
-type Props = { route: { path: string }; content: PageContent };
-
-export function ContactPage({ route, content }: Props) {
-  const t = uiStringsFor("en");
-  const primaryCta = content.ctas?.find((c) => c.primary);
-
-  const renderSection = (s: PageSection) => {
-    if (s.id === "topics") {
-      return (
-        <section key={s.id} id={s.id} className="section">
-          <div className="container">
-            <h2>{s.title}</h2>
-            <p className="section-lede">{renderCopy(s.body)}</p>
-            <ul className="quiet-list">
-              {s.items?.map((it) => (
-                <li key={it.title} className="quiet-card">
-                  <h3>{it.title}</h3>
-                  <p>{renderCopy(it.body)}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      );
-    }
-    if (s.id === "limits") {
-      return (
-        <section key={s.id} id={s.id} className="section">
-          <div className="container assurance-card">
-            <h2>{s.title}</h2>
-            {paragraphs(s.body).map((p, i) => (
-              <p key={i}>{renderCopy(p)}</p>
-            ))}
-          </div>
-        </section>
-      );
-    }
-    if (s.id === "how") {
-      return (
-        <section key={s.id} id={s.id} className="section">
-          <div className="container">
-            <h2>{s.title}</h2>
-            {paragraphs(s.body).map((p, i) => (
-              <p key={i}>{renderCopy(p)}</p>
-            ))}
-            <div className="closing-actions" style={{ justifyContent: "flex-start" }}>
-              {primaryCta ? (
-                <a className="btn btn-primary" href="#contact-form">{primaryCta.label}</a>
-              ) : null}
-            </div>
-          </div>
-        </section>
-      );
-    }
-    return <GenericSection key={s.id} s={s} />;
-  };
-
+export default function ContactPage({ content, config }: { route?: Route; content: PageContent; config: SiteConfig }) {
+  const t = uiStringsFor(config.language);
+  const [first, ...rest] = content.sections;
   return (
-    <div className="page page-contact">
-      <SiteHeader config={siteConfig} />
-      <main id="main">
-        <section className="hero">
-          <div className="container hero-inner">
-            <h1 className="hero-title">{content.h1}</h1>
-            <p className="hero-lede">{renderCopy(content.heroText)}</p>
-          </div>
-        </section>
-
-        <section id="contact-form" className="container tool-solo" aria-label={t.ctLegend}>
+    <main id="main">
+      <Container>
+        <PageHead content={content} config={config} ledeOnly />
+        <div className="split contact-split">
           <ContactForm strings={t} />
-        </section>
-
-        {content.sections.map((s) => renderSection(s))}
-      </main>
-      <SiteFooter config={siteConfig} />
-    </div>
+          <div>
+            {first ? (
+              <>
+                <h2>{first.title}</h2>
+                <div className="lede rich-lede">
+                  {first.body.split(/\n\n+/).map((para, i) => (
+                    <p key={i}>{withLinks(para)}</p>
+                  ))}
+                </div>
+              </>
+            ) : null}
+          </div>
+        </div>
+      </Container>
+      {rest.map((s) => (
+        <BodySection key={s.id} s={s} routes={config.routes} />
+      ))}
+      {content.faq?.length ? <FaqSection faq={content.faq} config={config} /> : null}
+      <ClosingSection config={config} heading={t.toolClosingHeading} body={t.toolClosingBody} cta={t.mbClosingCta} href="/create-a-memorial-page/" />
+    </main>
   );
 }
