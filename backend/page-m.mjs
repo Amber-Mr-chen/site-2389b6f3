@@ -152,12 +152,12 @@ ${PAGE_VIEW_SCRIPT}
 
 function notFound() {
   return shell(
-    "Page not found - Online Memorial",
-    `<header class="m-bar"><a class="m-brand" href="/">Online Memorial</a><nav><a href="/">Create a page</a></nav></header>
+    "Page not found - Everlight Memorial",
+    `<header class="m-bar"><a class="m-brand" href="/">Everlight Memorial</a><nav><a href="/">Create a page</a></nav></header>
 <main><div class="m-gate"><div class="m-card"><h1 style="font-family:'Source Serif 4',Georgia,serif;font-weight:400;margin:0 0 10px">We couldn't find that page</h1>
 <p style="color:var(--soft);margin:0">The memorial may have been removed, or the address is not quite right. You can <a href="/">create a page of your own</a>.</p>
 </div></div></main>
-<footer class="m-footer"><span>Online Memorial - free memorial pages</span></footer>`,
+<footer class="m-footer"><span>Everlight Memorial - free memorial pages</span></footer>`,
     404,
   );
 }
@@ -209,7 +209,7 @@ async function loadMemorial(db, slug) {
 function gatePage(slug, wrong) {
   return shell(
     "Family and friends only",
-    `<header class="m-bar"><a class="m-brand" href="/">Online Memorial</a><nav><a href="/">Create a page</a></nav></header>
+    `<header class="m-bar"><a class="m-brand" href="/">Everlight Memorial</a><nav><a href="/">Create a page</a></nav></header>
 <main><div class="m-gate"><form class="m-card" method="post" action="/m/${e(slug)}/gate">
 <h1 style="font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:28px;margin:0 0 8px">Family and friends only</h1>
 <p style="color:var(--soft);margin:0 0 4px">This page is private. Enter the password the family chose.</p>
@@ -251,8 +251,8 @@ function memorialPage(slug, data) {
     : `<p class="m-note">No messages yet. The first condolence is below.</p>`;
 
   return shell(
-    `${row.name} - Online Memorial`,
-    `<header class="m-bar"><a class="m-brand" href="/">Online Memorial</a><nav><a href="/">Create a page</a></nav></header>
+    `${row.name} - Everlight Memorial`,
+    `<header class="m-bar"><a class="m-brand" href="/">Everlight Memorial</a><nav><a href="/">Create a page</a></nav></header>
 <main>
 <p class="m-count"><span id="candle-count">${candleCount}</span> candles lit for ${e(row.name)}</p>
 <h1 class="m-name">${e(row.name)}</h1>
@@ -292,7 +292,7 @@ ${messagesHtml}
 <p class="m-note" style="margin-top:10px">Messages are read by the family before they appear.</p>
 </form></section>
 </main>
-<footer class="m-footer"><span>This page is kept by the family with Online Memorial.</span><span><a href="/">Create a free memorial page</a></span></footer>
+<footer class="m-footer"><span>This page is kept by the family with Everlight Memorial.</span><span><a href="/">Create a free memorial page</a></span></footer>
 <script>
 (function () {
   var SLUG = ${JSON.stringify(slug)};
@@ -459,8 +459,8 @@ function editPage(slug, row, pending, token) {
         .join("")}</ul>`
     : `<p class="m-note">No messages waiting. New condolences appear here for approval.</p>`;
   return shell(
-    `Edit ${row.name} - Online Memorial`,
-    `<header class="m-bar"><a class="m-brand" href="/">Online Memorial</a><nav><a href="/m/${e(slug)}/">View page</a></nav></header>
+    `Edit ${row.name} - Everlight Memorial`,
+    `<header class="m-bar"><a class="m-brand" href="/">Everlight Memorial</a><nav><a href="/m/${e(slug)}/">View page</a></nav></header>
 <main class="m-ed">
 <h1 style="font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:34px;margin:0 0 4px">Edit ${e(row.name)}&rsquo;s page</h1>
 <p style="color:var(--soft);margin:0">Changes are live as soon as you save. This page works without an account; keep its address private.</p>
@@ -492,7 +492,7 @@ function editPage(slug, row, pending, token) {
 <p class="m-status" data-export-status role="status" aria-live="polite"></p>
 </section>
 </main>
-<footer class="m-footer"><span>Online Memorial - free memorial pages</span></footer>
+<footer class="m-footer"><span>Everlight Memorial - free memorial pages</span></footer>
 <script>
 (function () {
   var SLUG = ${JSON.stringify(slug)};
@@ -559,7 +559,7 @@ async function renderEdit(request, env, db, slug, url) {
   if (!token || (await sha256(token)) !== row.manage_token_hash) {
     return shell(
       "This edit link is not valid",
-      `<header class="m-bar"><a class="m-brand" href="/">Online Memorial</a><nav><a href="/">Create a page</a></nav></header>
+      `<header class="m-bar"><a class="m-brand" href="/">Everlight Memorial</a><nav><a href="/">Create a page</a></nav></header>
 <main><div class="m-gate"><div class="m-card"><h1 style="font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:26px;margin:0 0 8px">This edit link is not valid</h1>
 <p style="color:var(--soft);margin:0">Edit links are personal to the family. Use the link you saved when you created the page, or the one in your publish confirmation.</p>
 </div></div></main>`,
@@ -605,7 +605,7 @@ export async function handleMemorialRoute(request, env) {
     console.error("memorial-route-error", path, err?.message ?? err);
     return shell(
       "Something went wrong",
-      `<header class="m-bar"><a class="m-brand" href="/">Online Memorial</a><nav><a href="/">Create a page</a></nav></header>
+      `<header class="m-bar"><a class="m-brand" href="/">Everlight Memorial</a><nav><a href="/">Create a page</a></nav></header>
 <main><div class="m-gate"><div class="m-card"><h1 style="font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:26px;margin:0 0 8px">Something went wrong</h1>
 <p style="color:var(--soft);margin:0">This page could not be loaded. Please try again in a moment.</p>
 </div></div></main>`,

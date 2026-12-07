@@ -58,7 +58,7 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
-  items?: { title: string; body: string }[];
+  items?: { title: string; body: string; href?: string }[];
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
@@ -74,6 +74,9 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  /** A page's own closing-band copy, for pages where the shared tool closing
+   *  (tools on this page / the builder above) does not fit. */
+  closing?: { heading: string; body: string };
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];

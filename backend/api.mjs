@@ -771,5 +771,5 @@ async function cloudObituary(env, body) {
 }
 
 function statusPage(title, body) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} — Online Memorial</title><style>body{font-family:Georgia,serif;background:#1f2830;color:#eef2f4;display:grid;place-items:center;min-height:100vh;margin:0}main{max-width:36rem;padding:2rem;line-height:1.6}h1{font-size:1.5rem}</style></head><body><main><h1>${title}</h1><p>${body}</p><p><a href="/" style="color:#e2a35c">Back to Online Memorial</a></p></main></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} — Everlight Memorial</title><style>body{font-family:Georgia,serif;background:#1f2830;color:#eef2f4;display:grid;place-items:center;min-height:100vh;margin:0}main{max-width:36rem;padding:2rem;line-height:1.6}h1{font-size:1.5rem}</style></head><body><main><h1>${title}</h1><p>${body}</p><p><a href="/" style="color:#e2a35c">Back to Everlight Memorial</a></p></main></body></html>`;
 }
