@@ -67,6 +67,84 @@
       }
     ]
   },
+  "/images/examples/barney.jpg": {
+    "width": 1200,
+    "height": 760,
+    "variants": [
+      {
+        "src": "/images/derived/examples/barney.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/examples/barney.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/examples/barney.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/examples/barney.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/examples/margaret-ellis.jpg": {
+    "width": 1200,
+    "height": 760,
+    "variants": [
+      {
+        "src": "/images/derived/examples/margaret-ellis.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/examples/margaret-ellis.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/examples/margaret-ellis.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/examples/margaret-ellis.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/examples/peter-lawton.jpg": {
+    "width": 1200,
+    "height": 760,
+    "variants": [
+      {
+        "src": "/images/derived/examples/peter-lawton.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/examples/peter-lawton.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/examples/peter-lawton.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/examples/peter-lawton.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/family-gathering.png": {
     "width": 867,
     "height": 1300,

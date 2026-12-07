@@ -231,7 +231,7 @@ export function buildQrPosterPdf({ name, born, died, url }) {
   doc.qr(p, url, PAGE_W / 2, PAGE_H / 2 + 20, 250);
   doc.text(p, "Scan to visit the memorial page", PAGE_W / 2, PAGE_H / 2 - 160, { size: 12, color: INK, align: "center" });
   doc.text(p, url.replace(/^https?:\/\//, ""), PAGE_W / 2, PAGE_H / 2 - 182, { size: 9, color: SOFT, align: "center" });
-  doc.text(p, "Made with Online Memorial", PAGE_W / 2, MARGIN, { size: 9, color: SOFT, align: "center" });
+  doc.text(p, "Made with Everlight Memorial", PAGE_W / 2, MARGIN, { size: 9, color: SOFT, align: "center" });
   return doc.build();
 }
 
@@ -302,6 +302,6 @@ export function buildKeepsakePdf({ name, born, died, url }) {
   doc.qr(p, url, PAGE_W / 2, cy - 10, 170);
   doc.text(p, "Scan to visit the memorial page", PAGE_W / 2, cy - 122, { size: 11, color: INK, align: "center" });
   doc.text(p, url.replace(/^https?:\/\//, ""), PAGE_W / 2, cy - 142, { size: 9, color: SOFT, align: "center" });
-  doc.text(p, "Made with Online Memorial", PAGE_W / 2, MARGIN + 26, { size: 9, color: SOFT, align: "center" });
+  doc.text(p, "Made with Everlight Memorial", PAGE_W / 2, MARGIN + 26, { size: 9, color: SOFT, align: "center" });
   return doc.build();
 }

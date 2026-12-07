@@ -1,4 +1,4 @@
-// Shared helpers for Online Memorial's Worker: responses, ids, hashing, rate limits.
+// Shared helpers for Everlight Memorial's Worker: responses, ids, hashing, rate limits.
 // The Worker is this site's own code; every /api route and /m/ page lives here.
 
 export const json = (data, status = 200, headers = {}) =>

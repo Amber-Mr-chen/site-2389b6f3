@@ -704,6 +704,11 @@ details.faq .faq-a { padding: 0 4px 16px; color: var(--text-muted); max-width: 7
   align-content: start;
 }
 .quote-card { border-inline-start: 3px solid var(--accent); font-style: italic; color: var(--text-muted); }
+@media (min-width: 1000px) { .example-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.example-shot { display: block; border: 1px solid var(--border); border-radius: calc(var(--radius) - 6px); overflow: hidden; background: var(--surface-raised); }
+.example-shot img { display: block; width: 100%; height: auto; }
+.example-shot:hover img, .example-shot:focus-visible img { opacity: 0.9; }
+.example-open { font-weight: 600; }
 
 /* ---------- pricing ---------- */
 
