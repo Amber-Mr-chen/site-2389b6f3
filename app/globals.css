@@ -6,6 +6,10 @@
    secondary. Everything here is written against those variables. */
 
 :root {
+  /* One content edge for header, sections and footer (Layout.tsx's Container
+     and .band children both read these). */
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 32px);
   --space-related: 12px;
   --space-group: clamp(20px, 3vw, 32px);
   --space-section: clamp(56px, 8vw, 96px);
@@ -441,6 +445,12 @@ details.faq .faq-a { padding: 0 4px 16px; color: var(--text-muted); max-width: 7
 
 .band { padding-block: var(--space-section); background: none; border: none; }
 .band-warm { background: var(--surface); border-radius: var(--radius); padding-inline: clamp(20px, 4vw, 48px); }
+/* A warm card nested inside a page column bleeds to the container's edges, so
+   its text shares the page's left edge and the card keeps its inner padding. */
+.ss-container .band-warm { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+/* A container nested inside a container contributes no extra gutter or cap:
+   one content edge for every block on the page. */
+.ss-container .ss-container { max-width: none; margin-inline: 0; padding-inline: 0; }
 .band-dark { background: var(--background); }
 .band > .container-wide, .band > * { max-width: var(--container); margin-inline: auto; }
 .page-head { display: grid; gap: var(--space-related); padding-block: clamp(40px, 6vw, 72px) var(--space-group); max-width: 72ch; }
