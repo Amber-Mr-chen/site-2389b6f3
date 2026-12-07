@@ -205,6 +205,24 @@ export default function ObituaryWriter({ strings: t }: { strings: UiStrings }) {
         <div className="capability-actions">
           <button
             type="button"
+            className="btn btn-secondary"
+            data-shipsite-example
+            onClick={() => {
+              setName("Margaret Ellis Cole");
+              setBorn("1938");
+              setDied("December 2025");
+              setLivedIn("Cedar Rapids, Iowa");
+              setWork("thirty-two years teaching third grade at Grant Elementary");
+              setFamily("She is survived by her husband James, her two daughters, and five grandchildren");
+              setQualities("her patience, her garden, and the letters she wrote to every student");
+              setError("");
+            }}
+          >
+            {t.exampleLoad}
+          </button>
+          <p className="example-credit" data-shipsite-example-credit>{t.exampleCredit}</p>
+          <button
+            type="button"
             className="btn btn-primary primary btn-block"
             onClick={write}
           >

@@ -80,7 +80,7 @@ const primary = {
   homeStripMore: "Light a candle of your own",
   homeCandleRitualCta: "Light a candle",
   exampleLoad: "Load an example",
-  exampleCredit: "The example uses a fictional memorial, written for this page.",
+  exampleCredit: "The example uses a fictional memorial written for this page. Its text is dedicated to the public domain (CC0): free to reuse and adapt.",
   homeMoreHeading: "More ways to remember them",
   homeMoreBody:
     "Three more free tools, right here: light a candle in their name, draft the obituary in your own words, and make a QR code that opens the memorial page at the service.",

@@ -8,11 +8,7 @@
 import { pbkdf2Verify, escapeHtml } from "./core.mjs";
 import { buildQrPosterPdf, buildBookletPdf, buildKeepsakePdf } from "./pdf.mjs";
 
-const FONTS = `@font-face{font-family:'Source Serif 4';src:url('/fonts/source-serif-4-latin.woff2') format('woff2');font-display:swap}
-@font-face{font-family:'Source Sans 3';src:url('/fonts/source-sans-3-latin.woff2') format('woff2');font-display:swap}`;
-
-const CSS = `${FONTS}
-:root{--bg:#1f2830;--surface:#2a3640;--text:#f4eee3;--soft:#c3cdc9;--faint:#8b9aa3;--accent:#e2a35c;--sage:#9db8ac;--edge:#78868f;--ink:#26201a}
+const CSS = `:root{--bg:#1f2830;--surface:#2a3640;--text:#f4eee3;--soft:#c3cdc9;--faint:#8b9aa3;--accent:#e2a35c;--sage:#9db8ac;--edge:#78868f;--ink:#26201a}
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 'Source Sans 3',system-ui,sans-serif;-webkit-font-smoothing:antialiased}

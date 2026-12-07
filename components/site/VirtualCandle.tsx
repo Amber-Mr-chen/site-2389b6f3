@@ -196,6 +196,26 @@ export default function VirtualCandle({ strings: t }: { strings: UiStrings }) {
           </p>
         ) : null}
         <div className="capability-actions">
+          {!flame.lit ? (
+            <>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                data-shipsite-example
+                onClick={() => {
+                  setPerson("Margaret Cole");
+                  setSender("David");
+                  setMessage("A light for you, Aunt Margaret. We miss you every day.");
+                  setError("");
+                }}
+              >
+                {t.exampleLoad}
+              </button>
+              <p className="example-credit" data-shipsite-example-credit>
+                {t.exampleCredit}
+              </p>
+            </>
+          ) : null}
           {flame.lit ? (
             <button type="button" className="btn btn-secondary btn-block" onClick={blowOut}>
               {t.vcBlowOut}

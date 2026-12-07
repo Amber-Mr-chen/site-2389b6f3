@@ -213,7 +213,7 @@ async function mainChromium() {
   const routes = ["/what-is-an-online-memorial/", "/free-online-memorial-websites/", "/examples/", "/how-to-write-an-obituary/", "/about/", "/privacy/", "/terms/", "/cookies/", "/refund-policy/", "/create-a-memorial-page/", "/pricing/"];
   for (const r of routes) {
     try {
-      const res = await page.goto(URL + r, { waitUntil: "domcontentloaded" });
+      const res = await page.goto(`${SITE}${r}`, { waitUntil: "domcontentloaded" });
       if (res && res.ok()) ok(`route ${r}`, `HTTP ${res.status()}`);
       else fail(`route ${r}`, `HTTP ${res ? res.status() : "null"}`);
     } catch (e) { fail(`route ${r}`, e); }
@@ -270,6 +270,24 @@ async function mainWebkit() {
     ok("webkit obituary", "draft produced");
   } catch (e) { fail("webkit obituary", e); }
   try { await runCandle(page, "webkit"); } catch (e) { fail("webkit candle", e); }
+  // Share round-trip in WebKit too: publish a memorial and open its link fresh.
+  try {
+    await page.goto(`${SITE}/`, { waitUntil: "networkidle" });
+    await fillAllInputs(page, { "name": "Margaret Ellis Cole", "date-of-birth": "1942", "date-of-passing": "2026", "story": "Taught second grade for forty years." });
+    await page.locator('[data-capability="memorial-builder"]').locator(".capability-actions button.primary").first().click();
+    await page.locator('[data-tool-output="memorial-page"] .share-link').waitFor({ timeout: 60000 });
+    const href = await page.locator('[data-tool-output="memorial-page"] .share-link').getAttribute("href");
+    const fresh = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    trackPage(fresh, "webkit-share");
+    const res = await fresh.goto(href.startsWith("http") ? href : new URL(href, SITE).href, { waitUntil: "networkidle" });
+    const body = await fresh.content();
+    share = res && res.status() === 200 && /Margaret/.test(body)
+      ? { ok: true, detail: `webkit ${href}` }
+      : { ok: false, detail: `webkit status ${res?.status()} for ${href}` };
+    await fresh.close();
+  } catch (e) {
+    if (!share.ok) share = { ok: false, detail: String(e).slice(0, 160) };
+  }
   await browser.close();
 }
 

@@ -53,6 +53,19 @@ export default function ContactForm({ strings }: { strings: UiStrings }) {
         </div>
       </div>
       <div className="capability-actions">
+        <button
+          type="button"
+          className="btn btn-secondary"
+          data-shipsite-example
+          onClick={() => {
+            setName("Kate Morrow");
+            setEmail("kate.morrow@example.org");
+            setMessage("A question about a memorial page I published for my mother.");
+          }}
+        >
+          {t.exampleLoad}
+        </button>
+        <p className="example-credit" data-shipsite-example-credit>{t.exampleCredit}</p>
         <button className="btn btn-primary primary btn-block" type="submit" aria-busy={state === "sending"} disabled={state === "sending"}>
           {state === "sending" ? t.contactSending : t.contactSend}
         </button>

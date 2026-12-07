@@ -688,8 +688,9 @@ details.faq .faq-a { padding: 0 4px 16px; color: var(--text-muted); max-width: 7
 .candle-wall-flame { align-self: center; }
 .candle-wall-empty { color: var(--text-muted); }
 .candle-strip { display: grid; gap: var(--space-related); }
-.candle-strip-row { display: flex; align-items: center; gap: 10px; }
-.candle-strip-meta { color: var(--text-muted); font-size: 0.9rem; }
+.candle-strip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.flame-chip { min-width: 0; }
+.candle-strip-meta { color: var(--text-muted); font-size: 0.9rem; overflow-wrap: anywhere; }
 .candle-strip-empty { color: var(--text-muted); }
 .candle-band { padding-block: var(--space-section); }
 .candle-band .page-head { padding-block: 8px 16px; max-width: 66ch; }

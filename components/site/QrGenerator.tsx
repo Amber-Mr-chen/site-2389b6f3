@@ -88,6 +88,10 @@ export default function QrGenerator({ strings: t }: { strings: UiStrings }) {
           </p>
         ) : null}
         <div className="capability-actions">
+          <button type="button" className="btn btn-secondary" data-shipsite-example onClick={() => { setLink(SAMPLE_LINK); setError(""); }}>
+            {t.exampleLoad}
+          </button>
+          <p className="example-credit" data-shipsite-example-credit>{t.exampleCredit}</p>
           <button
             type="button"
             className={"btn btn-primary primary btn-block" + (ready ? "" : " btn-notready")}
