@@ -6,7 +6,6 @@ import type { ReactNode } from "react";
 import type { PageContent, PageSection, PageCta, Route, SiteConfig } from "@/lib/content";
 import { resolveHref } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { SELLING_OPEN } from "@/lib/selling";
 
 const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
@@ -42,15 +41,8 @@ export function withLinks(text: string): ReactNode[] {
 
 export function CtaLink({ cta, config }: { cta: PageCta; config: SiteConfig }) {
   const cls = cta.primary ? "btn btn-primary" : "btn btn-secondary";
-  if ((cta.action === "coming-soon" || (cta.action === "checkout" && !SELLING_OPEN)) && cta.product) {
-    // A paid tier with nothing to buy today: a marker, not a control.
-    return (
-      <span className="tier-soon" data-shipsite-plan-soon="true">
-        {cta.action === "coming-soon" ? cta.label : "Paid plan — coming soon"}
-      </span>
-    );
-  }
-  if (cta.action === "checkout" && cta.product && SELLING_OPEN) {
+  if (cta.action === "checkout" && cta.product) {
+    // Selling is open (lib/selling.ts): every paid tier goes straight to checkout.
     return (
       <a className={cls} href={`/api/pay/checkout?plan=${cta.product}`} data-shipsite-checkout data-product={cta.product}>
         {cta.label}

@@ -635,7 +635,25 @@ details.faq .faq-a { padding: 0 4px 16px; color: var(--text-muted); max-width: 7
 }
 .candle-hours { color: var(--text-muted); font-size: 0.9rem; }
 .candle-status { color: var(--text-muted); font-size: 0.94rem; min-height: 1.4em; }
-.flame-chip { display: inline-block; width: 10px; height: 14px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: var(--accent); box-shadow: 0 0 10px 2px rgba(233, 166, 63, 0.45); flex: none; }
+/* The home strip's candle chip: the animated flame above, the name beneath.
+   (The 10×14 blob styling this class once carried was written for an older
+   dot-only markup and squashed the figure — names overlapped and the SVG
+   overflowed, seen live 2026-12-07.) */
+.flame-chip { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: none; min-width: 56px; text-align: center; }
+.flame-chip .flame { display: inline-flex; filter: drop-shadow(0 0 6px rgba(233, 166, 63, 0.55)); }
+.flame-chip .flame svg { animation: flame-flicker 2.6s ease-in-out infinite; transform-origin: 50% 92%; }
+.flame-chip:nth-child(3n) .flame svg { animation-delay: -0.9s; }
+.flame-chip:nth-child(3n + 1) .flame svg { animation-delay: -1.7s; }
+.flame-chip figcaption { display: grid; gap: 1px; font-size: 0.8rem; line-height: 1.3; }
+.flame-chip figcaption strong { font-weight: 600; max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.flame-chip figcaption span { color: var(--text-muted); font-size: 0.72rem; max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes flame-flicker {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); opacity: 1; }
+  22% { transform: scale(1.05, 0.94) skewX(-3.5deg); opacity: 0.92; }
+  47% { transform: scale(0.95, 1.07) skewX(2.5deg); opacity: 1; }
+  68% { transform: scale(1.04, 0.97) skewX(-1.5deg); opacity: 0.95; }
+  84% { transform: scale(0.98, 1.03) skewX(1deg); opacity: 1; }
+}
 .candle-wall-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-related); }
 .candle-wall-name { font-family: var(--font-heading); font-weight: 600; }
 .candle-wall-by { color: var(--text-muted); }
