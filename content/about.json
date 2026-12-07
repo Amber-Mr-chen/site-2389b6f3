@@ -1,55 +1,56 @@
 {
-  "title": "About Everlight Memorial | Independent Memorial Pages",
-  "description": "Everlight Memorial builds memorial pages, virtual candles and obituary drafts for grieving families. Independent, run by its owner, honest about what it does not do.",
+  "title": "About Everlight Memorial",
+  "description": "Everlight Memorial is an independent site run by its owner. See how the memorial tools work, where your words are processed, and how to reach us.",
   "h1": "About Everlight Memorial",
-  "heroText": "Everlight Memorial is an independent website for families who need somewhere to remember a person online: a memorial page with photographs and a life story, virtual candles, a moderated guestbook and a printable funeral QR code. It is run by its owner and is not affiliated with any funeral home or memorial brand.",
+  "heroText": "Everlight Memorial is an independent site run by its owner. It makes free online memorial pages: a person's name, dates, photos, life story and service details, published at a permanent public link with a candle wall and a moderated guestbook.",
   "ctas": [
     {
-      "label": "Build a memorial page",
+      "label": "Create a Free Memorial Page",
       "href": "/create-a-memorial-page/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "how-the-tools-work",
-      "title": "How the tools work",
-      "body": "The free tools do their work on your own device. The [obituary writer](/online-obituary-writer/) drafts from templates inside your browser, and nothing you type into a free draft is uploaded anywhere. Paid drafting uses a stronger cloud model: it sends your answers to the site's server and returns editable text, which is what the paid plans cover. Photographs you add to a memorial page upload to the site's own storage, so guests can see them from any phone, and visitors can [light a virtual candle](/light-a-virtual-candle/) for the person from any device."
+      "id": "how-it-works",
+      "title": "How Results Are Made",
+      "body": "The free tools run on your own device and your own words. The free obituary drafts are assembled on your device from templates, and that working file is never uploaded. The memorial page itself is stored by the site so its public link keeps working, and each lit candle is recorded and counted on the server.",
+      "items": [
+        {
+          "title": "Cloud drafting, and where it stops",
+          "body": "A stronger cloud model adapts the obituary's tone, length and detail in a way a device template cannot. Each cloud generation sends the words you typed to the site's server and returns editable text. Cloud drafting is part of the paid plans only; there is no free trial of it."
+        }
+      ]
     },
     {
-      "id": "what-it-does-not-do",
-      "title": "What it does not do",
-      "body": "Everlight Memorial makes and hosts the memorial page. It is worth being plain about what sits outside that:",
+      "id": "limits",
+      "title": "What Everlight Memorial Does Not Do",
+      "body": "These are choices about scope, not technical limits.",
       "items": [
         {
           "title": "No funeral arrangements",
-          "body": "The site does not arrange funerals, book cremation or connect families with funeral homes. It is the page you point guests to, not a provider."
+          "body": "The site does not book venues, order flowers, print programs or arrange services. It makes the page and the words that go with it."
         },
         {
-          "title": "No grief support",
-          "body": "The site is not staffed by counsellors and does not offer grief support. What it offers is a quiet, permanent place to remember and a guestbook where people can write."
+          "title": "No physical keepsakes",
+          "body": "Nothing here ships to your door. If you print a program or a plaque from your page, that printing is yours to arrange."
         },
         {
-          "title": "No claims of affiliation",
-          "body": "Everlight Memorial is independent. It is not affiliated with, endorsed by or connected to any funeral home, memorial platform or brand named anywhere on the site."
+          "title": "No livestreaming or video",
+          "body": "Memorial pages carry photos and text. The site does not host service video."
         }
       ]
     },
     {
       "id": "who-runs-it",
-      "title": "Who runs it",
-      "body": "Everlight Memorial is an independent site run by its owner, with no outside company behind it. If a result looks wrong, a feature you need is missing, or you have a billing or privacy question, [write through the contact form](/contact/) — messages go straight to the person who runs the site."
+      "title": "Who Runs It",
+      "body": "Everlight Memorial is an independent site run by its owner, and it charges less by keeping the free page genuinely usable. There is no team and no company behind the name. If something on the site looks wrong or a feature is missing, [write to the owner](/contact/); every message is read personally.",
+      "items": [
+        {
+          "title": "How it stays affordable",
+          "body": "The site sells small one-time passes for cloud drafting instead of subscriptions, so paying is a decision about one funeral, not a recurring bill. [Pricing](/pricing/) shows both passes and what stays free."
+        }
+      ]
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "About Everlight Memorial",
-    "url": "https://onlinememorial.shop/about/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Everlight Memorial",
-      "url": "https://onlinememorial.shop/"
-    }
-  }
+  ]
 }

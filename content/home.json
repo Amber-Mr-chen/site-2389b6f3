@@ -1,8 +1,8 @@
 {
-  "title": "Everlight Memorial — Online Memorial Pages, Candles & Obituaries",
-  "description": "Build a free online memorial page with photos, a life timeline and a candle wall. Light a virtual candle, write an obituary, share one link. Plans from $19.",
-  "h1": "Create an Online Memorial Page, Light a Candle, Share a Life",
-  "heroText": "Everlight Memorial gives your family a permanent place to gather after a loss. Build a memorial page with photos, a [life timeline](/create-a-memorial-page/), a candle wall and a moderated guestbook, then share one link. The builder runs in your browser with no sign-up, so your first draft exists in minutes — and candles keep burning long after the funeral.",
+  "title": "Everlight Memorial — Free Online Memorial Pages",
+  "description": "Create a free online memorial page in minutes: photos, life story, service details, a candle wall and a moderated guestbook. No sign-up. One-time plans for more.",
+  "h1": "Create a Free Online Memorial Page",
+  "heroText": "Everlight Memorial turns a name, a few dates and the story of a life into a permanent online memorial page you can share with one link. It is free, needs no account, and the page works before the funeral: family and friends can light a virtual candle, leave condolences in a moderated guestbook, and return on any anniversary. Start here on the first screen.",
   "ctas": [
     {
       "label": "Create a memorial page",
@@ -10,236 +10,173 @@
       "primary": true
     },
     {
-      "label": "See one-time plans",
-      "href": "/pricing/",
+      "label": "Light a virtual candle",
+      "href": "/light-a-virtual-candle/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "builder",
-      "title": "What your memorial page carries",
-      "body": "One page holds everything a grieving family needs to share, so relatives do not have to piece it together from texts and emails. Every page carries these parts:",
+      "title": "What goes on the page",
+      "body": "The page you build holds everything a scattered family needs in one place, and every part is optional except the name. Nothing is uploaded to run it: the free page is put together on your own device.",
       "items": [
         {
-          "title": "Name, dates and life timeline",
-          "body": "The person's full name, the dates they lived, and a life timeline of the moments that mattered, in order — a wedding, a career, a grandchild's birth."
+          "title": "Name and dates",
+          "body": "The person's full name, birth and death dates, and a line about who they were. This is the heart of the page and takes a minute to enter."
         },
         {
           "title": "Photo gallery",
-          "body": "A gallery of photos friends can browse on any phone. The free page holds up to ten photos; paid plans raise the cap."
+          "body": "Add the photographs you want people to see, from childhood to the last years. There is no tight photo cap on a free page, and photos stay where visitors can view them."
         },
         {
-          "title": "Story and obituary",
-          "body": "Paste your own obituary text or [draft one in the obituary writer](/online-obituary-writer/). Template drafts are written on your own device and cost nothing."
+          "title": "Life story or obituary",
+          "body": "Paste an obituary you already have, or write the life story in your own words. If you are starting from a blank page, the free obituary writer drafts from templates on your device."
         },
         {
-          "title": "Service details",
-          "body": "The time and place of the funeral or [celebration of life](/how-to-write-an-obituary/), so everyone arrives at the right door on the right day."
+          "title": "Life timeline",
+          "body": "A simple list of the moments that mattered: where they grew up, whom they married, the work they did, the grandchildren's names. Visitors read it top to bottom."
         },
         {
-          "title": "Guestbook and privacy",
-          "body": "A guestbook you moderate, and a privacy choice at publish: open to everyone, or restricted."
+          "title": "Funeral service details",
+          "body": "Date, time, place, and where to send flowers or donations if the family wishes. Everyone who opens the link sees the same current details, so no one texts around for the address."
+        },
+        {
+          "title": "Privacy choice",
+          "body": "You decide whether the page is public or shared only with people who have the link. The choice is yours and can change later."
+        },
+        {
+          "title": "Candle wall and guestbook",
+          "body": "Visitors light a virtual candle for the person and leave condolences in the guestbook. Every message waits for the family's approval before it appears."
+        },
+        {
+          "title": "A permanent link",
+          "body": "Publishing gives you one share memorial link that does not expire. Send it in a text, print it in the order of service, or turn it into a funeral QR code."
         }
       ],
       "image": {
-        "src": "/images/writing-letter.png",
-        "alt": "A hand writing a letter at a quiet desk",
-        "credit": "MART PRODUCTION via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/a-person-writing-on-a-paper-7333517/"
+        "src": "/images/remembrance-table.png",
+        "alt": "A candle and an old photograph on a table by a window",
+        "credit": "Oksana Shchegolkova via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/candle-and-old-photograph-on-table-by-window-9824037/"
       }
     },
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "From nothing to a published page in one sitting. Most families finish during the days between the loss and the funeral, when everything else already feels urgent.",
+      "body": "Building the page takes minutes, and you can publish it before you have every detail. The steps are the same whether you are the bereaved next of kin or a friend helping the family.",
       "steps": [
         {
           "title": "Enter the details",
-          "body": "Type the name, dates and service information. The builder fills the page layout as you go."
+          "body": "Type the name, the dates, and a first line about the person. This alone is enough to publish; everything else can be added in the days that follow."
         },
         {
-          "title": "Add the story",
-          "body": "Write a few paragraphs about their life, or start from a template draft in the [obituary writer](/online-obituary-writer/). If you have never written one, the guide to [how to write an obituary](/how-to-write-an-obituary/) walks through tone, length and what to leave out."
+          "title": "Add photos and the story",
+          "body": "Choose the photographs and write the life story, or draft an obituary first with the free writer and paste it in. A timeline of the big moments helps relatives who only knew part of the life."
         },
         {
-          "title": "Publish the link",
-          "body": "Press publish and the page gets one permanent link. Send it to family, print it in the order of service as a [funeral QR code](/funeral-qr-code/), or attach it to a funeral invitation."
+          "title": "Choose privacy and publish",
+          "body": "Decide public or link-only, then publish. You get the permanent page address immediately, with the candle wall and guestbook already working."
         },
         {
-          "title": "Invite the ritual",
-          "body": "Friends open the link, light a candle, leave a message in the guestbook and look through the photos. Their candles and words stay on the page."
+          "title": "Share memorial link",
+          "body": "Send the link to family and friends, or print a funeral QR code on the order of service so guests at the service can open the page on their phones. Condolences arrive in one moderated place instead of five different inboxes."
+        },
+        {
+          "title": "Keep it alive",
+          "body": "Family and friends light candles, write messages and revisit on birthdays and anniversaries. The page stays up and stays free, and you remain in control of what appears."
         }
       ]
     },
     {
       "id": "candle-ritual",
-      "title": "Light a candle, wherever you are",
-      "body": "The candle wall is the part of the page that keeps breathing after the funeral is over. Anyone who opens the link can light a virtual candle for the person by name.",
+      "title": "Light a virtual candle",
+      "body": "The candle is the ritual at the centre of every page here. Anyone who opens a memorial page can light a virtual candle for the person, write their name beside it, and the candle stays lit on the wall.",
       "items": [
         {
-          "title": "A real count, kept forever",
-          "body": "Every candle is recorded with the name of who lit it, the count rises on the page itself, and each candle stays lit. There is no limit on how many people can take part."
+          "title": "A real count",
+          "body": "Each candle is recorded and counted, so the family sees how many people thought of them, and when. One candle per person, kept lit rather than burning out."
         },
         {
-          "title": "Made for the scattered family",
-          "body": "The cousin overseas, the old colleague, the neighbour who could not travel — everyone takes part in the same small ritual from a phone, on the day or a year later."
+          "title": "From anywhere",
+          "body": "A cousin abroad, an old colleague, a neighbour: anyone with the link can take part in the ritual without an account."
         },
         {
-          "title": "A candle on its own",
-          "body": "You can also light a candle without building a page, on the standalone [candle page](/light-a-virtual-candle/), for a person named there."
+          "title": "Standalone candle page",
+          "body": "If you only want the ritual, a separate candle page lets people light a virtual candle for a named person without building a full page."
         }
       ],
       "image": {
         "src": "/images/votive-wall.png",
-        "alt": "Rows of small votive candles glowing red",
+        "alt": "A wall of red votive candles glowing",
         "credit": "Freek Wolsink via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/serene-glow-of-red-votive-candles-31098134/"
       }
     },
     {
       "id": "why-us",
-      "title": "Why families pick Everlight Memorial",
-      "body": "Every established memorial site charges for this job, mostly one-time per page, and most gate their free tier behind tiny photo limits. Everlight Memorial starts free and charges once — no subscription, no ads on your page.",
+      "title": "Why families choose Everlight Memorial",
+      "body": "Grief arrives with paperwork, and most memorial sites turn it into a subscription decision. This site is built to be the generous, transparent option: the page is free and permanent, and you only ever pay once, if you want more.",
       "items": [
         {
-          "title": "Pay once, not monthly",
-          "body": "Tribute is $19 once and Legacy is $49 once. Nothing renews. What each plan adds is listed on the [pricing page](/pricing/)."
+          "title": "Free and permanent",
+          "body": "The memorial page costs nothing, needs no account, and does not expire. No ad-covered pages, no countdown to a renewal you forgot."
         },
         {
-          "title": "Your first draft stays yours",
-          "body": "The builder and template obituary drafts run in your own browser, so the free path costs nothing and your photos stay with you until you choose to publish."
+          "title": "Pay once, never monthly",
+          "body": "If you want more, two one-time plans unlock a stronger cloud model for obituary drafting: Tribute is $19 once with 60 cloud generations over 31 days; Legacy is $49 once with 300 cloud generations over 31 days. No subscription, and prices live on the pricing page."
         },
         {
-          "title": "See a finished page first",
-          "body": "Look through [memorial page examples](/examples/) before you write a word, or compare [free online memorial websites](/free-online-memorial-websites/) side by side."
+          "title": "Your words stay yours",
+          "body": "Photos are used only to display the page, and the guestbook is moderated by the family, not an algorithm. Privacy is a real choice, including a link-only page."
+        },
+        {
+          "title": "An honest alternative",
+          "body": "Some well-known services charge monthly or put a free page behind a $199.99 premium tier — see Memories.net and Ever Loved's own pricing pages, read 30 Nov 2026. Everlight Memorial is an independent site run by its owner, and it charges less by keeping the free page genuinely usable."
+        },
+        {
+          "title": "Start anywhere in the process",
+          "body": "Come with a finished obituary or with nothing but a name. The guides on what an online memorial is and how to write an obituary meet you at your step."
         }
-      ],
-      "table": {
-        "caption": "How memorial sites' free tiers and paid plans compare, as read on each company's pricing page",
-        "columns": [
-          "Site",
-          "Free tier",
-          "Paid plans"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Everlight Memorial",
-              "Memorial page with 10 photos, candle wall, guestbook",
-              "Tribute $19 once; Legacy $49 once"
-            ],
-            "status": "working",
-            "recordKey": "everlight-plans",
-            "evidenceRefs": [
-              "ev_057"
-            ],
-            "observedAt": "2026-12-03",
-            "sourceUrl": "https://onlinememorial.shop/pricing/"
-          },
-          {
-            "cells": [
-              "QuickMemorial",
-              "1 photo, 14-day management window",
-              "Honor $9, Cherish $19, Forever $49, one-time"
-            ],
-            "status": "working",
-            "recordKey": "quickmemorial-plans",
-            "evidenceRefs": [
-              "ev_214"
-            ],
-            "observedAt": "2026-12-03",
-            "sourceUrl": "https://www.quickmemorial.com/"
-          },
-          {
-            "cells": [
-              "GetMemorial",
-              "50 photos, permanent, no ads",
-              "Premium $4.99/mo or Lifetime $89.99"
-            ],
-            "status": "working",
-            "recordKey": "getmemorial-plans",
-            "evidenceRefs": [
-              "ev_215"
-            ],
-            "observedAt": "2026-12-03",
-            "sourceUrl": "https://www.getmemorial.com/pricing"
-          },
-          {
-            "cells": [
-              "Memories.net",
-              "Free page with ads",
-              "Premium $9.99/mo; one-time $149 or $249"
-            ],
-            "status": "working",
-            "recordKey": "memoriesnet-plans",
-            "evidenceRefs": [
-              "ev_097"
-            ],
-            "observedAt": "2026-11-30",
-            "sourceUrl": "https://memories.net/pricing"
-          },
-          {
-            "cells": [
-              "Ever Loved",
-              "Free basic page",
-              "Premium $199.99"
-            ],
-            "status": "working",
-            "recordKey": "everloved-plans",
-            "evidenceRefs": [
-              "ev_055"
-            ],
-            "observedAt": "2026-11-30",
-            "sourceUrl": "https://everloved.com/"
-          },
-          {
-            "cells": [
-              "ForeverMissed",
-              "Free basic plan with 5 photos",
-              "Paid plans on its site"
-            ],
-            "status": "working",
-            "recordKey": "forevermissed-plans",
-            "evidenceRefs": [
-              "ev_057"
-            ],
-            "observedAt": "2026-12-03",
-            "sourceUrl": "https://www.forevermissed.com/"
-          }
-        ],
-        "lastCheckedAt": "2026-12-03"
-      }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Do I need an account to start building?",
-      "answer": "No. The builder runs in your browser and you can enter the details, add the story and preview the page without signing in. Signing in comes in when you publish or buy a plan, so the finished page belongs to you and stays editable."
+      "question": "How much does an Everlight Memorial page cost?",
+      "answer": "Nothing. Building the memorial page, the candle wall and the moderated guestbook are free, with no account required, and the page itself never asks for payment. The only paid things on the site are two one-time plans for obituary drafting; the pricing page has their names, prices and allowances."
     },
     {
-      "question": "Can I edit the page after it is published?",
-      "answer": "Yes. The page stays editable for as long as your plan covers it: fix a typo in the service time, swap a photo, or add a new chapter to the life timeline. Family members you invite can suggest candle and guestbook entries, but only you change the page itself."
+      "question": "Will the page stay online after the free period?",
+      "answer": "There is no free period to end. A published page is permanent: the link keeps working in a year and in ten, and no one will email you about a renewal. If you bought a one-time plan for the cloud obituary drafts, the drafts last 31 days, but the page does not."
     },
     {
-      "question": "Who moderates the guestbook?",
-      "answer": "You do. Messages from visitors wait for your approval before they appear on the page, and you can remove any entry. Candles are simpler: they are recorded with a name only, so there is nothing to screen."
+      "question": "Who can see and take part in the page?",
+      "answer": "Whoever you decide. A public page appears to anyone; a link-only page is seen only by people you send it to. Guests take part without signing in, on any phone or computer with the link."
     },
     {
-      "question": "Is the AI obituary writer free?",
-      "answer": "No. Template drafts, written on your own device from your answers about the person, are free. Drafts from a stronger cloud model, which shape tone, length and detail to your answers, are included with the paid plans only — there is no free trial of those."
+      "question": "Can I get help writing the obituary itself?",
+      "answer": "Yes. The free obituary writer drafts from templates on your own device, so nothing about the person is sent anywhere. The step-by-step guide on how to write an obituary covers tone, length and what to include, with examples you can adapt."
+    },
+    {
+      "question": "Who runs Everlight Memorial?",
+      "answer": "It is an independent site run by its owner, not a funeral company and not affiliated with any memorial brand or funeral home mentioned in comparisons. The about page explains what the site does, what it deliberately leaves out, and how to reach the owner through the contact form."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "name": "Everlight Memorial",
+        "url": "https://onlinememorial.shop/"
+      },
+      {
         "@type": "SoftwareApplication",
         "name": "Everlight Memorial",
         "applicationCategory": "LifestyleApplication",
         "operatingSystem": "Web",
-        "url": "https://onlinememorial.shop/",
-        "description": "Create an online memorial page with photos, a life timeline, a candle wall and a moderated guestbook, published as one shareable link.",
+        "description": "Build a free, permanent online memorial page with a photo gallery, life timeline, candle wall and moderated guestbook.",
         "offers": [
           {
             "@type": "Offer",
@@ -251,32 +188,25 @@
             "@type": "Offer",
             "name": "Tribute",
             "price": "19",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "description": "One-time, 60 cloud generations over 31 days."
           },
           {
             "@type": "Offer",
             "name": "Legacy",
             "price": "49",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "description": "One-time, 300 cloud generations over 31 days."
           }
         ],
-        "publisher": {
-          "@type": "Organization",
-          "name": "Everlight Memorial",
-          "url": "https://onlinememorial.shop/"
-        }
-      },
-      {
-        "@type": "WebSite",
-        "name": "Everlight Memorial",
         "url": "https://onlinememorial.shop/"
       }
     ]
   },
   "hero": {
     "src": "/images/candle-hero.png",
-    "alt": "Candles glowing in a dark room, lit in remembrance",
-    "caption": "A candle wall lets everyone, near and far, take part in the same ritual.",
+    "alt": "Rows of lit candles glowing in the dark",
+    "caption": "A candle lit on a memorial page stays lit, like these.",
     "credit": "Nothing Ahead via Pexels",
     "sourceUrl": "https://www.pexels.com/photo/lighted-candles-in-close-up-photography-8564630/"
   }

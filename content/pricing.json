@@ -1,41 +1,48 @@
 {
-  "title": "Online memorial cost — plans from $19 | Everlight Memorial",
-  "description": "Everlight Memorial plans: Remember free, Tribute at $19 and Legacy at $49, all paid once. Choose your plan and buy it at checkout today.",
+  "title": "Pricing — Free Memorial Pages, Pay Once to Unlock More",
+  "description": "Free memorial pages cost nothing and stay online. Pay $19 or $49 once for 31 days of cloud obituary drafting. No subscription, nothing renews.",
   "h1": "Everlight Memorial pricing",
-  "heroText": "You are planning a memorial and want to know what it costs before you commit. Every plan below is paid once — no subscription, no monthly bill. Choose a plan and buy it in a minute; Remember stays free.",
+  "heroText": "",
   "ctas": [
     {
-      "label": "Buy Tribute — $19 once",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "tribute"
+      "label": "Start a free memorial page",
+      "href": "/",
+      "primary": true
     },
     {
-      "label": "Buy Legacy — $49 once",
-      "href": "/pricing/",
+      "label": "Get Tribute — $19",
+      "href": "/",
       "primary": false,
       "action": "checkout",
-      "product": "legacy"
+      "product": "tribute",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Legacy — $49",
+      "href": "/",
+      "primary": false,
+      "action": "checkout",
+      "product": "legacy",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Every plan includes the memorial page builder, a candle wall and a moderated guestbook. The plans differ in how many photos you can publish, how many AI-drafted tributes the site's server can write for you, and the extras that come with the page. Not sure what a memorial page is? The [plain guide to online memorials](/what-is-an-online-memorial/) covers the format before you pick a plan.",
+      "title": "Three plans, one honest split",
+      "body": "Every plan includes a permanent, shareable memorial page with a candle wall and a moderated guestbook. The paid plans add cloud drafting for obituaries and eulogies, for the times when writing feels too heavy.",
       "items": [
         {
-          "title": "Remember",
-          "body": "$0. Build and publish a memorial page with up to 10 photos, a candle wall and a moderated guestbook. No sign-up needed to start; no card required."
+          "title": "Remember — for the page itself",
+          "body": "$0, forever. Build and publish your memorial page, light and collect candles, and invite guests to sign the moderated guestbook. Obituary drafts come from fill-in templates, written right on your own device. No sign-up, and the page stays online."
         },
         {
-          "title": "Tribute",
-          "body": "$19 once, lasts 31 days. Up to 100 photos, 60 AI-drafted tributes over the 31 days, and memorial page themes. For a service this month with family and friends contributing."
+          "title": "Tribute — for one family, one service",
+          "body": "$19 once. Runs for 31 days. Includes 60 cloud obituary and eulogy drafts from a stronger cloud model, so the text is written for your person, in the tone and length you ask for. Everything in Remember is included."
         },
         {
-          "title": "Legacy",
-          "body": "$49 once, lasts 31 days. No fixed photo cap, 300 AI-drafted tributes over the 31 days, a printable keepsake of the page, and priority support. For a lasting family memorial."
+          "title": "Legacy — for repeated use and fuller stories",
+          "body": "$49 once. Runs for 31 days. Includes 300 cloud drafts — enough for an obituary, a eulogy, readings and thank-you notes across a whole service, or for several people in the same family. Everything in Tribute is included."
         }
       ]
     },
@@ -53,102 +60,121 @@
         "rows": [
           {
             "cells": [
-              "Price",
+              "Price today",
               "$0",
-              "$19 once",
-              "$49 once"
-            ]
+              "$19 once"
+            ],
+            "status": "working",
+            "recordKey": "plan-price",
+            "observedAt": "2026-12-03"
           },
           {
             "cells": [
-              "Photos on the page",
-              "Up to 10",
-              "Up to 100",
-              "No fixed cap"
-            ]
+              "Cloud drafts included",
+              "None — templates on your device",
+              "60 over 31 days"
+            ],
+            "status": "working",
+            "recordKey": "plan-drafts",
+            "observedAt": "2026-12-03"
           },
           {
             "cells": [
-              "AI-drafted tributes",
-              "None",
-              "60 over 31 days",
-              "300 over 31 days"
-            ]
+              "How long the plan runs",
+              "The memorial page is permanent",
+              "31 days"
+            ],
+            "status": "working",
+            "recordKey": "plan-duration",
+            "observedAt": "2026-12-03"
           },
           {
             "cells": [
-              "Page themes",
-              "Standard",
-              "Included",
-              "Included"
-            ]
-          },
-          {
-            "cells": [
-              "Printable keepsake",
-              "—",
-              "—",
-              "Included"
-            ]
-          },
-          {
-            "cells": [
-              "Support",
-              "Help pages",
-              "Email support",
-              "Priority email support"
-            ]
+              "Best for",
+              "A page to share, written yourself",
+              "One person, one service"
+            ],
+            "status": "working",
+            "recordKey": "plan-fit",
+            "observedAt": "2026-12-03"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-03"
       }
     },
     {
       "id": "faq",
       "title": "Pricing questions",
-      "body": "The cards above carry the prices and limits; these are the questions people ask about the plans that the cards do not answer."
+      "body": "The questions people ask before they pay. Anything not answered here, the refund policy or the contact form covers."
     }
   ],
   "faq": [
     {
-      "question": "Do the plans renew automatically?",
-      "answer": "No. Each plan is bought once. Nothing renews automatically, and no second charge happens unless you buy a plan again yourself."
+      "question": "How do I pay, and what happens after?",
+      "answer": "Checkout runs on Stripe's secure payment page. Tribute and Legacy are one-time payments: your card is charged once, the plan runs for 31 days from purchase, and nothing renews or charges again."
     },
     {
-      "question": "How do refunds work?",
-      "answer": "Refunds are handled under our published refund terms. Read them on the [refund policy page](/refund-policy/), and write to us through the form on the [contact page](/contact/) if a charge does not match the plan you chose."
+      "question": "What is a cloud draft, and how is it different from the free templates?",
+      "answer": "A cloud draft is an obituary, eulogy or reading written for your person by a stronger cloud model, in the tone and length you ask for — [the free obituary writer](/online-obituary-writer/) shows how the templates on your device compare. Remember's free templates run on your own device and follow a fixed fill-in structure instead."
     },
     {
-      "question": "How do I buy a plan?",
-      "answer": "Press the buy button next to Tribute or Legacy, sign in with Google, and checkout opens. Checkout runs over an encrypted connection, and the plan is tied to your account email so what you paid for follows you. The free plan needs no purchase."
-    },
-    {
-      "question": "How do I get help choosing a plan?",
-      "answer": "Write to us through the form on the contact page and say what the memorial is for and roughly how many photos you have. We will point you at the plan that fits, or tell you honestly that the free plan is enough."
+      "question": "Can I get a refund on Tribute or Legacy?",
+      "answer": "Yes, under the terms on the [refund policy page](/refund-policy/): if the drafts do not work for you, write through the [contact page](/contact/) within the plan's 31 days and say which plan you bought and what went wrong."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Everlight Memorial Tribute and Legacy plans",
-    "description": "One-time plans for building an online memorial page on Everlight Memorial.",
-    "brand": {
-      "@type": "Brand",
-      "name": "Everlight Memorial"
-    },
-    "offers": [
+    "@graph": [
       {
-        "@type": "Offer",
-        "name": "Tribute",
-        "price": "19.00",
-        "priceCurrency": "USD",
-        "url": "https://onlinememorial.shop/pricing/"
+        "@type": "Product",
+        "name": "Everlight Memorial Tribute",
+        "description": "31 days of cloud obituary and eulogy drafting, on top of the permanent free memorial page.",
+        "offers": {
+          "@type": "Offer",
+          "price": "19",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
       },
       {
-        "@type": "Offer",
-        "name": "Legacy",
-        "price": "49.00",
-        "priceCurrency": "USD",
-        "url": "https://onlinememorial.shop/pricing/"
+        "@type": "Product",
+        "name": "Everlight Memorial Legacy",
+        "description": "31 days with 300 cloud drafts for a family planning several texts.",
+        "offers": {
+          "@type": "Offer",
+          "price": "49",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I pay, and what happens after?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Checkout runs on Stripe's secure payment page. Tribute and Legacy are one-time payments: your card is charged once, the plan runs for 31 days from purchase, and nothing renews or charges again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a cloud draft, and how is it different from the free templates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A cloud draft is an obituary, eulogy or reading written for your person by a stronger cloud model, in the tone and length you ask for. Remember's free templates run on your own device and follow a fixed fill-in structure instead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund on Tribute or Legacy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, under the terms on the refund policy page: if the drafts do not work for you, write through the contact page within the plan's 31 days and say which plan you bought and what went wrong."
+            }
+          }
+        ]
       }
     ]
   }

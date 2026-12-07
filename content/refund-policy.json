@@ -1,47 +1,61 @@
 {
-  "title": "Refund Policy | Everlight Memorial",
-  "description": "Everlight Memorial's plans are one-time purchases that never renew. How to request a refund and what we refund, plainly stated.",
+  "title": "Refund Policy — Everlight Memorial",
+  "description": "Everlight Memorial's plans are one-time purchases that never renew. If a plan does not work as described, write to us and we will review a refund.",
   "h1": "Refund Policy",
   "heroText": "",
   "ctas": [
     {
-      "label": "See plans and prices",
-      "href": "/pricing/",
+      "label": "Request a refund",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
       "id": "one-time-purchases",
-      "title": "One-time purchases, no renewals",
-      "body": "Tribute ($19) and Legacy ($49) are one-time purchases that give 31 days of access and never auto-renew. Nothing is charged again unless you buy a plan yourself. Because nothing renews, there are no recurring charges to cancel."
+      "title": "One-time purchases, nothing to cancel",
+      "body": "Tribute and Legacy are one-time purchases. Neither renews, and neither charges again, so there is no subscription to cancel. Each plan runs for 31 days from the day you buy it, and its generations end when the plan does.",
+      "items": [
+        {
+          "title": "If a plan does not work as described",
+          "body": "Write through the form on our contact page with the email you used at checkout and what went wrong. We review each request individually and refund in the clear cases, and we will tell you honestly when we cannot."
+        }
+      ]
     },
     {
       "id": "how-to-request",
-      "title": "How to request a refund",
-      "body": "Write to us through the form on our contact page within 7 days of your purchase. Include the email address you signed in with and what went wrong. We read every request and reply by email — the address on your account is the only one we can reply to, so check it is one you use."
-    },
-    {
-      "id": "what-we-refund",
-      "title": "What we refund",
-      "body": "If you bought a plan and have not used its paid features, we refund it in full. If you have used the plan and something did not work as described, we refund the part that failed or the whole purchase, depending on what happened. We do not refund a working plan simply because the 31 days have passed."
-    },
-    {
-      "id": "when-refund",
-      "title": "When you get the money",
-      "body": "Approved refunds go back through the payment provider to the card you paid with. The provider usually completes the return within a few business days; we cannot make it faster than their processing takes."
+      "title": "How to ask for a refund",
+      "body": "One message is enough. Tell us which plan you bought, the email used at checkout, and the date of the purchase.",
+      "steps": [
+        {
+          "title": "1. Write through the contact form",
+          "body": "Include the plan name, the purchase date and the checkout email, plus what did not work as described."
+        },
+        {
+          "title": "2. We review and reply",
+          "body": "We reply to every request. Where a refund is due, it goes back to the original payment method."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "What if I bought the wrong plan?",
-      "answer": "Write to us through the contact page within 7 days. If you bought Tribute but needed Legacy, we can apply what you paid to the larger plan and charge only the difference, or refund the purchase — tell us which you prefer."
+      "question": "How do I stop future charges?",
+      "answer": "There are none to stop. Every plan is a one-time purchase that ends after 31 days and never renews, so no future charge can occur."
+    },
+    {
+      "question": "What should I include in a refund request?",
+      "answer": "The plan name, the purchase date, the email you used at checkout, and what did not work as described. We review each request individually and reply to all of them."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Refund Policy",
-    "url": "https://onlinememorial.shop/refund-policy/"
+    "publisher": {
+      "@type": "Organization",
+      "name": "Everlight Memorial",
+      "url": "https://onlinememorial.shop/"
+    }
   }
 }

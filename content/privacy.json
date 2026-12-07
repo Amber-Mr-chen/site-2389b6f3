@@ -1,12 +1,12 @@
 {
-  "title": "Privacy Policy | Everlight Memorial",
-  "description": "How Everlight Memorial collects, stores and deletes your data: your account, your memorial pages, photos, guestbook entries and payments.",
+  "title": "Privacy Policy — Everlight Memorial",
+  "description": "How Everlight Memorial handles the information you enter on a memorial page, in the guestbook, in the obituary writer and at checkout.",
   "h1": "Privacy Policy",
   "heroText": "",
   "ctas": [
     {
-      "label": "Back to Everlight Memorial",
-      "href": "/",
+      "label": "Contact the site owner",
+      "href": "/contact/",
       "primary": true
     }
   ],
@@ -14,54 +14,67 @@
     {
       "id": "what-we-collect",
       "title": "What we collect",
-      "body": "Everlight Memorial is an independent memorial site run by its owner. We collect only what the service needs to work: your account, the memorial content you publish, and the messages visitors leave on your pages."
+      "body": "Everlight Memorial stores only what you enter and what a purchase needs. There is no advertising on this site, and we do not sell or share your information with data brokers.",
+      "items": [
+        {
+          "title": "Memorial page content",
+          "body": "The name, dates, photos, life timeline entries, life story or obituary text, service details and privacy choice you enter when you build a memorial page."
+        },
+        {
+          "title": "Guestbook and candles",
+          "body": "The condolences a visitor leaves in the guestbook and the name a visitor gives when lighting a virtual candle."
+        },
+        {
+          "title": "Purchases and contact",
+          "body": "What checkout needs to deliver a paid plan, and the messages you send through the contact form."
+        }
+      ]
     },
     {
-      "id": "account",
-      "title": "Your account",
-      "body": "You sign in with Google. When you do, we receive your name and email address. We use them to identify your account and to show which memorial pages belong to you. We never post anywhere on your behalf."
+      "id": "how-the-tools-run",
+      "title": "How the tools handle your text",
+      "body": "The free obituary drafts are written on your own device, so that text never leaves your browser. When a paid plan generates a draft in the cloud, your answers are sent to our server, where the draft is written and returned to you as editable text.",
+      "items": [
+        {
+          "title": "Your memorial pages",
+          "body": "A page you publish stays up at its link until you ask us to remove it. Guestbook messages are moderated before they appear."
+        }
+      ]
     },
     {
-      "id": "memorial-content",
-      "title": "Your memorial pages, photo gallery and drafts",
-      "body": "The content you add to a memorial page — the person's name, dates, life story, obituary text and service details — is stored on the site so your public link works. Photos you upload to the photo gallery are stored on the site's own storage. Free obituary drafts are made on your own device and that text is never uploaded; a cloud draft on a paid plan sends your answers to our server to generate the text, and the result is stored with your account."
-    },
-    {
-      "id": "visitors",
-      "title": "What we collect from your visitors",
-      "body": "When someone lights a candle or writes in a guestbook, we store the name they typed with that entry so the page can display it. Each memorial owner moderates their own guestbook and can remove entries. We do not collect visitor email addresses or build visitor profiles."
-    },
-    {
-      "id": "payments",
-      "title": "Payments",
-      "body": "Paid plans are one-time purchases processed by our payment provider, Waffo. Card details are entered on the provider's checkout and are never stored on our servers. We keep a record of your purchase so your plan's features and 31-day access stay active."
-    },
-    {
-      "id": "sharing",
-      "title": "Who sees your data",
-      "body": "Your public memorial page is visible to anyone with its link — that is its purpose, and you choose public or private before publishing. We do not sell data, and we share it with no one except the providers named above (Google for sign-in, our storage and our payment provider) to the extent they need it to run the service."
-    },
-    {
-      "id": "deletion",
-      "title": "Deleting your data",
-      "body": "You can delete photos, guestbook entries and memorial pages yourself from the page you signed in to. To delete your whole account and everything in it, write to us through the form on our contact page and say which email you signed in with; we remove the account and its stored content."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "removal",
+      "title": "Asking for changes or deletion",
+      "body": "You can ask us to correct or remove a memorial page, a guestbook message or your account. Write through the form on our contact page and say which page or name the request is about. We action requests as quickly as we can.",
+      "steps": [
+        {
+          "title": "1. Write to us",
+          "body": "Use the contact form and include the memorial page link or the name on it."
+        },
+        {
+          "title": "2. We verify and act",
+          "body": "We confirm the request comes from the page's owner and then remove or correct the content."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Do you keep my photos after my plan's 31 days end?",
-      "answer": "Your plan's features run for 31 days from purchase. A memorial page you published stays reachable; to remove photos or close a page early, delete them from the page or write to us through the contact page and we take it down."
+      "question": "Does the free obituary writer send my text anywhere?",
+      "answer": "No. Free drafts are generated on your own device from templates, and that text never leaves your browser. Only a paid plan's cloud generation sends your answers to our server so a stronger cloud model can write the draft."
+    },
+    {
+      "question": "How do I get a memorial page removed?",
+      "answer": "Send the page link and the name on it through the form on our contact page. Once we confirm the request comes from the page's owner, we remove it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "url": "https://onlinememorial.shop/privacy/"
+    "publisher": {
+      "@type": "Organization",
+      "name": "Everlight Memorial",
+      "url": "https://onlinememorial.shop/"
+    }
   }
 }

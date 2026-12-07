@@ -1,177 +1,113 @@
 {
-  "title": "Free Online Obituary Writer — Templates & AI Drafts",
-  "description": "Write an obituary in minutes. Free template drafts run on your own device with no sign-up; paid plans add AI drafting for a longer, more personal obituary.",
+  "title": "Free Online Obituary Writer — Draft in Minutes",
+  "description": "A free online obituary writer: answer a few questions about the person and get an editable draft in minutes, made on your device. No account needed.",
   "h1": "Free Online Obituary Writer",
-  "heroText": "This online obituary writer turns your answers about the person into an obituary draft you can edit and publish. The free draft runs on your own device in seconds, with no sign-up, and it leaves you with text you can paste anywhere family needs to read it.",
+  "heroText": "Draft an obituary in minutes with a free online obituary writer. Answer a few questions about the person and the writer builds an editable draft on your own device — nothing is uploaded and no account is needed. When you want a draft with more personal tone and detail, paid plans add drafting by a stronger cloud model.",
   "ctas": [
     {
-      "label": "Write the Obituary",
+      "label": "Start my free draft",
       "href": "/online-obituary-writer/",
       "primary": true
     },
     {
-      "label": "See How to Write an Obituary",
-      "href": "/how-to-write-an-obituary/",
+      "label": "See what paid plans add",
+      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "writer-tool",
-      "title": "The writer, and what it asks",
-      "body": "The writer is ready above. It asks about the person, not about formatting: name, dates, the life in between, and the service details if any are settled.",
-      "items": [
-        {
-          "title": "Answer a short set of questions",
-          "body": "Full name, the dates, where they lived, the people they leave behind, and anything you want the obituary to say about their work, hobbies or character."
-        },
-        {
-          "title": "A free draft in seconds",
-          "body": "The free draft is built from tried obituary templates on your own device. Nothing is uploaded, and you do not sign in to get it."
-        },
-        {
-          "title": "Editable from the first word",
-          "body": "Every draft arrives as plain text you can reword line by line. The writer gives you a starting structure, not a locked result."
-        },
-        {
-          "title": "AI drafting on the paid plans",
-          "body": "The paid plans add drafting by a stronger cloud model, which shapes tone, length and detail around your answers. AI drafting starts at a one-time $19; the [pricing page](/pricing/) lists both plans. Before you write, [the full guide to writing an obituary](/how-to-write-an-obituary/) walks through what each part should carry."
-        }
-      ]
+      "title": "The obituary writer on this page",
+      "body": "The writer asks you about the person: their full name, the dates that frame their life, the family and work that shaped it, and the funeral or [celebration of life](/create-a-memorial-page/) details guests need. From your answers it builds a structured draft — the announcement, the life story, the surviving family and the service information, in the order an obituary is read. The free draft is produced on your device, so your answers never leave it and there is nothing to sign up for. The text comes back editable: change a sentence, cut a paragraph, or hand it to a relative to check names and dates before it is published. For help with wording and structure, the guide on [how to write an obituary](/how-to-write-an-obituary/) covers each part in depth."
     },
     {
       "id": "how-it-works",
-      "title": "From answers to draft",
-      "body": "Four steps, and the whole writing job fits in one sitting.",
+      "title": "How it works",
+      "body": "From questions to a finished draft in a few minutes.",
       "steps": [
         {
-          "title": "Collect a few facts",
-          "body": "Before you start, gather the basics: the full name, the dates of birth and death, the town they lived in, and the names of close family. If a service is planned, note its date, time and place. You do not need every detail to begin; the writer works with what you give it, and you can add the rest during editing."
+          "title": "Answer questions about the person",
+          "body": "The writer asks for the facts an obituary is built from: full name, dates, where they lived, the people they leave behind, and the service details guests will look for. You answer in plain words — full sentences are not required."
         },
         {
-          "title": "Answer the questions in the writer",
-          "body": "The writer asks in plain language and moves at your pace. Short answers are fine, because the draft's job is to give the obituary its shape: the opening announcement, the life story, the family list, the service details, and the closing request that most obituaries end on."
+          "title": "Get your free draft on your device",
+          "body": "Your answers become a complete, structured draft, written from obituary templates and assembled on your own device. Nothing is uploaded, and no account or payment is asked for first."
         },
         {
-          "title": "Read and reword the draft",
-          "body": "The free draft appears in seconds, assembled on your device from obituary templates, so nothing you typed leaves your computer. Read it as a family would and change whatever sounds unlike them; the order and the standard phrases are there to be broken. This editing pass is where an obituary stops sounding generic and starts sounding like the person."
-        },
-        {
-          "title": "Publish it where family can read it",
-          "body": "Copy the finished text into a [memorial page](/create-a-memorial-page/) on Everlight Memorial, where it sits beside the photos, the candle wall and the guestbook. Guests reach all of it through one share memorial link you send by message or email, and the text stays easy to correct later if a detail changes. For the people in the room, print the page's link as a [funeral QR code](/funeral-qr-code/) on the order of service, so guests open the published obituary with one scan."
+          "title": "Edit until it sounds like them",
+          "body": "The draft is a starting point, not a verdict. Rewrite anything, remove anything, and keep what fits. When it reads right, publish it on a memorial page so one link carries the obituary, photos and guestbook together."
         }
       ]
     },
     {
-      "id": "free-or-ai",
-      "title": "Free draft or AI draft",
-      "body": "Both paths end in text you can edit. They differ in who does the shaping.",
+      "id": "free-vs-cloud",
+      "title": "Free draft or cloud drafting",
+      "body": "The free draft is a template built from your answers, and it is genuinely usable — many families publish it with light edits. Paid plans add drafting by a stronger cloud model, which reads your answers and writes prose that carries more of the person's tone, length and detail than a template can. Prices and what each plan includes are on the [pricing page](/pricing/). Either way the finished text is yours to edit word by word before it goes anywhere.",
+      "image": {
+        "src": "/images/writing-letter.png",
+        "alt": "A person writing by hand at a table",
+        "credit": "MART PRODUCTION via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/7333517/pexels-photo-7333517.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
+    },
+    {
+      "id": "what-draft-includes",
+      "title": "What the draft includes",
+      "body": "Every draft follows the shape obituaries have kept for decades, so readers know where to find each thing.",
       "items": [
         {
-          "title": "The free template draft",
-          "body": "Built on your device from proven obituary structures, in seconds, with no sign-up and nothing uploaded. It fits a straightforward obituary and a writer who is happy to reword."
+          "title": "The announcement",
+          "body": "Name, age, dates and place of death in the first lines, so a reader knows within seconds whose life the page honors."
         },
         {
-          "title": "The AI draft",
-          "body": "It turns a few short answers into a fuller, more personal text, with a tone set to the person and a length that fits the story. Other services sell the same capability inside subscriptions: Memories.net includes an AI obituary and eulogy writer in its paid tiers (as of 30 Nov 2026). Here it is a one-time payment, not a subscription."
+          "title": "The life story",
+          "body": "Where they grew up, the work and family that filled the years, and the interests people will remember — the paragraph guests read twice."
         },
         {
-          "title": "What neither path does",
-          "body": "Neither invents facts. Both drafts say only what your answers gave them, so a wrong date or a missing name is yours to fix, not theirs to guess."
+          "title": "Surviving family",
+          "body": "The close relatives who survive them, named correctly, with those who predeceased them noted where the family wants it."
+        },
+        {
+          "title": "Service details",
+          "body": "The date, time and place of the funeral or celebration of life, and where to send flowers or donations if the family chooses."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "What if I am missing details, like an exact date or a full family list?",
-      "answer": "Start anyway. The writer builds its draft from whatever answers you give, and placeholders are easy to spot in the text. Many families publish with a service detail marked as pending, then edit the page when the funeral home confirms the arrangements."
+      "question": "Is the obituary writer really free?",
+      "answer": "The template draft is free with no account: you answer questions and the draft is built on your device, nothing uploaded. Cloud drafting, which writes more personally from your answers, is part of the paid plans."
     },
     {
-      "question": "What should I leave out of an obituary?",
-      "answer": "Be sparing with the cause of death unless the family agrees to name it, and leave out financial details entirely; obituaries are read by strangers. Double-check the spelling of every family member's name, since that list is the part relatives read first and remember longest."
+      "question": "What does the paid cloud drafting add?",
+      "answer": "A stronger cloud model reads your answers and writes the obituary as connected prose, adjusting tone, length and detail to the person rather than filling a fixed template. The result is editable text like the free draft."
     },
     {
-      "question": "Does anything I type leave my computer?",
-      "answer": "On the free path, no: the draft is assembled on your device and nothing is uploaded. If you buy a plan and use AI drafting, your answers are sent to the site's server to produce the draft, and the returned text is yours to edit."
+      "question": "Is what I type uploaded anywhere?",
+      "answer": "On the free path, no — the draft is made on your own device and your answers never leave it. Cloud drafting, which is paid, does send your answers to the site's server so the model can write from them."
     },
     {
-      "question": "How long should the obituary be?",
-      "answer": "Most published obituaries run between 200 and 500 words: an opening announcement, a short life story, the surviving family, the service details and a closing line. The draft lands in that range, and you cut or extend while editing."
+      "question": "Can I edit the draft it gives me?",
+      "answer": "Yes. Every draft, free or cloud-written, comes back as editable text. Change wording, cut paragraphs, and let a relative check names and dates before you publish."
     },
     {
-      "question": "Can I edit the draft after it is written?",
-      "answer": "Yes, always. Every draft, free or AI, arrives as editable text. Reword any line, delete the standard phrases that do not fit, and keep the structure you like."
+      "question": "Where do I publish the finished obituary?",
+      "answer": "On a memorial page. Publishing there puts the obituary beside photos, a candle wall and a guestbook, and gives you one link to send to family and friends."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Everlight Memorial — Online Obituary Writer",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any",
-        "url": "https://onlinememorial.shop/online-obituary-writer/",
-        "offers": {
-          "@type": "AggregateOffer",
-          "lowPrice": "19",
-          "highPrice": "49",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What if I am missing details, like an exact date or a full family list?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Start anyway. The writer builds its draft from whatever answers you give, and placeholders are easy to spot in the text. Many families publish with a service detail marked as pending, then edit the page when the funeral home confirms the arrangements."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What should I leave out of an obituary?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Be sparing with the cause of death unless the family agrees to name it, and leave out financial details entirely; obituaries are read by strangers. Double-check the spelling of every family member's name, since that list is the part relatives read first and remember longest."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does anything I type leave my computer?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "On the free path, no: the draft is assembled on your device and nothing is uploaded. If you buy a plan and use AI drafting, your answers are sent to the site's server to produce the draft, and the returned text is yours to edit."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How long should the obituary be?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Most published obituaries run between 200 and 500 words: an opening announcement, a short life story, the surviving family, the service details and a closing line. The draft lands in that range, and you cut or extend while editing."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I edit the draft after it is written?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, always. Every draft, free or AI, arrives as editable text. Reword any line, delete the standard phrases that do not fit, and keep the structure you like."
-            }
-          }
-        ]
-      }
-    ]
-  },
-  "hero": {
-    "src": "/images/writing-letter.png",
-    "alt": "A person writing on paper at a table",
-    "caption": "The draft starts from your answers, not from a blank page.",
-    "credit": "MART PRODUCTION via Pexels",
-    "sourceUrl": "https://www.pexels.com/photo/a-person-writing-on-a-paper-7333517/"
+    "@type": "SoftwareApplication",
+    "name": "Everlight Memorial Obituary Writer",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://onlinememorial.shop/online-obituary-writer/"
   }
 }

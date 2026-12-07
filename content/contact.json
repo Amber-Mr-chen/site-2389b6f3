@@ -1,59 +1,42 @@
 {
   "title": "Contact Everlight Memorial",
-  "description": "Reach Everlight Memorial through the message form: wrong results, missing features, billing and plan questions, or privacy and deletion requests.",
+  "description": "Write to Everlight Memorial about a memorial page, a billing question, a privacy request or a result that looks wrong. Every message is read by the owner.",
   "h1": "Contact Everlight Memorial",
-  "heroText": "The message form on this page reaches the person who runs Everlight Memorial directly. Write about a result that looks wrong, a feature that is missing, a plan or billing question, or a privacy request, and include what the section below asks for so your message can be acted on straight away.",
-  "ctas": [
-    {
-      "label": "Build a memorial page",
-      "href": "/create-a-memorial-page/",
-      "primary": true
-    }
-  ],
+  "heroText": "Use the message form on this page to reach the owner of Everlight Memorial. Every message is read personally, and replies go to the reply address you give in the form, so double-check it before sending.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-to-write-about",
-      "title": "What to write about",
-      "body": "One form covers every kind of message. Whatever yours is, the details listed with each kind below are what make an answer possible on the first reply.",
+      "id": "write-about",
+      "title": "What Visitors Write About",
+      "body": "Whatever the reason, one message is enough. These are the four most common kinds, and what to include so the answer can be useful.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Tell us what you entered into the tool and what you expected instead. With the input and the expected result, the problem can usually be found and fixed."
+          "body": "Include the text you entered and the result you expected, plus what you got. A wrong obituary draft, a name rendered oddly, a date shown wrong: the input and the expected result let it be checked against the same words you used."
         },
         {
-          "title": "A feature that is missing",
-          "body": "Say what you were trying to do and where the tool fell short. Requests from families shape what gets built next."
+          "title": "A missing feature",
+          "body": "Say what you were trying to do and where you got stuck. Feature requests go straight into the owner's list, and simple ones often ship quickly."
         },
         {
-          "title": "A plan or billing question",
-          "body": "Ask about a purchase, a renewal or what a plan includes, and mention the plan you used. Refund terms live on the [refund policy](/refund-policy/) page, and the plans themselves on the [pricing page](/pricing/)."
+          "title": "A billing question",
+          "body": "Name the pass you bought (Tribute or Legacy) and roughly when you paid. For refunds and cancellations, the [refund policy](/refund-policy/) states the terms first."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Ask to see, correct or delete a memorial page or its data, and name the page. Deletion requests are carried out on the page you name."
+          "title": "A privacy request",
+          "body": "To remove or correct a memorial page, include its public link. Requests about personal data are handled under the [privacy policy](/privacy/)."
         }
       ]
     },
     {
-      "id": "how-to-write",
-      "title": "How to write so it can be acted on",
-      "body": "Replies go to the address you give in the form, usually within a few business days. A message that names the page or the tool, includes what went in and what came out, and says what you expected, gets answered first."
+      "id": "what-to-expect",
+      "title": "What to Expect",
+      "body": "The owner reads every message personally, so replies can take a few days, especially around weekends. There is no support team and no ticket number; your message is answered by the person who runs the site."
     },
     {
-      "id": "cannot-help-with",
-      "title": "What the site cannot help with",
-      "body": "Everlight Memorial supports the pages and tools it makes. It does not arrange funerals, connect families with providers, or offer grief support, and it cannot speak for any funeral home or other memorial platform. For anything outside the site itself, another service is the right place to ask."
+      "id": "not-help-with",
+      "title": "What This Site Cannot Help With",
+      "body": "Everlight Memorial makes memorial pages and words. It cannot arrange a funeral, recommend venues or florists, or take part in estate or legal disputes. For grief support, a local counsellor or a crisis line in your area is the right place; those conversations deserve more than a website form."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Everlight Memorial",
-    "url": "https://onlinememorial.shop/contact/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Everlight Memorial",
-      "url": "https://onlinememorial.shop/"
-    }
-  }
+  ]
 }

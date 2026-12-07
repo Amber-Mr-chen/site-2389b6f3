@@ -1,42 +1,47 @@
 {
-  "title": "Cookie Policy | Everlight Memorial",
-  "description": "Everlight Memorial uses only the cookies the site needs: your sign-in session and your builder draft. No advertising or cross-site tracking cookies.",
-  "h1": "Cookies",
+  "title": "Cookie Policy — Everlight Memorial",
+  "description": "Everlight Memorial sets only the cookies needed to run accounts and checkout. The free tools work in your browser without cookies.",
+  "h1": "Cookie Policy",
   "heroText": "",
   "ctas": [
     {
-      "label": "Back to Everlight Memorial",
-      "href": "/",
+      "label": "Contact the site owner",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-cookies-we-use",
-      "title": "The cookies we use",
-      "body": "This site sets only essential cookies. When you sign in with Google, a session cookie keeps you signed in. When you build a memorial page or draft an obituary without signing in, your work in progress is kept in your own browser so it survives a page reload; that draft stays on your device and is not sent to us."
+      "id": "cookies-we-set",
+      "title": "The cookies we set",
+      "body": "This site sets only cookies it needs to work: keeping you signed in after a purchase and carrying you through checkout. There are no advertising or tracking cookies, because the site carries no advertising.",
+      "items": [
+        {
+          "title": "The free tools need no cookies",
+          "body": "The memorial builder, the candle page and the free obituary drafts all run in your browser. You can use every free tool with cookies blocked."
+        }
+      ]
     },
     {
-      "id": "no-tracking",
-      "title": "No advertising cookies",
-      "body": "We run no advertising and no cross-site tracking, so there are no ad cookies, no retargeting pixels and nothing to opt out of beyond the essentials listed above."
-    },
-    {
-      "id": "managing",
-      "title": "Managing cookies",
-      "body": "You can clear or block cookies in your browser at any time. Blocking the session cookie means you cannot stay signed in; the free tools on your own device still work without it."
+      "id": "managing-cookies",
+      "title": "Managing cookies in your browser",
+      "body": "Your browser's settings let you block or delete cookies for any site. Blocking the site's own cookies means sign-in and checkout cannot remember you, so a paid purchase may not be reachable until you allow them again."
     }
   ],
   "faq": [
     {
-      "question": "Do you show me a cookie banner?",
-      "answer": "No. Because this site sets only the essential cookies the service needs and nothing for advertising, there is nothing to consent to and no banner."
+      "question": "Do you use tracking or advertising cookies?",
+      "answer": "No. This site carries no advertising, so it sets no advertising or cross-site tracking cookies. It sets only the cookies needed for sign-in and checkout."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "url": "https://onlinememorial.shop/cookies/"
+    "publisher": {
+      "@type": "Organization",
+      "name": "Everlight Memorial",
+      "url": "https://onlinememorial.shop/"
+    }
   }
 }

@@ -1,71 +1,67 @@
 {
-  "title": "Terms of Service | Everlight Memorial",
-  "description": "The terms for using Everlight Memorial: accounts, memorial pages, guestbooks, one-time plans, acceptable use and your rights to your own content.",
+  "title": "Terms of Service — Everlight Memorial",
+  "description": "The terms for using Everlight Memorial: building memorial pages, guestbook rules, paid plans, and what the service is not.",
   "h1": "Terms of Service",
   "heroText": "",
   "ctas": [
     {
-      "label": "See plans and prices",
+      "label": "See the plans and prices",
       "href": "/pricing/",
       "primary": true
+    },
+    {
+      "label": "Read the refund policy",
+      "href": "/refund-policy/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "the-service",
-      "title": "What the service does",
-      "body": "Everlight Memorial lets you build a shareable online memorial page, light a virtual candle for a named person, and draft an obituary. Free drafting runs on your own device from templates; the cloud draft that personalises tone, length and detail is part of the paid plans and runs on our server."
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "Everlight Memorial is an independent site run by its owner. You may use the free tools without an account. Buying a paid plan creates an account tied to your checkout, which is how you reach what you paid for.",
+      "items": [
+        {
+          "title": "Your content and your responsibility",
+          "body": "Only publish a memorial page for a person you have a rightful connection to, and only photos and text you have the right to use. Do not post abuse, spam or impersonation in a guestbook. We remove pages and messages on a verified request from the page's owner or the person depicted."
+        }
+      ]
     },
     {
-      "id": "plans",
-      "title": "Plans and what they include",
-      "body": "Plans are one-time purchases, not subscriptions. Tribute costs $19 and Legacy costs $49; each lasts 31 days from purchase and does not renew. Photo limits: the free builder allows 10 photos, Tribute allows 100, and Legacy sets no stated cap. The comparison on our pricing page states every difference between the plans."
-    },
-    {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Build memorials only for real people you have a connection to, or with permission from their family. Do not impersonate a living or deceased person, upload images you have no right to share, or post hateful, abusive or misleading content. Guestbooks are moderated: the memorial's owner and the site can remove entries that break these terms."
-    },
-    {
-      "id": "your-content",
-      "title": "Your content stays yours",
-      "body": "You keep all rights to the text and photos you upload. By publishing a memorial page you give us the permission we need to store and display that content on your page for as long as it exists. If you delete content, it is removed from the site."
-    },
-    {
-      "id": "our-content",
-      "title": "Our content and tools",
-      "body": "The site, its builder, its candle page and its drafting tools belong to the site's owner. You may use them to create and share memorials; you may not resell the service, scrape it, or use it to send spam or automated bulk requests."
-    },
-    {
-      "id": "availability",
-      "title": "Availability and changes",
-      "body": "We aim to keep published pages reachable, but we cannot guarantee uninterrupted service. If a feature must change or a page must be taken down — for a legal reason, or at a family's request — we do what the situation requires and explain where we can."
-    },
-    {
-      "id": "liability",
-      "title": "Liability",
-      "body": "The service is provided as is. Everlight Memorial is not liable for indirect losses arising from its use. Nothing here limits liability that cannot be limited by law. Disputes are handled under the law that applies to the site's owner."
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "The paid plans are one-time purchases, not subscriptions: each lasts 31 days from purchase and does not renew or charge again. What each plan includes and its exact price are on the pricing page. If a plan does not work as described, our refund policy explains how to reach us.",
+      "items": [
+        {
+          "title": "What the service is not",
+          "body": "Everlight Memorial is a place to publish a tribute. It is not a funeral provider, funeral director or estate service, and nothing on the site is legal advice."
+        }
+      ]
     },
     {
       "id": "changes",
       "title": "Changes to these terms",
-      "body": "If these terms change materially, we note the change on this page. Continued use of the service after a change means you accept the updated terms."
+      "body": "We may update these terms as the service changes. The version on this page is the one that applies to your use, and material changes are dated here. If a change affects a plan you have already bought, the terms you bought under still govern it."
     }
   ],
   "faq": [
     {
-      "question": "Does a plan renew automatically?",
-      "answer": "No. Tribute and Legacy are one-time purchases that run for 31 days and never renew. If you want another period, you buy the plan again; nothing is charged without your action."
+      "question": "Do paid plans renew automatically?",
+      "answer": "No. Tribute and Legacy are one-time purchases that last 31 days each. Nothing auto-renews and nothing charges again, so there is nothing to cancel."
     },
     {
-      "question": "Can I move a memorial page off Everlight Memorial?",
-      "answer": "Yes. The story, obituary text and photos are yours. You can copy them out of the builder at any time and take them to another service, and you can delete the page when you no longer want it here."
+      "question": "Can I copy someone's photos onto a memorial page here?",
+      "answer": "Only with the right to use them. You are responsible for the photos and text you publish, and we remove content on a verified request from the owner of the page or the person depicted."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Terms of Service",
-    "url": "https://onlinememorial.shop/terms/"
+    "publisher": {
+      "@type": "Organization",
+      "name": "Everlight Memorial",
+      "url": "https://onlinememorial.shop/"
+    }
   }
 }

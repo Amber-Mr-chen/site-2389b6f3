@@ -11,6 +11,9 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
+// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
+const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
 }
@@ -241,8 +244,6 @@ function pageConfig(config: SiteConfig): SiteConfig {
   };
 }
 
-import { SiteFooter, SiteHeader } from "./site/SiteChrome";
-
 export function PageRenderer({ route, content, config, locale }: { route: Route; content: PageContent; config: SiteConfig; locale?: SiteLocale }) {
   const canonicalPath = config.routes.find((r) => r.path === route.path)?.canonical ?? route.path;
   const canonical = absoluteSiteUrl(canonicalPath);
@@ -377,10 +378,14 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   return (
     <html lang={pageLanguage}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: CHUNK_RELOAD_SCRIPT }} />
         {/* charset, viewport, title and description come from Next metadata
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
         <meta name="shipsite-version" content={deployedVersionId} />
+        {isHome && typeof config.googleSiteVerification === "string" && /^[A-Za-z0-9_-]{8,200}$/.test(config.googleSiteVerification)
+          ? <meta name="google-site-verification" content={config.googleSiteVerification} />
+          : null}
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
@@ -416,18 +421,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
       </head>
       <body data-composition="native-authored">
-        {/* The site's own chrome, the site's own code (owner 2026-11-20): a skip
-            link, the header with its nav and account sign-in, and the footer,
-            around every native page. Nothing else (no preview notice, checkout,
-            analytics or ads) is stamped here; QA measures each outcome. */}
-        {NativeInterior ? (
-          <>
-            <a className="skip-link" href="#main">Skip to content</a>
-            <SiteHeader config={renderConfig} currentPath={route.path} />
-            <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} />
-            <SiteFooter config={renderConfig} />
-          </>
-        ) : null}
+        {/* Nothing is stamped around the page: the skip link, the preview
+            notice, sign-in, checkout, analytics and ads are the site's own
+            code (owner 2026-11-20); QA measures each outcome. */}
+        {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
       </body>
     </html>
   );

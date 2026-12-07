@@ -1,8 +1,8 @@
 {
-  "title": "How to Write an Obituary: Steps, Templates & Examples",
-  "description": "How to write an obituary step by step: the questions every one answers, a full worked example you can adapt, and a free writer that drafts it from your answers.",
+  "title": "How to Write an Obituary: Steps, Templates and Examples",
+  "description": "A clear, step-by-step guide to how to write an obituary: what to include, the order to write it in, a worked example, and a free obituary writer to draft it in minutes.",
   "h1": "How to Write an Obituary",
-  "heroText": "An obituary announces a death, honours a life, and tells people where and when to gather. It needs a handful of facts, one story, and a few hundred words, and most people finish it in under an hour. This guide walks through every step of how to write an obituary, shows a full worked example you can adapt, and points you to a [free obituary writer](/online-obituary-writer/) that drafts one from your answers when you are ready.",
+  "heroText": "You have been asked to write the obituary for someone who has died, and you want to get it right. This guide gives you the order to write it in, the details to gather first, a full example you can copy the shape of, and a free obituary writer that turns your answers into an editable draft in minutes.",
   "ctas": [
     {
       "label": "Draft my obituary free",
@@ -10,68 +10,82 @@
       "primary": true
     },
     {
-      "label": "See a worked example",
-      "href": "/how-to-write-an-obituary/#example",
+      "label": "Create a memorial page",
+      "href": "/create-a-memorial-page/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "answer",
-      "title": "What an obituary needs",
-      "body": "Every obituary answers four questions: who died, when and where, what their life was about, and what happens next. Add those in this order and the rest is detail. Nothing here is legal writing, so plain sentences beat formal ones."
+      "title": "What an obituary needs to say",
+      "body": "An obituary is a short public notice of a death that also tells the person's story: who they were, who survives them, and what happens next. Every obituary carries the same seven facts, in roughly this order — the full name, the dates of birth and death, where they lived, a few lines on their life and work, the surviving family, the [funeral service details](/what-is-an-online-memorial/), and where donations or flowers should go instead, if the family prefers.",
+      "items": [
+        {
+          "title": "Gather before you write",
+          "body": "Collect the dates, places, family names and one or two specific memories before you start. Writing goes faster when nothing has to be looked up mid-sentence, and family members can check the facts on the page in front of them."
+        },
+        {
+          "title": "Two jobs in one text",
+          "body": "The same text can be submitted to a newspaper and published online. Newspapers charge by the line and cut anything over their limit, while your own memorial page keeps the full version and lets you add photographs."
+        }
+      ]
     },
     {
       "id": "steps",
-      "title": "Write it in seven steps",
-      "body": "Work down the list. Each step adds one block to the draft, and by the last one the piece reads as a whole. Steps 1 to 6 write the text; step 7 shares it.",
+      "title": "Writing an obituary, step by step",
+      "body": "The order below is the one that works under pressure: facts first, story second, arrangements last. Each step takes a few minutes once the information is gathered.",
       "steps": [
         {
-          "title": "",
-          "body": "Open plainly: name, age, date, place. 'Margaret Ellen Cole, 84, of Ashford, died at home on Tuesday, March 3, 2026.' No adjectives are needed yet; the announcement earns trust by being exact."
+          "title": "1. Confirm the core facts",
+          "body": "Full legal name (and the name they went by), date and place of birth, date and place of death, and the town they lived in most recently. Check spelling with a family member — this is the text people will quote for decades, so a wrong date here matters more than a missing adjective."
         },
         {
-          "title": "",
-          "body": "State the date, time, and place of the funeral or memorial, whether visitation comes first, and where burial or reception happens. If the family wants flowers named as an option and a charity named instead, say both in one short sentence that names the charity."
+          "title": "2. Write the opening line",
+          "body": "One sentence: name, age, town, and the date they died. \"Margaret Ellis, 84, of Cedar Falls, died on Tuesday, 12 May 2026, at home.\" Plain and exact. Everything warm comes after this; the opening line exists so a reader knows immediately who the notice is about."
         },
         {
-          "title": "",
-          "body": "Tell one true story about the person's work, habits, or the small things people will repeat at the reception. One specific detail, like the tomatoes she grew for the whole street, carries more than a list of virtues."
+          "title": "3. Tell the life in three to five sentences",
+          "body": "Where they grew up, what work they did or what they dedicated their time to, whom they married, and one specific thing they were known for — the garden, the radio show, the twenty years coaching little league. Specific beats summary: one true detail tells a reader more than three lines of praise."
         },
         {
-          "title": "",
-          "body": "List survivors in a consistent format: name, spouse in brackets, town. Name close family who died before them in a single closing sentence. Spell every name the way the family spells it."
+          "title": "4. List the family, correctly",
+          "body": "Name the surviving close family — partner, children, siblings, and grandchildren by number — then the people who died before them. Keep the order consistent and spell every name out in full the first time. If the list is long, \"and many nieces and nephews\" is an accepted shorthand."
         },
         {
-          "title": "",
-          "body": "Add a recent photo that shows the face clearly, alone and smiling. Formal portraits work; so does the picture the family keeps on the mantel."
+          "title": "5. Give the funeral service details",
+          "body": "Date, time and place of the service or visitation, and whether it is open to everyone or family only. If there is no public service, say so plainly — \"a private family service will be held\" — so nobody waits for an invitation that is not coming."
         },
         {
-          "title": "",
-          "body": "Read the draft aloud once. Wrong dates, a misspelled name, and a funeral home address with an old ZIP code are the three errors that actually cause problems, so check those lines against the source facts."
+          "title": "6. Say where donations go",
+          "body": "If the family asks for donations to a hospice, a charity or a scholarship instead of flowers, name the organisation exactly as it should be searched for. If there is no preference, leave this out; an obituary does not have to ask for anything."
         },
         {
-          "title": "",
-          "body": "Share it where people will see it: the local paper for the town, and an online page everyone can open from a link, leave guestbook condolences on, and revisit on hard days. A [memorial page builder](/create-a-memorial-page/) publishes the obituary with photos and a guestbook, a [funeral QR code](/funeral-qr-code/) puts that page on the printed program, and visitors can [light a virtual candle](/light-a-virtual-candle/) for the person from the same page."
+          "title": "7. Read it aloud and cut",
+          "body": "Read the draft out loud once. Cut every sentence that could appear in anyone's obituary — they touched many lives, they will be dearly missed — until only sentences unique to this person remain. Aim for 200 to 400 words for online publication."
+        },
+        {
+          "title": "8. Publish and share",
+          "body": "Submit to the newspaper if the family wants one, and publish the full version online where the length limit does not apply. A page you control keeps the text permanently and gives relatives one [memorial link to share](/create-a-memorial-page/) instead of a photocopy."
         }
       ]
     },
     {
       "id": "example",
       "title": "A worked example",
-      "body": "The same seven steps, applied to a fictional life. Each block below is one step of the finished piece, so you can see how short each part really is.",
+      "body": "The obituary below shows the shape the eight steps produce, at about 200 words. The person is invented; the structure is what you copy.",
       "items": [
         {
-          "title": "Announcement and story",
-          "body": "\"Jane Marie Alvarez, 78, of Cedar Falls, died on Tuesday, March 3, 2026, at home, surrounded by her family.\"\n\"Jane taught second grade at Lincoln Elementary for 40 years and could still name every student she ever taught. She grew the tomatoes half the neighborhood ate each August and wrote birthday cards by hand, always a day early.\""
+          "title": "The example",
+          "body": "Margaret Ellis, 84, of Cedar Falls, died on Tuesday, 12 May 2026, at home, with her daughter at her side. Born 3 March 1942 in Waterloo, Iowa, to Frank and Helen Ellis, she trained as a nurse and worked at Cedar Falls General for 31 years, most of them in the children's ward. She married Robert Ellis in 1965; he died in 2019. She is survived by her daughter Susan, her son David, four grandchildren, and her brother Paul. A son, Thomas, died in infancy. Margaret was known for the vegetable garden she kept into her eighties and for the cookies she shipped to every grandchild at exam time. A visitation will be held Friday, 16 May, from 4 to 7 pm at Hagen Funeral Home, Cedar Falls; the funeral service follows Saturday at 10 am at First Presbyterian Church. In place of flowers, the family asks for donations to the Cedar Falls Public Library children's wing."
         },
         {
-          "title": "The family",
-          "body": "\"She was born June 14, 1947, in Dubuque, to Frank and Rose Alvarez. She married Tom Alvarez in 1969; he survives her, as do her children Miguel (Dana) Alvarez of Cedar Falls and Rosa (Kevin) Boyd of Des Moines, four grandchildren, and her sister Elena Ruiz. Her brother Frank Jr. preceded her in death.\""
+          "title": "Why it reads well",
+          "body": "Every sentence carries a fact you cannot swap between people: the ward she worked in, the years, the garden. There is no line of generic praise. The service details sit in their own sentence where a reader scanning for them can find them in seconds."
         },
         {
-          "title": "Service and donations",
-          "body": "\"Visitation is Friday, March 6, from 4 to 7 p.m. at Dahl Funeral Home, Cedar Falls. The funeral is Saturday, March 7, at 10 a.m. at St. Patrick's Church, with burial at Fairview Cemetery. In lieu of flowers, donations may go to the Cedar Falls Food Bank.\""
+          "title": "After it is written",
+          "body": "Publish the text where it will stay put. On an Everlight Memorial page the obituary sits above a candle wall and a guestbook where visitors leave condolences, so the same link serves the announcement and the remembering that follows it."
         }
       ]
     }
@@ -79,40 +93,39 @@
   "faq": [
     {
       "question": "How long should an obituary be?",
-      "answer": "Most run 200 to 500 words. Newspapers that charge by the line reward the short end; online there is no length cost, so write what the life needs and cut nothing that tells one true story."
+      "answer": "For a newspaper, expect a charge per line and check the paper's limit before you write; most accept 200 words comfortably. Online there is no limit, and 200 to 400 words is enough to tell the story without padding. Write the full version first, then shorten it for print."
     },
     {
-      "question": "What should you leave out of an obituary?",
-      "answer": "Cause of death unless the family chooses to share it, home addresses of survivors, and anything that could expose a living relative to scams or break-ins during the funeral week. Also leave out inside jokes only three people will get — write for the reader who barely knew her."
+      "question": "Who usually writes the obituary?",
+      "answer": "Usually a close family member, sometimes with the funeral director's help. If the task has landed on you and the words will not come, the [free obituary writer](/online-obituary-writer/) on this site asks simple questions about the person and returns an editable draft made on your own device, which you can fix in your own voice."
     },
     {
-      "question": "Is an obituary the same as a eulogy?",
-      "answer": "No. An obituary is a written announcement published before the funeral; a eulogy is a speech given at the service. They share material, but a eulogy can run longer, speak in the first person, and tell stories the printed notice leaves out."
+      "question": "When should an obituary be published?",
+      "answer": "As soon as the service details are confirmed — typically within a day or two of the death, so people who knew the person learn of the death with time to attend. If arrangements are not final, publish the notice first and add the service details to the same page when they are set."
     },
     {
-      "question": "Where should an obituary be published?",
-      "answer": "A local paper reaches the town; an online memorial page reaches everyone the family shares a link with, which is usually farther. Most families now do both: the paper for the community notice, the page for photos, service times, and messages. If the distinction between the notice and the page is new, [what is an online memorial?](/what-is-an-online-memorial/) covers it plainly."
+      "question": "Is an obituary the same as a death notice?",
+      "answer": "No. A death notice is the short paid classified: name, dates, service time. An obituary is longer and tells the life story. Newspapers often use the word interchangeably, so when you enquire, ask what their per-line rate includes and whether the longer text runs at all."
     },
     {
-      "question": "Can I get a first draft without writing from scratch?",
-      "answer": "Yes. The obituary writer on this site drafts from your answers, free, right in your browser with nothing to sign up for. The draft is editable text you take into step 6 and finish in your own voice."
+      "question": "Where does the obituary live after the funeral?",
+      "answer": "Newspaper websites keep notices only briefly, and their archives are hard to search. A [memorial page](/create-a-memorial-page/) keeps the text, photographs and guestbook together at one address for good, so family can return to it on anniversaries. Visitors can [light a virtual candle](/light-a-virtual-candle/) there too, and each flame stays lit with the name of the person who lit it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "How to Write an Obituary: Steps, Templates & Examples",
-    "description": "How to write an obituary step by step: the questions every one answers, a full worked example you can adapt, and a free writer that drafts it from your answers.",
-    "url": "https://onlinememorial.shop/how-to-write-an-obituary/",
+    "headline": "How to Write an Obituary — Steps, Templates and Examples",
+    "description": "A step-by-step guide to writing an obituary: what to include, the order to write it in, a worked example, and a free drafting tool.",
     "author": {
       "@type": "Organization",
-      "name": "Everlight Memorial",
-      "url": "https://onlinememorial.shop/"
+      "name": "Everlight Memorial"
     },
     "publisher": {
       "@type": "Organization",
       "name": "Everlight Memorial",
       "url": "https://onlinememorial.shop/"
-    }
+    },
+    "mainEntityOfPage": "https://onlinememorial.shop/how-to-write-an-obituary/"
   }
 }

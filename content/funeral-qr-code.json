@@ -1,196 +1,107 @@
 {
-  "title": "Funeral QR Code Generator — Free | Everlight Memorial",
-  "description": "Turn your memorial page link into a free printable funeral QR code. Guests scan it and land straight on the photos, the story and the guestbook. Ready in minutes.",
-  "h1": "Funeral QR Code Generator",
-  "heroText": "Print a funeral QR code on the service program, a keepsake card or a headstone plaque, and any guest with a phone lands straight on the memorial page: the photos, the life story, the candles and the guestbook. The generator is free, and the code works for as long as the page does.",
+  "title": "Funeral QR Code — Make One for a Memorial Page | Everlight Memorial",
+  "description": "A funeral QR code lets guests open the memorial page from a printed program, card or marker with one scan. See where it works and how to make one in minutes.",
+  "h1": "Funeral QR Code: One Scan to the Memorial Page",
+  "heroText": "A funeral QR code prints on a service program, a memory-table card or a grave marker, and one scan opens the memorial page on a guest's phone. The page the code points to is free to create on Everlight Memorial; once it is published it has a permanent public link, and any free QR generator turns that link into a printable code. This guide shows where the code works best and how to make one in about ten minutes.",
   "ctas": [
     {
-      "label": "Create the memorial page",
+      "label": "Create a Memorial Page",
       "href": "/create-a-memorial-page/",
       "primary": true
-    },
-    {
-      "label": "See what the plans include",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
+      "id": "what-it-is",
+      "title": "What a Funeral QR Code Does",
+      "body": "The code stores one thing: the public link of the memorial page. Scan it and the page opens, with the story, the photo gallery and the guestbook, so guests who never met the family can read and take part. Everlight Memorial is an online memorial site: the page is free, permanent and shareable.",
+      "items": [
+        {
+          "title": "New information, every visit",
+          "body": "A printed card cannot change, but the page behind the code can. Add service times, update the story, and every printed code already in circulation shows the new version at the same link."
+        },
+        {
+          "title": "Paid extras elsewhere",
+          "body": "Memorial platforms sell the code as an add-on: QuickMemorial bundles a printable QR PDF into plans from $9 ([its pricing page](https://www.quickmemorial.com/), read 3 December 2026). On Everlight Memorial the page is free, and making the code itself costs nothing either."
+        }
+      ]
+    },
+    {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "The code is your memorial page's address drawn as a square a phone camera reads instantly. You make the page first, then generate the code from its link. The four steps below take a few minutes in total.",
+      "title": "How to Make One",
+      "body": "Five steps, about ten minutes, no design skills needed.",
       "steps": [
         {
-          "title": "Create the memorial page",
-          "body": "Start with the page the code will open onto: the name, dates, photos, life story and service details. The free builder at [create a memorial page](/create-a-memorial-page/) walks you through it, and you can switch on a moderated guestbook so every scan can leave a message, not just a visit."
+          "title": "Create the memorial page first",
+          "body": "The code needs somewhere to point. Build the page with the name, dates, photos, life story and service details, choose public or private, and publish it. [Create a memorial page](/create-a-memorial-page/) is free and takes a few minutes."
         },
         {
-          "title": "Copy the page's link",
-          "body": "Every Everlight memorial page publishes with its own permanent address. Copy that link itself, not a screenshot of the page, because the code has to encode an address a phone can open."
+          "title": "Copy the public link",
+          "body": "Open the published page and copy its address from the browser bar. Copy it whole: a truncated link sends guests to an error page."
         },
         {
-          "title": "Generate and download the code",
-          "body": "Paste the link into the generator on this page and download the finished code as an image file. It simply re-draws the page's address, so it never expires: scan it a year later and guests still land on the same page."
+          "title": "Generate the code from the link",
+          "body": "Paste the link into a free QR code generator and download the image at a print-suitable size, at least 300 dpi or roughly 2 cm square on paper. Reputable generators do this without an account."
         },
         {
-          "title": "Print it where people will look",
-          "body": "Set the code into the order of service, on table cards at the reception, or on a small card in flowers sent to the family. Memorial platforms such as The Memorial suggest going further and printing the code on an urn, a casket panel or a headstone so the page is reachable at the grave ([The Memorial](https://the-memorial.org/), read 2026-12-03)."
+          "title": "Test before you print",
+          "body": "Scan a test print with two or three phones, including an older one. If every phone opens the page, print the final copies; if one fails, enlarge the code and try again."
+        },
+        {
+          "title": "Add one line of text",
+          "body": "Print a short line under the code, such as Scan to visit Mary's memorial page, so guests who prefer not to scan still know what it opens."
         }
-      ],
-      "image": {
-        "src": "/images/candle-hero.png",
-        "alt": "Candles lit in remembrance, their glow filling a dark room",
-        "credit": "Nothing Ahead via Pexels",
-        "sourceUrl": "https://images.pexels.com/photos/8564630/pexels-photo-8564630.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-      }
+      ]
     },
     {
       "id": "use-cases",
-      "title": "Where a funeral QR code earns its place",
-      "body": "One code serves every guest differently: the cousin who wants to leave a message, the friend who never met her, the relative on another continent. These are the places families use it most.",
+      "title": "Where Families Place the Code",
+      "body": "One code serves many print surfaces at a funeral. Pick the ones your guests will actually hold or pass.",
       "items": [
         {
-          "title": "At the service",
-          "body": "Print the code clearly on the order of service so mourners can scan it while seated. Guests read the story, leave memories in the guestbook and [light a virtual candle](/light-a-virtual-candle/) that stays lit on the page."
+          "title": "Service programs",
+          "body": "One code on the back cover of the order of service. Every guest holds a program, so this placement reaches the whole room without any announcement."
         },
         {
-          "title": "On a headstone or urn",
-          "body": "A small weatherproof print beside the grave or on a keepsake lets visitors open the memorial years later, and the page carries the full life story that a line on stone cannot."
+          "title": "Memory table at the reception",
+          "body": "A framed card beside the photo gallery and the flowers. Guests who linger there are already looking for something to do, and scanning gives it to them."
         },
         {
-          "title": "On announcement cards",
-          "body": "Cards mailed or handed to relatives carry the code, so family go straight to the page and its service details instead of typing out a long address letter by letter."
+          "title": "Grave marker plaque",
+          "body": "A small weatherproof plaque with the code lets a visitor at the graveside open the page years later. Use engraved or UV-stable material, and test it after mounting."
         },
         {
-          "title": "For family far away",
-          "body": "People who cannot travel scan the code from a card you send them and take part from where they are: reading the story, adding a guestbook message and lighting a candle."
+          "title": "Thank-you cards",
+          "body": "After the funeral, the code on a thank-you card gives distant relatives and friends who could not attend a quiet way to read the story and light a [virtual candle](/light-a-virtual-candle/)."
+        },
+        {
+          "title": "Keepsakes and bookmarks",
+          "body": "A bookmark with the code travels home in a book and keeps the page one scan away long after the service."
         }
       ]
     },
     {
-      "id": "what-the-code-opens",
-      "title": "What the code should open onto",
-      "body": "A scan is a first visit, and a first visit decides whether the guest stays. Point the code at a page that is finished before you print: guests who land on an empty page have nothing to do and leave.",
-      "items": [
-        {
-          "title": "A finished memorial page",
-          "body": "The strongest destination is the complete page: name, dates, photographs, the life story, service details, the guestbook and the candle wall. [Memorial page examples](/examples/) show what that looks like in practice."
-        },
-        {
-          "title": "The written story",
-          "body": "If the life story is not written yet, the free [obituary writer](/online-obituary-writer/) turns your answers about the person into an editable first draft in your browser, and [our guide to writing an obituary](/how-to-write-an-obituary/) explains what to include and in what order."
-        },
-        {
-          "title": "Service details people ask for",
-          "body": "Put the time and place of the service where the code opens onto them, so a guest at the door can confirm it on their phone rather than asking a grieving relative."
-        }
-      ]
-    },
-    {
-      "id": "printing-tips",
-      "title": "Printing the code well",
-      "body": "A code that scans on the first try is the whole point. Three habits cover almost every print problem, and each takes seconds to check before you send anything to a printer.",
-      "items": [
-        {
-          "title": "Test before you print",
-          "body": "Scan the printed draft with two or three different phones from the distance a guest would actually stand. If one struggles, print larger or flatter before the final run."
-        },
-        {
-          "title": "Keep it dark on light",
-          "body": "Print the code in a dark colour on a pale, plain background and leave a quiet margin around it. Photos or patterns crowding the square make cameras hesitate."
-        },
-        {
-          "title": "Match size to distance",
-          "body": "Business-card size suits handouts and cards; postcard size or larger suits programs and displays that people scan from a step away. Bigger only helps when the print stays sharp."
-        }
-      ]
-    },
-    {
-      "id": "costs",
-      "title": "What it costs",
-      "body": "The QR generator on this page is free to use and the code is yours to print anywhere. Building the memorial page starts free too, and the paid one-time plans add more of everything; the [pricing page](/pricing/) sets out exactly what each plan includes.",
-      "image": {
-        "src": "/images/example-candles.png",
-        "alt": "Lit candles lined up on a windowsill in memory of someone",
-        "credit": "Rachel Claire via Pexels",
-        "sourceUrl": "https://images.pexels.com/photos/5864472/pexels-photo-5864472.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-      }
+      "id": "start-yours",
+      "title": "Make the Page First",
+      "body": "The QR code is one short step from the memorial page's public link, and the page is free to build right now."
     }
   ],
   "faq": [
     {
-      "question": "Is the funeral QR code really free?",
-      "answer": "Yes. Generating the code on this page is free, and so is printing it on as many programs, cards or plaques as you need. The memorial page it opens onto also starts free; the paid one-time plans add more photos, more drafting help and keepsakes, which the pricing page lists."
+      "question": "Does making a funeral QR code cost anything?",
+      "answer": "No. Free QR generators turn any link into a printable code without an account, and the Everlight Memorial page the code points to is free to create and share. The site's paid passes cover cloud obituary drafting, not the code."
     },
     {
-      "question": "Will the code stop working after the funeral?",
-      "answer": "No. The code encodes your memorial page's permanent address, not a temporary file. It keeps working for as long as the page does, so the same printed code opens the memorial years later, including any photos or messages added since."
+      "question": "What happens if I edit the page later?",
+      "answer": "The code stores the page's link, not its content. Edits appear at the same link, so every printed code keeps working and shows the updated page. Only a page deleted and rebuilt at a new address would leave old codes pointing nowhere."
     },
     {
       "question": "Do guests need to install an app to scan it?",
-      "answer": "No. Every recent phone reads QR codes with its built-in camera app: the guest points the camera at the square and a link appears. Nothing to download, no account for the guest, no sign-in to read the page."
+      "answer": "No. Every recent phone reads QR codes with its camera app: point the camera at the code and a link appears. That is why testing with an older phone before printing is worth the two minutes."
     },
     {
-      "question": "Can I change where the code points later?",
-      "answer": "The code points at your page's address, which stays the same, so the printed code never needs replacing. You update the page itself — photos, story, service details — and every existing code shows the updated page on the next scan."
+      "question": "How big should the printed code be?",
+      "answer": "On a program or card, make the code at least 2 cm square; on a grave marker, bigger is better, 4 cm or more, so it scans from a comfortable distance and keeps working as the surface weathers."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Funeral QR Code Generator",
-        "description": "Turn a memorial page link into a free printable funeral QR code guests scan to reach the page.",
-        "url": "https://onlinememorial.shop/funeral-qr-code/",
-        "author": {
-          "@type": "Organization",
-          "name": "Everlight Memorial"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Everlight Memorial",
-          "url": "https://onlinememorial.shop/"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is the funeral QR code really free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Generating the code on this page is free, and so is printing it on as many programs, cards or plaques as you need. The memorial page it opens onto also starts free; the paid one-time plans add more photos, more drafting help and keepsakes, which the pricing page lists."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will the code stop working after the funeral?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The code encodes your memorial page's permanent address, not a temporary file. It keeps working for as long as the page does, so the same printed code opens the memorial years later, including any photos or messages added since."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do guests need to install an app to scan it?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Every recent phone reads QR codes with its built-in camera app: the guest points the camera at the square and a link appears. Nothing to download, no account for the guest, no sign-in to read the page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I change where the code points later?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The code points at your page's address, which stays the same, so the printed code never needs replacing. You update the page itself — photos, story, service details — and every existing code shows the updated page on the next scan."
-            }
-          }
-        ]
-      }
-    ]
-  }
+  ]
 }

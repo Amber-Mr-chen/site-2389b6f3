@@ -1,8 +1,5 @@
 "use client";
 
-import { SELLING_OPEN } from "@/lib/selling";
-import { trackEvent } from "@/lib/events";
-
 // The paywall moments' standard cards (Shipsite's starter; the site's engineer owns the file once it is in the tree).
 // Owner, 2026-12-04 (conversion system, layer 3): sites stop hand-building paywalls; each moment shows one offer from
 // these components, painted with the site's own tokens (the CSS variables its globals.css defines: --accent,
@@ -12,8 +9,10 @@ import { trackEvent } from "@/lib/events";
 //     pricing contract, one large filled button straight to checkout with the entry offer, one terms line, and at most
 //     one secondary line (the free workaround).
 //   - WaitCompare (the wait moment): directly under the progress indicator from the start of the wait, the free path's
-//     estimate beside the paid path's typical time, one button. It renders nothing while either number is unknown,
-//     or when the paid path is not faster.
+//     estimate beside the paid path's typical time. Soft by default (owner, 2026-12-07: 「等待的过程中可以加付费墙，接受
+//     做弱一点，然后出结果后的付费墙做强一点」): one light line with the comparison and a text link, dismissible, shown on
+//     the first free run too; `strong` makes it the full card. The strong card belongs after the result (OfferCard).
+//     It renders nothing while either number is unknown, or when the paid path is not faster.
 //   - LimitCard (the limit moment): inside or right under the control that met the free plan's allowance, the free
 //     allowance beside the paid one, one button, the free workaround as one secondary line.
 //   - BottomSheet (a phone with no room at the control): the same single offer as a sheet from the bottom, at most
@@ -41,15 +40,15 @@ export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
 /** The entry offer, every field from the pricing contract. */
 export type PaywallOffer = {
-  /** The offer's id for the funnel (data-shipsite-offer): short, no spaces, such as "tribute-entry". */
+  /** The offer's id for the funnel (data-shipsite-offer): short, no spaces, such as "studio-intro". */
   id: string;
   /** The plan's tier id (data-product). */
   tierId: string;
-  /** The button's words with today's price: "Get Tribute — $19 once". */
+  /** The button's words with today's price: "Get Studio — $2 first month". */
   button: string;
-  /** The terms line under it: "Legacy $49 once"; null when nothing follows today's price. */
+  /** The terms line under it: "then $9/month"; null when nothing follows today's price. */
   terms: string | null;
-  /** Straight to the plan's checkout: "/api/pay/checkout?plan=tribute". */
+  /** Straight to the plan's checkout: "/api/pay/checkout?plan=studio". */
   href: string;
 };
 
@@ -157,80 +156,9 @@ function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Re
 }
 
 function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
-  // With selling closed (no live payment keys): no data-shipsite-checkout mark
-  // and no /api/pay href — the card's button leads to the pricing page instead.
-  // With SELLING_OPEN the checkout mark and the offer's own href go on.
-  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id };
-  if (SELLING_OPEN) { out["data-shipsite-checkout"] = ""; out["data-product"] = offer.tierId; }
+  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-shipsite-checkout": "", "data-product": offer.tierId };
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
   return out;
-}
-
-// ---- Selling funnel measurement (marks → events, lib/events.ts → /api/_site/events) ----
-
-const SHOWN_KEY = "shipsite_pw:";
-const shownOnce = new Set<string>();
-
-function shownInSession(key: string): boolean {
-  if (shownOnce.has(key)) return true;
-  try {
-    return typeof window !== "undefined" && window.sessionStorage.getItem(key) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function markShownInSession(key: string): void {
-  shownOnce.add(key);
-  try {
-    window.sessionStorage.setItem(key, "1");
-  } catch {
-    /* storage blocked: the in-memory guard still applies */
-  }
-}
-
-let ctaListenerInstalled = false;
-
-/** One capture-phase listener for the whole page: every click on a [data-shipsite-cta] emits cta_click. */
-function installCtaListener(): void {
-  if (ctaListenerInstalled || typeof window === "undefined") return;
-  ctaListenerInstalled = true;
-  document.addEventListener("click", (event) => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    const cta = target.closest("[data-shipsite-cta]");
-    if (!cta) return;
-    trackEvent("cta_click", {
-      moment: cta.getAttribute("data-shipsite-moment"),
-      offer_id: cta.getAttribute("data-shipsite-offer"),
-      variant: cta.getAttribute("data-shipsite-variant"),
-    });
-  }, true);
-}
-
-/** Fires paywall_shown {moment, offer_id, variant} once per card per session, when half the card is visible. */
-function usePaywallShown(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): RefObject<HTMLElement | null> {
-  const ref = useRef<HTMLElement | null>(null);
-  const variant = marks.variant;
-  useEffect(() => {
-    installCtaListener();
-    const node = ref.current;
-    if (!node || typeof IntersectionObserver !== "function") return;
-    const key = `${SHOWN_KEY}${moment}:${offer.id}:${variant ?? ""}`;
-    if (shownInSession(key)) return;
-    let fired = false;
-    const observer = new IntersectionObserver((entries) => {
-      if (fired) return;
-      if (!entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.5)) return;
-      fired = true;
-      observer.disconnect();
-      markShownInSession(key);
-      trackEvent("paywall_shown", { moment, offer_id: offer.id, variant: variant ?? null });
-    }, { threshold: [0.5] });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [moment, offer.id, variant]);
-  return ref;
 }
 
 // ---- Look: the site's tokens, a fallback where the site defines none ----
@@ -248,6 +176,9 @@ const look = {
   factValue: { margin: 0, fontVariantNumeric: "tabular-nums", fontWeight: 700 },
   track: { gridColumn: "1 / -1", height: "6px", borderRadius: "999px", background: "var(--line, rgba(127, 127, 127, 0.25))", overflow: "hidden" },
   sheet: { position: "fixed", insetInline: 0, bottom: 0, zIndex: 60, boxSizing: "border-box", display: "grid", gap: "8px", padding: "16px 16px calc(16px + env(safe-area-inset-bottom, 0px))", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", borderTop: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 16px) var(--radius, 16px) 0 0", boxShadow: "0 -8px 32px rgba(0, 0, 0, 0.18)", overflowY: "auto", outline: "none" },
+  line: { margin: 0, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 12px", fontSize: "0.875rem", color: "var(--text-muted, inherit)" },
+  link: { color: "var(--accent, inherit)", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "2px", overflowWrap: "anywhere" },
+  close: { marginInlineStart: "auto", minWidth: "32px", minHeight: "32px", padding: 0, border: "none", background: "transparent", color: "inherit", font: "inherit", fontSize: "1.125rem", lineHeight: 1, cursor: "pointer" },
   dismiss: { boxSizing: "border-box", width: "100%", minHeight: "44px", padding: "10px 16px", border: "1px solid var(--line, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", fontWeight: 600, cursor: "pointer" },
 } satisfies Record<string, CSSProperties>;
 
@@ -268,9 +199,10 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
   return <Tag id={id} style={look.title}>{children}</Tag>;
 }
 
-function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {  return (
+function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  return (
     <>
-      <a href={SELLING_OPEN ? offer.href : "/pricing/"} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -294,11 +226,10 @@ export type OfferCardProps = Marks & {
 export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
-  const shownRef = usePaywallShown(moment, offer, marks);
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
   const shown = bullets.map((line) => line.trim()).filter(Boolean).slice(0, 3);
   return (
-    <section ref={shownRef} aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
+    <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
       <Checkout moment={moment} offer={offer} marks={marks} />
@@ -334,24 +265,39 @@ export type WaitCompareProps = Marks & {
   freeSeconds: number | null | undefined;
   /** The paid path's typical time for this job, from the contract or measured runs; unknown renders nothing. */
   paidSeconds: number | null | undefined;
-  /** The two rows' names: "Free, on your device" and "Tribute, on our server". */
+  /** The two rows' names: "Free, on your device" and "Studio, on our server". */
   freeLabel: string;
   paidLabel: string;
   lang?: string;
   formatSeconds?: (seconds: number) => string;
   headingLevel?: HeadingLevel;
+  /** The full card instead of the light line; the wait stays soft unless a reliable experiment says otherwise. */
+  strong?: boolean;
+  /** The light line's close control's accessible name ("Hide"); the line is dismissible only with it. */
+  dismissLabel?: string;
 };
 
-export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, ...marks }: WaitCompareProps) {
+export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, strong = false, dismissLabel, ...marks }: WaitCompareProps) {
   const mine = useMomentSlot("wait", marks.experiment);
   const titleId = useTitleId();
-  const shownRef = usePaywallShown("wait", offer, marks);
-  if (!mine || !offerIsShowable(offer) || !title.trim() || !waitIsComparable(freeSeconds, paidSeconds)) return null;
+  const [hidden, setHidden] = useState(false);
+  if (hidden || !mine || !offerIsShowable(offer) || !title.trim() || !waitIsComparable(freeSeconds, paidSeconds)) return null;
   const free = freeSeconds as number;
   const paid = paidSeconds as number;
   const say = formatSeconds ?? ((seconds: number) => formatWait(seconds, lang));
+  if (!strong) {
+    // The light line: the pain and the comparison in one row, a text link to the same checkout, never over the tool.
+    const hide = () => setHidden(true);
+    return (
+      <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
+        <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
+        <a href={offer.href} {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
+        {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
+      </p>
+    );
+  }
   return (
-    <section ref={shownRef} aria-labelledby={titleId} {...cardMarks("wait", offer, marks)} style={look.card}>
+    <section aria-labelledby={titleId} {...cardMarks("wait", offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       <dl style={look.facts}>
         <div style={look.fact}>
@@ -395,7 +341,7 @@ export type LimitCardProps = Marks & {
   /** What just happened at the control, in one line, with the visitor's number. */
   title: string;
   limit: PlanAllowance;
-  /** The two rows' names: "Free" and "Tribute". */
+  /** The two rows' names: "Free" and "Studio". */
   freeLabel: string;
   paidLabel: string;
   /** The words for an unlimited paid allowance; required when limit.paid is null. */
@@ -411,12 +357,11 @@ export type LimitCardProps = Marks & {
 export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
   const mine = useMomentSlot("limit", marks.experiment);
   const titleId = useTitleId();
-  const shownRef = usePaywallShown("limit", offer, marks) as unknown as RefObject<HTMLDivElement>;
   if (!mine || !offerIsShowable(offer) || !title.trim() || !allowanceIsComparable(limit)) return null;
   if (limit.paid === null && !unlimitedLabel?.trim()) return null;
   const say = formatValue ?? ((value: number) => formatAllowance(value, limit.unit, lang));
   return (
-    <div ref={shownRef} id={id} role="group" aria-labelledby={titleId} {...cardMarks("limit", offer, marks)} style={look.card}>
+    <div id={id} role="group" aria-labelledby={titleId} {...cardMarks("limit", offer, marks)} style={look.card}>
       <p id={titleId} role="alert" style={look.title}>{title}</p>
       <dl style={look.facts}>
         <div style={look.fact}>

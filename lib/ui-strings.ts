@@ -10,168 +10,45 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
+// A new language is then a data change: add its entry below and its pages
+// under /{code}/, and no component changes.
+//
+// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // chrome
-  skipToContent: "Skip to content",
-  menu: "Menu",
-  close: "Close",
-  navLabel: "Main navigation",
-  startMemorial: "Create a memorial page",
-
-  // memorial page builder
-  mbHeading: "Start the page",
-  mbNameLabel: "The person's full name",
-  mbNamePlaceholder: "Margaret Ellen Cole",
-  mbDatesLabel: "The dates they lived",
-  mbDatesPlaceholder: "1942 – 2026",
-  mbStoryLabel: "Their story, a few paragraphs",
-  mbStoryPlaceholder: "Taught second grade for forty years and grew the tomatoes half the neighborhood ate each August.",
-  mbServiceLabel: "Service details (time and place)",
-  mbServicePlaceholder: "Visitation Friday 4–7 p.m., Dahl Funeral Home; funeral Saturday 10 a.m.",
-  mbNameRequired: "Enter the person's name",
-  mbPhotosLabel: "Photos (up to 10 on the free page)",
-  mbPhotosButton: "Choose photos",
-  mbPhotosHint: "JPG or PNG, up to 10 on the free page.",
-  mbRemovePhoto: "Remove this photo",
-  mbCreateReady: "Create the memorial page",
-  mbCreateWaiting: "Add their name first",
-  mbCreating: "Writing the page…",
-  mbResultLabel: "The page, as it stands",
-  mbSubtitlePrefix: "Remembered for",
-  mbPhotosHeading: "Photos",
-  mbStoryHeading: "Their story",
-  mbServiceHeading: "Service",
-  mbGuestbookHeading: "Guestbook",
-  mbCandlesHeading: "Candles lit",
-  mbPhotoCountOne: "1 photo",
-  mbPhotoCountMany: "{count} photos",
-  mbShareLinkLabel: "Your page's link",
-  mbCopyLink: "Copy link",
-  mbCopied: "Copied",
-  mbPublishing: "Creating…",
-  mbPublishError: "The page is drawn above, but we could not save it just now. Please try again in a moment.",
-  mbLimitTitle: "Ten photos fill the free page",
-  mbLimitFree: "The free page holds up to 10 photos.",
-  mbLimitPaid: "Tribute ($19 for 31 days) holds 100; Legacy holds as many as you like.",
-  mbLimitWorkaround: "You can keep 10 here and swap them any time.",
-  mbLimitFreeLabel: "Free",
-  mbLimitPaidLabel: "Tribute",
-  mbLimitTributeButton: "Get Tribute — $19 once",
-  mbLimitCompareLegacy: "Legacy $49 once",
-  mbPrivacyLabel: "Who can open the page",
-  mbPrivacyOpen: "Open to everyone with the link",
-  mbPrivacyRestricted: "Restricted to people you invite",
-  mbGuestbookHint: "Friends and family can leave a memory and light a candle.",
-  mbClosingCta: "Open the memorial page builder",
-  vcClosingCta: "Light a candle",
-  owClosingCta: "Write the obituary",
-  qrClosingCta: "Make the QR code",
-  faqHeading: "Questions families ask",
-  toolClosingHeading: "When you are ready",
-  toolClosingBody: "The tools on this page are free and stay on your device. When you want a page to share — with photos, a guestbook and candles — the builder above is where it starts.",
-  homeStripMore: "Light a candle of your own",
-  homeCandleRitualCta: "Light a candle",
-
-  // virtual candle
-  vcCaption: "This candle burns for the person you are remembering",
-  vcNameLabel: "Who this candle is for",
-  vcNamePlaceholder: "Daniel Whitfield",
-  vcYourNameLabel: "Your name",
-  vcYourNamePlaceholder: "Susan Hale",
-  vcNameRequired: "Who is this candle for",
-  vcMessageLabel: "Your message (optional)",
-  vcMessagePlaceholder: "A few words, kept beside the flame…",
-  vcHoursLabel: "Burns for",
-  vcHoursValue: "{hours} h",
-  vcLight: "Light the candle",
-  vcLit: "Burning",
-  vcBlowOut: "Blow it out",
-  vcAdded: "Added to the candle wall",
-  vcWallHeading: "Candles burning now",
-  vcWallEmpty: "No candle is burning yet. The first one could be yours.",
-  vcCount: "{count} candles have been lit here",
-  vcPending: "Your candle joins the wall in a moment.",
-
-  // obituary writer
-  owHeading: "Write the obituary",
-  owNameLabel: "Their full name",
-  owNamePlaceholder: "Jane Marie Alvarez",
-  owAgeLabel: "Age",
-  owAgePlaceholder: "78",
-  owHometownLabel: "Hometown",
-  owHometownPlaceholder: "Cedar Falls",
-  owFactsLabel: "Their life, in a few lines",
-  owFactsPlaceholder: "Taught second grade at Lincoln Elementary for 40 years\nWrote birthday cards by hand, always a day early",
-  owStyleLabel: "Tone",
-  owStyleWarm: "Warm and personal",
-  owStyleFormal: "Traditional newspaper",
-  owStyleBrief: "Short announcement",
-  owLengthLabel: "Length",
-  owLengthShort: "Short",
-  owLengthMedium: "Standard",
-  owLengthLong: "Extended",
-  owWriteReady: "Write the obituary",
-  owWriteWaiting: "Add their name first",
-  owWriting: "Writing…",
-  owErrorEmpty: "Start with the person's name",
-  owResultLabel: "Your draft",
-  owCopy: "Copy",
-  owCopied: "Copied",
-  owDownload: "Download (.txt)",
-  owEditHint: "Edit the draft here — nothing is saved until you copy or download it.",
-
-  // funeral QR code
-  qrHeading: "Make the funeral QR code",
-  qrInputLabel: "Your memorial page link",
-  qrInputPlaceholder: "https://onlinememorial.shop/m/margaret-cole/",
-  qrGenerateReady: "Make the QR code",
-  qrGenerateWaiting: "Paste the page link first",
-  qrInvalid: "Enter a full link starting with http",
-  qrDownload: "Download QR",
-  qrDownloadSvg: "Download SVG",
-  qrPrintHint: "The code is 440 px square, print-ready at 300 dpi on a service card.",
-  qrResultLabel: "Your funeral QR code",
-
-  // pricing + contact
-  pricingBadge: "Most chosen",
-  pricingFreeCta: "Start free",
-  contactNameLabel: "Your name",
-  contactNamePlaceholder: "Susan Hale",
-  contactEmailLabel: "Your email",
-  contactEmailPlaceholder: "you@example.com",
-  contactMessageLabel: "How can we help?",
-  contactSend: "Send message",
-  contactSending: "Sending…",
-  contactSent: "Message sent — we will reply within a day.",
-  contactFailed: "Something went wrong — please try again.",
-
-  // shared tool chrome
-  toolError: "Something went wrong. Please try again.",
+  // toolStart: "Start",
+  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). */
+/** Each secondary language, keyed by its locale code ("es", "pt"). Written
+ * for that market, not translated word for word: its examples, units and
+ * genres are the ones its visitors know. A key left out shows the primary
+ * text, which QA reports on that locale's pages. */
 const translations: Record<string, Partial<UiStrings>> = {
 };
 
+/** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
   const code = (language || "").trim().toLowerCase();
   const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
   return { ...primary, ...own } as UiStrings;
 }
 
+/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }
 
+/** A number as this language writes it (1,234.5 or 1.234,5). */
 export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
   return new Intl.NumberFormat(language || "en", options).format(value);
 }
 
+/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }
