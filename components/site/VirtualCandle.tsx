@@ -202,7 +202,7 @@ export default function VirtualCandle({ strings: t }: { strings: UiStrings }) {
           ) : (
             <button
               type="button"
-              className={"btn btn-primary btn-block" + (ready ? "" : " btn-notready")}
+              className={"btn btn-primary primary btn-block" + (ready ? "" : " btn-notready")}
               aria-disabled={ready ? undefined : "true"}
               onClick={light}
             >

@@ -89,7 +89,7 @@ export default function QrGenerator({ strings: t }: { strings: UiStrings }) {
         <div className="capability-actions">
           <button
             type="button"
-            className={"btn btn-primary btn-block" + (ready ? "" : " btn-notready")}
+            className={"btn btn-primary primary btn-block" + (ready ? "" : " btn-notready")}
             aria-disabled={ready ? undefined : "true"}
             onClick={generate}
           >
