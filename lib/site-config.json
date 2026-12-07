@@ -447,6 +447,17 @@
       "navLabel": "What Is an Online Memorial?",
       "lastModified": "2026-12-07",
       "canonical": "/what-is-an-online-memorial/"
+    },
+    {
+      "path": "/memorial-website-templates/",
+      "contentKey": "memorial-website-templates",
+      "role": "guide",
+      "title": "Memorial Website Templates: Pick a Layout & What It Includes",
+      "description": "Compare memorial website templates and see what each layout carries — timeline, photo gallery, candle wall, guestbook — then pick one and build your page free.",
+      "index": true,
+      "navLabel": "Templates",
+      "lastModified": "2026-12-07",
+      "canonical": "/memorial-website-templates/"
     }
   ],
   "nav": [
@@ -457,6 +468,10 @@
     {
       "label": "What Is an Online Memorial?",
       "href": "/what-is-an-online-memorial/"
+    },
+    {
+      "label": "Templates",
+      "href": "/memorial-website-templates/"
     }
   ],
   "navGroups": [
@@ -2713,6 +2728,10 @@
         {
           "label": "Free Sites Compared",
           "href": "/free-online-memorial-websites/"
+        },
+        {
+          "label": "Memorial Website Templates",
+          "href": "/memorial-website-templates/"
         }
       ]
     },
