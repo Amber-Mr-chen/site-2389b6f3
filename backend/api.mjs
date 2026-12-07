@@ -60,9 +60,22 @@ function publicMemorial(row, photoKeys, candleCount) {
   return out;
 }
 
-function waffo(env) {
+// The Worker picks its keys by the environment it runs in (SHIPSITE_ENVIRONMENT
+// from wrangler.toml), never by which keys it happens to find: the preview
+// charges Waffo's test keys, production the live keys.
+function payConfig(env) {
+  if (env.SHIPSITE_ENVIRONMENT === "preview") {
+    if (!env.PAYMENT_TEST_MERCHANT_ID || !env.PAYMENT_TEST_PRIVATE_KEY) return null;
+    return { merchantId: env.PAYMENT_TEST_MERCHANT_ID, privateKey: env.PAYMENT_TEST_PRIVATE_KEY, mode: "test" };
+  }
   if (!env.PAYMENT_MERCHANT_ID || !env.PAYMENT_PRIVATE_KEY) return null;
-  return new WaffoPancake({ merchantId: env.PAYMENT_MERCHANT_ID, privateKey: env.PAYMENT_PRIVATE_KEY });
+  return { merchantId: env.PAYMENT_MERCHANT_ID, privateKey: env.PAYMENT_PRIVATE_KEY, mode: "live" };
+}
+
+function waffo(env) {
+  const cfg = payConfig(env);
+  if (!cfg) return null;
+  return new WaffoPancake({ merchantId: cfg.merchantId, privateKey: cfg.privateKey });
 }
 
 async function siteEvent(db, name, path, props, sid) {
@@ -193,7 +206,8 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/pay/status") {
       const client = waffo(env);
       const bound = Boolean(client && env.WOFFO_STORE_ID && env.WOFFO_PRODUCT_TRIBUTE && env.WOFFO_PRODUCT_LEGACY);
-      const mode = env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY && !env.PAYMENT_TEST_MODE ? "live" : "test";
+      const cfg = payConfig(env);
+      const mode = cfg ? cfg.mode : "test";
       return json({ keysBound: bound, mode, provider: "waffo" });
     }
     if (path === "/api/pay/checkout") {

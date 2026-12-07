@@ -2104,9 +2104,9 @@
       "Draft an obituary from the visitor's answers about the person: free drafts generated on the visitor's device from templates; AI drafting on the site owner's Gemini Flash key for paid tiers only, returning editable text."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2724,12 +2724,6 @@
     }
   ],
   "footerNote": "Everlight Memorial is an independent site run by its owner, not affiliated with any funeral home or memorial brand named here. Plans are one-time purchases that never renew; competitor prices were read from their own pages on the dates shown.",
-  "freeFirstLaunch": {
-    "reason": "live_keys_missing",
-    "deferred": [
-      "live_payment_keys"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-JVPWRJ5V4Z",
     "cloudflare": "0dc4bf82fafe49ff89173376c6e7a40e",

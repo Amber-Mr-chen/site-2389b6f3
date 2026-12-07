@@ -1,21 +1,21 @@
 {
   "title": "Online memorial cost — plans from $19 | Everlight Memorial",
-  "description": "Everlight Memorial plans: Remember free, Tribute at $19 and Legacy at $49, all paid once. Paid plans are coming soon — see what each plan includes today.",
+  "description": "Everlight Memorial plans: Remember free, Tribute at $19 and Legacy at $49, all paid once. Choose your plan and buy it at checkout today.",
   "h1": "Everlight Memorial pricing",
-  "heroText": "You are planning a memorial and want to know what it costs before you commit. Every plan below is paid once — no subscription, no monthly bill. The paid plans are coming soon; you can start free today.",
+  "heroText": "You are planning a memorial and want to know what it costs before you commit. Every plan below is paid once — no subscription, no monthly bill. Choose a plan and buy it in a minute; Remember stays free.",
   "ctas": [
     {
-      "label": "Paid plan — coming soon",
+      "label": "Buy Tribute — $19 once",
       "href": "/pricing/",
       "primary": true,
-      "action": "coming-soon",
+      "action": "checkout",
       "product": "tribute"
     },
     {
-      "label": "Paid plan — coming soon",
+      "label": "Buy Legacy — $49 once",
       "href": "/pricing/",
       "primary": false,
-      "action": "coming-soon",
+      "action": "checkout",
       "product": "legacy"
     }
   ],
@@ -118,8 +118,8 @@
       "answer": "Refunds are handled under our published refund terms. Read them on the [refund policy page](/refund-policy/), and write to us through the form on the [contact page](/contact/) if a charge does not match the plan you chose."
     },
     {
-      "question": "How will I buy a plan once buying opens?",
-      "answer": "Buying is not open yet — the paid plans are marked coming soon, and the free plan needs no purchase. When buying opens, checkout runs over an encrypted connection, and the plan is tied to your account email so what you paid for follows you."
+      "question": "How do I buy a plan?",
+      "answer": "Press the buy button next to Tribute or Legacy, sign in with Google, and checkout opens. Checkout runs over an encrypted connection, and the plan is tied to your account email so what you paid for follows you. The free plan needs no purchase."
     },
     {
       "question": "How do I get help choosing a plan?",
