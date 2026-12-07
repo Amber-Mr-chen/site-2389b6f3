@@ -1,0 +1,98 @@
+{
+  "title": "What Is an Online Memorial? A Plain Guide | Everlight",
+  "description": "A plain guide to online memorials: what a memorial page is, candle walls, guestbooks and how it differs from an obituary — for families planning a service.",
+  "h1": "What Is an Online Memorial?",
+  "heroText": "An online memorial is a single web page a family creates after a death: a place that holds the story, the photos, the service details, and a guestbook where friends leave their own words. It exists so that everyone who cared about the person — across towns, time zones, and years — has somewhere to return to, on the day of the funeral and on the hard anniversaries after it. This guide explains what a memorial page is, what belongs on one, how it differs from an obituary, and how to start one when you are ready.",
+  "ctas": [
+    {
+      "label": "Create a memorial page free",
+      "href": "/create-a-memorial-page/",
+      "primary": true
+    },
+    {
+      "label": "See a finished page first",
+      "href": "/examples/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "definition",
+      "title": "A plain definition",
+      "body": "An online memorial is a web page dedicated to one person who has died, created and cared for by their family. It serves two groups at once: the family, who need somewhere to gather the notice, the photos, and the arrangements in the chaotic days after a loss, and the friends, who may not be able to travel to the service but can still visit the page, light a candle, and leave a message. Most families create one in the days between the death and the funeral, because that is when everyone is looking for the same information in one place — and the page then stays up long after the service, which is the part a printed notice cannot do."
+    },
+    {
+      "id": "elements",
+      "title": "What goes on a memorial page",
+      "body": "A good memorial page gathers a small set of elements, each doing one job. You do not need all of them on day one; most families start with the notice and the photo, then let the page grow as friends contribute.",
+      "items": [
+        {
+          "title": "Photo gallery",
+          "body": "A set of pictures across the person's whole life, not one formal portrait. Visitors linger here longest, and distant relatives often add photos the closest family has never seen."
+        },
+        {
+          "title": "Life timeline",
+          "body": "The spine of the story: where they were born, who they married, what they did, where they ended up. A few dated lines is enough — the gallery and guestbook carry the feeling."
+        },
+        {
+          "title": "Guestbook condolences",
+          "body": "A place where visitors write short messages to the family. On a well-visited page this becomes the most valuable part of all: a record of who showed up, in their own words, that the family reads and rereads for years."
+        },
+        {
+          "title": "Service details",
+          "body": "The date, time, and place of the funeral or memorial, with any instructions about flowers or donations. This is what people are frantically searching for in the first week, and the page answers it once, for everyone."
+        },
+        {
+          "title": "The candle wall",
+          "body": "A wall of virtual candles that visitors light for the person who died. Choosing to light one is a small ritual: a deliberate, visible act of remembrance that takes a moment and leaves a mark. The count on the wall is real — every candle is someone who paused at the page and thought of them."
+        }
+      ]
+    },
+    {
+      "id": "vs-obituary",
+      "title": "Online memorial vs. obituary",
+      "body": "The two are often confused, and they do different jobs. An obituary announces the death: it is a written notice, published before the service, that tells who died, what their life held, and where and when to gather. An online memorial is the lasting place: it holds the obituary, but it also holds the photos, the guestbook, and the candles, and it is where friends keep returning after the funeral is over. The practical answer is that both live on the same page — the obituary text sits at the top of the memorial as its opening story. If you are writing the notice itself, the guide on [how to write an obituary](/how-to-write-an-obituary/) walks through it step by step."
+    },
+    {
+      "id": "formats",
+      "title": "The three formats, in plain language",
+      "body": "Families searching for this usually meet three overlapping terms. Here is what each one actually means.",
+      "items": [
+        {
+          "title": "Memorial pages",
+          "body": "The full page: obituary, photos, timeline, service details, guestbook, and candles together, at one link the family owns and shares. This is the whole thing, and the other two formats usually live inside it."
+        },
+        {
+          "title": "Candle walls",
+          "body": "A wall of virtual candles, one flame per visitor, with a real count beside it. Some sites offer candles on their own; they work best as part of the memorial page, where the flame leads a visitor to the story and the guestbook rather than to a dead end."
+        },
+        {
+          "title": "Online guestbooks",
+          "body": "A simple list of condolence messages visitors can sign. Again, most families want it on the same page as the photos and service details, so a message, a memory, and a candle all happen in one visit."
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "Starting one",
+      "body": "You can [create a memorial page](/create-a-memorial-page/) free on this site, without signing up, and have it shareable in minutes — the candle ritual is the first thing you set. If you would rather see a finished page before making your own, the [examples](/examples/) show a complete memorial exactly as visitors will see it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How much does an online memorial cost?",
+      "answer": "You can start free: a memorial page with its photos, guestbook, service details, and candle wall costs nothing to create and nothing to keep. Optional upgrades — things like more media and a QR code for the printed program — are one-time payments, never subscriptions. The [pricing page](/pricing/) lists the exact prices."
+    },
+    {
+      "question": "Does the page stay online, or does it expire?",
+      "answer": "It stays online. A memorial page created here is hosted permanently — there is no subscription to lapse and no deadline after which the page disappears. That promise is the reason a memorial page works where a social media post does not: it will still be there on the tenth anniversary."
+    },
+    {
+      "question": "Who can visit the page and leave a message?",
+      "answer": "Whoever the family shares the link with. Friends open the page from a link sent by text or email or printed on the funeral program, and they can light a candle and sign the guestbook without creating an account. Messages are checked before they appear, so nothing goes live that the family has not seen."
+    },
+    {
+      "question": "How private can a memorial page be?",
+      "answer": "You choose. A page can be public and findable by anyone, reachable only by people who have the link, or protected with a password for close family and friends. The setting can change later — many families start open for the funeral week and tighten it afterwards, or the other way round."
+    }
+  ]
+}

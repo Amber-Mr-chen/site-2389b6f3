@@ -436,12 +436,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/what-is-an-online-memorial/",
+      "contentKey": "what-is-an-online-memorial",
+      "role": "guide",
+      "title": "What Is an Online Memorial? A Plain Guide | Everlight",
+      "description": "A plain guide to online memorials: what a memorial page is, candle walls, guestbooks and how it differs from an obituary — for families planning a service.",
+      "index": true,
+      "navLabel": "What Is an Online Memorial?",
+      "lastModified": "2026-12-07",
+      "canonical": "/what-is-an-online-memorial/"
     }
   ],
   "nav": [
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "What Is an Online Memorial?",
+      "href": "/what-is-an-online-memorial/"
     }
   ],
   "navGroups": [
@@ -459,6 +474,10 @@
         {
           "label": "Examples",
           "href": "/examples/"
+        },
+        {
+          "label": "What Is an Online Memorial?",
+          "href": "/what-is-an-online-memorial/"
         }
       ]
     }
@@ -2683,6 +2702,10 @@
     {
       "title": "Guides",
       "links": [
+        {
+          "label": "What Is an Online Memorial?",
+          "href": "/what-is-an-online-memorial/"
+        },
         {
           "label": "How to Write an Obituary",
           "href": "/how-to-write-an-obituary/"
