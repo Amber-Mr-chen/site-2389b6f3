@@ -1,47 +1,25 @@
 {
   "title": "Cookie Policy — Everlight Memorial",
-  "description": "Everlight Memorial sets only the cookies needed to run accounts and checkout. The free tools work in your browser without cookies.",
+  "description": "Cookie Policy for Everlight Memorial: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Contact the site owner",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the cookie policy for Everlight Memorial. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "cookies-we-set",
-      "title": "The cookies we set",
-      "body": "This site sets only cookies it needs to work: keeping you signed in after a purchase and carrying you through checkout. There are no advertising or tracking cookies, because the site carries no advertising.",
-      "items": [
-        {
-          "title": "The free tools need no cookies",
-          "body": "The memorial builder, the candle page and the free obituary drafts all run in your browser. You can use every free tool with cookies blocked."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "managing-cookies",
-      "title": "Managing cookies in your browser",
-      "body": "Your browser's settings let you block or delete cookies for any site. Blocking the site's own cookies means sign-in and checkout cannot remember you, so a paid purchase may not be reachable until you allow them again."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Do you use tracking or advertising cookies?",
-      "answer": "No. This site carries no advertising, so it sets no advertising or cross-site tracking cookies. It sets only the cookies needed for sign-in and checkout."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Everlight Memorial",
-      "url": "https://onlinememorial.shop/"
-    }
+    "dateModified": "2026-12-07"
   }
 }
