@@ -4,7 +4,7 @@
 // from the details they give — nothing is uploaded, nothing is sent anywhere.
 // DOM contract (tool-specs.json, obituary-writer):
 //   root[data-capability="obituary-writer"][data-operation="tool-spec"]
-//   root[data-state="idle"|"error"|"result"]
+//   root[data-state="idle"|"error"|"success"]
 //   inputs[data-tool-input="person-name"|"age"|"hometown"|"life-facts"],
 //   .capability-actions button.primary, result [data-tool-output].
 
@@ -103,7 +103,7 @@ export default function ObituaryWriter({ strings: t }: { strings: UiStrings }) {
     URL.revokeObjectURL(a.href);
   }
 
-  const state = error ? "error" : result ? "result" : "idle";
+  const state = error ? "error" : result ? "success" : "idle";
 
   return (
     <div className="tool-card" data-capability="obituary-writer" data-operation="tool-spec" data-state={state}>

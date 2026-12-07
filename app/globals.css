@@ -19,7 +19,9 @@
   --accent-soft: rgba(233, 166, 63, 0.14);
   --accent-line: rgba(233, 166, 63, 0.4);
   --on-accent: var(--accent-ink);
-  --secondary-ink: #101a12;
+  /* Inks follow whichever ground paints last: computed from the recipe's
+     text and background instead of hexes tuned for a previous ground. */
+  --secondary-ink: color-mix(in srgb, var(--text) 18%, var(--background));
   --secondary-soft: rgba(159, 184, 165, 0.14);
   --secondary-line: rgba(159, 184, 165, 0.4);
 }
