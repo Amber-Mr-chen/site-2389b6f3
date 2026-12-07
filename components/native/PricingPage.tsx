@@ -6,6 +6,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { Container } from "@/components/Layout";
 import { CtaLink, FaqSection, ClosingSection, withLinks } from "./parts";
 import { BodySection } from "./CreateAMemorialPagePage";
+import CheckoutNotice from "@/components/site/CheckoutNotice";
 
 export default function PricingPage({ content, config }: { route?: Route; content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor(config.language);
@@ -13,6 +14,7 @@ export default function PricingPage({ content, config }: { route?: Route; conten
   const rest = content.sections.slice(1);
   return (
     <main id="main">
+      <CheckoutNotice />
       <Container>
         <div className="page-head">
           <h1>{content.h1}</h1>

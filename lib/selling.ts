@@ -1,7 +1,8 @@
-// Selling is closed: the payment platform's live keys are not saved yet, so
-// lib/site-config.json sets publicSalesAllowed to false and no page may offer
-// a checkout control (data-shipsite-checkout) or a link into /api/pay. Paid
-// plans stay on the pricing page as "Coming soon". Flip this one flag when
-// buying turns on (and restore the pricing page's checkout CTAs in
-// content/pricing.json at the same time).
-export const SELLING_OPEN = false;
+// Selling is OPEN: the owner decided the site launches with payments and
+// Google sign-in fully working in one step, never as a free-only staging
+// launch (owner decision 2026-12-06). The preview charges Waffo's test keys;
+// production charges the live PAYMENT_* keys and, until the owner saves them,
+// its checkout answers with a human-readable notice instead of raw JSON.
+// Flip this one flag to false only on the owner's own instruction to pause
+// sales (and reword the pricing page's CTAs in content/pricing.json too).
+export const SELLING_OPEN = true;

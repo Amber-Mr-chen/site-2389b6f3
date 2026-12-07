@@ -61,8 +61,13 @@ function publicMemorial(row, photoKeys, candleCount) {
 }
 
 function waffo(env) {
-  if (!env.PAYMENT_MERCHANT_ID || !env.PAYMENT_PRIVATE_KEY) return null;
-  return new WaffoPancake({ merchantId: env.PAYMENT_MERCHANT_ID, privateKey: env.PAYMENT_PRIVATE_KEY });
+  // The preview takes test payments; production always charges with the live
+  // keys, never by whichever key happens to be present.
+  const test = env.SHIPSITE_ENVIRONMENT === "preview";
+  const merchantId = test ? env.PAYMENT_TEST_MERCHANT_ID : env.PAYMENT_MERCHANT_ID;
+  const privateKey = test ? env.PAYMENT_TEST_PRIVATE_KEY : env.PAYMENT_PRIVATE_KEY;
+  if (!merchantId || !privateKey) return null;
+  return new WaffoPancake({ merchantId, privateKey });
 }
 
 async function siteEvent(db, name, path, props, sid) {
@@ -193,7 +198,9 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/pay/status") {
       const client = waffo(env);
       const bound = Boolean(client && env.WOFFO_STORE_ID && env.WOFFO_PRODUCT_TRIBUTE && env.WOFFO_PRODUCT_LEGACY);
-      const mode = env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY && !env.PAYMENT_TEST_MODE ? "live" : "test";
+      // Production always charges with the live keys; the preview with the test
+      // ones. The mode follows the environment, not whichever key exists.
+      const mode = env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
       return json({ keysBound: bound, mode, provider: "waffo" });
     }
     if (path === "/api/pay/checkout") {

@@ -1,21 +1,21 @@
 {
   "title": "Online memorial cost — plans from $19 | Everlight Memorial",
-  "description": "Everlight Memorial plans: Remember free, Tribute at $19 and Legacy at $49, all paid once. Paid plans are coming soon — see what each plan includes today.",
+  "description": "Everlight Memorial plans: Remember free, Tribute at $19 and Legacy at $49, all paid once. Secure checkout — pick a plan and publish today.",
   "h1": "Everlight Memorial pricing",
-  "heroText": "You are planning a memorial and want to know what it costs before you commit. Every plan below is paid once — no subscription, no monthly bill. The paid plans are coming soon; you can start free today.",
+  "heroText": "You are planning a memorial and want to know what it costs before you commit. Every plan below is paid once — no subscription, no monthly bill. Choose Tribute or Legacy at checkout, or start free today.",
   "ctas": [
     {
-      "label": "Paid plan — coming soon",
-      "href": "/pricing/",
+      "label": "Buy Tribute — $19 once",
+      "href": "/api/pay/checkout?plan=tribute",
       "primary": true,
-      "action": "coming-soon",
+      "action": "checkout",
       "product": "tribute"
     },
     {
-      "label": "Paid plan — coming soon",
-      "href": "/pricing/",
+      "label": "Buy Legacy — $49 once",
+      "href": "/api/pay/checkout?plan=legacy",
       "primary": false,
-      "action": "coming-soon",
+      "action": "checkout",
       "product": "legacy"
     }
   ],
@@ -42,10 +42,11 @@
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "",
+      "body": "The Remember plan holds up to 10 on the free page; the paid plans raise the photo cap, add the printable keepsake and answer email with priority.",
       "table": {
         "caption": "Everlight Memorial plans compared",
         "columns": [
+          "What's included",
           "Remember",
           "Tribute",
           "Legacy"
@@ -55,7 +56,8 @@
             "cells": [
               "Price",
               "$0",
-              "$19 once"
+              "$19 once",
+              "$49 once"
             ],
             "status": "working",
             "recordKey": "pricing-price-row",
@@ -64,8 +66,9 @@
           {
             "cells": [
               "Photos on the page",
-              "Up to 10",
-              "Up to 100"
+              "Up to 10 photos",
+              "Up to 100 photos",
+              "No fixed cap"
             ],
             "status": "working",
             "recordKey": "pricing-photo-row",
@@ -75,7 +78,8 @@
             "cells": [
               "AI-drafted tributes",
               "None",
-              "60 over 31 days"
+              "60 over 31 days",
+              "300 over 31 days"
             ],
             "status": "working",
             "recordKey": "pricing-ai-row",
@@ -85,6 +89,7 @@
             "cells": [
               "Page themes",
               "Standard",
+              "Included",
               "Included"
             ],
             "status": "working",
@@ -95,7 +100,8 @@
             "cells": [
               "Printable keepsake",
               "—",
-              "—"
+              "—",
+              "Included"
             ],
             "status": "working",
             "recordKey": "pricing-keepsake-row",
@@ -105,14 +111,14 @@
             "cells": [
               "Support",
               "Help pages",
-              "Email support"
+              "Email support",
+              "Priority support"
             ],
             "status": "working",
             "recordKey": "pricing-support-row",
             "observedAt": "2026-12-03T05:06:12.601Z"
           }
-        ],
-        "lastCheckedAt": "2026-12-03"
+        ]
       }
     },
     {
@@ -131,8 +137,8 @@
       "answer": "Refunds are handled under our published refund terms. Read them on the [refund policy page](/refund-policy/), and write to us through the form on the [contact page](/contact/) if a charge does not match the plan you chose."
     },
     {
-      "question": "How will I buy a plan once buying opens?",
-      "answer": "Buying is not open yet — the paid plans are marked coming soon, and the free plan needs no purchase. When buying opens, checkout runs over an encrypted connection, and the plan is tied to your account email so what you paid for follows you."
+      "question": "How do I buy a plan?",
+      "answer": "Choose Tribute or Legacy above and checkout opens over an encrypted connection on our payment provider — the plan is tied to your account email, so what you paid for follows you. The free Remember plan needs no purchase."
     },
     {
       "question": "How do I get help choosing a plan?",

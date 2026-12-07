@@ -65,7 +65,7 @@ export default function VirtualCandle({ strings: t }: { strings: UiStrings }) {
   // visitor prefers reduced motion.
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !flame.lit) return;
+    if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -83,6 +83,11 @@ export default function VirtualCandle({ strings: t }: { strings: UiStrings }) {
       ctx.moveTo(w / 2, h * 0.55);
       ctx.lineTo(w / 2, h * 0.45);
       ctx.stroke();
+      if (!flame.lit) {
+        // unlit: draw the candle body and wick only, then keep the loop alive
+        if (!reduced) frameRef.current = requestAnimationFrame(draw);
+        return;
+      }
       // glow
       const sway = reduced ? 0 : Math.sin(time / 320) * 3;
       const flick = reduced ? 1 : 0.9 + Math.sin(time / 190) * 0.1;
@@ -147,7 +152,13 @@ export default function VirtualCandle({ strings: t }: { strings: UiStrings }) {
             aria-label={formatMessage(t.vcHoursValue, { hours })}
           />
         ) : (
-          <div className="candle-canvas candle-unlit" aria-hidden="true" />
+          <canvas
+            ref={canvasRef}
+            width={160}
+            height={220}
+            className="candle-canvas candle-unlit"
+            aria-hidden="true"
+          />
         )}
         {flame.lit ? <p className="candle-status">{t.vcLit}</p> : null}
       </div>
