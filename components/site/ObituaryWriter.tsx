@@ -175,13 +175,8 @@ export default function ObituaryWriter({ strings: t }: { strings: UiStrings }) {
           </p>
         ) : null}
         <div className="capability-actions">
-          <button
-            type="button"
-            className={"btn btn-primary primary btn-block" + (ready ? "" : " btn-notready")}
-            aria-disabled={ready ? undefined : "true"}
-            onClick={write}
-          >
-            {ready ? t.owWriteReady : t.owWriteWaiting}
+          <button type="button" className="btn btn-primary primary btn-block" onClick={write}>
+            {t.owWriteReady}
           </button>
         </div>
         <p className="field-hint">The draft is written on your own device — nothing is uploaded.</p>
