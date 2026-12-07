@@ -2107,12 +2107,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "live_keys_missing",
-    "deferred": [
-      "live_payment_keys"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2729,5 +2723,19 @@
       ]
     }
   ],
-  "footerNote": "Everlight Memorial is an independent site run by its owner, not affiliated with any funeral home or memorial brand named here. Plans are one-time purchases that never renew; competitor prices were read from their own pages on the dates shown."
+  "footerNote": "Everlight Memorial is an independent site run by its owner, not affiliated with any funeral home or memorial brand named here. Plans are one-time purchases that never renew; competitor prices were read from their own pages on the dates shown.",
+  "freeFirstLaunch": {
+    "reason": "live_keys_missing",
+    "deferred": [
+      "live_payment_keys"
+    ]
+  },
+  "analyticsTags": {
+    "ga4": "G-JVPWRJ5V4Z",
+    "cloudflare": "0dc4bf82fafe49ff89173376c6e7a40e",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "onlinememorial.shop"
+    }
+  }
 }

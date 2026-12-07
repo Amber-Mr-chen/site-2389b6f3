@@ -1,5 +1,7 @@
 "use client";
 
+import { SELLING_OPEN } from "@/lib/selling";
+
 // The paywall moments' standard cards (Shipsite's starter; the site's engineer owns the file once it is in the tree).
 // Owner, 2026-12-04 (conversion system, layer 3): sites stop hand-building paywalls; each moment shows one offer from
 // these components, painted with the site's own tokens (the CSS variables its globals.css defines: --accent,
@@ -154,7 +156,10 @@ function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Re
 }
 
 function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
-  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-shipsite-checkout": "", "data-product": offer.tierId };
+  // Selling is closed (no live payment keys yet): no data-shipsite-checkout mark
+  // and no /api/pay href — the card's button leads to the pricing page instead.
+  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id };
+  if (SELLING_OPEN) out["data-shipsite-checkout"] = "", out["data-product"] = offer.tierId;
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
   return out;
 }
@@ -194,10 +199,9 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
   return <Tag id={id} style={look.title}>{children}</Tag>;
 }
 
-function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
-  return (
+function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {  return (
     <>
-      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <a href={SELLING_OPEN ? offer.href : "/pricing/"} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
