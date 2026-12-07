@@ -32,6 +32,7 @@ const primary = {
   mbServicePlaceholder: "Visitation Friday 4–7 p.m., Dahl Funeral Home; funeral Saturday 10 a.m.",
   mbNameRequired: "Enter the person's name",
   mbPhotosLabel: "Photos (up to 10 on the free page)",
+  mbPhotosButton: "Choose photos",
   mbPhotosHint: "JPG or PNG, up to 10 on the free page.",
   mbRemovePhoto: "Remove this photo",
   mbCreateReady: "Create the memorial page",

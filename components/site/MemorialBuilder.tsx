@@ -220,18 +220,26 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
         </label>
         <label className="field">
           <span className="field-label">{t.mbPhotosLabel}</span>
-          <input
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            multiple
-            data-tool-input="photos"
-            aria-describedby="mb-photos-hint"
-            onChange={(e) => addPhotos(e.target.files)}
-          />
+          {/* The real input stays in the DOM (focusable, labelled, still the
+              only thing that reaches addPhotos) but renders invisible under
+              the site's own English control: a browser set to another language
+              otherwise paints its native 「选择文件 / Choose」 into the page
+              (owner, 2026-12-07). */}
+          <span className="file-drop">
+            <input
+              type="file"
+              className="file-drop-input"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              data-tool-input="photos"
+              aria-describedby="mb-photos-hint"
+              onChange={(e) => addPhotos(e.target.files)}
+            />
+            <span className="file-drop-button">{t.mbPhotosButton}</span>
+            <span className="file-drop-hint">{t.mbPhotosHint}</span>
+          </span>
           <span className="field-hint" id="mb-photos-hint">
-            {photos.length
-              ? formatMessage(t.mbPhotoCountMany, { count: photos.length }).replace("10 photos", "10 photos")
-              : t.mbPhotosHint}
+            {photos.length ? formatMessage(t.mbPhotoCountMany, { count: photos.length }) : null}
           </span>
         </label>
         {photos.length ? (
