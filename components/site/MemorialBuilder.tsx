@@ -37,8 +37,13 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
   const [photos, setPhotos] = useState<ChosenPhoto[]>([]);
   const [atCap, setAtCap] = useState(false);
   const [error, setError] = useState("");
-  const [published, setPublished] = useState<{ url: string | null } | null>(null);
-  const [publishState, setPublishState] = useState<"idle" | "working" | "failed">("idle");
+  // The published result exists only once the server has answered: every
+  // field in it comes from the POST /api/memorials response, never from the
+  // form's local state.
+  const [published, setPublished] = useState<{
+    url: string; name: string; born: string; died: string; story: string; service: string;
+  } | null>(null);
+  const [publishState, setPublishState] = useState<"idle" | "working">("idle");
   const [copied, setCopied] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
 
@@ -65,6 +70,34 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
     });
   }
 
+  // "1942 – 2026" (en dash, em dash, hyphen or "to") becomes the two stored
+  // date fields the memorial page renders as born – died.
+  function splitDates(raw: string): { born: string; died: string } {
+    const parts = raw
+      .trim()
+      .split(/\s*(?:[\u2013\u2014-]|\bto\b)\s*/i)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    return { born: (parts[0] ?? "").slice(0, 60), died: (parts[1] ?? "").slice(0, 60) };
+  }
+
+  function datesLine(born: string, died: string): string {
+    const b = born.trim();
+    const d = died.trim();
+    return b && d ? `${b} \u2013 ${d}` : b || d;
+  }
+
+  // The backend's own answer text (error/detail), for the not-connected state.
+  async function backendMessage(res: Response, fallback: string): Promise<string> {
+    try {
+      const body = (await res.json()) as { error?: string; detail?: string };
+      const message = body.detail || body.error;
+      return message ? String(message) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
   function create() {
     if (!ready) {
       setError(t.mbNameRequired);
@@ -72,35 +105,68 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
     }
     setError("");
     setPublishState("working");
-    setPublished({ url: null });
-    setTimeout(() => resultRef.current?.focus(), 0);
     publish();
   }
 
   async function publish() {
+    let res: Response;
     try {
-      const res = await fetch("/api/memorials", {
+      const { born, died } = splitDates(dates);
+      res = await fetch("/api/memorials", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: name.trim(),
-          born: "",
-          died: "",
+          born,
+          died,
           story: story.trim(),
           service: service.trim(),
           donation_link: "",
           privacy: privacy === "open" ? "public" : "password",
         }),
       });
-      if (!res.ok) throw new Error(`publish ${res.status}`);
-      const data = (await res.json()) as { slug?: string; memorial_url?: string; edit_url?: string; manage_token?: string };
-      const url = data.memorial_url ?? data.edit_url ?? null;
-      setPublished({ url });
-      if (photos.length) void uploadPhotos(String(data.slug ?? ""), String(data.manage_token ?? ""));
-      setPublishState("idle");
     } catch {
-      setPublishState("failed");
+      setPublishState("idle");
+      setError(t.mbPublishError);
+      return;
     }
+    // Not connected: the backend's exact answer is the tool's error state,
+    // shown inside the card — no result block, no generic publish message.
+    if (res.status === 503) {
+      setPublishState("idle");
+      setError(await backendMessage(res, t.mbPublishError));
+      return;
+    }
+    if (!res.ok) {
+      setPublishState("idle");
+      setError(t.mbPublishError);
+      return;
+    }
+    const data = (await res.json()) as {
+      slug?: string;
+      memorial_url?: string;
+      edit_url?: string;
+      manage_token?: string;
+      memorial?: { name?: string; born?: string; died?: string; story?: string; service?: string };
+    };
+    const url = data.memorial_url ?? data.edit_url ?? "";
+    const serverMemorial = data.memorial;
+    if (!url || !serverMemorial?.name) {
+      setPublishState("idle");
+      setError(t.mbPublishError);
+      return;
+    }
+    setPublished({
+      url,
+      name: String(serverMemorial.name),
+      born: String(serverMemorial.born ?? ""),
+      died: String(serverMemorial.died ?? ""),
+      story: String(serverMemorial.story ?? ""),
+      service: String(serverMemorial.service ?? ""),
+    });
+    setPublishState("idle");
+    if (photos.length) void uploadPhotos(String(data.slug ?? ""), String(data.manage_token ?? ""));
+    setTimeout(() => resultRef.current?.focus(), 0);
   }
 
   async function uploadPhotos(slug: string, token: string) {
@@ -229,8 +295,10 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
           <h3>{t.mbResultLabel}</h3>
           <div className="memorial-preview">
             <div className="memorial-preview-head">
-              <h4>{name.trim()}</h4>
-              {dates.trim() ? <p className="memorial-preview-dates">{dates.trim()}</p> : null}
+              <h4>{published.name}</h4>
+              {datesLine(published.born, published.died) ? (
+                <p className="memorial-preview-dates">{datesLine(published.born, published.died)}</p>
+              ) : null}
             </div>
             {photos.length ? (
               <section>
@@ -246,18 +314,18 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
                 </div>
               </section>
             ) : null}
-            {story.trim() ? (
+            {published.story ? (
               <section>
                 <h5>{t.mbStoryHeading}</h5>
                 <p>
-                  <span className="memorial-remembered">{t.mbSubtitlePrefix}</span> {story.trim()}
+                  <span className="memorial-remembered">{t.mbSubtitlePrefix}</span> {published.story}
                 </p>
               </section>
             ) : null}
-            {service.trim() ? (
+            {published.service ? (
               <section>
                 <h5>{t.mbServiceHeading}</h5>
-                <p>{service.trim()}</p>
+                <p>{published.service}</p>
               </section>
             ) : null}
             <section>
@@ -265,11 +333,6 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
               <p className="field-hint">{t.mbGuestbookHint}</p>
             </section>
           </div>
-          {publishState === "failed" ? (
-            <p className="tool-error" role="alert">
-              {t.mbPublishError}
-            </p>
-          ) : null}
           {publishState === "working" ? <p className="field-hint">{t.mbPublishing}</p> : null}
           {published.url ? (
             <div className="result-actions">

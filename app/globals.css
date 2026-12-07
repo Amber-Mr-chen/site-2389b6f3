@@ -504,6 +504,28 @@ details.faq .faq-a { padding: 0 4px 16px; color: var(--text-muted); max-width: 7
 }
 .field { display: grid; gap: 6px; min-width: 0; }
 .field-label { font-weight: 600; font-size: 0.95rem; }
+/* bare form controls inside .field labels (builder, candle, obituary, QR, contact):
+   the recipe's field look so the box reads as an input against the dark ground */
+.field input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+.field textarea,
+.field select {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--surface-raised);
+  color: var(--text);
+  border: 1.5px solid var(--text-muted);
+  border-radius: var(--radius-small);
+  padding: 10px 12px;
+  min-height: 44px;
+  font: inherit;
+}
+.field input:hover,
+.field textarea:hover,
+.field select:hover { border-color: var(--text); }
+.field input:focus-visible,
+.field textarea:focus-visible,
+.field select:focus-visible { border-color: var(--accent); }
+.field select { appearance: none; padding-right: 40px; }
 .field-row { display: grid; gap: var(--space-related); }
 @media (min-width: 640px) {
   .field-row[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }

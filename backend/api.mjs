@@ -386,10 +386,18 @@ export async function handleApi(request, env, ctx) {
           attempt = i <= 49 ? `${slugify(name)}-${i}` : `${slugify(name)}-${Date.now().toString(36)}`;
         }
       }
+      // Echo the stored fields back: the builder's result block is driven by
+      // the server's answer (name, dates, story, service as recorded), never
+      // by the form's local state.
       return json({
         id, slug, manage_token: manageToken,
         edit_url: `/m/${slug}/edit/?token=${encodeURIComponent(manageToken)}`,
         memorial_url: `/m/${slug}/`,
+        memorial: {
+          slug, name,
+          born: birth, died: death,
+          story, service, privacy,
+        },
       }, 201);
     }
     let m = path.match(/^\/api\/memorials\/([^/]+)$/);
