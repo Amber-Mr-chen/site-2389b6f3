@@ -13,17 +13,17 @@ export default function ExamplesPage({ content, config }: { route?: Route; conte
     <main id="main">
       <Container>
         <PageHead content={content} config={config} ledeOnly />
-        {showcase ? <BodySection s={showcase} routes={config.routes} /> : null}
-        {using ? <BodySection s={using} routes={config.routes} /> : null}
-        {content.faq?.length ? <FaqSection faq={content.faq} config={config} /> : null}
-        <ClosingSection
-          config={config}
-          heading={t.toolClosingHeading}
-          body={t.toolClosingBody}
-          cta={t.mbClosingCta}
-          href="/create-a-memorial-page/"
-        />
       </Container>
+      {showcase ? <BodySection s={showcase} routes={config.routes} /> : null}
+      {using ? <BodySection s={using} routes={config.routes} /> : null}
+      {content.faq?.length ? <FaqSection faq={content.faq} config={config} /> : null}
+      <ClosingSection
+        config={config}
+        heading={t.toolClosingHeading}
+        body={t.toolClosingBody}
+        cta={t.mbClosingCta}
+        href="/create-a-memorial-page/"
+      />
     </main>
   );
 }

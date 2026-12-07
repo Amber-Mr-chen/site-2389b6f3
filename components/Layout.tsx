@@ -46,6 +46,7 @@ const RAIL = "grid-template-columns:minmax(0,80ch) minmax(20rem,1fr);column-gap:
 const LAYOUT_CSS = `@layer theme, base, components, utilities;
 @layer components {
 .ss-container{box-sizing:border-box;width:100%;max-width:var(--container,1200px);margin-inline:auto;padding-inline:var(--gutter,clamp(16px,4vw,32px))}
+.ss-container .ss-container{max-width:none;margin-inline:0;padding-inline:0;width:auto}
 .ss-section{padding-block:var(--space-section,clamp(56px,8vw,96px))}
 .ss-section:not(.ss-band)+.ss-section:not(.ss-band){padding-block-start:0}
 .ss-band{background:var(--surface-alt,var(--surface,transparent))}
