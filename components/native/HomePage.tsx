@@ -5,6 +5,10 @@ import type { PageContent, PageSection, Route, SiteConfig } from "@/lib/content"
 import { resolveHref } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import MemorialBuilder from "@/components/site/MemorialBuilder";
+import VirtualCandle from "@/components/site/VirtualCandle";
+import ObituaryWriter from "@/components/site/ObituaryWriter";
+import QrGenerator from "@/components/site/QrGenerator";
+import ContactForm from "@/components/site/ContactForm";
 import { withLinks } from "./parts";
 import CandleStrip from "@/components/site/CandleStrip";
 import { Container } from "@/components/Layout";
@@ -48,6 +52,19 @@ export default function HomePage({ route, content, config }: { route: Route; con
       {how ? <StepsSection s={how} routes={config.routes} /> : null}
       {ritual ? <RitualSection s={ritual} routes={config.routes} /> : null}
       {why ? <WhySection s={why} routes={config.routes} /> : null}
+
+      <section className="band band-warm" id="more-tools">
+        <Container>
+          <h2>{t.homeMoreHeading}</h2>
+          <p className="lede">{t.homeMoreBody}</p>
+          <div className="more-tools-grid">
+            <ObituaryWriter strings={t} />
+            <VirtualCandle strings={t} />
+            <QrGenerator strings={t} />
+            <ContactForm strings={t} />
+          </div>
+        </Container>
+      </section>
 
       {content.faq?.length ? (
         <section className="band">

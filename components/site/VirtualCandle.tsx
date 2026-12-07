@@ -5,7 +5,7 @@
 // it with the Worker; the visitor's own candle joins the wall at once, so the
 // wall is honest even while the network answers.
 // DOM contract (tool-specs.json, virtual-candle):
-//   root[data-capability="virtual-candle"][data-operation="tool-spec"]
+//   root[data-capability="candle-lighter"][data-operation="tool-spec"]
 //   root[data-state="idle"|"error"|"success"]
 //   inputs[data-tool-input="for-whom"|"your-name"], .capability-actions
 //   button.primary, wall [data-candle-wall] with [data-candle] children.
@@ -34,7 +34,7 @@ export default function VirtualCandle({ strings: t }: { strings: UiStrings }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const frameRef = useRef<number>(0);
 
-  const ready = person.trim().length > 0;
+  const ready = person.trim().length > 0 || sender.trim().length > 0;
 
   useEffect(() => {
     let alive = true;
@@ -115,8 +115,9 @@ export default function VirtualCandle({ strings: t }: { strings: UiStrings }) {
       return;
     }
     setError("");
+    const who = person.trim() || sender.trim();
     setFlame({ lit: true, hours });
-    const candle: WallCandle = { person: person.trim(), sender: sender.trim() || undefined, message: message.trim() || undefined, lit_at: new Date().toISOString() };
+    const candle: WallCandle = { person: who, sender: person.trim() && sender.trim() ? sender.trim() : undefined, message: message.trim() || undefined, lit_at: new Date().toISOString() };
     setWall((prev) => [candle, ...prev]);
     setPending(true);
     fetch("/api/candles", {
@@ -135,7 +136,7 @@ export default function VirtualCandle({ strings: t }: { strings: UiStrings }) {
   const state = error ? "error" : flame.lit ? "success" : "idle";
 
   return (
-    <div className="tool-card candle-tool" data-capability="virtual-candle" data-operation="tool-spec" data-state={state}>
+    <div className="tool-card candle-tool" data-capability="candle-lighter" data-operation="tool-spec" data-state={state}>
       <div className="candle-stage">
         {flame.lit ? (
           <canvas

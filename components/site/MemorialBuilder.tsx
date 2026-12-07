@@ -3,11 +3,11 @@
 // The memorial page builder. Everything is entered here, the page takes shape
 // live beside the form, and publishing records it with the Worker so the
 // visitor gets a link they can send to the family.
-// DOM contract (tool-specs.json, memorial-page-builder):
-//   root[data-capability="memorial-page-builder"][data-operation="tool-spec"]
+// DOM contract (tool-specs.json, memorial-builder):
+//   root[data-capability="memorial-builder"][data-operation="tool-spec"]
 //   root[data-state="idle"|"error"|"success"]
-//   inputs[data-tool-input="person-name"|"lived-dates"|"photos"|"life-story"|
-//          "service-details"|"privacy"], .capability-actions button.primary,
+//   inputs[data-tool-input="name"|"date-of-birth"|"date-of-passing"|"photos"|
+//          "story"|"service-details"|"privacy"], .capability-actions button.primary,
 //   result [data-tool-output="memorial-page"].
 
 import { useRef, useState } from "react";
@@ -33,10 +33,11 @@ function tributeEntry(t: UiStrings): PaywallOffer {
 
 export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) {
   const [name, setName] = useState("");
-  const [dates, setDates] = useState("");
+  const [bornDate, setBornDate] = useState("");
+  const [diedDate, setDiedDate] = useState("");
   const [story, setStory] = useState("");
   const [service, setService] = useState("");
-  const [privacy, setPrivacy] = useState<"open" | "restricted">("open");
+  const [privacy, setPrivacy] = useState<"public" | "unlisted">("public");
   const [photos, setPhotos] = useState<ChosenPhoto[]>([]);
   const [atCap, setAtCap] = useState(false);
   const [error, setError] = useState("");
@@ -73,15 +74,8 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
     });
   }
 
-  // "1942 – 2026" (en dash, em dash, hyphen or "to") becomes the two stored
-  // date fields the memorial page renders as born – died.
-  function splitDates(raw: string): { born: string; died: string } {
-    const parts = raw
-      .trim()
-      .split(/\s*(?:[\u2013\u2014-]|\bto\b)\s*/i)
-      .map((part) => part.trim())
-      .filter(Boolean);
-    return { born: (parts[0] ?? "").slice(0, 60), died: (parts[1] ?? "").slice(0, 60) };
+  function clipDate(raw: string): string {
+    return raw.trim().slice(0, 60);
   }
 
   function datesLine(born: string, died: string): string {
@@ -101,6 +95,14 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
     }
   }
 
+  function loadExample() {
+    setName("Margaret Eleanor Cole");
+    setBornDate("March 3, 1941");
+    setDiedDate("November 28, 2026");
+    setStory("Margaret taught fourth grade in Cedar Falls for thirty-one years, kept a garden the whole neighbourhood raided, and never let a grandchild leave without leftovers.");
+    setService("Visitation Friday, December 5, 5 pm, Nelsongren Funeral Home, Cedar Falls. Burial at Fairview Cemetery.");
+  }
+
   function create() {
     if (!ready) {
       setError(t.mbNameRequired);
@@ -114,7 +116,8 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
   async function publish() {
     let res: Response;
     try {
-      const { born, died } = splitDates(dates);
+      const born = clipDate(bornDate);
+      const died = clipDate(diedDate);
       res = await fetch("/api/memorials", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -125,7 +128,7 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
           story: story.trim(),
           service: service.trim(),
           donation_link: "",
-          privacy: privacy === "open" ? "public" : "password",
+          privacy: privacy === "unlisted" ? "password" : "public",
         }),
       });
     } catch {
@@ -202,13 +205,13 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
   const state = error ? "error" : published ? "success" : "idle";
 
   return (
-    <div className="tool-card" data-capability="memorial-page-builder" data-operation="tool-spec" data-state={state}>
+    <div className="tool-card" data-capability="memorial-builder" data-operation="tool-spec" data-state={state}>
       <div className="tool-fields">
         <label className="field">
           <span className="field-label">{t.mbNameLabel}</span>
           <input
             type="text"
-            data-tool-input="person-name"
+            data-tool-input="name"
             value={name}
             placeholder={t.mbNamePlaceholder}
             onChange={(e) => {
@@ -217,10 +220,16 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
             }}
           />
         </label>
-        <label className="field">
-          <span className="field-label">{t.mbDatesLabel}</span>
-          <input type="text" data-tool-input="lived-dates" value={dates} placeholder={t.mbDatesPlaceholder} onChange={(e) => setDates(e.target.value)} />
-        </label>
+        <div className="field-row">
+          <label className="field">
+            <span className="field-label">{t.mbBornLabel}</span>
+            <input type="text" data-tool-input="date-of-birth" value={bornDate} placeholder={t.mbBornPlaceholder} onChange={(e) => setBornDate(e.target.value)} />
+          </label>
+          <label className="field">
+            <span className="field-label">{t.mbDiedLabel}</span>
+            <input type="text" data-tool-input="date-of-passing" value={diedDate} placeholder={t.mbDiedPlaceholder} onChange={(e) => setDiedDate(e.target.value)} />
+          </label>
+        </div>
         <label className="field">
           <span className="field-label">{t.mbPhotosLabel}</span>
           {/* The real input stays in the DOM (focusable, labelled, still the
@@ -260,7 +269,7 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
         ) : null}
         <label className="field">
           <span className="field-label">{t.mbStoryLabel}</span>
-          <textarea rows={3} data-tool-input="life-story" value={story} placeholder={t.mbStoryPlaceholder} onChange={(e) => setStory(e.target.value)} />
+          <textarea rows={3} data-tool-input="story" value={story} placeholder={t.mbStoryPlaceholder} onChange={(e) => setStory(e.target.value)} />
         </label>
         <label className="field">
           <span className="field-label">{t.mbServiceLabel}</span>
@@ -268,9 +277,9 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
         </label>
         <label className="field">
           <span className="field-label">{t.mbPrivacyLabel}</span>
-          <select data-tool-input="privacy" value={privacy} onChange={(e) => setPrivacy(e.target.value === "restricted" ? "restricted" : "open")}>
-            <option value="open">{t.mbPrivacyOpen}</option>
-            <option value="restricted">{t.mbPrivacyRestricted}</option>
+          <select data-tool-input="privacy" value={privacy} onChange={(e) => setPrivacy(e.target.value === "unlisted" ? "unlisted" : "public")}>
+            <option value="public">{t.mbPrivacyOpen}</option>
+            <option value="unlisted">{t.mbPrivacyRestricted}</option>
           </select>
         </label>
         {error ? (
@@ -290,6 +299,10 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
           />
         ) : null}
         <div className="capability-actions">
+          <button type="button" className="btn btn-secondary" data-shipsite-example onClick={loadExample}>
+            {t.exampleLoad}
+          </button>
+          <p className="example-credit" data-shipsite-example-credit>{t.exampleCredit}</p>
           <button
             type="button"
             className={"btn btn-primary primary btn-block" + (ready ? "" : " btn-notready")}

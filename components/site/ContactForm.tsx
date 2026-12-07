@@ -31,33 +31,33 @@ export default function ContactForm({ strings }: { strings: UiStrings }) {
   }
 
   return (
-    <form className="tool-card contact-form" data-shipsite-contact onSubmit={submit}>
+    <form className="tool-card contact-form" data-capability="contact-message" data-operation="tool-spec" data-shipsite-contact onSubmit={submit}>
       <div className="tool-fields">
         <div className="field">
           <label className="field-label" htmlFor="contact-name">
             {t.contactNameLabel}
           </label>
-          <input className="input" id="contact-name" name="name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t.contactNamePlaceholder} autoComplete="name" />
+          <input className="input" id="contact-name" name="name" data-tool-input="name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t.contactNamePlaceholder} autoComplete="name" />
         </div>
         <div className="field">
           <label className="field-label" htmlFor="contact-email">
             {t.contactEmailLabel}
           </label>
-          <input className="input" id="contact-email" name="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.contactEmailPlaceholder} autoComplete="email" />
+          <input className="input" id="contact-email" name="email" data-tool-input="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.contactEmailPlaceholder} autoComplete="email" />
         </div>
         <div className="field">
           <label className="field-label" htmlFor="contact-message">
             {t.contactMessageLabel}
           </label>
-          <textarea className="input draft-editor" id="contact-message" name="message" required rows={6} value={message} onChange={(e) => setMessage(e.target.value)} />
+          <textarea className="input draft-editor" id="contact-message" name="message" data-tool-input="message" required rows={6} value={message} onChange={(e) => setMessage(e.target.value)} />
         </div>
       </div>
       <div className="capability-actions">
-        <button className="btn btn-primary btn-block" type="submit" aria-busy={state === "sending"} disabled={state === "sending"}>
+        <button className="btn btn-primary primary btn-block" type="submit" aria-busy={state === "sending"} disabled={state === "sending"}>
           {state === "sending" ? t.contactSending : t.contactSend}
         </button>
       </div>
-      <p className="contact-status" data-shipsite-status role="status" aria-live="polite">
+      <p className="contact-status" data-shipsite-status data-tool-output="contact-status" role="status" aria-live="polite">
         {state === "sent" ? t.contactSent : state === "failed" ? t.contactFailed : ""}
       </p>
     </form>

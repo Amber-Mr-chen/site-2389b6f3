@@ -22,7 +22,7 @@ export default function PricingPage({ content, config }: { route?: Route; conten
         </div>
         <div className="tier-grid">
           {(plans?.items ?? []).map((item) => {
-            const product = item.title.toLowerCase();
+            const product = ["tribute", "legacy", "remember"].find((p) => item.title.toLowerCase().includes(p));
             const cta = content.ctas.find((c) => (c as { product?: string }).product === product);
             const featured = product === "tribute";
             return (

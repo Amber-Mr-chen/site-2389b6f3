@@ -3,9 +3,9 @@
 // The funeral QR code generator. The code is drawn on the visitor's own
 // device with the `qrcode` library — no upload, no server round trip.
 // DOM contract (tool-specs.json, funeral-qr-code):
-//   root[data-capability="funeral-qr-code"][data-operation="tool-spec"]
+//   root[data-capability="funeral-qr"][data-operation="tool-spec"]
 //   root[data-state="idle"|"error"|"success"]
-//   input[data-tool-input="memorial-link"], .capability-actions button.primary,
+//   input[data-tool-input="memorial-url"], .capability-actions button.primary,
 //   result area [data-tool-output], download anchor labelled "Download QR".
 
 import { useEffect, useRef, useState } from "react";
@@ -66,13 +66,14 @@ export default function QrGenerator({ strings: t }: { strings: UiStrings }) {
   const shortLink = drawn.replace(/^https?:\/\//i, "").replace(/\/$/, "");
 
   return (
-    <div className="tool-card" data-capability="funeral-qr-code" data-operation="tool-spec" data-state={state}>
+    <div className="tool-card" data-capability="funeral-qr" data-operation="tool-spec" data-state={state}>
       <div className="tool-fields">
         <label className="field">
           <span className="field-label">{t.qrInputLabel}</span>
           <input
             type="url"
-            data-tool-input="memorial-link"
+            name="memorial_url"
+            data-tool-input="memorial-url"
             value={link}
             placeholder={t.qrInputPlaceholder}
             onChange={(e) => {
