@@ -19,14 +19,17 @@ type ChosenPhoto = { file: File; url: string };
 const FREE_PHOTO_CAP = 10;
 
 // The pricing contract's entry offer (Tribute, $19 once): the photo-limit card's
-// button goes straight to Tribute's checkout.
-const TRIBUTE_ENTRY: PaywallOffer = {
-  id: "tribute-entry",
-  tierId: "tribute",
-  button: "Get Tribute — $19",
-  terms: null,
-  href: "/api/pay/checkout?plan=tribute",
-};
+// button goes straight to Tribute's checkout; Legacy's price stands only as the
+// smaller comparison line under it, never as a second button.
+function tributeEntry(t: UiStrings): PaywallOffer {
+  return {
+    id: "tribute-entry",
+    tierId: "tribute",
+    button: t.mbLimitTributeButton,
+    terms: t.mbLimitCompareLegacy,
+    href: "/api/pay/checkout?plan=tribute",
+  };
+}
 
 export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) {
   const [name, setName] = useState("");
@@ -278,11 +281,11 @@ export default function MemorialBuilder({ strings: t }: { strings: UiStrings }) 
         {atCap ? (
           <LimitCard
             id="photo-limit-card"
-            offer={TRIBUTE_ENTRY}
+            offer={tributeEntry(t)}
             title={t.mbLimitTitle}
             limit={{ free: 10, paid: 100, unit: "photo" }}
-            freeLabel="Free"
-            paidLabel="Tribute"
+            freeLabel={t.mbLimitFreeLabel}
+            paidLabel={t.mbLimitPaidLabel}
             workaround={t.mbLimitWorkaround}
           />
         ) : null}

@@ -41,15 +41,15 @@ export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
 /** The entry offer, every field from the pricing contract. */
 export type PaywallOffer = {
-  /** The offer's id for the funnel (data-shipsite-offer): short, no spaces, such as "studio-intro". */
+  /** The offer's id for the funnel (data-shipsite-offer): short, no spaces, such as "tribute-entry". */
   id: string;
   /** The plan's tier id (data-product). */
   tierId: string;
-  /** The button's words with today's price: "Get Studio — $2 first month". */
+  /** The button's words with today's price: "Get Tribute — $19 once". */
   button: string;
-  /** The terms line under it: "then $9/month"; null when nothing follows today's price. */
+  /** The terms line under it: "Legacy $49 once"; null when nothing follows today's price. */
   terms: string | null;
-  /** Straight to the plan's checkout: "/api/pay/checkout?plan=studio". */
+  /** Straight to the plan's checkout: "/api/pay/checkout?plan=tribute". */
   href: string;
 };
 
@@ -157,10 +157,11 @@ function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Re
 }
 
 function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
-  // Selling is closed (no live payment keys yet): no data-shipsite-checkout mark
+  // With selling closed (no live payment keys): no data-shipsite-checkout mark
   // and no /api/pay href — the card's button leads to the pricing page instead.
+  // With SELLING_OPEN the checkout mark and the offer's own href go on.
   const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id };
-  if (SELLING_OPEN) out["data-shipsite-checkout"] = "", out["data-product"] = offer.tierId;
+  if (SELLING_OPEN) { out["data-shipsite-checkout"] = ""; out["data-product"] = offer.tierId; }
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
   return out;
 }
@@ -333,7 +334,7 @@ export type WaitCompareProps = Marks & {
   freeSeconds: number | null | undefined;
   /** The paid path's typical time for this job, from the contract or measured runs; unknown renders nothing. */
   paidSeconds: number | null | undefined;
-  /** The two rows' names: "Free, on your device" and "Studio, on our server". */
+  /** The two rows' names: "Free, on your device" and "Tribute, on our server". */
   freeLabel: string;
   paidLabel: string;
   lang?: string;
@@ -394,7 +395,7 @@ export type LimitCardProps = Marks & {
   /** What just happened at the control, in one line, with the visitor's number. */
   title: string;
   limit: PlanAllowance;
-  /** The two rows' names: "Free" and "Studio". */
+  /** The two rows' names: "Free" and "Tribute". */
   freeLabel: string;
   paidLabel: string;
   /** The words for an unlimited paid allowance; required when limit.paid is null. */
