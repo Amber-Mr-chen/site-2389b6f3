@@ -13,12 +13,15 @@
 //     Upgrade (/pricing/) on the free plan, and Sign out (POST /api/auth/logout with X-Requested-With: fetch,
 //     data-shipsite-sign-out — a button that fetches, never a bare link to the API).
 //   - The state is read from GET /api/auth/me on every page load and on pageshow (a page restored by Back), so the page
-//     the Google sign-in returns to shows the account at once, with no manual refresh. /api/auth/me is asked only
-//     while the readable shipsite_session_hint cookie says a session is stored: a signed-out visit logs no 401.
+//     the Google sign-in returns to shows the account at once, with no manual refresh. The sign-in callback stores a
+//     readable shipsite_session_hint cookie alongside the session, and /api/auth/me is asked whenever that hint is
+//     present — or once on first load whenever sign-in is ready, so a stale or missing hint never hides a live session.
 //
 // The Worker's side (read_plan("owner-accounts.md"), sign-in): GET /api/auth/me answers
 // {"signedIn": true, "user": {"email", "name", "picture"}, "plan": "<tier id>"|"free", "subscription": true|false}
-// for a session, 401 without one; POST /api/auth/logout ends it and clears both cookies — and answers 303 to the
+// for a session, 401 without one; this site's own Worker answers {"signed_in": true, "email", "account_id",
+// "pass": {"tier", ...}|null} instead, and accountOf honors both shapes. POST /api/auth/logout ends the session and
+// clears both cookies — and answers 303 to the
 // home page when the request is a browser navigation (a form post or link, an Accept for text/html, no fetch
 // marker), so signing out never leaves a raw {"ok":true} page on screen; a fetch keeps the JSON answer.
 
@@ -45,15 +48,18 @@ function clearSessionHint(): void {
   try { document.cookie = `${HINT_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`; } catch { /* no cookie access */ }
 }
 
-/** The signed-in user in an account answer, whatever its envelope ({data: …}, signedIn or authenticated). */
+/** The signed-in user in an account answer, whatever its envelope ({data: …}, {signedIn,user}, or this site's {signed_in, email, pass:{tier}}). */
 export function accountOf(body: unknown): { user: AccountUser; plan: string; subscription: boolean } | null {
   const outer = body && typeof body === "object" ? body as Record<string, unknown> : null;
   const data = outer && outer.data && typeof outer.data === "object" ? outer.data as Record<string, unknown> : outer;
-  if (!data || data.signedIn === false || data.authenticated === false) return null;
+  if (!data || data.signedIn === false || data.authenticated === false || data.signed_in === false) return null;
   const raw = data.user && typeof data.user === "object" ? data.user as Record<string, unknown> : null;
   const email = String(raw?.email ?? data.email ?? "").trim();
   if (!email && !raw?.name) return null;
-  const plan = String(data.plan ?? raw?.plan ?? "free").trim() || "free";
+  // The paid pass rides in as pass:{tier} on the {signed_in, email} shape: a Tribute/Legacy buyer sees their plan.
+  const pass = data.pass && typeof data.pass === "object" ? data.pass as Record<string, unknown> : null;
+  const passTier = pass && pass.tier ? String(pass.tier).trim() : "";
+  const plan = (passTier || String(data.plan ?? raw?.plan ?? "free")).trim() || "free";
   return {
     user: { email, name: raw?.name ? String(raw.name) : null, picture: typeof raw?.picture === "string" && /^https:\/\//.test(raw.picture) ? raw.picture : null },
     plan,
@@ -64,7 +70,11 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 async function readAccount(): Promise<void> {
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
     .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
-  if (hasSessionHint()) {
+  const signInReady = await readiness;
+  // Ask once when the hint cookie says a session is stored — and, as a fallback, once on first
+  // load whenever sign-in is ready, so a stale or missing hint can never hide a live session.
+  // A 401 just means signed out: no error is logged for it.
+  if (hasSessionHint() || signInReady) {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
       const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
@@ -72,7 +82,7 @@ async function readAccount(): Promise<void> {
       if (response.status === 401) clearSessionHint();
     } catch { /* read as signed out */ }
   }
-  publish({ status: "signed-out", signInReady: await readiness });
+  publish({ status: "signed-out", signInReady });
 }
 
 /** The account as last read (loading until the first read ends). */

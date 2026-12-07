@@ -185,8 +185,10 @@ export async function handleApi(request, env, ctx) {
       ).bind(nano("sess", 8), await sha256Hex(token), sub, email, visitorKey(request), nowIso(),
         new Date(Date.now() + 30 * 864e5).toISOString()).run();
       const returnTo = secureOrigin(url, url.searchParams.get("return") || "/");
+      // Two cookies: the HttpOnly session the Worker reads, plus a JS-readable hint so the
+      // page knows a session is stored before it asks /api/auth/me.
       return redirect(returnTo, 302, {
-        "set-cookie": `shipsite_session=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000`,
+        "set-cookie": `shipsite_session=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000, shipsite_session_hint=1; Secure; SameSite=Lax; Path=/; Max-Age=2592000`,
       });
     }
     if (path === "/api/auth/me") {
@@ -199,7 +201,7 @@ export async function handleApi(request, env, ctx) {
       const session = await getSession(db, request);
       if (session) await db.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(session.id).run();
       return json({ ok: true }, 200, {
-        "set-cookie": "shipsite_session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
+        "set-cookie": "shipsite_session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0, shipsite_session_hint=; Secure; SameSite=Lax; Path=/; Max-Age=0",
       });
     }
     // ---------- payments ----------
