@@ -102,10 +102,10 @@ export async function handleApi(request, env, ctx) {
       const body = await readJson(request);
       const name = String(body.name || "");
       if (!/^[a-z][a-z0-9_]{2,39}$/.test(name)) return err(400, "invalid_event_name");
-      if (!REFUSED_EVENTS.has(name) === false) return err(400, "refused_event_name");
+      // Server-only funnel events (checkout_started, purchase, …) are never accepted from the client.
+      if (REFUSED_EVENTS.has(name)) return err(400, "refused_event_name");
       const p = String(body.path || "/");
       if (!p.startsWith("/") || p.length > 256) return err(400, "invalid_path");
-      if (REFUSED_EVENTS.has(name)) return err(400, "refused_event_name");
       const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
       await rateLimit(db, "events", String(body.sid || "") || visitorKey(request), 240, 60);
       const id = await siteEvent(db, name, p, props, String(body.sid || "").slice(0, 64));
@@ -198,11 +198,13 @@ export async function handleApi(request, env, ctx) {
     }
     if (path === "/api/pay/checkout") {
       const plan = url.searchParams.get("plan") || "";
+      const offer = String(url.searchParams.get("offer") || "").slice(0, 64);
       const tier = TIERS[plan];
       if (!tier) return err(400, "invalid_plan", "Choose the Tribute or Legacy pass.");
       const session = await getSession(db, request);
       if (!session) {
-        const back = `/api/auth/google/start?return=${encodeURIComponent(`/api/pay/checkout?plan=${plan}`)}`;
+        const backQuery = offer ? `plan=${plan}&offer=${encodeURIComponent(offer)}` : `plan=${plan}`;
+        const back = `/api/auth/google/start?return=${encodeURIComponent(`/api/pay/checkout?${backQuery}`)}`;
         if (htmlPlease) return redirect(back, 302);
         return err(401, "auth_required", "Sign in first — buying needs an account so your pass follows you.");
       }
@@ -229,7 +231,13 @@ export async function handleApi(request, env, ctx) {
         await db.prepare("UPDATE orders SET status = 'failed', updated_at = ? WHERE id = ?").bind(nowIso(), orderId).run();
         return err(502, "checkout_failed", "The payment provider did not return a checkout. Nothing was charged.");
       }
-      await siteEvent(db, "checkout_started", "/pricing/", { plan, order_id: orderId, provider: "waffo" }, session.user_email);
+      await siteEvent(db, "checkout_started", "/pricing/", {
+        plan_id: plan,
+        offer_id: offer || null,
+        plan,
+        order_id: orderId,
+        provider: "waffo",
+      }, session.user_email);
       return redirect(checkout.checkoutUrl, 303);
     }
     if (path === "/api/pay/return" && method === "GET") {

@@ -1,6 +1,7 @@
 "use client";
 
 import { SELLING_OPEN } from "@/lib/selling";
+import { trackEvent } from "@/lib/events";
 
 // The paywall moments' standard cards (Shipsite's starter; the site's engineer owns the file once it is in the tree).
 // Owner, 2026-12-04 (conversion system, layer 3): sites stop hand-building paywalls; each moment shows one offer from
@@ -164,6 +165,73 @@ function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Rec
   return out;
 }
 
+// ---- Selling funnel measurement (marks → events, lib/events.ts → /api/_site/events) ----
+
+const SHOWN_KEY = "shipsite_pw:";
+const shownOnce = new Set<string>();
+
+function shownInSession(key: string): boolean {
+  if (shownOnce.has(key)) return true;
+  try {
+    return typeof window !== "undefined" && window.sessionStorage.getItem(key) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markShownInSession(key: string): void {
+  shownOnce.add(key);
+  try {
+    window.sessionStorage.setItem(key, "1");
+  } catch {
+    /* storage blocked: the in-memory guard still applies */
+  }
+}
+
+let ctaListenerInstalled = false;
+
+/** One capture-phase listener for the whole page: every click on a [data-shipsite-cta] emits cta_click. */
+function installCtaListener(): void {
+  if (ctaListenerInstalled || typeof window === "undefined") return;
+  ctaListenerInstalled = true;
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const cta = target.closest("[data-shipsite-cta]");
+    if (!cta) return;
+    trackEvent("cta_click", {
+      moment: cta.getAttribute("data-shipsite-moment"),
+      offer_id: cta.getAttribute("data-shipsite-offer"),
+      variant: cta.getAttribute("data-shipsite-variant"),
+    });
+  }, true);
+}
+
+/** Fires paywall_shown {moment, offer_id, variant} once per card per session, when half the card is visible. */
+function usePaywallShown(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): RefObject<HTMLElement | null> {
+  const ref = useRef<HTMLElement | null>(null);
+  const variant = marks.variant;
+  useEffect(() => {
+    installCtaListener();
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver !== "function") return;
+    const key = `${SHOWN_KEY}${moment}:${offer.id}:${variant ?? ""}`;
+    if (shownInSession(key)) return;
+    let fired = false;
+    const observer = new IntersectionObserver((entries) => {
+      if (fired) return;
+      if (!entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.5)) return;
+      fired = true;
+      observer.disconnect();
+      markShownInSession(key);
+      trackEvent("paywall_shown", { moment, offer_id: offer.id, variant: variant ?? null });
+    }, { threshold: [0.5] });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [moment, offer.id, variant]);
+  return ref;
+}
+
 // ---- Look: the site's tokens, a fallback where the site defines none ----
 
 const look = {
@@ -225,10 +293,11 @@ export type OfferCardProps = Marks & {
 export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
+  const shownRef = usePaywallShown(moment, offer, marks);
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
   const shown = bullets.map((line) => line.trim()).filter(Boolean).slice(0, 3);
   return (
-    <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
+    <section ref={shownRef} aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
       <Checkout moment={moment} offer={offer} marks={marks} />
@@ -275,12 +344,13 @@ export type WaitCompareProps = Marks & {
 export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, ...marks }: WaitCompareProps) {
   const mine = useMomentSlot("wait", marks.experiment);
   const titleId = useTitleId();
+  const shownRef = usePaywallShown("wait", offer, marks);
   if (!mine || !offerIsShowable(offer) || !title.trim() || !waitIsComparable(freeSeconds, paidSeconds)) return null;
   const free = freeSeconds as number;
   const paid = paidSeconds as number;
   const say = formatSeconds ?? ((seconds: number) => formatWait(seconds, lang));
   return (
-    <section aria-labelledby={titleId} {...cardMarks("wait", offer, marks)} style={look.card}>
+    <section ref={shownRef} aria-labelledby={titleId} {...cardMarks("wait", offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       <dl style={look.facts}>
         <div style={look.fact}>
@@ -340,11 +410,12 @@ export type LimitCardProps = Marks & {
 export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
   const mine = useMomentSlot("limit", marks.experiment);
   const titleId = useTitleId();
+  const shownRef = usePaywallShown("limit", offer, marks) as unknown as RefObject<HTMLDivElement>;
   if (!mine || !offerIsShowable(offer) || !title.trim() || !allowanceIsComparable(limit)) return null;
   if (limit.paid === null && !unlimitedLabel?.trim()) return null;
   const say = formatValue ?? ((value: number) => formatAllowance(value, limit.unit, lang));
   return (
-    <div id={id} role="group" aria-labelledby={titleId} {...cardMarks("limit", offer, marks)} style={look.card}>
+    <div ref={shownRef} id={id} role="group" aria-labelledby={titleId} {...cardMarks("limit", offer, marks)} style={look.card}>
       <p id={titleId} role="alert" style={look.title}>{title}</p>
       <dl style={look.facts}>
         <div style={look.fact}>
