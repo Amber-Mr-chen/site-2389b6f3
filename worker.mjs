@@ -202,7 +202,14 @@ export default {
     // D1/R2 (backend/api.mjs, backend/page-m.mjs), never by the asset layer.
     if (pathname === "/api" || pathname.startsWith("/api/")) {
       const { ensureSchema } = await import("./backend/core.mjs");
-      await ensureSchema(env.DB);
+      // A transient D1 failure during the bootstrap must never turn a route
+      // that needs no database (sign-in start, pay status) into a 500: log
+      // and serve the route; one that touches the DB answers its own error.
+      try {
+        await ensureSchema(env.DB);
+      } catch (error) {
+        console.error("schema bootstrap failed; serving the route without it:", error);
+      }
       const { handleApi } = await import("./backend/api.mjs");
       const { headers, preview } = finalize(request, env, new Response(null, { status: 200 }));
       const response = await handleApi(request, env);
