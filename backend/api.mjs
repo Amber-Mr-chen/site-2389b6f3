@@ -190,6 +190,12 @@ export async function handleApi(request, env, ctx) {
       });
     }
     // ---------- payments ----------
+    if (path === "/api/pay/status") {
+      const client = waffo(env);
+      const bound = Boolean(client && env.WOFFO_STORE_ID && env.WOFFO_PRODUCT_TRIBUTE && env.WOFFO_PRODUCT_LEGACY);
+      const mode = env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY && !env.PAYMENT_TEST_MODE ? "live" : "test";
+      return json({ keysBound: bound, mode, provider: "waffo" });
+    }
     if (path === "/api/pay/checkout") {
       const plan = url.searchParams.get("plan") || "";
       const tier = TIERS[plan];
@@ -444,6 +450,17 @@ export async function handleApi(request, env, ctx) {
       }
     }
     m = path.match(/^\/api\/memorials\/([^/]+)\/photos$/);
+    if (m && method === "GET") {
+      const slug = decodeURIComponent(m[1]);
+      const row = await db.prepare("SELECT * FROM memorials WHERE slug = ? OR id = ?").bind(slug, slug).first();
+      if (!row) return err(404, "not_found");
+      if (row.privacy === "password") {
+        const cookieOk = await memorialCookieOk(request, row);
+        if (!cookieOk) return err(403, "password_required", "This page is for family and friends.");
+      }
+      const photos = await photosFor(db, row.id);
+      return json({ slug: row.slug, count: photos.length, photos: photos.map((p) => ({ id: p.id, url: `/m/${row.slug}/media/${p.id}` })) });
+    }
     if (m && method === "POST") {
       const slug = decodeURIComponent(m[1]);
       const row = await db.prepare("SELECT * FROM memorials WHERE slug = ? OR id = ?").bind(slug, slug).first();
@@ -452,6 +469,18 @@ export async function handleApi(request, env, ctx) {
       const token = String(form.get("token") || request.headers.get("x-manage-token") || "");
       if (!token || (await sha256Hex(token)) !== row.manage_token_hash) return err(403, "invalid_token");
       await rateLimit(db, "photos", visitorKey(request), 120, 3600);
+      // Owner request (orq_rrnq9pyuhm): the free plan's photo allowance is
+      // enforced here on the server, not just in the builder's UI. Tribute
+      // lifts it to 100 photos, Legacy has no fixed cap (pricing contract).
+      const session = await getSession(db, request);
+      const pass = session ? await passFor(db, session.user_email) : null;
+      const photoCap = pass ? (pass.tier === "legacy" ? 1000 : 100) : 10;
+      const existingPhotos = (await db.prepare("SELECT COUNT(*) AS c FROM memorial_photos WHERE memorial_id = ?").bind(row.id).first()).c;
+      if (existingPhotos >= photoCap) {
+        return err(402, "photo_limit", pass
+          ? "This pass allows up to 100 photos."
+          : "Free memorial pages keep up to 10 photos. A Tribute pass ($19) lifts the cap to 100, and Legacy has no fixed cap.");
+      }
       const file = form.get("file") || form.get("image");
       if (!(file instanceof File)) return err(400, "no_file", "Choose a photo to add.");
       if (file.size > 10 * 1024 * 1024) return err(413, "too_large", "Photos can be up to 10 MB.");

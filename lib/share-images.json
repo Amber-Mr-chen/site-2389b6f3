@@ -1,1 +1,8 @@
-{}
+{
+  "/images/candle-hero.png": {
+    "src": "/images/derived/share/candle-hero.7a640a8a.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "7a640a8aa980a204b7683afb4e6425497b4c8cd707c67578e9a68086d7e82fe7"
+  }
+}

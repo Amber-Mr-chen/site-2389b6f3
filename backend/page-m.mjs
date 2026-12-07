@@ -282,7 +282,7 @@ ${
 <button type="submit">Light a candle</button>
 <p class="m-status" data-status role="status" aria-live="polite"></p>
 </form></section>
-<section class="m-section" id="condolences"><h2>Condolences</h2><hr class="m-rule">
+<section class="m-section" id="condolences"><h2>Guestbook</h2><hr class="m-rule">
 ${messagesHtml}
 <form class="m-form" id="guest-form">
 <label for="gn">Your name</label><input id="gn" name="visitor_name" required maxlength="80" autocomplete="name">
