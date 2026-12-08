@@ -245,8 +245,13 @@ button.btn { width: auto; }
 
 .sm-skiplink {
   position: absolute;
-  left: -9999px;
   top: 0.5rem;
+  left: 0.5rem;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
   z-index: 60;
   background: var(--raised);
   color: var(--ink);
@@ -255,7 +260,13 @@ button.btn { width: auto; }
   font-weight: 600;
   text-decoration: none;
 }
-.sm-skiplink:focus { left: 0.5rem; }
+.sm-skiplink:focus {
+  width: auto;
+  height: auto;
+  clip-path: none;
+  overflow: visible;
+  white-space: normal;
+}
 
 .sm-header {
   position: sticky;

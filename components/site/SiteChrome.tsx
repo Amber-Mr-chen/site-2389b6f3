@@ -12,7 +12,7 @@ import { AccountArea } from "@/components/AccountArea";
 import { siteConfig } from "@/lib/site-config";
 import type { SiteConfig } from "@/lib/site-config";
 
-type ChromeProps = { config?: SiteConfig; language?: string };
+type ChromeProps = { config?: SiteConfig; language?: string; currentPath?: string };
 
 const samePath = (href: string, pathname: string) => {
   if (href === "/") return pathname === "/";
@@ -31,17 +31,19 @@ function Flame() {
   );
 }
 
-export function SiteHeader({ config, language }: ChromeProps) {
-  const pathname = usePathname() ?? "/";
+export function SiteHeader({ config, language, currentPath }: ChromeProps) {
+  const routedPath = usePathname() ?? "/";
+  const pathname = currentPath ?? routedPath;
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
-  const cfg = config ?? siteConfig;
-  const primary = cfg.nav ?? [];
-  const guides = (cfg.footerGroups ?? []).find((group) => group.title === "Guides")?.links ?? [];
+  const nav = config?.nav ?? siteConfig.nav ?? [];
+  const primary = nav ?? [];
+  const footerGroups = config?.footerGroups ?? siteConfig.footerGroups ?? [];
+  const guides = footerGroups.find((group) => group.title === "Guides")?.links ?? [];
 
   const navLink = (item: { label: string; href: string }) => {
     const active = samePath(item.href, pathname);
@@ -59,7 +61,11 @@ export function SiteHeader({ config, language }: ChromeProps) {
       </a>
       <div className="sm-headerrow">
         <Link href="/" className="sm-brand" aria-label="Everlight Memorial, home">
-          <Flame />
+          {siteConfig.brandLogo ? (
+            <img src={siteConfig.brandLogo} alt="" className="brand-logo" width={26} height={26} />
+          ) : (
+            <Flame />
+          )}
           <span>Everlight Memorial</span>
         </Link>
 
@@ -117,11 +123,11 @@ export function SiteHeader({ config, language }: ChromeProps) {
 }
 
 export function SiteFooter({ config, language }: ChromeProps) {
-  const groups = (config ?? siteConfig).footerGroups ?? [];
+  const footerGroups = config?.footerGroups ?? siteConfig.footerGroups ?? [];
   return (
     <footer className="sm-footer">
       <div className="sm-footergrid">
-        {groups.map((group) => (
+        {footerGroups.map((group) => (
           <div key={group.title} className="sm-footgroup">
             <p className="sm-footheading">{group.title}</p>
             {group.links.map((link) => (
