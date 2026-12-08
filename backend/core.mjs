@@ -1,28 +1,44 @@
 // Shared helpers for Everlight Memorial's Worker: responses, ids, hashing, rate limits.
 // The Worker is this site's own code; every /api route and /m/ page lives here.
 
-export const json = (data, status = 200, headers = {}) =>
-  new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "content-type": "application/json; charset=utf-8",
-      "cache-control": "no-store",
-      ...headers,
-    },
+export const json = (data, status = 200, headers = {}) => {
+  const out = new Headers({
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store",
   });
+  for (const [key, value] of Object.entries(headers)) {
+    if (Array.isArray(value)) for (const one of value) out.append(key, one);
+    else out.set(key, value);
+  }
+  // Set-Cookie must go out as separate header lines (see redirect): an array
+  // spread into the plain-object form is comma-joined into one line that some
+  // browsers drop whole, which made signed-in visitors see "Sign in" again.
+  return new Response(JSON.stringify(data), { status, headers: out });
+};
 
-export const html = (body, status = 200, headers = {}) =>
-  new Response(body, {
-    status,
-    headers: {
-      "content-type": "text/html; charset=utf-8",
-      "cache-control": "no-store",
-      ...headers,
-    },
+export const html = (body, status = 200, headers = {}) => {
+  const out = new Headers({
+    "content-type": "text/html; charset=utf-8",
+    "cache-control": "no-store",
   });
+  for (const [key, value] of Object.entries(headers)) {
+    if (Array.isArray(value)) for (const one of value) out.append(key, one);
+    else out.set(key, value);
+  }
+  return new Response(body, { status, headers: out });
+};
 
-export const redirect = (location, status = 302, headers = {}) =>
-  new Response(null, { status, headers: { location, "cache-control": "no-store", ...headers } });
+export const redirect = (location, status = 302, headers = {}) => {
+  const out = new Headers({ location, "cache-control": "no-store" });
+  for (const [key, value] of Object.entries(headers)) {
+    if (Array.isArray(value)) for (const one of value) out.append(key, one);
+    else out.set(key, value);
+  }
+  // Set-Cookie must go out as separate header lines: a comma-joined pair in one
+  // line is dropped whole by some browsers, which made signed-in visitors show
+  // "Sign in" again on the next page.
+  return new Response(null, { status, headers: out });
+};
 
 export const nowIso = () => new Date().toISOString();
 

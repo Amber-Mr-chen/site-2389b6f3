@@ -36,7 +36,7 @@ const primary = {
   mbStoryPlaceholder: "Taught second grade for forty years and grew the tomatoes half the neighborhood ate each August.",
   mbServiceLabel: "Service details (time and place)",
   mbServicePlaceholder: "Visitation Friday 4–7 p.m., Dahl Funeral Home; funeral Saturday 10 a.m.",
-  mbNameRequired: "Enter the person's name",
+  mbNameRequired: "Enter their name",
   mbPhotosLabel: "Photos (up to 10 on the free page)",
   mbPhotosButton: "Choose photos",
   mbPhotosHint: "JPG or PNG, up to 10 on the free page.",
@@ -113,7 +113,7 @@ const primary = {
   vcAdded: "Added to the candle wall",
   vcWallHeading: "Candles burning now",
   vcWallEmpty: "No candle is burning yet. The first one could be yours.",
-  vcCount: "{count} candles have been lit here",
+  vcCount: "{n} candles have been lit here",
   vcPending: "Your candle joins the wall in a moment.",
 
   // obituary writer
@@ -181,7 +181,7 @@ const primary = {
   contactMessageLabel: "How can we help?",
   contactSend: "Send message",
   contactMessageRequired: "Write your message.",
-  mbUnlistedNote: "Link only: this page is not listed or searchable.",
+  mbUnlistedNote: "Open by link only: this page is not listed or searchable.",
   mbOfferTitle: "Your page is live — a one-time pass keeps it richer",
   mbOfferB1: "Up to 100 photos instead of 10",
   mbOfferB2: "60 cloud obituary drafts over 31 days",

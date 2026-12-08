@@ -167,7 +167,6 @@ export default function CandleLighter({ t, id }: { t: UiStrings; id: string }) {
                 {candle.message ? <p>{candle.message}</p> : null}
                 <p className="when">
                   {new Date(candle.lit_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
-                  {` · ${t.vcPending}`}
                 </p>
               </div>
             ))}

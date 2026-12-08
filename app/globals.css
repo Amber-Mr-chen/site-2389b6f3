@@ -60,9 +60,9 @@
   --raised: #f4ead9;
   --raised-alt: #ede0c8;
   --ink: #241a12;
-  --ink-muted: rgba(36, 26, 18, 0.8);
+  --ink-muted: rgba(36, 26, 18, 0.68);
   --text: #f4ead9;
-  --text-muted: rgba(244, 234, 217, 0.85);
+  --text-muted: rgba(244, 234, 217, 0.68);
   --line: rgba(244, 234, 217, 0.16);
   --line-strong: rgba(244, 234, 217, 0.3);
   --accent: #e8a13c;
@@ -153,6 +153,17 @@ main { display: block; }
 
 .band { padding: var(--space-section) 0; }
 .band-warm { background: var(--surface); }
+/* Hero band: a candle photograph behind a warm dark wash gives the page its
+   first visual layer; the tool card beside the copy stays the hero's subject. */
+.hero-band { background: linear-gradient(180deg, rgba(32, 22, 17, 0.78), rgba(32, 22, 17, 0.93)), url("/images/candle-hero.png") center / cover no-repeat; }
+.hero-figure { margin: 1.9rem 0 0; }
+.hero-figure img { border-radius: var(--radius); }
+.hero-figure figcaption { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.6rem; }
+/* Secondary buttons on the dark hero keep light ink (dark ink read at ~1.2:1). */
+.hero-band .btn-secondary { color: var(--text); border-color: var(--line-strong); }
+.hero-band .btn-secondary:hover { background: var(--accent-soft); border-color: var(--accent-line); color: var(--text); }
+.hero-grid { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 /* Every band's content sits in one centered column: container width, equal
    left/right padding at every width (desktop and mobile). The page used to
    sit flush left with a blank margin (owner 2026-12-08). Bands that already
@@ -231,7 +242,7 @@ main .band :is(h2, h3, p, li, dd):not(.lede, .lede *, .section-head *) { max-wid
 }
 .btn:active { transform: translateY(1px); }
 .btn-primary { background: var(--secondary); color: var(--secondary-ink); border-color: var(--secondary-line); }
-.btn-primary:hover { background: #8a4e0b; color: var(--secondary-ink); }
+.btn-primary:hover { background: #b06a12; color: var(--secondary-ink); }
 .btn-accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-line); }
 .btn-accent:hover { background: #f3b95e; color: var(--accent-ink); }
 .btn-secondary { background: transparent; color: var(--text); border-color: var(--line-strong); }
@@ -380,7 +391,7 @@ button.btn { width: auto; }
     text-decoration: none;
     white-space: nowrap;
   }
-  .sm-headercta:hover { background: #8a4e0b; color: var(--secondary-ink); }
+  .sm-headercta:hover { background: #b06a12; color: var(--secondary-ink); }
 }
 .sm-menudetails { position: relative; }
 .sm-menudetails summary { list-style: none; cursor: pointer; }
@@ -464,7 +475,7 @@ button.btn { width: auto; }
 .tool-card h2, .tool-card h3 { color: var(--ink); }
 .tool-card p { color: var(--ink-muted); }
 .tool-card a { color: var(--secondary); }
-.tool-card a:hover { color: #8a4e0b; }
+.tool-card a:hover { color: #b06a12; }
 .tool-card .field-label, .tool-card label { color: var(--ink); }
 .tool-card .hint { color: var(--ink-muted); }
 
@@ -497,7 +508,7 @@ button.btn { width: auto; }
   outline-offset: 1px;
   border-color: var(--secondary);
 }
-.field input::placeholder, .field textarea::placeholder { color: rgba(36, 26, 18, 0.65); }
+.field input::placeholder, .field textarea::placeholder { color: rgba(36, 26, 18, 0.45); }
 .field .hint { font-size: 0.85rem; margin: 0; }
 .field-error {
   color: #8a2f1d;
@@ -512,20 +523,10 @@ button.btn { width: auto; }
   background: var(--surface-alt);
   border-color: var(--line-strong);
 }
-.band .field input::placeholder, .band .field textarea::placeholder { color: rgba(244, 234, 217, 0.65); }
+.band .field input::placeholder, .band .field textarea::placeholder { color: rgba(244, 234, 217, 0.45); }
 .band .field input:focus, .band .field textarea:focus { outline-color: var(--accent); border-color: var(--accent-line); }
 .band .field-label { color: var(--text); }
 .band .field .hint { color: var(--text-muted); }
-/* A parchment tool-card keeps its own ink even when the band below sets the
-   dark-ground variant (the card sits inside a band on the tool pages). */
-.band .tool-card .field-label, .band .tool-card label { color: var(--ink); }
-.band .tool-card .hint { color: var(--ink-muted); }
-.band .tool-card .field input, .band .tool-card .field textarea, .band .tool-card .field select {
-  color: var(--ink);
-  background: #fffaf0;
-  border-color: rgba(36, 26, 18, 0.35);
-}
-.band .tool-card .field input::placeholder, .band .tool-card .field textarea::placeholder { color: rgba(36, 26, 18, 0.65); }
 
 /* upload area */
 .dropzone {
@@ -685,6 +686,19 @@ button.btn { width: auto; }
   background: radial-gradient(closest-side at 50% 78%, #fff6d8 0%, #f8c04a 52%, #e8762a 82%, rgba(232, 118, 42, 0) 100%);
   animation: flicker 1.9s ease-in-out infinite alternate;
 }
+/* Staggered flicker (orq_rzv4tc5b4n): each wall flame burns on its own beat,
+   so the wall reads as many candles, not one animation stamped on all of them. */
+.wall-grid .wall-card:nth-child(2) .mini-flame { animation-delay: -0.4s; }
+.wall-grid .wall-card:nth-child(3) .mini-flame { animation-delay: -0.9s; }
+.wall-grid .wall-card:nth-child(4) .mini-flame { animation-delay: -1.3s; }
+.wall-grid .wall-card:nth-child(5) .mini-flame { animation-delay: -0.6s; }
+.wall-grid .wall-card:nth-child(6) .mini-flame { animation-delay: -1.1s; }
+.wall-grid .wall-card:nth-child(7) .mini-flame { animation-delay: -0.25s; }
+.wall-grid .wall-card:nth-child(8) .mini-flame { animation-delay: -1.5s; }
+.wall-grid .wall-card:nth-child(9) .mini-flame { animation-delay: -0.75s; }
+.wall-grid .wall-card:nth-child(10) .mini-flame { animation-delay: -1.2s; }
+.wall-grid .wall-card:nth-child(11) .mini-flame { animation-delay: -0.5s; }
+.wall-grid .wall-card:nth-child(12) .mini-flame { animation-delay: -1s; }
 .wall-card .who { color: var(--text); font-weight: 600; }
 .wall-card .when { color: var(--text-muted); font-size: 0.8rem; margin-top: 0.25rem; }
 
@@ -703,6 +717,7 @@ button.btn { width: auto; }
 .legal-body li { margin-bottom: 0.4rem; }
 
 .table-wrap { overflow-x: auto; }
+.table-wrap table { min-width: 38rem; }
 table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 th, td { text-align: left; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-family: var(--font-display); font-weight: 600; font-size: 1rem; }
