@@ -1,8 +1,8 @@
 {
   "title": "Everlight Memorial — Free Online Memorial Pages",
-  "description": "Create a free online memorial page in minutes: photos, life story, service details, a candle wall and a moderated guestbook. No sign-up. One-time plans for more.",
+  "description": "Create a free online memorial page in minutes: photos, life story, a candle wall and a moderated guestbook. No account needed.",
   "h1": "Create a Free Online Memorial Page",
-  "heroText": "Everlight Memorial turns a name, a few dates and the story of a life into a permanent online memorial page you can share with one link. It is free, needs no account, and the page works before the funeral: family and friends can light a virtual candle, leave condolences in a moderated guestbook, and return on any anniversary. Start here on the first screen.",
+  "heroText": "Turn a name, a few dates and a life story into a permanent online memorial page you share with one link. Free, no account needed, ready before the funeral.",
   "ctas": [
     {
       "label": "Create a memorial page",
@@ -23,23 +23,23 @@
       "items": [
         {
           "title": "Name and dates",
-          "body": "The person's full name, birth and death dates, and a line about who they were. This is the heart of the page and takes a minute to enter."
+          "body": "The person's full name, birth and death dates, and a line about who they were — the heart of the page, a minute to enter."
         },
         {
           "title": "Photo gallery",
-          "body": "Add the photographs you want people to see, from childhood to the last years. A free page keeps up to 10, and a one-time plan raises that to 100. Photos stay where visitors can view them."
+          "body": "Add the photographs you want people to see, from childhood to the last years. A free page keeps up to 10; a one-time plan raises that to 100."
         },
         {
           "title": "Life story or obituary",
-          "body": "Paste an obituary you already have, or write the life story in your own words. If you are starting from a blank page, the free obituary writer drafts from templates on your device."
+          "body": "Paste an obituary you already have, or write the life story in your own words; the free writer drafts from templates on your device."
         },
         {
           "title": "Life timeline",
-          "body": "A simple list of the moments that mattered: where they grew up, whom they married, the work they did, the grandchildren's names. Visitors read it top to bottom."
+          "body": "The moments that mattered: where they grew up, whom they married, the work they did, the grandchildren's names."
         },
         {
           "title": "Funeral service details",
-          "body": "Date, time, place, and where to send flowers or donations if the family wishes. Everyone who opens the link sees the same current details, so no one texts around for the address."
+          "body": "Date, time, place, and where to send flowers or donations if the family wishes. Everyone with the link sees the same current details."
         },
         {
           "title": "Privacy choice",
@@ -51,7 +51,7 @@
         },
         {
           "title": "A permanent link",
-          "body": "Publishing gives you one share memorial link that does not expire. Send it in a text, print it in the order of service, or turn it into a funeral QR code."
+          "body": "Publishing gives you one memorial link that does not expire."
         }
       ],
       "image": {
@@ -68,23 +68,23 @@
       "steps": [
         {
           "title": "Enter the details",
-          "body": "Type the name, the dates, and a first line about the person. This alone is enough to publish; everything else can be added in the days that follow."
+          "body": "Type the name, the dates and a first line about the person. That alone is enough to publish."
         },
         {
           "title": "Add photos and the story",
-          "body": "Choose the photographs and write the life story, or draft an obituary first with the free writer and paste it in. A timeline of the big moments helps relatives who only knew part of the life."
+          "body": "Choose photographs and write the life story, or draft an obituary with the free writer and paste it in."
         },
         {
           "title": "Choose privacy and publish",
-          "body": "Decide public or link-only, then publish. You get the permanent page address immediately, with the candle wall and guestbook already working."
+          "body": "Decide public or link-only, then publish — you get the permanent page address immediately."
         },
         {
           "title": "Share memorial link",
-          "body": "Send the link to family and friends, or print a funeral QR code on the order of service so guests at the service can open the page on their phones. Condolences arrive in one moderated place instead of five different inboxes."
+          "body": "Send the link, or print a funeral QR code on the order of service so guests can open the page on their phones."
         },
         {
           "title": "Keep it alive",
-          "body": "Family and friends light candles, write messages and revisit on birthdays and anniversaries. The page stays up and stays free, and you remain in control of what appears."
+          "body": "People light candles, leave messages and revisit on anniversaries. The page stays up and stays free."
         }
       ]
     },
@@ -120,7 +120,7 @@
       "items": [
         {
           "title": "Free and permanent",
-          "body": "The memorial page costs nothing, needs no account, and does not expire. No ad-covered pages, no countdown to a renewal you forgot."
+          "body": "The page costs nothing, needs no account, and does not expire. No ads, no renewal countdown."
         },
         {
           "title": "Pay once, never monthly",
@@ -128,11 +128,11 @@
         },
         {
           "title": "Your words stay yours",
-          "body": "Photos are used only to display the page, and the guestbook is moderated by the family, not an algorithm. Privacy is a real choice, including a link-only page."
+          "body": "Photos are used only to display the page, and the guestbook is moderated by the family, not an algorithm. Privacy is a real choice."
         },
         {
           "title": "An honest alternative",
-          "body": "Some well-known services charge monthly or put a free page behind a $199.99 premium tier — see Memories.net and Ever Loved's own pricing pages, read 30 Nov 2026. Everlight Memorial is an independent site run by its owner, and it charges less by keeping the free page genuinely usable."
+          "body": "Some well-known services charge monthly or put a free page behind a $199.99 premium tier — see [Memories.net's own pricing page](https://www.memories.net/pricing) and how [online memorials](https://en.wikipedia.org/wiki/Online_memorial) work. This site is independent, run by its owner, and charges less by keeping the free page genuinely usable."
         },
         {
           "title": "Start anywhere in the process",
@@ -144,7 +144,7 @@
   "faq": [
     {
       "question": "How much does an Everlight Memorial page cost?",
-      "answer": "Nothing. Building the memorial page, the candle wall and the moderated guestbook are free, with no account required, and the page itself never asks for payment. The only paid things on the site are two one-time plans: they raise the photo allowance on the page (a free page keeps 10 photos; Tribute holds 100 for its 31 days; Legacy holds as many as you like) and unlock cloud drafting for obituaries; the pricing page has their names, prices and allowances."
+      "answer": "Nothing. The page, the candle wall and the moderated guestbook are free with no account, and the free page never asks for payment. Two one-time plans raise the photo allowance and unlock stronger cloud obituary drafting; the pricing page lists their names, prices and allowances."
     },
     {
       "question": "Will the page stay online after the free period?",

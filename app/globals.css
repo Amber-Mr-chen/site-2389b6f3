@@ -154,6 +154,9 @@ main { display: block; }
 .band { padding: var(--space-section) 0; }
 .band-warm { background: var(--surface); }
 .band > .container > * + * { margin-top: 1.75rem; }
+/* Bands space themselves with one token (their own padding); no extra margin
+   between sibling sections, so the rhythm never doubles on one pair. */
+main section.band + section.band { margin-top: 0; }
 
 .container {
   width: 100%;
@@ -163,6 +166,9 @@ main { display: block; }
 }
 
 .measure, .prose { max-width: var(--measure); }
+/* One reading measure across every band: headings and running text share it,
+   cards and grids keep their own narrower columns (max-width is a no-op there). */
+main .band :is(h2, h3, p, li, dd):not(.lede, .lede *, .section-head *) { max-width: var(--measure); }
 .lede { font-size: var(--type-lead); line-height: 1.6; color: var(--text-muted); max-width: 56ch; }
 .rich-lede p { margin: 0; }
 

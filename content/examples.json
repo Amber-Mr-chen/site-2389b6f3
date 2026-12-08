@@ -1,6 +1,6 @@
 {
   "title": "Memorial Page Examples — Everlight Memorial",
-  "description": "See what an Everlight memorial page example looks like: photo gallery, life timeline, guestbook, candle wall and service details, before you build your own.",
+  "description": "See what an Everlight memorial page looks like: photo gallery, life timeline, guestbook, candle wall and service details.",
   "h1": "Memorial Page Examples",
   "heroText": "These memorial page examples show what a finished Everlight page holds: the person's story in their own words, a photo gallery, a life timeline, guestbook condolences from family and friends, a candle wall, and the funeral service details in one place. Every example was built with the same free builder you can use, so what you see here is what you can make.",
   "ctas": [
@@ -98,8 +98,7 @@
             "recordKey": "example-part-service",
             "observedAt": "2026-12-03"
           }
-        ],
-        "lastCheckedAt": "2026-12-03"
+        ]
       },
       "image": {
         "src": "/images/example-candles.png",

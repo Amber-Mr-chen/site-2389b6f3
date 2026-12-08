@@ -741,7 +741,7 @@ async function photosFor(db, memorialId) {
 async function cloudObituary(env, body) {
   const a = body.answers || body;
   const base = (env.LLM_BASE_URL || "https://generativelanguage.googleapis.com/v1beta").replace(/\/$/, "");
-  const model = env.LLM_MODEL || "gemini-2.0-flash";
+  const model = env.LLM_MODEL || "gemini-flash-latest";
   const prompt = [
     "Write a short, warm obituary notice (120-180 words) using ONLY these facts.",
     "Plain prose paragraphs, no headings, no bullet lists, no placeholders.",
@@ -756,18 +756,28 @@ async function cloudObituary(env, body) {
     "",
     "Do not invent facts. If a fact is missing, write around it.",
   ].join("\n");
-  const res = await fetch(base + "/models/" + encodeURIComponent(model) + ":generateContent", {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-goog-api-key": env.LLM_API_KEY },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.8, maxOutputTokens: 700 },
-    }),
-  });
-  if (!res.ok) throw new Error("llm_" + res.status);
-  const data = await res.json();
-  const text = (data?.candidates?.[0]?.content?.parts ?? []).map((p) => p.text || "").join("");
-  return text.trim();
+  // Preferred model first; if Google answers 5xx/429 (high demand), fall back
+  // to the lighter tier so a paid draft never dies on a provider hiccup.
+  const models = [model, "gemini-flash-lite-latest"].filter((m, i, a) => a.indexOf(m) === i);
+  let lastStatus = 0;
+  for (const name of models) {
+    const res = await fetch(base + "/models/" + encodeURIComponent(name) + ":generateContent", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": env.LLM_API_KEY },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.8, maxOutputTokens: 2500 },
+      }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const text = (data?.candidates?.[0]?.content?.parts ?? []).map((p) => p.text || "").join("");
+      return text.trim();
+    }
+    lastStatus = res.status;
+    if (res.status !== 429 && res.status < 500) break;
+  }
+  throw new Error("llm_" + lastStatus);
 }
 
 function statusPage(title, body) {
