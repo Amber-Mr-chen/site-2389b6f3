@@ -2,7 +2,6 @@
 // main object; the sections answer what it is, how it works, where codes get
 // used, and how to start the page behind the code.
 
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { FaqSection, ClosingSection, Rich, withLinks, CtaLink } from "@/components/native/parts";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
@@ -60,7 +59,6 @@ export default function FuneralQrPage({ content, config }: Props) {
 
   return (
     <>
-      <SiteHeader />
       <main id="main">
         <section className="band hero-band">
           <div className="hero-copy hero-copy-narrow">
@@ -105,7 +103,6 @@ export default function FuneralQrPage({ content, config }: Props) {
           href="#qr-tool"
         />
       </main>
-      <SiteFooter />
     </>
   );
 }

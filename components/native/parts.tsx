@@ -44,7 +44,15 @@ export function CtaLink({ cta, config }: { cta: PageCta; config: SiteConfig }) {
   if (cta.action === "checkout" && cta.product) {
     // Selling is open (lib/selling.ts): every paid tier goes straight to checkout.
     return (
-      <a className={cls} href={`/api/pay/checkout?plan=${cta.product}`} data-shipsite-checkout data-product={cta.product}>
+      <a
+        className={cls}
+        href={`/api/pay/checkout?plan=${cta.product}`}
+        data-shipsite-checkout
+        data-shipsite-cta
+        data-shipsite-moment="pricing_card"
+        data-shipsite-offer={cta.product}
+        data-product={cta.product}
+      >
         {cta.label}
       </a>
     );

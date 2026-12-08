@@ -2,7 +2,6 @@
 // screen's main object; the prose beside it answers why light one, and the
 // sections below answer when, and how a candle joins a memorial page.
 
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { FaqSection, ClosingSection, Rich, withLinks, CtaLink } from "@/components/native/parts";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
@@ -61,7 +60,6 @@ export default function CandlePage({ content, config }: Props) {
 
   return (
     <>
-      <SiteHeader />
       <main id="main">
         <section className="band hero-band">
           <div className="hero-copy hero-copy-narrow">
@@ -106,7 +104,6 @@ export default function CandlePage({ content, config }: Props) {
           href="#candle-tool"
         />
       </main>
-      <SiteFooter />
     </>
   );
 }

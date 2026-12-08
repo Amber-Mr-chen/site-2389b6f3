@@ -85,7 +85,18 @@ export default function FuneralQr({ t, id }: { t: Strings; id: string }) {
             inputMode="url"
             value={url}
             placeholder={t.qrInputPlaceholder}
-            onChange={(event) => setUrl(event.target.value)}
+            onChange={(event) => {
+              const next = event.target.value;
+              setUrl(next);
+              // A pasted or typed link that is not a full http(s) address is
+              // called out as soon as it is entered, so the mistake is visible
+              // before the visitor presses the button.
+              if (next.trim().length > 0 && !/^https?:\/\/.+/i.test(next.trim())) {
+                setError(t.qrInvalid);
+              } else {
+                setError(null);
+              }
+            }}
             aria-required="true"
           />
         </div>

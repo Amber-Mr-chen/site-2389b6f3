@@ -1,7 +1,6 @@
 // The home page: the memorial builder is the first screen. A stranger lands,
 // reads one sentence, and can publish a page from the same view.
 
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { FaqSection, ClosingSection, Rich, withLinks, CtaLink } from "@/components/native/parts";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PaywallOffer } from "@/components/Paywall";
@@ -26,7 +25,6 @@ export default function HomePage({ route, content, config }: Props) {
 
   return (
     <>
-      <SiteHeader />
       <main id="main">
         <section className="band hero-band">
           <div className="hero-grid">
@@ -156,7 +154,6 @@ export default function HomePage({ route, content, config }: Props) {
           href="#builder-tool"
         />
       </main>
-      <SiteFooter />
     </>
   );
 }

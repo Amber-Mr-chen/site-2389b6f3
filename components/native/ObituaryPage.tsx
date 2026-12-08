@@ -2,7 +2,6 @@
 // main object; the sections answer how it works, what free vs cloud drafting
 // gives, and what the draft includes.
 
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { FaqSection, ClosingSection, Rich, withLinks, CtaLink } from "@/components/native/parts";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PaywallOffer } from "@/components/Paywall";
@@ -71,7 +70,6 @@ export default function ObituaryPage({ content, config }: Props) {
 
   return (
     <>
-      <SiteHeader />
       <main id="main">
         <section className="band hero-band">
           <div className="hero-copy hero-copy-narrow">
@@ -116,7 +114,6 @@ export default function ObituaryPage({ content, config }: Props) {
           href="#writer-tool"
         />
       </main>
-      <SiteFooter />
     </>
   );
 }

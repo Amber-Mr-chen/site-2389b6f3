@@ -111,7 +111,7 @@
   "faq": [
     {
       "question": "How do I pay, and what happens after?",
-      "answer": "Checkout runs on Stripe's secure payment page. Tribute and Legacy are one-time payments: your card is charged once, the plan runs for 31 days from purchase, and nothing renews or charges again."
+      "answer": "Checkout runs on our payment provider's secure payment page. Tribute and Legacy are one-time payments: your card is charged once, the plan runs for 31 days from purchase, and nothing renews or charges again."
     },
     {
       "question": "What is a cloud draft, and how is it different from the free templates?",
@@ -155,7 +155,7 @@
             "name": "How do I pay, and what happens after?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Checkout runs on Stripe's secure payment page. Tribute and Legacy are one-time payments: your card is charged once, the plan runs for 31 days from purchase, and nothing renews or charges again."
+              "text": "Checkout runs on our payment provider's secure payment page. Tribute and Legacy are one-time payments: your card is charged once, the plan runs for 31 days from purchase, and nothing renews or charges again."
             }
           },
           {

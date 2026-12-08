@@ -2,7 +2,6 @@
 // first screen; the sections walk what you get, the steps, tips, and what
 // happens after publish.
 
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { FaqSection, ClosingSection, Rich, withLinks, CtaLink } from "@/components/native/parts";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PaywallOffer } from "@/components/Paywall";
@@ -69,7 +68,6 @@ export default function CreateMemorialPage({ content, config }: Props) {
 
   return (
     <>
-      <SiteHeader />
       <main id="main">
         <section className="band hero-band">
           <div className="hero-copy hero-copy-narrow">
@@ -108,7 +106,6 @@ export default function CreateMemorialPage({ content, config }: Props) {
           href="#builder-tool-page"
         />
       </main>
-      <SiteFooter />
     </>
   );
 }
