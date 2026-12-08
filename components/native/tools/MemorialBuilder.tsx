@@ -318,6 +318,9 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
                   {t.mbResultLabel}
                 </a>
               </span>
+              <code className="share-path" style={{ display: "block", marginTop: "0.35rem", fontSize: "0.875rem" }}>
+                {result.url}
+              </code>
             </p>
             <OfferCard
               moment="result"

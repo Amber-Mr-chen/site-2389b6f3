@@ -28,6 +28,7 @@
 // raw {"ok":true} page on screen; a fetch keeps the JSON answer.
 
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { isPreviewDeployment } from "../lib/site-config";
 
 export type AccountUser = { email: string; name: string | null; picture: string | null };
 export type Account =
@@ -145,6 +146,7 @@ const look: Record<string, CSSProperties> = {
   list: { display: "grid", gap: "8px", width: "100%" },
   signIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 16px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", cursor: "pointer" },
   disabled: { opacity: 0.6, cursor: "not-allowed" },
+  testSignIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 4px", color: "var(--text, inherit)", font: "inherit", fontSize: "0.8125rem", textDecoration: "underline", whiteSpace: "nowrap", cursor: "pointer" },
   trigger: { display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "40px", padding: "4px 10px 4px 4px", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "999px", background: "transparent", color: "var(--text, inherit)", font: "inherit", cursor: "pointer", maxWidth: "220px" },
   avatar: { flex: "0 0 auto", display: "inline-grid", placeItems: "center", width: "32px", height: "32px", borderRadius: "999px", overflow: "hidden", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontWeight: 700, fontSize: "0.875rem" },
   name: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
@@ -199,6 +201,12 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
         {ready
           ? <a href={`/api/auth/google/start?return=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+        {/* Preview builds only: a one-click test session (GET /api/auth/test-session) so QA and the
+            owner can reach the signed-in header in a fresh page with no Google round trip
+            (owner asks orq_r1i042i1b0 / orq_r11cfoix34). Production builds render nothing here. */}
+        {isPreviewDeployment()
+          ? <a href={`/api/auth/test-session?return=${encodeURIComponent(here)}`} data-shipsite-test-signin="true" style={look.testSignIn}>Test sign-in</a>
+          : null}
       </div>
     );
   }
