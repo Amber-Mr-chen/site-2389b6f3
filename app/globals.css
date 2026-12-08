@@ -60,9 +60,9 @@
   --raised: #f4ead9;
   --raised-alt: #ede0c8;
   --ink: #241a12;
-  --ink-muted: rgba(36, 26, 18, 0.68);
+  --ink-muted: rgba(36, 26, 18, 0.8);
   --text: #f4ead9;
-  --text-muted: rgba(244, 234, 217, 0.68);
+  --text-muted: rgba(244, 234, 217, 0.85);
   --line: rgba(244, 234, 217, 0.16);
   --line-strong: rgba(244, 234, 217, 0.3);
   --accent: #e8a13c;
@@ -242,7 +242,7 @@ main .band :is(h2, h3, p, li, dd):not(.lede, .lede *, .section-head *) { max-wid
 }
 .btn:active { transform: translateY(1px); }
 .btn-primary { background: var(--secondary); color: var(--secondary-ink); border-color: var(--secondary-line); }
-.btn-primary:hover { background: #b06a12; color: var(--secondary-ink); }
+.btn-primary:hover { background: #8a4e0b; color: var(--secondary-ink); }
 .btn-accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-line); }
 .btn-accent:hover { background: #f3b95e; color: var(--accent-ink); }
 .btn-secondary { background: transparent; color: var(--text); border-color: var(--line-strong); }
@@ -391,7 +391,7 @@ button.btn { width: auto; }
     text-decoration: none;
     white-space: nowrap;
   }
-  .sm-headercta:hover { background: #b06a12; color: var(--secondary-ink); }
+  .sm-headercta:hover { background: #8a4e0b; color: var(--secondary-ink); }
 }
 .sm-menudetails { position: relative; }
 .sm-menudetails summary { list-style: none; cursor: pointer; }
@@ -475,7 +475,7 @@ button.btn { width: auto; }
 .tool-card h2, .tool-card h3 { color: var(--ink); }
 .tool-card p { color: var(--ink-muted); }
 .tool-card a { color: var(--secondary); }
-.tool-card a:hover { color: #b06a12; }
+.tool-card a:hover { color: #8a4e0b; }
 .tool-card .field-label, .tool-card label { color: var(--ink); }
 .tool-card .hint { color: var(--ink-muted); }
 
@@ -508,7 +508,7 @@ button.btn { width: auto; }
   outline-offset: 1px;
   border-color: var(--secondary);
 }
-.field input::placeholder, .field textarea::placeholder { color: rgba(36, 26, 18, 0.45); }
+.field input::placeholder, .field textarea::placeholder { color: rgba(36, 26, 18, 0.65); }
 .field .hint { font-size: 0.85rem; margin: 0; }
 .field-error {
   color: #8a2f1d;
@@ -523,10 +523,20 @@ button.btn { width: auto; }
   background: var(--surface-alt);
   border-color: var(--line-strong);
 }
-.band .field input::placeholder, .band .field textarea::placeholder { color: rgba(244, 234, 217, 0.45); }
+.band .field input::placeholder, .band .field textarea::placeholder { color: rgba(244, 234, 217, 0.65); }
 .band .field input:focus, .band .field textarea:focus { outline-color: var(--accent); border-color: var(--accent-line); }
 .band .field-label { color: var(--text); }
 .band .field .hint { color: var(--text-muted); }
+/* A parchment tool-card keeps its own ink even when the band below sets the
+   dark-ground variant (the card sits inside a band on the tool pages). */
+.band .tool-card .field-label, .band .tool-card label { color: var(--ink); }
+.band .tool-card .hint { color: var(--ink-muted); }
+.band .tool-card .field input, .band .tool-card .field textarea, .band .tool-card .field select {
+  color: var(--ink);
+  background: #fffaf0;
+  border-color: rgba(36, 26, 18, 0.35);
+}
+.band .tool-card .field input::placeholder, .band .tool-card .field textarea::placeholder { color: rgba(36, 26, 18, 0.65); }
 
 /* upload area */
 .dropzone {

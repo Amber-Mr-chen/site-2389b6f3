@@ -410,18 +410,24 @@ export async function handleApi(request, env, ctx) {
         passwordHash = await pbkdf2Hash(pw);
       }
       const session = await getSession(db, request);
-      let slug = slugify(name);
-      for (let i = 2; i < 50; i++) {
+      const base = slugify(name);
+      // Bounded clash search: probe at most three suffix candidates, then hand
+      // over to the UNIQUE-constraint loop below. The old -2..-49 walk cost one
+      // D1 round-trip per taken candidate, so a name like the QA sample's,
+      // already published ~85 times, pushed one create past ten seconds and
+      // the builder's data-state never reached a terminal state.
+      let slug = base;
+      for (let i = 2; i <= 4; i++) {
         const clash = await db.prepare("SELECT id FROM memorials WHERE slug = ?").bind(slug).first();
         if (!clash) break;
-        slug = `${slugify(name)}-${i}`;
+        slug = `${base}-${i}`;
       }
       const id = nano("mem", 8);
       const manageToken = "mtk_" + hex(24);
       // The clash pre-check above can miss an existing slug (a D1 read replica
       // serving stale data, or the schema bootstrap's seed INSERT landing with
       // this same request), so the UNIQUE constraint on memorials.slug is the
-      // real authority: on it, bump the suffix and insert again.
+      // real authority: on it, bump the suffix, then move to a time-based one.
       let attempt = slug;
       for (let i = 2; i <= 60; i++) {
         try {
@@ -433,7 +439,10 @@ export async function handleApi(request, env, ctx) {
           break;
         } catch (e) {
           if (!/UNIQUE constraint failed: memorials\.slug/.test(String(e))) throw e;
-          attempt = i <= 49 ? `${slugify(name)}-${i}` : `${slugify(name)}-${Date.now().toString(36)}`;
+          // After a couple of suffix probes, go straight to a time-based
+          // suffix: a family publishing the same name for the hundredth time
+          // must not pay one failed INSERT per earlier page.
+          attempt = i <= 4 ? `${base}-${i}` : `${base}-${Date.now().toString(36)}-${hex(3)}`;
         }
       }
       // Echo the stored fields back: the builder's result block is driven by
