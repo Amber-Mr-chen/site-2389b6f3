@@ -113,7 +113,7 @@ const primary = {
   vcAdded: "Added to the candle wall",
   vcWallHeading: "Candles burning now",
   vcWallEmpty: "No candle is burning yet. The first one could be yours.",
-  vcCount: "{count} candles have been lit here",
+  vcCount: "{n} candles have been lit here",
   vcPending: "Your candle joins the wall in a moment.",
 
   // obituary writer

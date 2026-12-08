@@ -38,6 +38,18 @@ export default function HomePage({ route, content, config }: Props) {
                   ))}
                 </div>
               ) : null}
+              {content.hero ? (
+                <figure className="hero-figure">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={content.hero.src} alt={content.hero.alt} width={900} height={600} />
+                  <figcaption>
+                    {content.hero.caption ? `${content.hero.caption} ` : ""}
+                    {content.hero.credit && content.hero.sourceUrl ? (
+                      <a href={content.hero.sourceUrl} rel="noopener">({content.hero.credit})</a>
+                    ) : null}
+                  </figcaption>
+                </figure>
+              ) : null}
             </div>
             <div className="hero-tool">
               <MemorialBuilder t={t} offer={offer} id="builder-tool" />

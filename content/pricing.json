@@ -34,15 +34,15 @@
       "items": [
         {
           "title": "Remember — for the page itself",
-          "body": "$0, forever. Build and publish your memorial page, light and collect candles, and invite guests to sign the moderated guestbook. Obituary drafts come from fill-in templates, written right on your own device. No sign-up, and the page stays online."
+          "body": "$0, forever. Build and publish your memorial page, light and collect candles, and invite guests to sign the moderated guestbook. Obituary drafts come from fill-in templates, written right on your own device. The page keeps up to 10 photos. No sign-up, and the page stays online."
         },
         {
           "title": "Tribute — for one family, one service",
-          "body": "$19 once. Runs for 31 days. Includes 60 cloud obituary and eulogy drafts from a stronger cloud model, so the text is written for your person, in the tone and length you ask for. Everything in Remember is included."
+          "body": "$19 once. Runs for 31 days. Includes 60 cloud obituary and eulogy drafts from a stronger cloud model, so the text is written for your person, in the tone and length you ask for. Up to 100 photos sit on the page. Everything in Remember is included."
         },
         {
           "title": "Legacy — for repeated use and fuller stories",
-          "body": "$49 once. Runs for 31 days. Includes 300 cloud drafts — enough for an obituary, a eulogy, readings and thank-you notes across a whole service, or for several people in the same family. Everything in Tribute is included."
+          "body": "$49 once. Runs for 31 days. Includes 300 cloud drafts — enough for an obituary, a eulogy, readings and thank-you notes across a whole service, or for several people in the same family. Up to 1,000 photos sit on the page. Everything in Tribute is included."
         }
       ]
     },
@@ -53,6 +53,7 @@
       "table": {
         "caption": "Everlight Memorial plans compared",
         "columns": [
+          "What you get",
           "Remember",
           "Tribute",
           "Legacy"
@@ -62,7 +63,8 @@
             "cells": [
               "Price today",
               "$0",
-              "$19 once"
+              "$19 once",
+              "$49 once"
             ],
             "status": "working",
             "recordKey": "plan-price",
@@ -70,9 +72,21 @@
           },
           {
             "cells": [
+              "Photos on the page",
+              "Up to 10 photos",
+              "Up to 100 photos",
+              "Up to 1,000 photos"
+            ],
+            "status": "working",
+            "recordKey": "plan-photos",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
               "Cloud drafts included",
               "None — templates on your device",
-              "60 over 31 days"
+              "60 over 31 days",
+              "300 over 31 days"
             ],
             "status": "working",
             "recordKey": "plan-drafts",
@@ -82,6 +96,7 @@
             "cells": [
               "How long the plan runs",
               "The memorial page is permanent",
+              "31 days",
               "31 days"
             ],
             "status": "working",
@@ -92,7 +107,8 @@
             "cells": [
               "Best for",
               "A page to share, written yourself",
-              "One person, one service"
+              "One person, one service",
+              "Repeated use and fuller stories"
             ],
             "status": "working",
             "recordKey": "plan-fit",

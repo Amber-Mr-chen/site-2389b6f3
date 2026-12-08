@@ -12,9 +12,9 @@ const TIERS = {
   legacy: { price_usd: 49, pass_days: 31 },
 };
 const LIMITS = {
-  free: { memorial_pages: 1, metered_units_per_month: 0 },
-  tribute: { memorial_pages: 1, video_tribute_seconds: 180, metered_units_per_month: 60 },
-  legacy: { memorial_pages: 1, video_tribute_seconds: 300, metered_units_per_month: 300 },
+  free: { memorial_pages: 1, photos_per_memorial: 10, metered_units_per_month: 0 },
+  tribute: { memorial_pages: 1, video_tribute_seconds: 180, photos_per_memorial: 100, metered_units_per_month: 60 },
+  legacy: { memorial_pages: 1, video_tribute_seconds: 300, photos_per_memorial: 1000, metered_units_per_month: 300 },
 };
 const REFUSED_EVENTS = new Set(["checkout_started", "checkout_completed", "purchase", "refund"]);
 
@@ -132,6 +132,26 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/auth/config") {
       return json({ sign_in_ready: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) });
     }
+    // Preview-only test session (owner asks orq_r1i042i1b0 / orq_r11cfoix34): lets QA and the
+    // owner exercise the signed-in header on the preview without a Google round trip, in a
+    // fresh page. It creates the same shipsite_sessions row the Google callback does and sets
+    // the same cookies. Production answers 404 — there is no way in.
+    if (path === "/api/auth/test-session" && method === "GET") {
+      if (env.SHIPSITE_ENVIRONMENT === "production") return err(404, "not_found");
+      const email = String(url.searchParams.get("email") || "qa.tester@everlight.example").toLowerCase().slice(0, 120);
+      const token = hex(32);
+      await db.prepare(
+        "INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, visitor_id, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+      ).bind(nano("sess", 8), await sha256Hex(token), email, email, visitorKey(request), nowIso(),
+        new Date(Date.now() + 864e5).toISOString()).run();
+      const returnTo = secureOrigin(url, url.searchParams.get("return") || "/");
+      return redirect(returnTo, 302, {
+        "set-cookie": [
+          `shipsite_session=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=86400`,
+          "shipsite_session_hint=1; Secure; SameSite=Lax; Path=/; Max-Age=86400",
+        ],
+      });
+    }
     if (path === "/api/auth/google/start" && method === "GET") {
       if (!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET)) {
         if (htmlPlease) return redirect("/contact/?reason=sign-in", 302, { "x-shipsite-auth": "not-configured" });
@@ -188,7 +208,10 @@ export async function handleApi(request, env, ctx) {
       // Two cookies: the HttpOnly session the Worker reads, plus a JS-readable hint so the
       // page knows a session is stored before it asks /api/auth/me.
       return redirect(returnTo, 302, {
-        "set-cookie": `shipsite_session=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000, shipsite_session_hint=1; Secure; SameSite=Lax; Path=/; Max-Age=2592000`,
+        "set-cookie": [
+          `shipsite_session=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000`,
+          "shipsite_session_hint=1; Secure; SameSite=Lax; Path=/; Max-Age=2592000",
+        ],
       });
     }
     if (path === "/api/auth/me") {
@@ -201,7 +224,10 @@ export async function handleApi(request, env, ctx) {
       const session = await getSession(db, request);
       if (session) await db.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(session.id).run();
       return json({ ok: true }, 200, {
-        "set-cookie": "shipsite_session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0, shipsite_session_hint=; Secure; SameSite=Lax; Path=/; Max-Age=0",
+        "set-cookie": [
+          "shipsite_session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
+          "shipsite_session_hint=; Secure; SameSite=Lax; Path=/; Max-Age=0",
+        ],
       });
     }
     // ---------- payments ----------
@@ -506,12 +532,15 @@ export async function handleApi(request, env, ctx) {
       // lifts it to 100 photos, Legacy has no fixed cap (pricing contract).
       const session = await getSession(db, request);
       const pass = session ? await passFor(db, session.user_email) : null;
-      const photoCap = pass ? (pass.tier === "legacy" ? 1000 : 100) : 10;
+      const tier = pass ? pass.tier : "free";
+      const photoCap = LIMITS[tier].photos_per_memorial;
       const existingPhotos = (await db.prepare("SELECT COUNT(*) AS c FROM memorial_photos WHERE memorial_id = ?").bind(row.id).first()).c;
       if (existingPhotos >= photoCap) {
-        return err(402, "photo_limit", pass
-          ? "This pass allows up to 100 photos."
-          : "Free memorial pages keep up to 10 photos. A Tribute pass ($19) lifts the cap to 100, and Legacy has no fixed cap.");
+        return err(402, "photo_limit", tier === "legacy"
+          ? "This Legacy pass keeps up to 1,000 photos per memorial page."
+          : tier === "tribute"
+            ? "This Tribute pass keeps up to 100 photos per memorial page."
+            : "Free memorial pages keep up to 10 photos. A Tribute pass ($19) lifts the cap to 100, and Legacy ($49) to 1,000.");
       }
       const file = form.get("file") || form.get("image");
       if (!(file instanceof File)) return err(400, "no_file", "Choose a photo to add.");

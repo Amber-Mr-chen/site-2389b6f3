@@ -21,8 +21,17 @@ export const html = (body, status = 200, headers = {}) =>
     },
   });
 
-export const redirect = (location, status = 302, headers = {}) =>
-  new Response(null, { status, headers: { location, "cache-control": "no-store", ...headers } });
+export const redirect = (location, status = 302, headers = {}) => {
+  const out = new Headers({ location, "cache-control": "no-store" });
+  for (const [key, value] of Object.entries(headers)) {
+    if (Array.isArray(value)) for (const one of value) out.append(key, one);
+    else out.set(key, value);
+  }
+  // Set-Cookie must go out as separate header lines: a comma-joined pair in one
+  // line is dropped whole by some browsers, which made signed-in visitors show
+  // "Sign in" again on the next page.
+  return new Response(null, { status, headers: out });
+};
 
 export const nowIso = () => new Date().toISOString();
 
