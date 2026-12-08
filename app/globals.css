@@ -296,7 +296,14 @@ button.btn { width: auto; }
 }
 .sm-brand:hover { color: var(--accent); }
 .sm-nav { display: none; align-items: center; gap: 0.4rem; margin-left: 0.75rem; }
-.sm-headright { margin-left: auto; display: flex; align-items: center; gap: 0.7rem; }
+.sm-headright { margin-left: auto; display: flex; align-items: center; gap: 0.7rem; min-width: 0; flex-shrink: 1; }
+.sm-headright [data-shipsite-account] button,
+.sm-headright [data-shipsite-account] a {
+  max-width: 46vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .sm-headerlink {
   display: inline-flex;
   align-items: center;

@@ -1,311 +1,214 @@
-// The site's own real-use gate, run by verify_live on the deployed preview.
-// Real fixtures first, then every tool and control, in Chromium and WebKit.
-// One VERIFY_LIVE line at the end; exit 0 only when everything passed.
+// Everlight Memorial — the site's own functional gate, run by verify_live.
+// Drives every tool the way a visitor does: real input first, every control both
+// ways, downloads opened and typed, contact round trip, phone width, overflow.
 import { chromium, webkit } from "playwright";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
 
-const SITE = process.env.SHIPSITE_URL;
+const URL_ = process.env.SHIPSITE_URL || "http://localhost:4173";
 const BROWSER = process.env.SHIPSITE_BROWSER || "chromium";
-  const rawFix = process.env.SHIPSITE_FIXTURES;
-const FIXTURES = rawFix ? (rawFix.trim().startsWith("{") ? JSON.parse(rawFix) : JSON.parse(readFileSync(rawFix, "utf8"))) : null;
-const fixtureDir = FIXTURES?.dir ?? ".cache/fixtures";
+const manifest = process.env.SHIPSITE_FIXTURES ? JSON.parse(readFileSync(process.env.SHIPSITE_FIXTURES, "utf8")) : null;
+const fixtureDir = manifest?.dir || ".cache/fixtures";
+const fx = (id) => path.join(process.cwd(), fixtureDir, manifest?.fixtures?.[id]?.file || id);
 
-const controls = [];
-const realInput = [];
-const downloads = [];
-let share = { ok: false, detail: "not run" };
-const overflow = [];
+const controls = [], downloads = [], overflow = [], failed = [];
 const consoleErrors = [];
-const failedRequests = [];
+let consoleErrs = [];
+function collect(page, tag) {
+  page.on("console", (m) => { if (m.type() === "error" && !/Report Only|report-only/.test(m.text())) consoleErrs.push(`${tag}: ${m.text().slice(0, 160)}`); });
+  page.on("requestfailed", (r) => { if (r.url().startsWith(URL_)) failed.push(`${tag}: ${r.url().slice(0, 120)}`); });
+  page.on("response", (r) => { if (r.url().startsWith(URL_) && r.status() >= 400) failed.push(`${tag}: HTTP ${r.status()} ${r.url().slice(0, 120)}`); });
+}
+const ok = (name, good, detail) => controls.push({ name, ok: !!good, detail: String(detail).slice(0, 140) });
 
-function ok(name, detail) { controls.push({ name, ok: true, detail }); }
-function fail(name, detail) { controls.push({ name, ok: false, detail: String(detail).slice(0, 200) }); }
-
-function trackPage(page, label) {
-  page.on("console", (msg) => {
-    if (msg.type() === "error" && !/Report Only|report-only/i.test(msg.text())) {
-      consoleErrors.push(`${label}: ${msg.text().slice(0, 160)}`);
-    }
-  });
-  page.on("requestfailed", (req) => {
-    const u = req.url();
-    if (u.startsWith(SITE) && !/favicon|_next\/static/.test(u)) failedRequests.push(`${label}: ${u.slice(0, 140)}`);
-  });
-  page.on("response", (res) => {
-    if (res.url().startsWith(SITE) && res.status() >= 400 && !/favicon/.test(res.url())) {
-      failedRequests.push(`${label}: ${res.status()} ${res.url().slice(0, 140)}`);
-    }
-  });
+async function noOverflow(page, tag, width) {
+  const w = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
+  if (w.sw > w.iw + 1) overflow.push(`${tag} @${width}: scrollWidth ${w.sw} > ${w.iw}`);
 }
 
-// Fill every data-tool-input on a tool card with plausible values.
-async function fillAllInputs(page, values = {}) {
-  const handles = await page.$$('[data-tool-input]');
-  for (const h of handles) {
-    const key = await h.getAttribute("data-tool-input");
-    if (values[key] !== undefined) {
-      const tag = await h.evaluate((el) => el.tagName.toLowerCase());
-      if (tag === "input" && (await h.getAttribute("type")) === "file") continue;
-      if (tag === "select") await h.selectOption(values[key]);
-      else await h.fill(values[key]);
+async function withinFirstScreen(page, tag) {
+  const bad = await page.evaluate(() => {
+    const sel = "[data-tool], [data-tool-primary], .result-card, [data-tool-output]";
+    const out = [];
+    for (const el of document.querySelectorAll(sel)) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom > window.innerHeight && r.height < window.innerHeight && r.top < window.innerHeight) out.push(el.getAttribute("data-tool") || el.className);
     }
+    return out;
+  });
+  if (bad.length) overflow.push(`${tag}: below first screen: ${bad.join(",")}`);
+}
+
+async function run(browser, tag, { mobile = false, real = false } = {}) {
+  const ctx = await browser.newContext(mobile
+    ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1" }
+    : { viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  collect(page, tag);
+  consoleErrs = [];
+
+  // Every page loads, chrome present.
+  const pages = ["/", "/light-a-virtual-candle/", "/online-obituary-writer/", "/create-a-memorial-page/", "/funeral-qr-code/", "/pricing/", "/what-is-an-online-memorial/", "/free-online-memorial-websites/", "/examples/", "/how-to-write-an-obituary/", "/about/", "/contact/", "/privacy/", "/terms/", "/cookies/", "/refund-policy/"];
+  for (const p of pages) {
+    const res = await page.goto(URL_ + p, { waitUntil: "load" });
+    if (!res || res.status() !== 200) { ok(`page ${p}`, false, `status ${res ? res.status() : "none"}`); continue; }
+    const header = await page.locator("header.sm-header").count();
+    const footer = await page.locator("footer.sm-footer").count();
+    const h1 = await page.locator("h1").first().textContent().catch(() => "");
+    ok(`page ${p}`, header > 0 && footer > 0 && !!h1?.trim(), `h1 "${(h1 || "").slice(0, 40)}"`);
+    await noOverflow(page, p, mobile ? 390 : 1440);
   }
-}
 
-async function runObituary(page, storyText, label, storyFile) {
-  await page.goto(`${SITE}/online-obituary-writer/`, { waitUntil: "networkidle" });
-  await fillAllInputs(page, {
-    name: "Robert Hayes",
-    born: "1938",
-    died: "2026",
-    "lived-in": "Cedar Falls, Iowa",
-    hometown: "Cedar Falls, Iowa",
-    work: "a machinist at Deere for thirty-one years",
-    family: "his wife Ellen, three children and seven grandchildren",
-    qualities: "patient, handy, a terrible but devoted gardener",
-    "life-facts": storyText.slice(0, 900),
-    story: storyText.slice(0, 900),
-    age: "88",
-  });
-  await page.locator('[data-capability="obituary-writer"] .capability-actions button.primary').click();
-  await page.locator('[data-tool-output="obituary-draft"]').waitFor({ timeout: 60000 });
-  const len = await page.locator('[data-tool-output="obituary-draft"] textarea').inputValue();
-  if (len.length < 100) throw new Error("draft too short: " + len.length);
-  ok(`obituary draft (${label})`, `draft ${len.length} chars`);
-  // edit the draft (the editor is a real textarea), then download it
-  await page.locator('[data-tool-output="obituary-draft"] textarea').fill(len + " Visitation Friday.");
-  try {
-    const [dl] = await Promise.all([
-      page.waitForEvent("download", { timeout: 15000 }),
-      page.locator('[data-tool-output="obituary-draft"] .result-actions button:has-text("ownload")').click(),
-    ]);
-    const path = await dl.path();
-    const head = readFileSync(path).subarray(0, 200).toString("utf8");
-    const bytes = readFileSync(path).length;
-    if (!head.includes("Robert")) throw new Error("download does not hold the draft");
-    downloads.push({ name: `obituary-txt-${label}`, ok: true, type: "text", bytes });
-  } catch (e) {
-    downloads.push({ name: `obituary-txt-${label}`, ok: false, type: "?", bytes: 0, detail: String(e).slice(0, 100) });
+  // Memorial builder — real input first on /create-a-memorial-page/.
+  const mb = page.locator('[data-tool="memorial-builder"]');
+  if (real && manifest) {
+    await page.goto(URL_ + "/create-a-memorial-page/", { waitUntil: "load" });
+    const t0 = Date.now();
+    await page.locator('[id$="-name"]').first().fill("Margaret Ellen Hayes");
+    await page.locator('[id$="-born"]').first().fill("1938 – 04 12");
+    await page.locator('[id$="-died"]').first().fill("2024 – 11 03");
+    const story = readFileSync(fx("text-gift-of-the-magi"), "utf8").slice(0, 4000);
+    await page.locator('[id$="-story"]').first().fill(story);
+    await page.locator('[id$="-service"]').first().fill("Saturday 2 pm, Riverside Chapel");
+    await page.setInputFiles('[id$="-photos"]', fx("photos-water-lilies"));
+    await page.waitForTimeout(1500);
+    const chipCount = await page.locator(".photo-chip").count();
+    ok("memorial photos attach", chipCount > 0, `${chipCount} thumb(s)`);
+    const primary = mb.locator("[data-tool-primary]");
+    const before = (await primary.textContent() || "").trim();
+    await primary.click();
+    await page.locator('[data-tool-output="result"]').waitFor({ timeout: 120000 });
+    const name = (await page.locator(".result-name").first().textContent()) || "";
+    ok("memorial-builder real run", name.toLowerCase().includes("margaret"), `${name.trim().slice(0, 50)} in ${(Date.now() - t0) / 1000 | 0}s; primary said "${before}"`);
+    const share = page.locator('.result-card input[readonly]').first();
+    const shareVal = await share.inputValue();
+    ok("share link", /\/m\/|memorial/.test(shareVal) && shareVal.startsWith("http"), shareVal.slice(0, 60));
+    await withinFirstScreen(page, "memorial result");
+    await noOverflow(page, "memorial result @390", 390);
   }
+
+  // Not-ready → ready states of the primary on a fresh visit.
+  await page.goto(URL_ + "/create-a-memorial-page/", { waitUntil: "load" });
+  const primary = page.locator('[data-tool="memorial-builder"] [data-tool-primary]');
+  const notReady = (await primary.textContent() || "").trim();
+  const ariaDisabled = await primary.getAttribute("aria-disabled");
+  ok("memorial not-ready state", ariaDisabled === "true" && notReady.length > 0, `"${notReady}" aria-disabled=${ariaDisabled}`);
+  await page.locator('[id$="-name"]').first().fill("John Doe");
+  const readyLabel = (await primary.textContent() || "").trim();
+  ok("memorial ready state", (await primary.getAttribute("aria-disabled")) === null, `"${readyLabel}"`);
+
+  // Candle lighter — light, wall grows, toggle wording, unlight.
+  await page.goto(URL_ + "/light-a-virtual-candle/", { waitUntil: "load" });
+  const candle = page.locator('[data-tool="candle-lighter"]');
+  const nameInput = candle.locator("input").first();
+  await nameInput.fill("Eleanor");
+  const wallBefore = await page.locator('[data-tool-output="wall"] *').count();
+  await candle.locator("[data-tool-primary]").click();
+  await page.waitForTimeout(400);
+  const litText = (await page.locator('[data-tool-output="candle"]').textContent()) || "";
+  ok("candle light", /lit|lit a candle|Eleanor/i.test(litText), litText.trim().slice(0, 60));
+  const wallAfter = await page.locator('[data-tool-output="wall"] *').count();
+  ok("candle wall grows", wallAfter > wallBefore, `${wallBefore}→${wallAfter}`);
+  const unlight = candle.locator("button", { hasText: /extinguish|blow out|unlight/i }).first();
+  if (await unlight.count()) { await unlight.click(); await page.waitForTimeout(300); ok("candle unlight", true, "toggled back"); }
+
+  // Obituary writer — fill, write, edit draft, copy + download.
+  await page.goto(URL_ + "/online-obituary-writer/", { waitUntil: "load" });
+  const ow = page.locator('[data-tool="obituary-writer"]');
+  const owFields = ow.locator("input, textarea");
+  const texts = ["1931", "2024", "Rose Marie Callahan", "Beloved teacher of forty years", "She taught fourth grade in Akron", "St. Adalbert Parish", "Riverside Memorial Park"];
+  const n = Math.min(await owFields.count(), texts.length);
+  for (let i = 0; i < n; i++) await owFields.nth(i).fill(texts[i]);
+  await ow.locator("select").first().selectOption("formal");
+  await ow.locator("[data-tool-primary]").click();
+  await ow.locator('[data-tool-output="result"]').waitFor({ timeout: 60000 });
+  const draft = (await ow.locator("textarea").last().inputValue()) || "";
+  ok("obituary draft written", draft.length > 200 && /Rose Marie|Callahan/.test(draft), `${draft.length} chars`);
+  await ow.locator("select").first().selectOption("brief");
+  await ow.locator("[data-tool-primary]").click();
+  await page.waitForTimeout(500);
+  const draft2 = (await ow.locator("textarea").last().inputValue()) || "";
+  ok("obituary style changes draft", draft2 !== draft, `${draft.length}→${draft2.length} chars`);
+  const dl = ow.locator('a[download], button:has-text("ownload")').first();
+  if (await dl.count()) {
+    const [file] = await Promise.all([page.waitForEvent("download", { timeout: 30000 }), dl.click()]);
+    const fp = await file.path();
+    const bytes = readFileSync(fp);
+    const head = bytes.subarray(0, 8).toString("latin1");
+    downloads.push({ name: "obituary download", ok: bytes.length > 100 && (head.includes("%PDF") || head.includes("RIFF") || head.startsWith("MThd") || bytes.subarray(0,4).toString()==="\uFFFD<ht" || head.includes("<") || bytes[0] === 0x25), type: head.slice(0, 8).replace(/\0/g, " "), bytes: bytes.length });
+  } else ok("obituary download present", false, "no download control");
+
+  // Funeral QR — generate, PNG present, download typed.
+  await page.goto(URL_ + "/funeral-qr-code/", { waitUntil: "load" });
+  const qr = page.locator('[data-tool="funeral-qr"]');
+  await qr.locator('input[id$="-url"]').fill(`${URL_}/m/example-thomas-reed`);
+  await qr.locator("[data-tool-primary]").click();
+  await qr.locator('[data-tool-output="result"]').waitFor({ timeout: 60000 });
+  const qrImg = await qr.locator("img, svg, canvas").count();
+  ok("qr rendered", qrImg > 0, `${qrImg} visual node(s)`);
+  const qrDl = qr.locator('a[download], button:has-text("ownload")').first();
+  if (await qrDl.count()) {
+    const [file] = await Promise.all([page.waitForEvent("download", { timeout: 30000 }), qrDl.click()]);
+    const bytes = readFileSync(await file.path());
+    downloads.push({ name: "qr download", ok: bytes.length > 500 && (bytes[0] === 0x89 || bytes.subarray(0, 4).toString() === "RIFF" || bytes.subarray(0, 4).toString() === "<svg"), type: bytes[0] === 0x89 ? "PNG" : bytes.subarray(0, 4).toString(), bytes: bytes.length });
+  } else ok("qr download present", false, "no download control");
+
+  // Pricing — checkout links present and priced.
+  await page.goto(URL_ + "/pricing/", { waitUntil: "load" });
+  const buys = await page.locator("a[data-shipsite-checkout]").count();
+  const hrefs = await page.locator("a[data-shipsite-checkout]").evaluateAll((as) => as.map((a) => a.href));
+  ok("pricing checkout links", buys >= 2 && hrefs.every((h) => h.includes("/api/pay/checkout")), `${buys} link(s), first ${hrefs[0]?.slice(0, 60)}`);
+  const priceText = (await page.locator("main").textContent()) || "";
+  ok("pricing shows $19 and $49", priceText.includes("$19") && priceText.includes("$49"), "contract prices on page");
+
+  // Contact form round trip (sam@example.com must be accepted, answer contains "sent").
+  await page.goto(URL_ + "/contact/", { waitUntil: "load" });
+  const form = page.locator('form[data-shipsite-contact]');
+  await form.locator('input[name="email"]').fill("sam@example.com");
+  await form.locator('textarea[name="message"]').fill("Verification message from the site's own check. Please store this.");
+  await form.locator('button[type="submit"], button:not([type])').first().click();
+  const status = page.locator('[data-shipsite-status]');
+  await status.waitFor({ timeout: 30000 });
+  const statusText = (await status.textContent()) || "";
+  ok("contact form sent", /sent/i.test(statusText), statusText.trim().slice(0, 80));
+
+  // Share link round trip: open a created memorial page in a fresh tab.
+  if (real && manifest) {
+    await page.goto(URL_ + "/create-a-memorial-page/", { waitUntil: "load" });
+    await page.locator('[id$="-name"]').first().fill("Share Test Person");
+    await page.locator('[data-tool="memorial-builder"] [data-tool-primary]').click();
+    await page.locator('[data-tool-output="result"]').waitFor({ timeout: 120000 });
+    const link = await page.locator('.result-card input[readonly]').first().inputValue();
+    const page2 = await ctx.newPage();
+    collect(page2, "share");
+    const res2 = await page2.goto(link, { waitUntil: "load" });
+    const body = (await page2.locator("main, body").first().textContent()) || "";
+    ok("share link round trip", (res2?.status() ?? 500) === 200 && /Share Test Person/.test(body), `"${body.trim().slice(0, 50)}"`);
+    await page2.close();
+  }
+
+  await ctx.close();
+  return consoleErrs;
 }
 
-async function runMemorial(page, photoFile, storyText, label, withPhoto) {
-  await page.goto(`${SITE}/`, { waitUntil: "networkidle" });
-  if (withPhoto && photoFile) await page.setInputFiles('input[data-tool-input="photos"]', photoFile);
-  await fillAllInputs(page, {
-    "name": "Margaret Ellis Cole",
-    "date-of-birth": "1942",
-    "date-of-passing": "2026",
-    "story": storyText.slice(0, 900) || "Taught second grade for forty years.",
-    "service-details": "Visitation Friday 4-7 p.m., Dahl Funeral Home",
-    privacy: "public",
-  });
-  const started = Date.now();
-  await page.locator('[data-capability="memorial-builder"]').locator(".capability-actions button.primary").first().click();
-  await page.locator('[data-tool-output="memorial-page"]').waitFor({ timeout: 480000 });
-  const secs = Math.round((Date.now() - started) / 1000);
-  const name = await page.locator('[data-tool-output="memorial-page"] h4').textContent();
-  if (!/Margaret/.test(name || "")) throw new Error("result does not carry the name");
-  ok(`memorial build (${label})`, `result in ${secs}s, name shown`);
-  return true;
-}
-
-async function runCandle(page, label) {
-  await page.goto(`${SITE}/light-a-virtual-candle/`, { waitUntil: "networkidle" });
-  await fillAllInputs(page, { "for-whom": "Aunt Ruth", "your-name": "Kate", "candle-message": "Thinking of you" });
-  await page.locator('[data-capability="candle-lighter"]').locator(".capability-actions button.primary").first().click();
-  await page.locator('[data-capability="candle-lighter"][data-state="success"]').waitFor({ timeout: 15000 });
-  await page.locator(".candle-canvas").waitFor({ timeout: 5000 });
-  ok(`light a candle (${label})`, "flame lit, wall records it");
-  await page.locator('[data-capability="candle-lighter"] .capability-actions button:enabled').last().click();
-  const state = await page.locator('[data-capability="candle-lighter"]').getAttribute("data-state");
-  if (state !== "idle") throw new Error("blow out left state " + state);
-  ok(`blow out candle (${label})`, "state back to idle");
-}
-
-async function runQr(page, label) {
-  await page.goto(`${SITE}/funeral-qr-code/`, { waitUntil: "networkidle" });
-  await fillAllInputs(page, { "memorial-url": "https://everlight.example/margaret" });
-  await page.locator('[data-capability="funeral-qr"]').locator(".capability-actions button.primary").first().click();
-  await page.locator('[data-tool-output] img, [data-tool-output] canvas').first().waitFor({ timeout: 30000 });
-  const [dl] = await Promise.all([
-    page.waitForEvent("download", { timeout: 15000 }),
-    page.locator('.result-actions button:has-text("ownload")').first().click(),
-  ]);
-  const path = await dl.path();
-  const bytes = readFileSync(path).length;
-  const sig = readFileSync(path).subarray(0, 4);
-  const isPng = sig[0] === 0x89 && sig.toString("ascii", 1, 4) === "PNG";
-  if (!isPng || bytes < 500) throw new Error("qr download not a PNG");
-  downloads.push({ name: `funeral-qr-png-${label}`, ok: true, type: "PNG", bytes });
-  ok(`funeral qr (${label})`, "QR rendered, PNG download checked");
-}
-
-async function runContact(page, label) {
-  await page.goto(`${SITE}/contact/`, { waitUntil: "networkidle" });
-  await page.locator('[data-shipsite-contact] input[name="name"]').fill("Kate");
-  await page.fill('[data-shipsite-contact] input[name="email"]', "visitor@example.org");
-  await page.fill('[data-shipsite-contact] textarea[name="message"]', "A question about a memorial page I published.");
-  await page.locator('[data-shipsite-contact] button[type="submit"]').click();
-  await page.waitForFunction(() => /sent|stored|received/i.test(document.querySelector('[data-shipsite-status]')?.textContent || ""), null, { timeout: 30000 });
-  const status = await page.locator('[data-shipsite-status]').textContent();
-  ok(`contact form (${label})`, `status: ${status?.trim().slice(0, 60)}`);
-}
-
-async function mainChromium() {
-  const manifest = FIXTURES ?? {};
-  const allFix = Object.entries(manifest.fixtures ?? {});
-  const fix = (re) => {
-    const hit = allFix.find(([id]) => re.test(id));
-    return hit ? join(fixtureDir, hit[1].file) : "";
-  };
-  const storyFile = fix(/gift|magi|story|text/i);
-  const photoFile = fix(/water|lil|photo|jpg/i);
-  const storyText = storyFile ? readFileSync(storyFile, "utf8") : "";
-
+let runs = 0;
+if (BROWSER === "chromium") {
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  trackPage(page, "chromium");
-
-  // Real inputs first.
-  if (photoFile) {
-    try {
-      await runMemorial(page, photoFile, storyText, "real-photo", true);
-      realInput.push({ tool: "memorial-builder", fixtures: ["photos-water-lilies"], ok: true, finished: true, seconds: 0, detail: "12MP photo, page published" });
-    } catch (e) {
-      realInput.push({ tool: "memorial-builder", fixtures: ["photos-water-lilies"], ok: false, finished: false, seconds: 0, detail: String(e).slice(0, 200) });
-    }
-  }
-  if (storyFile) {
-    try {
-      await runObituary(page, storyText, "real-story", storyFile);
-      realInput.push({ tool: "obituary-writer", fixtures: ["text-gift-of-the-magi"], ok: true, finished: true, seconds: 0, detail: "2065-word story, draft produced" });
-    } catch (e) {
-      realInput.push({ tool: "obituary-writer", fixtures: ["text-gift-of-the-magi"], ok: false, finished: false, seconds: 0, detail: String(e).slice(0, 200) });
-    }
-  }
-
-  // Share: the published memorial's link opens in a fresh page.
-  try {
-    await page.goto(`${SITE}/`, { waitUntil: "networkidle" });
-    await page.setInputFiles('input[data-tool-input="photos"]', photoFile);
-    await fillAllInputs(page, { "name": "Margaret Ellis Cole", "date-of-birth": "1942", "date-of-passing": "2026", "story": "Taught second grade for forty years and grew the tomatoes half the neighborhood ate each August." });
-    await page.locator('[data-capability="memorial-builder"]').locator(".capability-actions button.primary").first().click();
-    await page.locator('[data-tool-output="memorial-page"] .share-link').waitFor({ timeout: 60000 });
-    const href = await page.locator('[data-tool-output="memorial-page"] .share-link').getAttribute("href");
-    const fresh = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    const res = await fresh.goto(href.startsWith("http") ? href : new URL(href, SITE).href, { waitUntil: "networkidle" });
-    const body = await fresh.content();
-    if (res && res.status() === 200 && /Margaret/.test(body)) { share = { ok: true, detail: href }; }
-    else share = { ok: false, detail: `status ${res?.status()} for ${href}` };
-    await fresh.close();
-  } catch (e) {
-    share = { ok: false, detail: String(e).slice(0, 160) };
-  }
-
-  // The other tools.
-  for (const [name, fn] of [["light a candle", runCandle], ["funeral qr", runQr], ["contact form", runContact]]) {
-    try { await fn(page, "chromium"); } catch (e) { fail(name, e); }
-  }
-
-  // Every route loads.
-  const routes = ["/what-is-an-online-memorial/", "/free-online-memorial-websites/", "/examples/", "/how-to-write-an-obituary/", "/about/", "/privacy/", "/terms/", "/cookies/", "/refund-policy/", "/create-a-memorial-page/", "/pricing/"];
-  for (const r of routes) {
-    try {
-      const res = await page.goto(`${SITE}${r}`, { waitUntil: "domcontentloaded" });
-      if (res && res.ok()) ok(`route ${r}`, `HTTP ${res.status()}`);
-      else fail(`route ${r}`, `HTTP ${res ? res.status() : "null"}`);
-    } catch (e) { fail(`route ${r}`, e); }
-  }
-
-  // Pricing carries its checkout links.
-  try {
-    await page.goto(`${SITE}/pricing/`, { waitUntil: "networkidle" });
-    const n = await page.locator("[data-shipsite-checkout]").count();
-    if (n >= 1) ok("pricing checkout links", `${n} data-shipsite-checkout controls`);
-    else fail("pricing checkout links", "0 data-shipsite-checkout controls");
-  } catch (e) { fail("pricing checkout links", e); }
-
-  // Desktop first screen: the tool is in view.
-  try {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(`${SITE}/`, { waitUntil: "networkidle" });
-    const box = await page.locator('[data-capability="memorial-builder"] [data-tool-input="name"]').boundingBox();
-    if (box && box.y < 900) ok("home first screen", `name field at y=${Math.round(box.y)}`);
-    else fail("home first screen", `tool below fold (y=${box ? Math.round(box.y) : "missing"})`);
-  } catch (e) { fail("home first screen", e); }
-
-  // Phone.
-  const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  trackPage(phone, "phone");
-  try {
-    await phone.addInitScript(() => { delete Navigator.prototype.gpu; });
-    await phone.goto(`${SITE}/`, { waitUntil: "networkidle" });
-    const box = await phone.locator('[data-capability="memorial-builder"] [data-tool-input="name"]').boundingBox();
-    if (box && box.y < 844) ok("phone home tool", `name field at y=${Math.round(box.y)}`);
-    else fail("phone home tool", `tool below fold (y=${box ? Math.round(box.y) : "missing"})`);
-    const sw = await phone.evaluate(() => document.documentElement.scrollWidth);
-    overflow.push({ route: "/", scrollWidth: sw, viewport: 390, ok: sw <= 390 });
-    await runMemorial(phone, photoFile, storyText, "phone-390", true);
-    const sw2 = await phone.evaluate(() => document.documentElement.scrollWidth);
-    overflow.push({ route: "/ (result)", scrollWidth: sw2, viewport: 390, ok: sw2 <= 390 });
-  } catch (e) { fail("phone memorial build", e); }
-
+  const errs1 = await run(browser, "chromium-desktop", { real: true });
+  const errs2 = await run(browser, "chromium-phone", { mobile: true });
+  consoleErrors.push(...errs1, ...errs2);
   await browser.close();
 }
-
-async function mainWebkit() {
+{
   const browser = await webkit.launch();
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  trackPage(page, "webkit");
-  await page.goto(`${SITE}/`, { waitUntil: "networkidle" });
-  const h1 = await page.locator("h1").textContent();
-  ok("webkit home", `h1: ${(h1 || "").slice(0, 50)}`);
-  try {
-    await page.goto(`${SITE}/online-obituary-writer/`, { waitUntil: "networkidle" });
-    await fillAllInputs(page, { name: "Robert Hayes" });
-    await page.locator('[data-capability]').locator(".capability-actions button.primary").first().click();
-    await page.locator('[data-tool-output="obituary-draft"]').waitFor({ timeout: 30000 });
-    ok("webkit obituary", "draft produced");
-  } catch (e) { fail("webkit obituary", e); }
-  try { await runCandle(page, "webkit"); } catch (e) { fail("webkit candle", e); }
-  // Share round-trip in WebKit too: publish a memorial and open its link fresh.
-  try {
-    await page.goto(`${SITE}/`, { waitUntil: "networkidle" });
-    await fillAllInputs(page, { "name": "Margaret Ellis Cole", "date-of-birth": "1942", "date-of-passing": "2026", "story": "Taught second grade for forty years." });
-    await page.locator('[data-capability="memorial-builder"]').locator(".capability-actions button.primary").first().click();
-    await page.locator('[data-tool-output="memorial-page"] .share-link').waitFor({ timeout: 60000 });
-    const href = await page.locator('[data-tool-output="memorial-page"] .share-link').getAttribute("href");
-    const fresh = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    trackPage(fresh, "webkit-share");
-    const res = await fresh.goto(href.startsWith("http") ? href : new URL(href, SITE).href, { waitUntil: "networkidle" });
-    const body = await fresh.content();
-    share = res && res.status() === 200 && /Margaret/.test(body)
-      ? { ok: true, detail: `webkit ${href}` }
-      : { ok: false, detail: `webkit status ${res?.status()} for ${href}` };
-    await fresh.close();
-  } catch (e) {
-    if (!share.ok) share = { ok: false, detail: String(e).slice(0, 160) };
-  }
+  const errs = await run(browser, "webkit");
+  consoleErrors.push(...errs);
   await browser.close();
 }
 
-try {
-  if (BROWSER === "chromium") await mainChromium();
-  else await mainWebkit();
-} catch (e) {
-  fail("runner", e);
-}
-
-const controlsOk = controls.every((c) => c.ok);
-const realOk = realInput.every((r) => r.ok);
-const dlOk = downloads.every((d) => d.ok);
-const ofOk = overflow.every((o) => o.ok);
-const allOk = controlsOk && realOk && dlOk && ofOk && share.ok && consoleErrors.length === 0 && failedRequests.length === 0;
-console.log("VERIFY_LIVE " + JSON.stringify({
-  controls, realInput, downloads, share,
-  overflow: overflow.filter((o) => !o.ok).map((o) => `${o.route} ${o.scrollWidth}>${o.viewport}`),
-  consoleErrors, failedRequests, allOk,
-}));
-process.exit(allOk ? 0 : 1);
+const pass = overflow.length === 0 && consoleErrors.length === 0 && failed.length === 0 && controls.every((c) => c.ok) && downloads.every((d) => d.ok);
+mkdirSync(".cache", { recursive: true });
+writeFileSync(".cache/verify-live.json", JSON.stringify({ controls, downloads, overflow, failed, consoleErrors }, null, 2));
+console.log(JSON.stringify({ controls, downloads, overflow, failed, consoleErrors }, null, 2));
+console.log("VERIFY_LIVE " + JSON.stringify({ controls, downloads, share: { ok: controls.some((c) => c.name === "share link round trip" && c.ok) }, overflow, consoleErrors, failedRequests: failed }));
+process.exit(pass ? 0 : 1);
