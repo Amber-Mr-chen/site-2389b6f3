@@ -159,7 +159,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
 
   return (
     <PaywallMoments>
-      <section className="tool-card" id={id} data-tool="memorial-builder" aria-label={t.mbHeading}>
+      <section className="tool-card" id={id} data-tool="memorial-builder" data-capability="memorial-builder" data-operation="tool-spec" aria-label={t.mbHeading}>
         <h2>{t.mbHeading}</h2>
         <div className="tool-frame">
           <div className="field">
@@ -168,6 +168,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
               ref={nameRef}
               id={`${id}-name`}
               type="text"
+              data-tool-input="name"
               value={name}
               placeholder={t.mbNamePlaceholder}
               autoComplete="off"
@@ -179,6 +180,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
             <label className="field-label" htmlFor={`${id}-privacy`}>{t.mbPrivacyLabel}</label>
             <select
               id={`${id}-privacy`}
+              data-tool-input="privacy"
               value={privacy}
               onChange={(event) => setPrivacy(event.target.value === "unlisted" ? "unlisted" : "public")}
             >
@@ -189,16 +191,16 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
           <div className="tool-frame two">
             <div className="field">
               <label className="field-label" htmlFor={`${id}-born`}>{t.mbBornLabel}</label>
-              <input id={`${id}-born`} type="text" value={born} placeholder={t.mbBornPlaceholder} onChange={(event) => setBorn(event.target.value)} />
+              <input id={`${id}-born`} type="text" data-tool-input="date-of-birth" value={born} placeholder={t.mbBornPlaceholder} onChange={(event) => setBorn(event.target.value)} />
             </div>
             <div className="field">
               <label className="field-label" htmlFor={`${id}-died`}>{t.mbDiedLabel}</label>
-              <input id={`${id}-died`} type="text" value={died} placeholder={t.mbDiedPlaceholder} onChange={(event) => setDied(event.target.value)} />
+              <input id={`${id}-died`} type="text" data-tool-input="date-of-passing" value={died} placeholder={t.mbDiedPlaceholder} onChange={(event) => setDied(event.target.value)} />
             </div>
           </div>
           <div className="field">
             <label className="field-label" htmlFor={`${id}-story`}>{t.mbStoryLabel}</label>
-            <textarea id={`${id}-story`} value={story} placeholder={t.mbStoryPlaceholder} onChange={(event) => setStory(event.target.value)} rows={4} />
+            <textarea id={`${id}-story`} data-tool-input="story" value={story} placeholder={t.mbStoryPlaceholder} onChange={(event) => setStory(event.target.value)} rows={4} />
           </div>
           <div className="field">
             <label className="field-label" htmlFor={`${id}-service`}>{t.mbServiceLabel}</label>
@@ -224,6 +226,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
                 ref={fileRef}
                 id={`${id}-photos`}
                 type="file"
+                data-tool-input="photos"
                 accept="image/*"
                 multiple
                 onChange={(event) => pickPhotos(event.target.files)}

@@ -56,15 +56,15 @@ export default function ContactMessage({ t, id }: { t: Strings; id: string }) {
 
   return (
     <section className="tool-card contact-card" id={id} data-tool="contact-message" aria-label={t.contactMessageLabel}>
-      <form data-shipsite-contact onSubmit={send}>
+      <form data-shipsite-contact data-capability="contact-message" data-operation="tool-spec" onSubmit={send}>
         <div className="tool-frame two">
           <div className="field">
             <label className="field-label" htmlFor={`${id}-name`}>{t.contactNameLabel}</label>
-            <input id={`${id}-name`} type="text" name="name" value={name} placeholder={t.contactNamePlaceholder} autoComplete="name" onChange={(event) => setName(event.target.value)} />
+            <input id={`${id}-name`} type="text" name="name" data-tool-input="name" value={name} placeholder={t.contactNamePlaceholder} autoComplete="name" onChange={(event) => setName(event.target.value)} />
           </div>
           <div className="field">
             <label className="field-label" htmlFor={`${id}-email`}>{t.contactEmailLabel}</label>
-            <input id={`${id}-email`} type="email" name="email" value={email} placeholder={t.contactEmailPlaceholder} autoComplete="email" required onChange={(event) => setEmail(event.target.value)} />
+            <input id={`${id}-email`} type="email" name="email" data-tool-input="email" value={email} placeholder={t.contactEmailPlaceholder} autoComplete="email" required onChange={(event) => setEmail(event.target.value)} />
           </div>
         </div>
         <div className="field">
@@ -73,6 +73,7 @@ export default function ContactMessage({ t, id }: { t: Strings; id: string }) {
             ref={messageRef}
             id={`${id}-message`}
             name="message"
+            data-tool-input="message"
             value={message}
             rows={4}
             required

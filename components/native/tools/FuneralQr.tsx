@@ -71,7 +71,7 @@ export default function FuneralQr({ t, id }: { t: Strings; id: string }) {
   const notReadyLabel = `${t.qrGenerateWaiting}`;
 
   return (
-    <section className="tool-card" id={id} data-tool="funeral-qr" aria-label={t.qrHeading}>
+    <section className="tool-card" id={id} data-tool="funeral-qr" data-capability="funeral-qr" data-operation="tool-spec" aria-label={t.qrHeading}>
       <h2>{t.qrHeading}</h2>
       <div className="tool-frame">
         <div className="field">
@@ -80,6 +80,7 @@ export default function FuneralQr({ t, id }: { t: Strings; id: string }) {
             ref={urlRef}
             id={`${id}-url`}
             type="url"
+            data-tool-input="memorial-url"
             inputMode="url"
             value={url}
             placeholder={t.qrInputPlaceholder}

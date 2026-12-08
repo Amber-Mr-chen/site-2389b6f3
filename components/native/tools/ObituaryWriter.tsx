@@ -4,7 +4,7 @@
 // with a paid cloud rewrite beside it. Labels come from lib/ui-strings via
 // props — this file never imports lib/site-config.
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { OfferCard, PaywallMoments, type PaywallOffer } from "@/components/Paywall";
 import { formatMessage } from "@/lib/ui-strings";
@@ -69,6 +69,10 @@ export default function ObituaryWriter({ t, offer, id }: { t: Strings; offer: Pa
   const [copied, setCopied] = useState(false);
   const [cloud, setCloud] = useState<(typeof CLOUD_STATES)[keyof typeof CLOUD_STATES]>("idle");
   const [cloudDraft, setCloudDraft] = useState("");
+  // The Google sign-in the cloud rewrite can ask for returns to this page, not to the home page:
+  // the Worker reads the `return` query param (never `returnTo`).
+  const [here, setHere] = useState("/");
+  useEffect(() => { setHere(`${window.location.pathname}${window.location.search}`); }, []);
 
   const nameRef = useRef<HTMLInputElement | null>(null);
   const ready = answers.name.trim().length > 0;
@@ -169,36 +173,36 @@ export default function ObituaryWriter({ t, offer, id }: { t: Strings; offer: Pa
 
   const notReadyLabel = `${t.owWriteWaiting} · ${t.owErrorEmpty}`;
 
-  const fields: { key: keyof typeof answers; label: string; placeholder: string; textarea?: boolean }[] = [
-    { key: "name", label: t.owNameLabel, placeholder: t.owNamePlaceholder },
-    { key: "lived", label: t.owLivedLabel, placeholder: t.owLivedPlaceholder },
-    { key: "work", label: t.owWorkLabel, placeholder: t.owWorkPlaceholder },
-    { key: "family", label: t.owFamilyLabel, placeholder: t.owFamilyPlaceholder },
-    { key: "qualities", label: t.owQualitiesLabel, placeholder: t.owQualitiesPlaceholder, textarea: true },
+  const fields: { key: keyof typeof answers; spec: string; label: string; placeholder: string; textarea?: boolean }[] = [
+    { key: "name", spec: "name", label: t.owNameLabel, placeholder: t.owNamePlaceholder },
+    { key: "lived", spec: "lived-in", label: t.owLivedLabel, placeholder: t.owLivedPlaceholder },
+    { key: "work", spec: "work", label: t.owWorkLabel, placeholder: t.owWorkPlaceholder },
+    { key: "family", spec: "family", label: t.owFamilyLabel, placeholder: t.owFamilyPlaceholder },
+    { key: "qualities", spec: "qualities", label: t.owQualitiesLabel, placeholder: t.owQualitiesPlaceholder, textarea: true },
   ];
 
   return (
     <PaywallMoments>
-      <section className="tool-card" id={id} data-tool="obituary-writer" aria-label={t.owHeading}>
+      <section className="tool-card" id={id} data-tool="obituary-writer" data-capability="obituary-writer" data-operation="tool-spec" aria-label={t.owHeading}>
         <h2>{t.owHeading}</h2>
         <div className="tool-frame">
           <div className="tool-frame two">
             <div className="field">
               <label className="field-label" htmlFor={`${id}-born`}>{t.owBornLabel}</label>
-              <input id={`${id}-born`} type="text" value={answers.born} placeholder={t.owBornPlaceholder} onChange={set("born")} />
+              <input id={`${id}-born`} type="text" data-tool-input="born" value={answers.born} placeholder={t.owBornPlaceholder} onChange={set("born")} />
             </div>
             <div className="field">
               <label className="field-label" htmlFor={`${id}-died`}>{t.owDiedLabel}</label>
-              <input id={`${id}-died`} type="text" value={answers.died} placeholder={t.owDiedPlaceholder} onChange={set("died")} />
+              <input id={`${id}-died`} type="text" data-tool-input="died" value={answers.died} placeholder={t.owDiedPlaceholder} onChange={set("died")} />
             </div>
           </div>
           {fields.map((f) => (
             <div className="field" key={f.key}>
               <label className="field-label" htmlFor={`${id}-${f.key}`}>{f.label}</label>
               {f.textarea ? (
-                <textarea id={`${id}-${f.key}`} value={answers[f.key]} placeholder={f.placeholder} rows={2} onChange={set(f.key)} />
+                <textarea id={`${id}-${f.key}`} data-tool-input={f.spec} value={answers[f.key]} placeholder={f.placeholder} rows={2} onChange={set(f.key)} />
               ) : (
-                <input id={`${id}-${f.key}`} type="text" value={answers[f.key]} placeholder={f.placeholder} autoComplete="off" onChange={set(f.key)} />
+                <input id={`${id}-${f.key}`} type="text" data-tool-input={f.spec} value={answers[f.key]} placeholder={f.placeholder} autoComplete="off" onChange={set(f.key)} />
               )}
             </div>
           ))}
@@ -259,7 +263,7 @@ export default function ObituaryWriter({ t, offer, id }: { t: Strings; offer: Pa
             ) : null}
             {cloud === CLOUD_STATES.auth ? (
               <p className="hint" style={{ marginTop: "0.6rem" }}>
-                {t.owCloudAuth} <a href="/api/auth/google/start">{t.owCloudAuthAction}</a>
+                {t.owCloudAuth} <a href={`/api/auth/google/start?return=${encodeURIComponent(here)}`}>{t.owCloudAuthAction}</a>
               </p>
             ) : null}
             {cloud === CLOUD_STATES.plan ? (

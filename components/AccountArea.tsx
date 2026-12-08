@@ -7,20 +7,25 @@
 // (--accent, --on-accent, --surface, --text, --text-muted, --line, --radius, --radius-control); every word is a prop.
 //
 //   - Signed out: one "Sign in" control (data-shipsite-google-login) from GET /api/auth/config: ready, a link to
-//     /api/auth/google/start?returnTo=<this page>; not ready or no answer, a disabled "Sign-in coming soon" button.
+//     /api/auth/google/start?return=<this page> (the Worker reads the `return` query param); not ready or no answer,
+//     a disabled "Sign-in coming soon" button.
 //   - Signed in: the avatar (the Google picture, else the initial) and the name or the email before the @
 //     (data-shipsite-account), opening a menu: the plan, Manage subscription (/api/pay/portal) for a subscriber or
 //     Upgrade (/pricing/) on the free plan, and Sign out (POST /api/auth/logout with X-Requested-With: fetch,
 //     data-shipsite-sign-out — a button that fetches, never a bare link to the API).
 //   - The state is read from GET /api/auth/me on every page load and on pageshow (a page restored by Back), so the page
-//     the Google sign-in returns to shows the account at once, with no manual refresh. /api/auth/me is asked only
-//     while the readable shipsite_session_hint cookie says a session is stored: a signed-out visit logs no 401.
+//     the Google sign-in returns to shows the account at once, with no manual refresh. Never gate the fetch on the
+//     readable shipsite_session_hint cookie: the callback writes both cookies in one Set-Cookie header and some
+//     browsers drop the hint, which left a signed-in visitor staring at "Sign in" forever (owner, 2026-12-08). The
+//     site's /api/auth/me answers 200 {"signed_in": false} with no session, so an unauthenticated visit logs no 401.
 //
-// The Worker's side (read_plan("owner-accounts.md"), sign-in): GET /api/auth/me answers
-// {"signedIn": true, "user": {"email", "name", "picture"}, "plan": "<tier id>"|"free", "subscription": true|false}
-// for a session, 401 without one; POST /api/auth/logout ends it and clears both cookies — and answers 303 to the
-// home page when the request is a browser navigation (a form post or link, an Accept for text/html, no fetch
-// marker), so signing out never leaves a raw {"ok":true} page on screen; a fetch keeps the JSON answer.
+// The Worker's side (read_plan("owner-accounts.md"), sign-in): GET /api/auth/me answers, for a session, either the
+// platform shape {"signedIn": true, "user": {"email", "name", "picture"}, "plan", "subscription"} or this site's
+// shape {"signed_in": true, "email", "account_id", "pass": {"tier", …}} — pass.tier maps to the plan and a pass
+// whose tier is not "free" is a subscription; without a session it answers 200 {"signed_in": false}.
+// POST /api/auth/logout ends it and clears both cookies — and answers 303 to the home page when the request is a
+// browser navigation (a form post or link, an Accept for text/html, no fetch marker), so signing out never leaves a
+// raw {"ok":true} page on screen; a fetch keeps the JSON answer.
 
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 
@@ -37,41 +42,39 @@ let pending: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 const publish = (next: Account) => { current = next; listeners.forEach((listener) => listener()); };
 
-function hasSessionHint(): boolean {
-  return typeof document !== "undefined" && document.cookie.split(";").some((part) => part.trim().startsWith(`${HINT_COOKIE}=`));
-}
-
 function clearSessionHint(): void {
   try { document.cookie = `${HINT_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`; } catch { /* no cookie access */ }
 }
 
-/** The signed-in user in an account answer, whatever its envelope ({data: …}, signedIn or authenticated). */
+/** The signed-in user in an account answer, whatever its envelope ({data: …}, signedIn or authenticated, or this
+ * site's {signed_in, email, account_id, pass} with pass.tier as the plan). */
 export function accountOf(body: unknown): { user: AccountUser; plan: string; subscription: boolean } | null {
   const outer = body && typeof body === "object" ? body as Record<string, unknown> : null;
   const data = outer && outer.data && typeof outer.data === "object" ? outer.data as Record<string, unknown> : outer;
-  if (!data || data.signedIn === false || data.authenticated === false) return null;
+  if (!data || data.signedIn === false || data.authenticated === false || data.signed_in === false) return null;
   const raw = data.user && typeof data.user === "object" ? data.user as Record<string, unknown> : null;
+  const pass = data.pass && typeof data.pass === "object" ? data.pass as Record<string, unknown> : null;
   const email = String(raw?.email ?? data.email ?? "").trim();
   if (!email && !raw?.name) return null;
-  const plan = String(data.plan ?? raw?.plan ?? "free").trim() || "free";
+  const plan = String(data.plan ?? raw?.plan ?? pass?.tier ?? "free").trim() || "free";
   return {
     user: { email, name: raw?.name ? String(raw.name) : null, picture: typeof raw?.picture === "string" && /^https:\/\//.test(raw.picture) ? raw.picture : null },
     plan,
-    subscription: data.subscription === true || (data.subscription === undefined && plan !== "free"),
+    subscription: data.subscription === true
+      || (data.subscription === undefined && pass != null && pass.tier !== "free" && plan !== "free"),
   };
 }
 
 async function readAccount(): Promise<void> {
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
     .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
-  if (hasSessionHint()) {
-    try {
-      const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
-      const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
-      if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
-      if (response.status === 401) clearSessionHint();
-    } catch { /* read as signed out */ }
-  }
+  // Always ask: the hint cookie is unreliable (one combined Set-Cookie header some browsers drop), and this
+  // site's /api/auth/me answers 200 {"signed_in": false} without a session, so there is no 401 to avoid.
+  try {
+    const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
+    const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
+    if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
+  } catch { /* read as signed out */ }
   publish({ status: "signed-out", signInReady: await readiness });
 }
 
@@ -194,7 +197,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          ? <a href={`/api/auth/google/start?return=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
     );

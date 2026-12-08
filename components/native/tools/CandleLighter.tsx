@@ -72,7 +72,7 @@ export default function CandleLighter({ t, id }: { t: UiStrings; id: string }) {
   const toggleFlame = () => setBlown((value) => !value);
 
   return (
-    <section className="tool-card" id={id} data-tool="candle-lighter" aria-labelledby={`${id}-heading`}>
+    <section className="tool-card" id={id} data-tool="candle-lighter" data-capability="candle-lighter" data-operation="tool-spec" aria-labelledby={`${id}-heading`}>
       <h2 id={`${id}-heading`}>{t.vcHeading}</h2>
       <div className="candle-stage">
         <div ref={flameRef} className={`candle${blown ? " blown" : ""}`} aria-hidden="true">
@@ -95,6 +95,7 @@ export default function CandleLighter({ t, id }: { t: UiStrings; id: string }) {
             ref={nameRef}
             id={`${id}-yname`}
             type="text"
+            data-tool-input="your-name"
             value={yourName}
             placeholder={t.vcYourNamePlaceholder}
             autoComplete="off"
