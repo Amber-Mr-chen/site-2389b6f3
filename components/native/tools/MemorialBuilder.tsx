@@ -277,7 +277,6 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
             className="btn btn-primary"
             data-tool-primary
             data-jtbd-action="run"
-            aria-disabled={!ready || busy ? "true" : undefined}
             aria-busy={busy ? "true" : undefined}
             onClick={publish}
           >

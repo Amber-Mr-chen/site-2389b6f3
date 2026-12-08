@@ -225,7 +225,6 @@ export default function ObituaryWriter({ t, offer, id }: { t: Strings; offer: Pa
             className="btn btn-primary"
             data-tool-primary
             data-jtbd-action="run"
-            aria-disabled={!ready || busy ? "true" : undefined}
             aria-busy={busy ? "true" : undefined}
             onClick={writeDraft}
           >

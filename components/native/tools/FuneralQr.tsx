@@ -71,14 +71,15 @@ export default function FuneralQr({ t, id }: { t: Strings; id: string }) {
   const notReadyLabel = `${t.qrGenerateWaiting}`;
 
   return (
-    <section className="tool-card" id={id} data-tool="funeral-qr" data-capability="funeral-qr" data-operation="tool-spec" aria-label={t.qrHeading}>
+    <section className="tool-card" id={id} data-tool="funeral-qr" data-capability="funeral-qr" data-operation="tool-spec" data-state={busy ? "working" : error ? "error" : png ? "success" : "idle"} aria-label={t.qrHeading}>
       <h2>{t.qrHeading}</h2>
       <div className="tool-frame">
         <div className="field">
           <label className="field-label" htmlFor={`${id}-url`}>{t.qrInputLabel}</label>
           <input
             ref={urlRef}
-            id={`${id}-url`}
+          id={`${id}-url`}
+          name="memorial_url"
             type="url"
             data-tool-input="memorial-url"
             inputMode="url"
@@ -98,7 +99,6 @@ export default function FuneralQr({ t, id }: { t: Strings; id: string }) {
           type="button"
           className="btn btn-primary"
           data-tool-primary
-          aria-disabled={!ready || busy ? "true" : undefined}
           aria-busy={busy ? "true" : undefined}
           onClick={generate}
         >
