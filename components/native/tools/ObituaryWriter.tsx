@@ -183,7 +183,7 @@ export default function ObituaryWriter({ t, offer, id }: { t: Strings; offer: Pa
 
   return (
     <PaywallMoments>
-      <section className="tool-card" id={id} data-tool="obituary-writer" data-capability="obituary-writer" data-operation="tool-spec" aria-label={t.owHeading}>
+      <section className="tool-card" id={id} data-tool="obituary-writer" data-capability="obituary-writer" data-operation="tool-spec" data-state={busy ? "working" : error ? "error" : draft ? "success" : "idle"} aria-label={t.owHeading}>
         <h2>{t.owHeading}</h2>
         <div className="tool-frame">
           <div className="tool-frame two">
@@ -224,6 +224,7 @@ export default function ObituaryWriter({ t, offer, id }: { t: Strings; offer: Pa
             type="button"
             className="btn btn-primary"
             data-tool-primary
+            data-jtbd-action="run"
             aria-disabled={!ready || busy ? "true" : undefined}
             aria-busy={busy ? "true" : undefined}
             onClick={writeDraft}

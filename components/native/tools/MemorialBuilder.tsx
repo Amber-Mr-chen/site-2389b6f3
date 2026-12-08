@@ -159,7 +159,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
 
   return (
     <PaywallMoments>
-      <section className="tool-card" id={id} data-tool="memorial-builder" data-capability="memorial-builder" data-operation="tool-spec" aria-label={t.mbHeading}>
+      <section className="tool-card" id={id} data-tool="memorial-builder" data-capability="memorial-builder" data-operation="tool-spec" data-state={busy ? "working" : error ? "error" : result ? "success" : "idle"} aria-label={t.mbHeading}>
         <h2>{t.mbHeading}</h2>
         <div className="tool-frame">
           <div className="field">
@@ -276,6 +276,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
             type="button"
             className="btn btn-primary"
             data-tool-primary
+            data-jtbd-action="run"
             aria-disabled={!ready || busy ? "true" : undefined}
             aria-busy={busy ? "true" : undefined}
             onClick={publish}
