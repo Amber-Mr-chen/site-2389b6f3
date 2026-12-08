@@ -20,7 +20,7 @@ function SectionText({ section }: { section: PageSection }) {
           {section.steps.map((step) => (
             <li key={step.title}>
               <h3>{step.title}</h3>
-              <p><Rich text={step.body} /></p>
+              <Rich text={step.body} />
             </li>
           ))}
         </ol>
@@ -30,7 +30,7 @@ function SectionText({ section }: { section: PageSection }) {
           {section.items.map((item) => (
             <div key={item.title} className="point">
               <h3>{item.title}</h3>
-              <p><Rich text={item.body} /></p>
+              <Rich text={item.body} />
             </div>
           ))}
         </div>
