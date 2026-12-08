@@ -52,6 +52,8 @@ type Strings = {
   mbOfferTerms: string;
   toolError: string;
   mbPhotoCountMany: string;
+  mbPhotoCountOne: string;
+  mbPhotosFailed: string;
 };
 
 type Published = { slug: string; url: string; name: string; dates: string; unlisted: boolean };
@@ -116,20 +118,32 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
         }),
       });
       const data = (await res.json().catch(() => null)) as
-        | { slug?: string; memorial_url?: string; error?: string }
+        | { slug?: string; memorial_url?: string; manage_token?: string; error?: string }
         | null;
       if (!res.ok || !data?.slug) throw new Error(data?.error || "publish_failed");
       const slug = data.slug;
-      if (photos.length > 0) {
-        const form = new FormData();
-        for (const file of photos) form.append("photos", file);
-        const up = await fetch(`/api/memorials/${encodeURIComponent(slug)}/photos`, {
-          method: "POST",
-          body: form,
-        });
-        if (!up.ok) throw new Error("photos_failed");
+      // The photos endpoint authenticates each upload with the manage token
+      // the create call returned (form field "token"), and takes one photo
+      // per request in the form field "file".
+      let photosFailed = false;
+      if (photos.length > 0 && data.manage_token) {
+        for (const file of photos) {
+          const form = new FormData();
+          form.append("token", data.manage_token);
+          form.append("file", file);
+          const up = await fetch(`/api/memorials/${encodeURIComponent(slug)}/photos`, {
+            method: "POST",
+            body: form,
+          });
+          if (!up.ok) {
+            photosFailed = true;
+            break;
+          }
+        }
       }
       const dates = [born.trim(), died.trim()].filter(Boolean).join(" – ");
+      // The page itself is saved regardless: a photo that will not upload is
+      // a warning beside the result, never a reason to throw the page away.
       setResult({
         slug,
         url: data.memorial_url || `/m/${slug}/`,
@@ -137,6 +151,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
         dates,
         unlisted: privacy === "unlisted",
       });
+      if (photosFailed) setError(t.mbPhotosFailed);
     } catch {
       setError(t.mbPublishError);
     } finally {
@@ -155,11 +170,12 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
   };
 
   const notReadyLabel = `${t.mbCreateWaiting} · ${t.mbNameRequired}`;
-  const countLabel = photos.length === 1 ? t.mbPhotoCountMany.replace("{n}", "1") : t.mbPhotoCountMany.replace("{n}", String(photos.length));
+  const countLabel =
+    photos.length === 1 ? t.mbPhotoCountOne : t.mbPhotoCountMany.replace("{count}", String(photos.length));
 
   return (
     <PaywallMoments>
-      <section className="tool-card" id={id} data-tool="memorial-builder" data-capability="memorial-builder" data-operation="tool-spec" data-state={busy ? "working" : error ? "error" : result ? "success" : "idle"} aria-label={t.mbHeading}>
+      <section className="tool-card" id={id} data-tool="memorial-builder" data-capability="memorial-builder" data-operation="tool-spec" data-state={busy ? "working" : result ? "success" : error ? "error" : "idle"} aria-label={t.mbHeading}>
         <h2>{t.mbHeading}</h2>
         <div className="tool-frame">
           <div className="field">

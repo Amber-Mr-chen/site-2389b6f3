@@ -39,7 +39,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-04 · Maker chose build: MemorialBuilder.tsx publish/photo loop (components/native/tools/MemorialBuilder.tsx:213-228) must never lose a photo silently: await each per-photo POST to /api — why: Same QA finding, client half: the wizard showed no error anywhere while photos were being dropped, so the publish loop is swallowing per-photo failures. The server fix (build_backend, same engineer run) stores every photo and reports failur (from run_9c9b4009-2e1-infra-qa)
 
 ## Open issues
-- 2026-12-08 · QA keeps finding: real-use-run:memorial-builder: no file input for Photos (data-tool-input="photos"), in Chromium — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_a43fc8bd-1fa-infra-qa)
+- 2026-12-08 · QA keeps finding: real-use-run:memorial-builder: no file input for Photos (data-tool-input="photos"), in Chromium — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_0650a770-f90-infra-qa)
 
 ## Lessons
 - 2026-12-08 · 主按钮填充用深琥珀 #9a5a0e（配近白 #fffdf6 文字），不是亮琥珀 #e8a13c：后者在浅色工具卡上边缘对比仅 1.8:1，被渲染实测阻断；亮琥珀只用于链接、烛焰图形和蜡烛墙。回环动作（页尾回到工具）用描边次按钮或下划线链接，不得在工具未就绪时呈现实心主按钮。 — why: 2026-12 首页渲染实测 [controls:contrast] 与 [controls:not-ready] 阻断；修复已写入设计契约并通过 check_design。 (from run_4dba02ea-02c)

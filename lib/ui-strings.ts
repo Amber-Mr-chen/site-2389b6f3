@@ -58,6 +58,7 @@ const primary = {
   mbCopied: "Copied",
   mbPublishing: "Creating…",
   mbPublishError: "The page is drawn above, but we could not save it just now. Please try again in a moment.",
+  mbPhotosFailed: "Your page is saved and live at the link below, but one of the photos did not upload. You can add it again from the page's editor.",
   mbLimitTitle: "Ten photos fill the free page",
   mbLimitFree: "The free page holds up to 10 photos.",
   mbLimitPaid: "Tribute ($19 for 31 days) holds 100; Legacy holds as many as you like.",
