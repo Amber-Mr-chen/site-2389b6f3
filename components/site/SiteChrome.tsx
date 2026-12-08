@@ -31,7 +31,7 @@ function Flame() {
   );
 }
 
-export function SiteHeader({ config, language, currentPath }: ChromeProps) {
+export function SiteHeader({ config = siteConfig, language, currentPath }: ChromeProps) {
   const routedPath = usePathname() ?? "/";
   const pathname = currentPath ?? routedPath;
   const [open, setOpen] = useState(false);
@@ -40,9 +40,9 @@ export function SiteHeader({ config, language, currentPath }: ChromeProps) {
     setOpen(false);
   }, [pathname]);
 
-  const nav = config?.nav ?? siteConfig.nav ?? [];
+  const nav = config.nav ?? [];
   const primary = nav ?? [];
-  const footerGroups = config?.footerGroups ?? siteConfig.footerGroups ?? [];
+  const footerGroups = config.footerGroups ?? [];
   const guides = footerGroups.find((group) => group.title === "Guides")?.links ?? [];
 
   const navLink = (item: { label: string; href: string }) => {
@@ -61,8 +61,8 @@ export function SiteHeader({ config, language, currentPath }: ChromeProps) {
       </a>
       <div className="sm-headerrow">
         <Link href="/" className="sm-brand" aria-label="Everlight Memorial, home">
-          {siteConfig.brandLogo ? (
-            <img src={siteConfig.brandLogo} alt="" className="brand-logo" width={26} height={26} />
+          {config.brandLogo ? (
+            <img src={config.brandLogo} alt="" className="brand-logo" width={26} height={26} />
           ) : (
             <Flame />
           )}
@@ -122,8 +122,8 @@ export function SiteHeader({ config, language, currentPath }: ChromeProps) {
   );
 }
 
-export function SiteFooter({ config, language }: ChromeProps) {
-  const footerGroups = config?.footerGroups ?? siteConfig.footerGroups ?? [];
+export function SiteFooter({ config = siteConfig, language }: ChromeProps) {
+  const footerGroups = config.footerGroups ?? [];
   return (
     <footer className="sm-footer">
       <div className="sm-footergrid">
