@@ -38,7 +38,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-04 · Maker chose build: MemorialBuilder.tsx publish/photo loop (components/native/tools/MemorialBuilder.tsx:213-228) must never lose a photo silently: await each per-photo POST to /api — why: Same QA finding, client half: the wizard showed no error anywhere while photos were being dropped, so the publish loop is swallowing per-photo failures. The server fix (build_backend, same engineer run) stores every photo and reports failur (from run_9c9b4009-2e1-infra-qa)
 
 ## Open issues
-_(none yet)_
+- 2026-12-07 · QA keeps finding: product-readiness: runtime requires auth but no data-shipsite-google-login control was exported — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_092b5f21-334-infra-qa)
 
 ## Lessons
 - 2026-12-07 · This site's /api/auth/me returns {"signed_in": true|false, "email", "account_id", "pass": {"tier", ...}|null} — not the platform shape {"signedIn","user","plan"}. components/AccountArea.tsx accountOf() honors both shapes — why: Repair run_98464d32: after Google sign-in the header still read "Sign in" because the callback never set the hint cookie and accountOf didn't recognize signed_in:false or pass.tier, hiding live sessions and paid plans. Any later auth change must keep both resp (from run_98464d32-022)

@@ -89,7 +89,7 @@ const PAGE_VIEW_SCRIPT = `<script>
   window.__shipsitePageViewSent = true;
   var nav = navigator;
   if (nav.globalPrivacyControl === true || nav.doNotTrack === "1") return;
-  var path = location.pathname;
+  var path = new URL(document.URL).pathname;
   var props = { path: path, entrance: true };
   try {
     window.__shipsiteEvents = window.__shipsiteEvents || [];
