@@ -87,7 +87,12 @@
           "title": "After it is written",
           "body": "Publish the text where it will stay put. On an Everlight Memorial page the obituary sits above a candle wall and a guestbook where visitors leave condolences, so the same link serves the announcement and the remembering that follows it."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/derived/writing-obituary.w480.webp",
+        "alt": "A person writing an obituary by hand at a desk",
+        "caption": "Most obituaries take under an hour once the facts are in front of you."
+      }
     }
   ],
   "faq": [

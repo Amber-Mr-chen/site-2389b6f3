@@ -31,7 +31,12 @@
     {
       "id": "what-to-expect",
       "title": "What to Expect",
-      "body": "The owner reads every message personally, so replies can take a few days, especially around weekends. There is no support team and no ticket number; your message is answered by the person who runs the site."
+      "body": "The owner reads every message personally, so replies can take a few days, especially around weekends. There is no support team and no ticket number; your message is answered by the person who runs the site.",
+      "image": {
+        "src": "/images/derived/contact-note.w480.webp",
+        "alt": "A handwritten note and a pen on a wooden desk",
+        "caption": "Every message is read by the small team behind Everlight Memorial."
+      }
     },
     {
       "id": "not-help-with",

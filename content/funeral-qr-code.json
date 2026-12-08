@@ -78,7 +78,12 @@
           "title": "Keepsakes and bookmarks",
           "body": "A bookmark with the code travels home in a book and keeps the page one scan away long after the service."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/derived/funeral-program.w480.webp",
+        "alt": "A printed funeral program with a small QR code on it",
+        "caption": "A QR code on the printed program leads guests straight to the memorial page."
+      }
     },
     {
       "id": "start-yours",

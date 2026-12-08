@@ -34,17 +34,42 @@
       "items": [
         {
           "title": "Remember — for the page itself",
-          "body": "$0, forever. Build and publish your memorial page, light and collect candles, and invite guests to sign the moderated guestbook. Obituary drafts come from fill-in templates, written right on your own device. No sign-up, and the page stays online."
+          "body": "$0, forever. Build and publish your memorial page, light and collect candles, and invite guests to sign the moderated guestbook. Obituary drafts come from fill-in templates, written right on your own device. Up to 10 photos can live on the page. No sign-up, and the page stays online.",
+          "cta": {
+            "label": "Start a free memorial page",
+            "href": "/",
+            "primary": false
+          }
         },
         {
           "title": "Tribute — for one family, one service",
-          "body": "$19 once. Runs for 31 days. Includes 60 cloud obituary and eulogy drafts from a stronger cloud model, so the text is written for your person, in the tone and length you ask for. Everything in Remember is included."
+          "recommended": true,
+          "body": "$19 once. Runs for 31 days. Includes 60 cloud obituary and eulogy drafts from a stronger cloud model, so the text is written for your person, in the tone and length you ask for. The photo allowance rises to 100 photos. Everything in Remember is included.",
+          "cta": {
+            "label": "Get Tribute — $19",
+            "action": "checkout",
+            "product": "tribute",
+            "provider": "stripe",
+            "primary": true
+          }
         },
         {
           "title": "Legacy — for repeated use and fuller stories",
-          "body": "$49 once. Runs for 31 days. Includes 300 cloud drafts — enough for an obituary, a eulogy, readings and thank-you notes across a whole service, or for several people in the same family. Everything in Tribute is included."
+          "body": "$49 once. Runs for 31 days. Includes 300 cloud drafts — enough for an obituary, a eulogy, readings and thank-you notes across a whole service, or for several people in the same family. The photo allowance rises to 1,000 photos. Everything in Tribute is included.",
+          "cta": {
+            "label": "Get Legacy — $49",
+            "action": "checkout",
+            "product": "legacy",
+            "provider": "stripe",
+            "primary": false
+          }
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/derived/pricing-candle-desk.w480.webp",
+        "alt": "A candle burning on a desk beside a laptop and a notebook",
+        "caption": "Set up the page in minutes; keep the candle lit for as long as you like."
+      }
     },
     {
       "id": "comparison",
@@ -53,6 +78,7 @@
       "table": {
         "caption": "Everlight Memorial plans compared",
         "columns": [
+          "What you get",
           "Remember",
           "Tribute",
           "Legacy"
@@ -62,7 +88,8 @@
             "cells": [
               "Price today",
               "$0",
-              "$19 once"
+              "$19 once",
+              "$49 once"
             ],
             "status": "working",
             "recordKey": "plan-price",
@@ -72,7 +99,8 @@
             "cells": [
               "Cloud drafts included",
               "None — templates on your device",
-              "60 over 31 days"
+              "60 over 31 days",
+              "300 over 31 days"
             ],
             "status": "working",
             "recordKey": "plan-drafts",
@@ -82,6 +110,7 @@
             "cells": [
               "How long the plan runs",
               "The memorial page is permanent",
+              "31 days",
               "31 days"
             ],
             "status": "working",
@@ -90,9 +119,21 @@
           },
           {
             "cells": [
+              "Photos on the page",
+              "Up to 10",
+              "Up to 100",
+              "Up to 1,000"
+            ],
+            "status": "working",
+            "recordKey": "plan-photos",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
               "Best for",
               "A page to share, written yourself",
-              "One person, one service"
+              "One person, one service",
+              "Several people, a whole service"
             ],
             "status": "working",
             "recordKey": "plan-fit",

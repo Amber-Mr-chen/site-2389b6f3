@@ -4,7 +4,7 @@ import type { Route, SiteConfig } from "@/lib/content";
 import type { PageContent } from "@/lib/content";
 import { Container, Section } from "@/components/Layout";
 import { CtaLink, PageHead, Rich } from "./parts";
-import { RecordTable } from "./content-parts";
+import { Figure, RecordTable } from "./content-parts";
 
 export default function PricingPage({ content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
   const plans = content.sections.find((s) => s.id === "plans");
@@ -18,12 +18,22 @@ export default function PricingPage({ content, config }: { route: Route; content
         </Container>
       </div>
       {plans ? (
-        <Section id={plans.id} title={plans.title} lead={plans.body}>
+        <Section id={plans.id} title={plans.title} lead={plans.body} aside={plans.image ? <Figure image={plans.image} /> : undefined}>
           <div className="grid-cards">
             {plans.items?.map((plan) => (
-              <div key={plan.title} className="card plan-card">
+              <div
+                key={plan.title}
+                className={plan.recommended ? "card plan-card plan-recommended" : "card plan-card"}
+                data-plan={plan.title.split(/[ —–-]/)[0].toLowerCase()}
+              >
+                {plan.recommended ? <p className="plan-flag">Most families choose this</p> : null}
                 <h3>{plan.title}</h3>
                 <Rich text={plan.body} />
+                {plan.cta ? (
+                  <div className="plan-cta">
+                    <CtaLink cta={plan.cta} config={config} />
+                  </div>
+                ) : null}
               </div>
             ))}
           </div>
@@ -42,13 +52,6 @@ export default function PricingPage({ content, config }: { route: Route; content
               <Rich text={faqNote.body} />
             </div>
             {content.faq?.length ? <FaqInline faq={content.faq} /> : null}
-            {content.ctas?.length ? (
-              <div className="cta-row">
-                {content.ctas.map((cta) => (
-                  <CtaLink key={cta.label} cta={cta} config={config} />
-                ))}
-              </div>
-            ) : null}
           </Container>
         </section>
       ) : null}

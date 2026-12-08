@@ -12,9 +12,9 @@ const TIERS = {
   legacy: { price_usd: 49, pass_days: 31 },
 };
 const LIMITS = {
-  free: { memorial_pages: 1, metered_units_per_month: 0 },
-  tribute: { memorial_pages: 1, video_tribute_seconds: 180, metered_units_per_month: 60 },
-  legacy: { memorial_pages: 1, video_tribute_seconds: 300, metered_units_per_month: 300 },
+  free: { memorial_pages: 1, photos_per_page: 10, metered_units_per_month: 0 },
+  tribute: { memorial_pages: 1, photos_per_page: 100, video_tribute_seconds: 180, metered_units_per_month: 60 },
+  legacy: { memorial_pages: 1, photos_per_page: 1000, video_tribute_seconds: 300, metered_units_per_month: 300 },
 };
 const REFUSED_EVENTS = new Set(["checkout_started", "checkout_completed", "purchase", "refund"]);
 
@@ -510,8 +510,10 @@ export async function handleApi(request, env, ctx) {
       const existingPhotos = (await db.prepare("SELECT COUNT(*) AS c FROM memorial_photos WHERE memorial_id = ?").bind(row.id).first()).c;
       if (existingPhotos >= photoCap) {
         return err(402, "photo_limit", pass
-          ? "This pass allows up to 100 photos."
-          : "Free memorial pages keep up to 10 photos. A Tribute pass ($19) lifts the cap to 100, and Legacy has no fixed cap.");
+          ? pass.tier === "legacy"
+            ? "This pass allows up to 1,000 photos."
+            : "This pass allows up to 100 photos."
+          : "Free memorial pages keep up to 10 photos. A Tribute pass ($19) lifts the cap to 100, and Legacy to 1,000.");
       }
       const file = form.get("file") || form.get("image");
       if (!(file instanceof File)) return err(400, "no_file", "Choose a photo to add.");

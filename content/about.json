@@ -50,7 +50,12 @@
           "title": "How it stays affordable",
           "body": "The site sells small one-time passes for cloud drafting instead of subscriptions, so paying is a decision about one funeral, not a recurring bill. [Pricing](/pricing/) shows both passes and what stays free."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/derived/about-candle-window.w480.webp",
+        "alt": "A lit candle on a windowsill beside a framed photograph",
+        "caption": "A candle and a photograph — the two things every Everlight page holds."
+      }
     }
   ]
 }
