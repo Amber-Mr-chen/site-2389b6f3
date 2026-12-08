@@ -4,8 +4,8 @@
   "description": "Create a free online memorial page with photos, a candle wall and a guestbook. Light a virtual candle, share one link, keep it online. One payment, no subscription.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#1d1712",
-  "theme_color": "#1d1712",
+  "background_color": "#201611",
+  "theme_color": "#201611",
   "icons": [
     {
       "src": "/favicon.svg",

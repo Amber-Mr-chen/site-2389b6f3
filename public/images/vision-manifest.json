@@ -1,7 +1,41 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T21:57:08.027Z",
+  "updatedAt": "2026-12-08T01:05:37.053Z",
   "assets": {
+    "/images/about-candle-window.png": {
+      "path": "/images/about-candle-window.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#e3ddde",
+        "#c8c8c7",
+        "#383b37",
+        "#848e88",
+        "#b4bbb6"
+      ],
+      "contentDescription": "Unlit and partly melted candles in dark wooden holders sit on a windowsill beside black candle jars, with daylight through the window.",
+      "subjectTags": [
+        "candles",
+        "windowsill",
+        "candle jars",
+        "melted wax",
+        "still life",
+        "daylight"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T01:05:37.053Z",
+      "sourceEtag": "39dd3787a14b1bf021c55c4026ea2ccf"
+    },
     "/images/candle-hero.png": {
       "path": "/images/candle-hero.png",
       "width": 1880,
@@ -28,6 +62,40 @@
       "annotator": "vlm",
       "annotatedAt": "2026-12-03T12:16:13.424Z",
       "sourceEtag": "891d0ebaeb4362eaa6ca46a6747b9255"
+    },
+    "/images/contact-note.png": {
+      "path": "/images/contact-note.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#65584b",
+        "#b7a495",
+        "#52473a",
+        "#3a3429",
+        "#2b261a"
+      ],
+      "contentDescription": "A person's hands placing a blank white card into a brown kraft paper envelope over a dark wooden table, with an ink bottle and notebook in the background.",
+      "subjectTags": [
+        "envelope",
+        "card",
+        "hands",
+        "stationery",
+        "wooden table",
+        "contact"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T01:05:37.053Z",
+      "sourceEtag": "e40424c4191ce88a9450de1e231a573f"
     },
     "/images/desk-notes.png": {
       "path": "/images/desk-notes.png",
@@ -112,6 +180,40 @@
       "annotatedAt": "2026-12-03T12:16:13.424Z",
       "sourceEtag": "6325b322800aca6d8091090fc45f6d73"
     },
+    "/images/funeral-program.png": {
+      "path": "/images/funeral-program.png",
+      "width": 1733,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#cac6c9",
+        "#d5d4d7",
+        "#c3bcb4",
+        "#cecdd1",
+        "#bab4b8"
+      ],
+      "contentDescription": "A person in white clothing holds an open printed program booklet; handwritten-style text lists names on the inner page.",
+      "subjectTags": [
+        "funeral program",
+        "hands",
+        "paper",
+        "print",
+        "ceremony",
+        "text"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T01:05:37.053Z",
+      "sourceEtag": "40cfb55edbce881e4145df3c708dc73b"
+    },
     "/images/lighting-candle-hands.png": {
       "path": "/images/lighting-candle-hands.png",
       "width": 867,
@@ -139,6 +241,40 @@
       "annotator": "vlm",
       "annotatedAt": "2026-12-03T12:16:13.424Z",
       "sourceEtag": "71621497d34a19b5f59247d12c83a1ac"
+    },
+    "/images/pricing-candle-desk.png": {
+      "path": "/images/pricing-candle-desk.png",
+      "width": 868,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#160702",
+        "#a59585",
+        "#0a0201",
+        "#352c24",
+        "#b6b6b4"
+      ],
+      "contentDescription": "A single white taper candle burns in a small ceramic holder with a leather handle, on a wooden table with blurred background.",
+      "subjectTags": [
+        "candle",
+        "flame",
+        "candlestick",
+        "wood table",
+        "minimal",
+        "still life"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T01:05:37.053Z",
+      "sourceEtag": "0aea613bde83d849538a0d8a41b4ad3a"
     },
     "/images/quiet-workspace.png": {
       "path": "/images/quiet-workspace.png",
@@ -336,9 +472,43 @@
       "annotator": "vlm",
       "annotatedAt": "2026-12-03T12:16:13.424Z",
       "sourceEtag": "c37fc86b0cacb72dbd65a0a97259800b"
+    },
+    "/images/writing-obituary.png": {
+      "path": "/images/writing-obituary.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#b8bbba",
+        "#c2c7c6",
+        "#a8aba7",
+        "#bec2c2",
+        "#aeb2b1"
+      ],
+      "contentDescription": "A hand uses a wooden dip pen to write calligraphy on white paper; other handwritten pages and wax seals rest on a desk.",
+      "subjectTags": [
+        "handwriting",
+        "calligraphy",
+        "pen",
+        "letter",
+        "desk",
+        "paper"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T01:05:37.053Z",
+      "sourceEtag": "128db32888029d7e27f2afc9fd9264de"
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-12-06T21:57:08.027Z"
+    "lastVlmSuccessAt": "2026-12-08T01:05:37.053Z"
   }
 }

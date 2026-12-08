@@ -1,10 +1,14 @@
 {
   "available": [
+    "/images/about-candle-window.png",
     "/images/candle-hero.png",
+    "/images/contact-note.png",
     "/images/desk-notes.png",
     "/images/example-candles.png",
     "/images/family-gathering.png",
+    "/images/funeral-program.png",
     "/images/lighting-candle-hands.png",
+    "/images/pricing-candle-desk.png",
     "/images/quiet-workspace.png",
     "/images/remembering-flowers.png",
     "/images/remembrance-table.png",
@@ -13,6 +17,7 @@
     "/images/votive-wall.png",
     "/images/white-flowers.png",
     "/images/writing-letter.png",
+    "/images/writing-obituary.png",
     "/images/entities/plan-price.svg",
     "/images/entities/plan-drafts.svg",
     "/images/entities/plan-duration.svg",
