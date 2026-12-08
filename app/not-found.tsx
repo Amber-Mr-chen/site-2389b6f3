@@ -79,10 +79,15 @@ export default function NotFound() {
             (Beat Maker, 2026-11-18). The page's look is the site's: the
             platform ships no stylesheet and no layout for it. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
+        {/* The skip link hides until keyboard focus (the page loads no globals.css,
+            so it carries its own visually-hidden rule). A string child renders
+            as the style element's text content — no raw-HTML injection. */}
+        <style>{".nf-skiplink{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.nf-skiplink:focus{position:fixed;top:8px;inset-inline-start:8px;z-index:100;width:auto;height:auto;margin:0;padding:0.5rem 1rem;clip-path:none;overflow:visible;background:#201611;color:#f6ead8;border-radius:8px;text-decoration:none;font-family:system-ui,sans-serif;font-size:0.95rem}"}</style>
       </head>
       <body>
         {/* A starter 404 with the site's language: its skip link and its look are the site's to add.
             The brand link sits in a header, so a visitor can go on from it (shared/not-found-page.ts). */}
+        <a href="#main" className="nf-skiplink">{copy.skip}</a>
         <header>
           <a href="/">{siteConfig.brandName}</a>
         </header>

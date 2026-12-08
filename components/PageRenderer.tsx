@@ -433,7 +433,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             the sign-in control, footer) is the site's own SiteChrome, so the
             auth-requiring runtime exports its data-shipsite-google-login
             control in the static HTML (product-readiness). */}
-        <a className="skip-link" href="#main">{uiStringsFor(pageLanguage).skipToContent}</a>
+        {/* The skip link lives in SiteChrome (`.sm-skiplink`): visually hidden,
+            revealed on keyboard focus. It is rendered exactly once per page. */}
         <SiteHeader config={renderConfig} language={pageLanguage} />
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
         <SiteFooter config={renderConfig} language={pageLanguage} />

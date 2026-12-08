@@ -153,6 +153,16 @@ main { display: block; }
 
 .band { padding: var(--space-section) 0; }
 .band-warm { background: var(--surface); }
+/* Every band's content sits in one centered column: container width, equal
+   left/right padding at every width (desktop and mobile). The page used to
+   sit flush left with a blank margin (owner 2026-12-08). Bands that already
+   wrap their content in .container are unaffected: same width, same padding. */
+.band > * {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 4vw, 2.5rem);
+}
 .band > .container > * + * { margin-top: 1.75rem; }
 /* Bands space themselves with one token (their own padding); no extra margin
    between sibling sections, so the rhythm never doubles on one pair. */
@@ -299,6 +309,15 @@ button.btn { width: auto; }
   color: var(--text);
   text-decoration: none;
   white-space: nowrap;
+  /* The wordmark may give room to the account controls on narrow phones
+     instead of pushing the header past the screen edge. */
+  min-width: 0;
+  flex-shrink: 1;
+}
+.sm-brand > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .sm-brand:hover { color: var(--accent); }
 .sm-nav { display: none; align-items: center; gap: 0.4rem; margin-left: 0.75rem; }
@@ -336,6 +355,16 @@ button.btn { width: auto; }
   cursor: pointer;
 }
 .sm-burger:hover { background: var(--accent-soft); border-color: var(--accent-line); }
+/* Narrow phones: compact the header row so brand, sign-in and the menu button
+   all stay inside the viewport (nothing may push past the screen edge). */
+@media (max-width: 480px) {
+  .sm-headerrow { gap: 0.5rem; padding: 0.5rem 0.75rem; }
+  .sm-brand { font-size: 0.98rem; gap: 0.4rem; }
+  .sm-headright { gap: 0.4rem; }
+  .sm-burger { padding: 0.4rem 0.55rem; }
+  .sm-headright [data-shipsite-account] a,
+  .sm-headright [data-shipsite-account] button { padding: 8px 10px !important; max-width: 34vw; }
+}
 @media (min-width: 900px) {
   .sm-nav { display: flex; }
   .sm-burger { display: none; }
