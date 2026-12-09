@@ -1,0 +1,113 @@
+{
+  "title": "Memorial Website Templates: Layouts & How to Choose",
+  "description": "A plain-English guide to memorial website templates: common layouts, what to check before choosing one, and how to start free with Everlight Memorial.",
+  "h1": "Memorial Website Templates: Layouts and How to Choose One",
+  "heroText": "A template is a ready-made page shape for a memorial: the sections already laid out, waiting for your photos, words and service details. This guide explains the common layouts, what to check before you commit, and how to start one free — so in the hardest week of the year, you are choosing a page, not designing one.",
+  "ctas": [
+    {
+      "label": "Start a free memorial page",
+      "href": "/create-a-memorial-page/",
+      "primary": true
+    },
+    {
+      "label": "New to memorial pages? Start here",
+      "href": "/what-is-an-online-memorial/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-a-template",
+      "title": "What a memorial website template is, and when it helps",
+      "body": "A memorial website template is a page whose structure is already built for you: places for a photo, a life story, service details and messages from visitors, arranged in the order families usually want them. You fill it in rather than design it.\n\nThat matters in the days between a death and the service. Your real job in that week is writing the obituary, calling relatives and arranging the details — not learning a website builder. Starting from a template means the layout decisions are made before the grief makes them hard; you only supply the words and pictures.\n\nBuilding a page from scratch makes sense in a different situation: a long-planned tribute for an anniversary, where you have time to arrange things exactly as you like. If you are reading this because someone has just died, a template is the kinder path. (If the idea of an online memorial itself is new, our [plain-English guide](/what-is-an-online-memorial/) explains what these pages do.)"
+    },
+    {
+      "id": "layouts",
+      "title": "The common layouts, explained",
+      "body": "Almost every memorial template is assembled from the same four sections. Knowing what each does helps you judge whether a template will actually serve your family's visitors.",
+      "items": [
+        {
+          "title": "Tribute wall",
+          "body": "The stream of messages, candles and condolences from visitors, usually near the top. This is the living part of the page — the section people return to — so it should be easy to find and easy to write in."
+        },
+        {
+          "title": "Photo gallery",
+          "body": "A grid or album of pictures. Look for a gallery that family members can keep adding to after the page is live, because the photos that matter most often surface weeks later."
+        },
+        {
+          "title": "Life timeline",
+          "body": "A chronological telling of the person's life: where they grew up, work and family, the memories people share. A timeline works well when the family wants to tell a whole life story rather than a single paragraph."
+        },
+        {
+          "title": "Service details",
+          "body": "The date, time and place of the funeral or wake, with directions. In practice this section quietly saves you dozens of repeat phone calls from guests who lost the paper invitation."
+        }
+      ]
+    },
+    {
+      "id": "what-to-check",
+      "title": "What to look for before you choose",
+      "body": "Templates look alike in screenshots; they differ in the terms underneath. Four checks separate the pages that last from the ones that quietly disappoint.",
+      "items": [
+        {
+          "title": "How many photos the free tier really allows",
+          "body": "Many competitors cap the free plan at 5–10 photos — often fewer than one short album. Everlight Memorial's free tier allows 6 or more photos and never restricts them to display-only use, so check any site's photo allowance before you start filling a gallery."
+        },
+        {
+          "title": "Candles and guestbook condolences",
+          "body": "These are the features that let distant relatives take part. Confirm the template includes a guestbook where you can approve messages before they appear, and a virtual candle visitors can light — on Everlight Memorial the candle is the first screen of the page, not an afterthought."
+        },
+        {
+          "title": "How it shares on a phone",
+          "body": "Most links to a memorial page are sent by text and opened on a phone. Open the template's demo on your own mobile before committing: the tribute wall and service details should read clearly on a small screen."
+        },
+        {
+          "title": "Whether the hosting is permanent",
+          "body": "Ask what happens when a free trial ends. Some services expire pages after 30 days unless you subscribe. Everlight Memorial pages are hosted permanently, and a one-time payment — never a subscription — unlocks extras, so the link you share keeps working for every anniversary."
+        }
+      ]
+    },
+    {
+      "id": "how-to-choose",
+      "title": "How to choose: match the layout to who will visit",
+      "body": "The right template is the one your visitors can use without instructions. Work it out from what they will actually come to do.",
+      "items": [
+        {
+          "title": "If most visitors are there to mourn from afar",
+          "body": "Lead with the tribute wall and the candle. Scattered relatives and old friends mostly want one small action — light a candle, leave a message — and the reassurance that others have done the same."
+        },
+        {
+          "title": "If the family wants to tell the whole story",
+          "body": "Lead with the life timeline. It suits a well-documented life and a family who will enjoy gathering the material together over the following weeks."
+        },
+        {
+          "title": "If the page is carrying the service",
+          "body": "Lead with the service details, and make them the first thing a share link opens on. This is the layout for the days before the funeral, when guests mainly need the where and when."
+        },
+        {
+          "title": "If photographs say most of it",
+          "body": "Lead with the gallery, and choose a site whose photo allowance will not cut you off halfway through the album."
+        }
+      ]
+    },
+    {
+      "id": "start-free",
+      "title": "Starting from a template on Everlight Memorial",
+      "body": "You do not install or configure anything: the [memorial page builder](/create-a-memorial-page/) gives you the template as you go."
+    },
+    {
+      "id": "compare",
+      "title": "Choosing between the sites that offer templates",
+      "body": "If you are weighing Everlight Memorial against other free options, our [honest comparison of free online memorial websites](/free-online-memorial-websites/) sets out the free tiers, photo allowances and expiry terms side by side — the same checks this page describes, applied to the named providers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are memorial website templates free to use?",
+      "answer": "On Everlight Memorial, yes. Starting from a template, publishing the page and sharing the link are all free, and the free page is permanent. You only pay if you choose the one-time upgrade that unlocks extras such as unlimited media — there is no subscription."
+    },
+    {
+      "question": "Can I change the template after the page is published?",
+      "answer": "Yes. A template is a starting layout, not a locked design: you can rearrange sections, add photos, edit the life story and update the service details at any time, and the changes appear on the same link your family is already using."
+    }
+  ]
+}

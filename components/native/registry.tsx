@@ -15,6 +15,7 @@ import FuneralQrPage from "./FuneralQrPage";
 import HowToWritePage from "./HowToWritePage";
 import CandlePage from "./CandlePage";
 import ObituaryPage from "./ObituaryPage";
+import MemorialTemplatesPage from "./MemorialTemplatesPage";
 import PricingPage from "./PricingPage";
 import WhatIsPage from "./WhatIsPage";
 
@@ -40,6 +41,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/how-to-write-an-obituary/": HowToWritePage,
   "/light-a-virtual-candle/": CandlePage,
   "/online-obituary-writer/": ObituaryPage,
+  "/memorial-website-templates/": MemorialTemplatesPage,
   "/pricing/": PricingPage,
   "/privacy/": LegalPage,
   "/refund-policy/": LegalPage,
