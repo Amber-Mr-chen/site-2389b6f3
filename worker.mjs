@@ -232,6 +232,17 @@ export default {
       }
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers: merged });
     }
+    // Browsers request /favicon.ico directly (console error seen on /m/{slug}
+    // memorial pages); the site's candle icon ships as /favicon.svg, so serve
+    // the same bytes here instead of a 404.
+    if (pathname === "/favicon.ico") {
+      const svg = await env.ASSETS.fetch(new URL("/favicon.svg", request.url));
+      const response = new Response(svg.status === 200 ? svg.body : null, {
+        status: svg.status === 200 ? 200 : 404,
+        headers: { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=86400" },
+      });
+      return finalizeAssets(request, env, response);
+    }
     const response = await env.ASSETS.fetch(request);
     return finalizeAssets(request, env, response);
   },
