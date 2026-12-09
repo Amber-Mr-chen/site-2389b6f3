@@ -19,7 +19,7 @@
     {
       "id": "writer-tool",
       "title": "The obituary writer on this page",
-      "body": "The writer asks you about the person: their full name, the dates that frame their life, the family and work that shaped it, and the funeral or [celebration of life](/create-a-memorial-page/) details guests need. From your answers it builds a structured draft — the announcement, the life story, the surviving family and the service information, in the order an obituary is read. The free draft is produced on your device, so your answers never leave it and there is nothing to sign up for. The text comes back editable: change a sentence, cut a paragraph, or hand it to a relative to check names and dates before it is published. For help with wording and structure, the guide on [how to write an obituary](/how-to-write-an-obituary/) covers each part in depth."
+      "body": "The writer asks you about the person: their full name, the dates that frame their life, the family and work that shaped it, and the funeral or [celebration of life](/create-a-memorial-page/) details guests need. From your answers it builds a structured draft — the announcement, the life story, the surviving family and the service information, in the order an obituary is read.\n\nThe free draft is produced on your device, so your answers never leave it and there is nothing to sign up for. The text comes back editable: change a sentence, cut a paragraph, or hand it to a relative to check names and dates before it is published. For help with wording and structure, the guide on [how to write an obituary](/how-to-write-an-obituary/) covers each part in depth."
     },
     {
       "id": "how-it-works",
@@ -75,14 +75,18 @@
       ]
     }
   ],
+  "faqImage": {
+    "src": "/images/writing-obituary.png",
+    "alt": "A person writing an obituary by hand"
+  },
   "faq": [
     {
       "question": "Is the obituary writer really free?",
-      "answer": "The template draft is free with no account: you answer questions and the draft is built on your device, nothing uploaded. Cloud drafting, which writes more personally from your answers, is part of the paid plans."
+      "answer": "Yes. The template draft costs nothing, and the paid plans add cloud drafting — the difference is on the pricing page."
     },
     {
       "question": "What does the paid cloud drafting add?",
-      "answer": "A stronger cloud model reads your answers and writes the obituary as connected prose, adjusting tone, length and detail to the person rather than filling a fixed template. The result is editable text like the free draft."
+      "answer": "Longer, more personal prose: tone, length and detail follow the person instead of a fixed template. The result is editable text like the free draft, and it needs an internet connection."
     },
     {
       "question": "Is what I type uploaded anywhere?",

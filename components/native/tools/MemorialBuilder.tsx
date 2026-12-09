@@ -105,9 +105,12 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
     setBusy(true);
     setError(null);
     try {
+      // A hard client-side deadline: a stalled network must land the tool in
+      // its error terminal state, never leave data-state on "working".
       const res = await fetch("/api/memorials", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(20000),
         body: JSON.stringify({
           name: name.trim(),
           born: born.trim(),
@@ -134,6 +137,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
           const up = await fetch(`/api/memorials/${encodeURIComponent(slug)}/photos`, {
             method: "POST",
             body: form,
+            signal: AbortSignal.timeout(20000),
           });
           if (!up.ok) {
             photosFailed = true;
@@ -318,9 +322,6 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
                   {t.mbResultLabel}
                 </a>
               </span>
-              <code className="share-path" style={{ display: "block", marginTop: "0.35rem", fontSize: "0.875rem" }}>
-                {result.url}
-              </code>
             </p>
             <OfferCard
               moment="result"

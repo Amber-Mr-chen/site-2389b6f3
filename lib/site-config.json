@@ -464,6 +464,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/memorial-website-templates/",
+      "contentKey": "memorial-website-templates",
+      "role": "guide",
+      "title": "Memorial Website Templates: Layouts & How to Choose",
+      "description": "A plain-English guide to memorial website templates: common layouts, what to check before choosing one, and how to start free with Everlight Memorial.",
+      "index": true,
+      "navLabel": "Memorial Templates",
+      "lastModified": "2026-12-09",
+      "canonical": "/memorial-website-templates/"
     }
   ],
   "nav": [
@@ -491,6 +502,10 @@
         {
           "label": "Obituary Writer",
           "href": "/online-obituary-writer/"
+        },
+        {
+          "label": "Memorial Templates",
+          "href": "/memorial-website-templates/"
         }
       ]
     }
@@ -2990,6 +3005,10 @@
         {
           "label": "Free Memorial Websites",
           "href": "/free-online-memorial-websites/"
+        },
+        {
+          "label": "Memorial Templates",
+          "href": "/memorial-website-templates/"
         }
       ]
     },

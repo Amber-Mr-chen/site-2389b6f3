@@ -8,6 +8,7 @@ import type { Route } from "@/lib/site-config";
 import type { PageContent, SiteConfig } from "@/lib/content";
 import MemorialBuilder from "./tools/MemorialBuilder";
 import CandleLighter from "./tools/CandleLighter";
+import { imageSize } from "@/lib/image-sizes";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 
@@ -65,19 +66,26 @@ export default function HomePage({ route, content, config }: Props) {
                   <div>
                     <h2>{section.title}</h2>
                     <div className="prose"><Rich text={section.body} /></div>
-                    <div className="point-grid">
-                      {section.items?.map((item) => (
-                        <div key={item.title} className="point">
-                          <h3>{item.title}</h3>
-                          <Rich text={item.body} />
-                        </div>
-                      ))}
-                    </div>
+                    {section.items?.length ? (
+                      <table className="draft-table">
+                        <thead>
+                          <tr><th scope="col">Part of the page</th><th scope="col">What it holds</th></tr>
+                        </thead>
+                        <tbody>
+                          {section.items.map((item) => (
+                            <tr key={item.title}>
+                              <th scope="row">{item.title}</th>
+                              <td><Rich text={item.body} /></td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    ) : null}
                   </div>
                   {section.image ? (
                     <figure className="section-figure">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+                      <img src={section.image.src} alt={section.image.alt} width={imageSize(section.image.src).width} height={imageSize(section.image.src).height} loading="lazy" />
                       <figcaption>
                         {section.image.credit ? (
                           <a href={section.image.sourceUrl} rel="noopener">{section.image.credit}</a>
@@ -126,7 +134,7 @@ export default function HomePage({ route, content, config }: Props) {
                     {section.image ? (
                       <figure className="section-figure">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+                        <img src={section.image.src} alt={section.image.alt} width={imageSize(section.image.src).width} height={imageSize(section.image.src).height} loading="lazy" />
                         <figcaption>
                           {section.image.credit ? (
                             <a href={section.image.sourceUrl} rel="noopener">{section.image.credit}</a>
@@ -142,21 +150,43 @@ export default function HomePage({ route, content, config }: Props) {
           }
           return (
             <section className="band band-warm" key={section.id} id={section.id}>
-              <h2>{section.title}</h2>
-              <div className="prose"><Rich text={section.body} /></div>
-              <div className="point-grid">
-                {section.items?.map((item) => (
-                  <div key={item.title} className="point">
-                    <h3>{item.title}</h3>
-                  <Rich text={item.body} />
+              <div className="section-grid">
+                <div>
+                  <h2>{section.title}</h2>
+                  <div className="prose"><Rich text={section.body} /></div>
+                  {section.items?.length ? (
+                    <table className="draft-table">
+                      <thead>
+                        <tr><th scope="col">What you get</th><th scope="col">What it means</th></tr>
+                      </thead>
+                      <tbody>
+                        {section.items.map((item) => (
+                          <tr key={item.title}>
+                            <th scope="row">{item.title}</th>
+                            <td><Rich text={item.body} /></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  ) : null}
                 </div>
-              ))}
-            </div>
-          </section>
-        );
+                {section.image ? (
+                  <figure className="section-figure">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={section.image.src} alt={section.image.alt} width={imageSize(section.image.src).width} height={imageSize(section.image.src).height} loading="lazy" />
+                    <figcaption>
+                      {section.image.credit ? (
+                        <a href={section.image.sourceUrl} rel="noopener">{section.image.credit}</a>
+                      ) : null}
+                    </figcaption>
+                  </figure>
+                ) : null}
+              </div>
+            </section>
+          );
         })}
 
-        {content.faq?.length ? <FaqSection faq={content.faq} config={config} /> : null}
+        {content.faq?.length ? <FaqSection faq={content.faq} config={config} image={content.faqImage} /> : null}
 
         <ClosingSection
           config={config}

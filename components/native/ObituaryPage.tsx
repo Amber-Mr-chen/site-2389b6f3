@@ -8,6 +8,7 @@ import type { PaywallOffer } from "@/components/Paywall";
 import type { PageContent, SiteConfig } from "@/lib/content";
 import type { PageSection } from "@/lib/content";
 import ObituaryWriter from "./tools/ObituaryWriter";
+import { imageSize } from "@/lib/image-sizes";
 
 type Props = { route: unknown; content: PageContent; config: SiteConfig };
 
@@ -26,7 +27,21 @@ function SectionText({ section }: { section: PageSection }) {
           ))}
         </ol>
       ) : null}
-      {section.items?.length ? (
+      {section.items?.length && section.id === "what-draft-includes" ? (
+        <table className="draft-table">
+          <thead>
+            <tr><th scope="col">Part of the obituary</th><th scope="col">What it holds</th></tr>
+          </thead>
+          <tbody>
+            {section.items.map((item) => (
+              <tr key={item.title}>
+                <th scope="row">{item.title}</th>
+                <td><Rich text={item.body} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : section.items?.length ? (
         <div className="point-grid">
           {section.items.map((item) => (
             <div key={item.title} className="point">
@@ -45,7 +60,7 @@ function SectionFigure({ section }: { section: PageSection }) {
   return (
     <figure className="section-figure">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+      <img src={section.image.src} alt={section.image.alt} width={imageSize(section.image.src).width} height={imageSize(section.image.src).height} loading="lazy" />
       <figcaption>
         {section.image.credit ? (
           <a href={section.image.sourceUrl} rel="noopener">{section.image.credit}</a>
@@ -71,7 +86,7 @@ export default function ObituaryPage({ content, config }: Props) {
   return (
     <>
       <main id="main">
-        <section className="band hero-band">
+        <section className="band hero-band hero-band-tight">
           <div className="hero-copy hero-copy-narrow">
             <h1>{content.h1}</h1>
             <p className="lede">{withLinks(content.heroText)}</p>
@@ -104,7 +119,7 @@ export default function ObituaryPage({ content, config }: Props) {
           </section>
         ))}
 
-        {content.faq?.length ? <FaqSection faq={content.faq} config={config} /> : null}
+        {content.faq?.length ? <FaqSection faq={content.faq} config={config} image={content.faqImage} /> : null}
 
         <ClosingSection
           config={config}

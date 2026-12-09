@@ -19,7 +19,21 @@
     {
       "id": "candle-tool",
       "title": "A candle that stays lit",
-      "body": "The candle tool on this page does one thing well. You give the name of the person you are honoring, and a lit candle is recorded for them. The record lives on our server, so the candle keeps burning after you leave — it is not a picture that fades when the tab closes. The count of candles is real: every candle anyone lights for that name is added to it. If the person already has a page here, their candle joins the candles on that page; if not, it stands on this page's candle wall. Nothing to install and nothing to sign up for. When you are ready for a fuller tribute, [create a memorial page](/create-a-memorial-page/) for them and every new candle will appear there."
+      "body": "The candle tool on this page does one thing well: you give the name of the person you are honoring, and a lit candle is recorded for them.\n\nWhen you are ready for a fuller tribute, [create a memorial page](/create-a-memorial-page/) for them and every new candle will appear there.",
+      "items": [
+        {
+          "title": "Kept on our server",
+          "body": "The record lives on our server, so the candle keeps burning after you leave — it is not a picture that fades when the tab closes."
+        },
+        {
+          "title": "A real count",
+          "body": "Every candle anyone lights for that name is added to the count. If the person already has a page here, their candle joins the candles on that page; if not, it stands on this page's candle wall."
+        },
+        {
+          "title": "Nothing to install",
+          "body": "Nothing to install and nothing to sign up for — a name and a tap is the whole ritual."
+        }
+      ]
     },
     {
       "id": "how-it-works",
@@ -43,7 +57,7 @@
     {
       "id": "when-to-light",
       "title": "When families light candles",
-      "body": "A virtual candle stands in for the candle you would light at home or at a grave. Families light one on the day of the funeral, on a birthday, on the anniversary of a death, or simply on an evening when the person is missed. On a memorial website the candles gather in one place, so a candle lit by a cousin in another country burns on the same wall as one lit in the family's living room. It is a small gesture, but it is a shared one: visitors see they are not the only ones remembering.",
+      "body": "A virtual candle stands in for the candle you would light at home or at a grave. Families light one on the day of the funeral, on a birthday, on the anniversary of a death, or simply on an evening when the person is missed.\n\nOn a memorial website the candles gather in one place, so a candle lit by a cousin in another country burns on the same wall as one lit in the family's living room. It is a small gesture, but it is a shared one: visitors see they are not the only ones remembering.",
       "image": {
         "src": "/images/votive-wall.png",
         "alt": "A wall of small lit votive candles glowing in the dark",
@@ -63,6 +77,10 @@
       }
     }
   ],
+  "faqImage": {
+    "src": "/images/lighting-candle-hands.png",
+    "alt": "A hand lighting a candle"
+  },
   "faq": [
     {
       "question": "Is lighting a virtual candle free?",

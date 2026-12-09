@@ -2,7 +2,7 @@
   "title": "Create a Memorial Page — Free, Permanent, Shareable",
   "description": "Build a free online memorial page in minutes: photos, life story, service details, a candle wall and a moderated guestbook. No sign-up needed.",
   "h1": "Create a free memorial page in six steps",
-  "heroText": "A memorial page is one address you can share with everyone who loved the person: their photos and story, the service details, a candle wall, and a guestbook family and friends can sign. On Everlight Memorial it is free to build and publish, and the page is permanent — the link does not expire.",
+  "heroText": "A memorial page is one address you can share with everyone who loved the person — their photos and story, the service details, a candle wall and a guestbook.",
   "ctas": [
     {
       "label": "Start building the page",
@@ -130,6 +130,10 @@
       "body": "Nothing else prepares you better than a page everyone can find. One button and a few minutes of gathering photographs."
     }
   ],
+  "faqImage": {
+    "src": "/images/sympathy-card.png",
+    "alt": "A sympathy card and a pen on a table"
+  },
   "faq": [
     {
       "question": "How much does a memorial page cost on Everlight Memorial?",

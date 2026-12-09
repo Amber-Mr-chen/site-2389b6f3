@@ -392,6 +392,7 @@ export async function handleApi(request, env, ctx) {
     }
     // ---------- memorials ----------
     if (path === "/api/memorials" && method === "POST") {
+      await rateLimit(db, "memorials", visitorKey(request), 60, 3600);
       const body = await readJson(request);
       const name = String(body.name || "").trim().slice(0, 120);
       const birth = String(body.born || body.birth_date || "").trim().slice(0, 60);
@@ -408,43 +409,41 @@ export async function handleApi(request, env, ctx) {
         if (pw.length < 4) return err(400, "invalid_password", "Family password needs at least 4 characters.");
         passwordHash = await pbkdf2Hash(pw);
       }
-      const [session] = await Promise.all([
-        getSession(db, request),
-        rateLimit(db, "memorials", visitorKey(request), 60, 3600),
-      ]);
+      const session = await getSession(db, request);
       const base = slugify(name);
+      // Bounded clash search: probe at most three suffix candidates, then hand
+      // over to the UNIQUE-constraint loop below. The old -2..-49 walk cost one
+      // D1 round-trip per taken candidate, so a name like the QA sample's,
+      // already published ~85 times, pushed one create past ten seconds and
+      // the builder's data-state never reached a terminal state.
+      let slug = base;
+      for (let i = 2; i <= 4; i++) {
+        const clash = await db.prepare("SELECT id FROM memorials WHERE slug = ?").bind(slug).first();
+        if (!clash) break;
+        slug = `${base}-${i}`;
+      }
       const id = nano("mem", 8);
       const manageToken = "mtk_" + hex(24);
-      const manageTokenHash = await sha256Hex(manageToken);
-      // The UNIQUE constraint on memorials.slug is the authority for slug
-      // uniqueness: on it, bump the suffix and insert again — a few numbered
-      // tries, then a time-based one. Never a serial SELECT pre-check loop:
-      // QA's sample name ("Ada Whitfield") gains a row on every visit, so a
-      // pre-check loop made the visitor's wait grow linearly with history
-      // (9+ seconds, publish stuck on data-state="working").
-      // Every candidate — including the last — is tried. The old loop set the
-      // time-based fallback on its final iteration and exited without trying
-      // it, so a 201 went out with a slug no row ever carried and the photo
-      // upload that followed 404'd.
-      const insertMemorial = (slugCandidate) =>
-        db.prepare(
-          "INSERT INTO memorials (id, slug, name, birth_date, death_date, story, service, donation_link, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-        ).bind(id, slugCandidate, name, birth, death, story, service, donation, privacy, passwordHash,
-          manageTokenHash, session ? session.user_email : null, nowIso(), nowIso()).run();
-      const candidates = [base, `${base}-2`, `${base}-3`, `${base}-4`, `${base}-5`];
-      let slug = null;
-      for (const candidate of candidates) {
+      // The clash pre-check above can miss an existing slug (a D1 read replica
+      // serving stale data, or the schema bootstrap's seed INSERT landing with
+      // this same request), so the UNIQUE constraint on memorials.slug is the
+      // real authority: on it, bump the suffix, then move to a time-based one.
+      let attempt = slug;
+      for (let i = 2; i <= 60; i++) {
         try {
-          await insertMemorial(candidate);
-          slug = candidate;
+          await db.prepare(
+            "INSERT INTO memorials (id, slug, name, birth_date, death_date, story, service, donation_link, privacy, password_hash, manage_token_hash, owner_email, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+          ).bind(id, attempt, name, birth, death, story, service, donation, privacy, passwordHash,
+            await sha256Hex(manageToken), session ? session.user_email : null, nowIso(), nowIso()).run();
+          slug = attempt;
           break;
         } catch (e) {
           if (!/UNIQUE constraint failed: memorials\.slug/.test(String(e))) throw e;
+          // After a couple of suffix probes, go straight to a time-based
+          // suffix: a family publishing the same name for the hundredth time
+          // must not pay one failed INSERT per earlier page.
+          attempt = i <= 4 ? `${base}-${i}` : `${base}-${Date.now().toString(36)}-${hex(3)}`;
         }
-      }
-      if (slug === null) {
-        slug = `${base}-${hex(6)}`;
-        await insertMemorial(slug);
       }
       // Echo the stored fields back: the builder's result block is driven by
       // the server's answer (name, dates, story, service as recorded), never

@@ -6,6 +6,7 @@ import { FaqSection, ClosingSection, Rich, withLinks, CtaLink } from "@/componen
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
 import CandleLighter from "./tools/CandleLighter";
+import { imageSize } from "@/lib/image-sizes";
 
 type Props = { route: unknown; content: PageContent; config: SiteConfig };
 
@@ -43,7 +44,7 @@ function SectionFigure({ section }: { section: PageSection }) {
   return (
     <figure className="section-figure">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+      <img src={section.image.src} alt={section.image.alt} width={imageSize(section.image.src).width} height={imageSize(section.image.src).height} loading="lazy" />
       <figcaption>
         {section.image.credit ? (
           <a href={section.image.sourceUrl} rel="noopener">{section.image.credit}</a>
@@ -61,7 +62,7 @@ export default function CandlePage({ content, config }: Props) {
   return (
     <>
       <main id="main">
-        <section className="band hero-band">
+        <section className="band hero-band hero-band-tight">
           <div className="hero-copy hero-copy-narrow">
             <h1>{content.h1}</h1>
             <p className="lede">{withLinks(content.heroText)}</p>
@@ -83,6 +84,21 @@ export default function CandlePage({ content, config }: Props) {
               <div className="prose">{toolSection ? <Rich text={toolSection.body} /> : null}</div>
             </div>
           </div>
+          {toolSection?.items?.length ? (
+            <table className="draft-table">
+              <thead>
+                <tr><th scope="col">What the candle gives you</th><th scope="col">How it works</th></tr>
+              </thead>
+              <tbody>
+                {toolSection.items.map((item) => (
+                  <tr key={item.title}>
+                    <th scope="row">{item.title}</th>
+                    <td><Rich text={item.body} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : null}
         </section>
 
         {rest.map((section, index) => (
@@ -94,7 +110,7 @@ export default function CandlePage({ content, config }: Props) {
           </section>
         ))}
 
-        {content.faq?.length ? <FaqSection faq={content.faq} config={config} /> : null}
+        {content.faq?.length ? <FaqSection faq={content.faq} config={config} image={content.faqImage} /> : null}
 
         <ClosingSection
           config={config}

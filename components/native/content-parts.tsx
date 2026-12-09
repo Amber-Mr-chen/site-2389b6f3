@@ -5,13 +5,14 @@ import type { ReactNode } from "react";
 import type { PageImage, PageSection, PageTable } from "@/lib/content";
 import { Cards, Points, Section } from "@/components/Layout";
 import { Rich, withLinks } from "./parts";
+import { imageSize } from "@/lib/image-sizes";
 
 /** A picture as evidence: the frame, its caption and, when the copy carries one, its credit line. */
 export function Figure({ image, className }: { image: PageImage; className?: string }) {
   return (
     <figure className={className}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={image.src} alt={image.alt} loading="lazy" />
+      <img src={image.src} alt={image.alt} width={imageSize(image.src).width} height={imageSize(image.src).height} loading="lazy" />
       {image.caption ? <figcaption>{withLinks(image.caption)}</figcaption> : null}
     </figure>
   );

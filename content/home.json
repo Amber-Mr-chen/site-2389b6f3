@@ -17,33 +17,6 @@
   ],
   "sections": [
     {
-      "id": "why-us",
-      "title": "Why families choose Everlight Memorial",
-      "body": "Grief arrives with paperwork, and most memorial sites turn it into a subscription decision. This site is built to be the generous, transparent option: the page is free and permanent, and you only ever pay once, if you want more.",
-      "items": [
-        {
-          "title": "Free and permanent",
-          "body": "The page costs nothing, needs no account, and does not expire. No ads, no renewal countdown."
-        },
-        {
-          "title": "Pay once, never monthly",
-          "body": "If you want more, two one-time plans unlock a stronger cloud model for obituary drafting: Tribute is $19 once with 60 cloud generations over 31 days; Legacy is $49 once with 300 cloud generations over 31 days. No subscription, and prices live on the pricing page."
-        },
-        {
-          "title": "Your words stay yours",
-          "body": "Photos are used only to display the page, and the guestbook is moderated by the family, not an algorithm. Privacy is a real choice."
-        },
-        {
-          "title": "An honest alternative",
-          "body": "Some well-known services charge monthly or put a free page behind a $199.99 premium tier — see [Memories.net's own pricing page](https://www.memories.net/pricing) and how [online memorials](https://en.wikipedia.org/wiki/Online_memorial) work. This site is independent, run by its owner, and charges less by keeping the free page genuinely usable."
-        },
-        {
-          "title": "Start anywhere in the process",
-          "body": "Come with a finished obituary or with nothing but a name. The guides on what an online memorial is and how to write an obituary meet you at your step."
-        }
-      ]
-    },
-    {
       "id": "builder",
       "title": "What goes on the page",
       "body": "The page you build holds everything a scattered family needs in one place, and every part is optional except the name. Nothing is uploaded to run it: the free page is put together on your own device.",
@@ -140,7 +113,44 @@
         "sourceUrl": "https://www.pexels.com/photo/serene-glow-of-red-votive-candles-31098134/"
       }
     },
+    {
+      "id": "why-us",
+      "title": "Why families choose Everlight Memorial",
+      "body": "Grief arrives with paperwork, and most memorial sites turn it into a subscription decision. This site is built to be the generous, transparent option: the page is free and permanent, and you only ever pay once, if you want more.",
+      "items": [
+        {
+          "title": "Free and permanent",
+          "body": "The page costs nothing, needs no account, and does not expire. No ads, no renewal countdown."
+        },
+        {
+          "title": "Pay once, never monthly",
+          "body": "If you want more, two one-time plans unlock a stronger cloud model for obituary drafting: Tribute is $19 once with 60 cloud generations over 31 days; Legacy is $49 once with 300 cloud generations over 31 days. No subscription, and prices live on the pricing page."
+        },
+        {
+          "title": "Your words stay yours",
+          "body": "Photos are used only to display the page, and the guestbook is moderated by the family, not an algorithm. Privacy is a real choice."
+        },
+        {
+          "title": "An honest alternative",
+          "body": "Some well-known services charge monthly or put a free page behind a $199.99 premium tier — see [Memories.net's own pricing page](https://www.memories.net/pricing) and how [online memorials](https://en.wikipedia.org/wiki/Online_memorial) work. This site is independent, run by its owner, and charges less by keeping the free page genuinely usable."
+        },
+        {
+          "title": "Start anywhere in the process",
+          "body": "Come with a finished obituary or with nothing but a name. The guides on what an online memorial is and how to write an obituary meet you at your step."
+        }
+      ],
+      "image": {
+        "src": "/images/family-gathering.png",
+        "alt": "A family gathered together outdoors",
+        "credit": "Julia M Cameron via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-family-having-a-picnic-8841182/"
+      }
+    }
   ],
+  "faqImage": {
+    "src": "/images/white-flowers.png",
+    "alt": "White flowers laid in remembrance"
+  },
   "faq": [
     {
       "question": "How much does an Everlight Memorial page cost?",
@@ -206,7 +216,7 @@
   "hero": {
     "src": "/images/candle-hero.png",
     "alt": "Rows of lit candles glowing in the dark",
-    "caption": "A candle lit on a memorial page stays lit, like these.",
+    "caption": "Rows of candles glowing side by side.",
     "credit": "Nothing Ahead via Pexels",
     "sourceUrl": "https://www.pexels.com/photo/lighted-candles-in-close-up-photography-8564630/"
   }
