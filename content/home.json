@@ -138,9 +138,19 @@
           "title": "Start anywhere in the process",
           "body": "Come with a finished obituary or with nothing but a name. The guides on what an online memorial is and how to write an obituary meet you at your step."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/family-gathering.png",
+        "alt": "A family gathered together outdoors",
+        "credit": "Julia M Cameron via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-family-having-a-picnic-8841182/"
+      }
     }
   ],
+  "faqImage": {
+    "src": "/images/white-flowers.png",
+    "alt": "White flowers laid in remembrance"
+  },
   "faq": [
     {
       "question": "How much does an Everlight Memorial page cost?",
@@ -206,7 +216,7 @@
   "hero": {
     "src": "/images/candle-hero.png",
     "alt": "Rows of lit candles glowing in the dark",
-    "caption": "A candle lit on a memorial page stays lit, like these.",
+    "caption": "Rows of candles glowing side by side.",
     "credit": "Nothing Ahead via Pexels",
     "sourceUrl": "https://www.pexels.com/photo/lighted-candles-in-close-up-photography-8564630/"
   }

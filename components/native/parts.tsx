@@ -2,7 +2,7 @@
 // carry markdown links), the page head, FAQ and closing sections, and a body
 // renderer for the legal pages. No layout skeleton lives here — each page
 // arranges its own sections.
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import type { PageContent, PageSection, PageCta, Route, SiteConfig } from "@/lib/content";
 import { resolveHref } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -80,7 +80,7 @@ export function PageHead({ content, config, ledeOnly }: { content: PageContent; 
   );
 }
 
-export function FaqSection({ faq, config, id }: { faq: NonNullable<PageContent["faq"]>; config: SiteConfig; id?: string }) {
+export function FaqSection({ faq, config, id, image }: { faq: NonNullable<PageContent["faq"]>; config: SiteConfig; id?: string; image?: PageContent["faqImage"] }) {
   const t = uiStringsFor(config.language);
   if (!faq.length) return null;
   return (
@@ -88,11 +88,19 @@ export function FaqSection({ faq, config, id }: { faq: NonNullable<PageContent["
       <Container_>
         <h2>{t.faqHeading}</h2>
         <dl className="faq-list">
-          {faq.map((entry) => (
-            <div key={entry.question} className="faq-item">
-              <dt>{entry.question}</dt>
-              <dd>{withLinks(entry.answer)}</dd>
-            </div>
+          {faq.map((entry, i) => (
+            <Fragment key={entry.question}>
+              <div className="faq-item">
+                <dt>{entry.question}</dt>
+                <dd>{withLinks(entry.answer)}</dd>
+              </div>
+              {image && i === 2 ? (
+                <figure className="faq-figure">
+                  <img src={image.src} alt={image.alt} width={1200} height={400} loading="lazy" decoding="async" />
+                  {image.credit ? <figcaption>{image.credit}{image.sourceUrl ? <> · <a href={image.sourceUrl} rel="noopener">source</a></> : null}</figcaption> : null}
+                </figure>
+              ) : null}
+            </Fragment>
           ))}
         </dl>
       </Container_>

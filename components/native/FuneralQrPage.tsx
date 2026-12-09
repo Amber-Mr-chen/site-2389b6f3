@@ -6,6 +6,7 @@ import { FaqSection, ClosingSection, Rich, withLinks, CtaLink } from "@/componen
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
 import FuneralQr from "./tools/FuneralQr";
+import { imageSize } from "@/lib/image-sizes";
 
 type Props = { route: unknown; content: PageContent; config: SiteConfig };
 
@@ -43,7 +44,7 @@ function SectionFigure({ section }: { section: PageSection }) {
   return (
     <figure className="section-figure">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+      <img src={section.image.src} alt={section.image.alt} width={imageSize(section.image.src).width} height={imageSize(section.image.src).height} loading="lazy" />
       <figcaption>
         {section.image.credit ? (
           <a href={section.image.sourceUrl} rel="noopener">{section.image.credit}</a>

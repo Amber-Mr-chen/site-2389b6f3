@@ -7,6 +7,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { PaywallOffer } from "@/components/Paywall";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
 import MemorialBuilder from "./tools/MemorialBuilder";
+import { imageSize } from "@/lib/image-sizes";
 
 type Props = { route: unknown; content: PageContent; config: SiteConfig };
 
@@ -44,7 +45,7 @@ function SectionFigure({ section }: { section: PageSection }) {
   return (
     <figure className="section-figure">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+      <img src={section.image.src} alt={section.image.alt} width={imageSize(section.image.src).width} height={imageSize(section.image.src).height} loading="lazy" />
       <figcaption>
         {section.image.credit ? (
           <a href={section.image.sourceUrl} rel="noopener">{section.image.credit}</a>
@@ -96,7 +97,7 @@ export default function CreateMemorialPage({ content, config }: Props) {
           </section>
         ))}
 
-        {content.faq?.length ? <FaqSection faq={content.faq} config={config} /> : null}
+        {content.faq?.length ? <FaqSection faq={content.faq} config={config} image={content.faqImage} /> : null}
 
         <ClosingSection
           config={config}
