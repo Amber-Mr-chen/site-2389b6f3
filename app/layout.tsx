@@ -5,6 +5,7 @@
 // the site's recipe sheet.
 import "./globals.css";
 
+import AnalyticsTags from "@/components/site/AnalyticsTags";
 import FunnelEvents from "@/components/site/FunnelEvents";
 
 export const metadata = {
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <>
       {children}
       <FunnelEvents />
+      <AnalyticsTags />
     </>
   );
 }
