@@ -708,6 +708,22 @@ export async function handleApi(request, env, ctx) {
       }
       const body = await readJson(request);
       const draft = await cloudObituary(env, body);
+      // Funnel step "used after paying": a paying visitor just used the paid
+      // capability itself (client events cannot fabricate it — this sits behind
+      // the pass check above). Names like checkout_started are server-only.
+      // The step is recorded against the page the visitor is on (the Referer of
+      // the tool's own fetch), falling back to the writer page's path.
+      let pagePath = "/online-obituary-writer/";
+      try {
+        const ref = new URL(request.headers.get("referer") || "x://invalid");
+        if (ref.pathname.startsWith("/")) pagePath = ref.pathname;
+      } catch { /* no referer: keep the writer page */ }
+      await siteEvent(db, "paid_use", pagePath, {
+        feature: "cloud_draft",
+        plan: pass.tier,
+        drafts_used: cnt.count,
+        drafts_limit: cap,
+      }, session.user_email);
       return json(
         { draft, remaining: Math.max(0, cap - cnt.count), drafts_used: cnt.count, drafts_limit: cap },
         200,
