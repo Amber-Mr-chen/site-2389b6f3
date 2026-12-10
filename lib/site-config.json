@@ -242,6 +242,18 @@
       "lastModified": "2026-12-08"
     },
     {
+      "path": "/memorial-page-examples/",
+      "contentKey": "memorial-page-examples",
+      "title": "Memorial Page Examples: Three Real Pages to Learn From — Everlight Memorial",
+      "description": "Memorial page examples you can open in full: a teacher, a boatyard craftsman and a much-missed dog, each built with the same free builder you can use.",
+      "index": true,
+      "canonical": "/memorial-page-examples/",
+      "navLabel": null,
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-09"
+    },
+    {
       "path": "/how-to-write-an-obituary/",
       "contentKey": "how-to-write-an-obituary",
       "title": "How to Write an Obituary: Steps, Templates and Examples",
@@ -3009,6 +3021,10 @@
         {
           "label": "Memorial Templates",
           "href": "/memorial-website-templates/"
+        },
+        {
+          "label": "Memorial Page Examples",
+          "href": "/memorial-page-examples/"
         }
       ]
     },

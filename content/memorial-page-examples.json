@@ -1,0 +1,122 @@
+{
+  "title": "Memorial Page Examples: Three Real Pages You Can Open — Everlight Memorial",
+  "description": "Memorial page examples you can open in full: a teacher, a boatyard craftsman and a much-missed dog, each built with the free Everlight builder. See what a finished page holds before you make your own.",
+  "h1": "Memorial Page Examples",
+  "heroText": "Three memorial page examples built with the free Everlight builder: a teacher, a boatyard craftsman and a much-missed dog. Open each one and see what a finished page holds.",
+  "ctas": [
+    {
+      "label": "Create a memorial page",
+      "href": "/create-a-memorial-page/",
+      "primary": true
+    },
+    {
+      "label": "Browse the full examples guide",
+      "href": "/examples/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-examples",
+      "title": "Three memorial page examples, start to finish",
+      "body": "Each of the pages below is a complete memorial page example: the life story, the photo gallery, the guestbook condolences, the candle wall and the service details, exactly as a visitor would find them. They were all built with the same builder your family can use, so what you open here is what you can make.\n\nStart with whichever of the three is closest to the person you are remembering, and notice how the tone of the writing changes with the person.",
+      "items": [
+        {
+          "title": "Margaret Anne Ellis, 1941–2024 — the teacher",
+          "body": "[Open Margaret's memorial page](/m/margaret-ellis/). Margaret taught primary school in Harrogate for thirty-one years and kept the village choir together for three decades. Her example shows how a life story can carry the small, specific details that make a page feel like the person: the recorder club, the guaranteed match on her desk, learning every name before the first morning ended. Notice the guestbook, where her husband Alan and her former pupils have left condolences in their own words."
+        },
+        {
+          "title": "Peter James Lawton, 1954–2025 — the craftsman",
+          "body": "[Open Peter's memorial page](/m/peter-lawton/). Peter ran the boatyard on the Ouse for thirty years and could name every hull he ever patched. His page shows how service details can carry a family's wishes gently: the yard's gate was left open all afternoon for the gathering, exactly as he asked. Notice the candle wall too — his husband James and his sister Christine each lit one, and their messages sit beside the story they belong to."
+        },
+        {
+          "title": "Barney, 2008–2024 — the dog",
+          "body": "[Open Barney's memorial page](/m/barney/). Barney was a golden retriever who greeted the school bus every afternoon for eleven years. A memorial page is not only for people, and his example shows how the same structure — story, gallery, guestbook, candles — works just as well for a much-missed pet. The family asked for donations to go to the animal shelter he came from, and the page says so plainly."
+        }
+      ]
+    },
+    {
+      "id": "what-to-look-at",
+      "title": "What to look at in each example",
+      "body": "Open any example with two questions in mind: does the tone match the person, and which parts would your family actually keep updated? Every page follows the same shape, so visitors always know where to look — and if a part does not fit your family, you simply leave it out.",
+      "items": [
+        {
+          "title": "The opening photo and life dates",
+          "body": "A portrait at the top, with the full name and the dates of a life, so a visitor knows within a second whose page they have opened."
+        },
+        {
+          "title": "The life story",
+          "body": "A short written tribute in the family's own words: where they lived, what they did, who they loved. Families often paste in the obituary text from the service program."
+        },
+        {
+          "title": "The guestbook and candle wall",
+          "body": "Friends leave condolences in their own words, and each visitor can light a candle that stays lit and shows who lit it. Nothing appears until it has been moderated."
+        },
+        {
+          "title": "The share link",
+          "body": "One link sends the whole page by text, email or a funeral QR code, so relatives who cannot travel can still take part."
+        }
+      ]
+    },
+    {
+      "id": "how-to-borrow",
+      "title": "How to borrow from these examples",
+      "body": "Most families start from a page like these, replace the text with their own words, and keep the candle wall and guestbook turned on. The whole thing takes an afternoon, and the page can stay private until you are ready to share it.",
+      "steps": [
+        {
+          "title": "Open an example and read it as a visitor",
+          "body": "Pick the example closest to your person and read it the way a relative would. Note which parts made you pause — those are the parts your own page needs most."
+        },
+        {
+          "title": "Start your own page from the same shape",
+          "body": "[Create a memorial page](/create-a-memorial-page/), give it the name and dates, and write the story in the same plain, specific voice the examples use."
+        },
+        {
+          "title": "Turn on the parts your family will use",
+          "body": "Keep the guestbook and the candle wall on, add the service details, and share the link. If you want help with the words, the [online obituary writer](/online-obituary-writer/) drafts a tribute from a few questions."
+        }
+      ]
+    },
+    {
+      "id": "related-guides",
+      "title": "Go deeper than the examples",
+      "body": "These pages sit alongside the [examples guide](/examples/), which explains what an Everlight page holds part by part. If you are still choosing a layout, the [memorial website templates](/memorial-website-templates/) guide compares the structures a page can take, and [lighting a virtual candle](/light-a-virtual-candle/) shows how the candle wall works before you build anything."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are these memorial page examples real memorials?",
+      "answer": "They are sample pages built with the same builder families use, filled with illustrative content so no private information about a real person is shown. The structure and features are exactly what a real page gives you: story, gallery, guestbook, candle wall and service details."
+    },
+    {
+      "question": "Can I build a page like the examples for free?",
+      "answer": "Yes. Creating and publishing a memorial page is free, and you choose whether the page is public or private. Paid plans only add more of the cloud-written drafts, such as obituary help."
+    },
+    {
+      "question": "How long does it take to build a page like one of these?",
+      "answer": "Most families finish in an afternoon: name and dates first, then the story, then the photos. The guestbook and candle wall fill in on their own once you share the link."
+    },
+    {
+      "question": "Can a memorial page be made for a pet?",
+      "answer": "Yes. Barney's example is a golden retriever, and it uses exactly the same structure as the pages for people. Nothing in the builder assumes the page is for a person."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Memorial Page Examples",
+        "author": {
+          "@type": "Organization",
+          "name": "Everlight Memorial"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Everlight Memorial"
+        },
+        "url": "https://onlinememorial.shop/memorial-page-examples/"
+      }
+    ]
+  }
+}

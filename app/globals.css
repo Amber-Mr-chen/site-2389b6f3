@@ -321,19 +321,24 @@ button.btn { width: auto; }
   clip-path: inset(50%);
   white-space: nowrap;
   z-index: 60;
-  background: var(--raised);
-  color: var(--ink);
+  background: var(--background);
+  color: var(--text);
   padding: 0.6rem 1rem;
   border-radius: var(--radius-control);
   font-weight: 600;
   text-decoration: none;
 }
+/* The hidden state must still measure readable against the dark header it
+   sits on (orq_r32fze5hjz: ink on #1f1511 was 1.04:1); ink on parchment only
+   once it is focused and actually visible. */
 .sm-skiplink:focus {
   width: auto;
   height: auto;
   clip-path: none;
   overflow: visible;
   white-space: normal;
+  background: var(--raised);
+  color: var(--ink);
 }
 
 .sm-header {
@@ -750,8 +755,13 @@ button.btn { width: auto; }
 .wall-grid .wall-card:nth-child(10) .mini-flame { animation-delay: -1.2s; }
 .wall-grid .wall-card:nth-child(11) .mini-flame { animation-delay: -0.5s; }
 .wall-grid .wall-card:nth-child(12) .mini-flame { animation-delay: -1s; }
+/* Wall cards sit dark inside the parchment tool-card: their text must use the
+   light palette, never the card's inherited ink (orq_r32fze5hjz: the message
+   paragraphs measured 1.15:1 in --ink-muted on --surface-alt, desktop and
+   mobile alike). No alpha channels here. */
+.wall-card p { color: var(--text); }
 .wall-card .who { color: var(--text); font-weight: 600; font-size: 0.95rem; }
-.wall-card .when { color: rgba(244, 234, 217, 0.95); font-size: 0.85rem; font-weight: 500; margin-top: 0.25rem; }
+.wall-card .when { color: var(--text); font-size: 0.85rem; font-weight: 500; margin-top: 0.25rem; }
 
 /* ---- faq / closing / legal ---- */
 
