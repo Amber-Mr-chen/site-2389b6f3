@@ -64,7 +64,9 @@
   --text: #f4ead9;
   --text-muted: rgba(244, 234, 217, 0.93);
   --line: rgba(244, 234, 217, 0.16);
-  --line-strong: rgba(244, 234, 217, 0.3);
+  /* 0.45, not 0.3: on the dark card (#34271b) the 0.3 border measured 2.4:1
+     (needs 3:1); 0.45 blends to ~3.6:1. */
+  --line-strong: rgba(244, 234, 217, 0.45);
   --accent: #e8a13c;
   --accent-ink: #201611;
   --on-accent: #201611;
@@ -177,6 +179,11 @@ main { display: block; }
   margin-inline: auto;
   padding-inline: clamp(1.1rem, 4vw, 2.5rem);
 }
+/* A band's raw text children keep the container's left edge instead of each
+   centering its own measure: the home how-it-works h2/prose used to center to
+   x≈370 while its own step-list and every other section sat at x≈184, reading
+   as an accidental indent on an otherwise left-lined page. */
+.band > :is(h1, h2, h3, p, .prose, .measure, ol, ul, figure, .cta-row) { margin-inline: 0; }
 .band > .container > * + * { margin-top: 1.75rem; }
 /* Bands space themselves with one token (their own padding); no extra margin
    between sibling sections, so the rhythm never doubles on one pair. */
@@ -225,9 +232,33 @@ main p, main li, main dd { text-wrap: pretty; }
    used to stack, so the figure only arrived after every word), point lists
    are scannable cards, and step lists are numbered cards. */
 .section-grid { display: grid; gap: 2.5rem; align-items: start; }
+/* Grid items can shrink below their content's min-content: the builder table's
+   nowrap row labels used to force the single mobile track to 390px inside a
+   ~352px content box (a horizontal page scroll at phone width). The table
+   scrolls inside its own overflow container instead. */
+.section-grid > * { min-width: 0; }
+@media (max-width: 899px) {
+  .section-grid { grid-template-columns: minmax(0, 1fr); }
+}
 @media (min-width: 900px) {
   .section-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
 }
+/* A section-grid with a single child is a full readable column, not half a
+   grid: the second track the two-column template reserves would sit empty
+   (the one-sided blank the owner flagged), so a lone child spans the grid and
+   keeps the reading measure, centered. Mobile is already single-column. */
+.section-grid > :only-child { grid-column: 1 / -1; max-width: var(--measure); margin-inline: auto; }
+/* A short figure beside a long text column reads as a void below the picture:
+   the figure sticks, so it stays alongside the column for the whole scroll. */
+.section-grid > .section-figure { position: sticky; top: 5.5rem; }
+/* Tool-first pages: the tool is the page's subject and takes the wider track;
+   its side text is short, so it centers against the tool instead of leaving a
+   blank band beside it. */
+.section-grid-tool-first { align-items: center; }
+@media (min-width: 900px) {
+  .section-grid-tool-first { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); }
+}
+.prose-col { max-width: var(--measure); min-width: 0; }
 .section-figure { margin: 0; }
 .section-figure img { width: 100%; height: auto; border-radius: var(--radius); }
 .section-figure figcaption { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.6rem; }
@@ -252,7 +283,10 @@ main p, main li, main dd { text-wrap: pretty; }
 .hero-band-tight { padding-block: clamp(1.25rem, 3vw, 2.5rem); }
 @media (max-width: 640px) {
   .draft-table { display: block; overflow-x: auto; }
-  .draft-table tbody th { white-space: normal; }
+  /* The table scrolls horizontally at phone width: row labels keep one line
+     ("Photo gallery" wrapped inside a 136px column otherwise) and set the
+     column's own width. */
+  .draft-table tbody th { white-space: nowrap; }
 }
 .steps .step h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
 .steps .step p { margin: 0; font-size: 0.95rem; color: var(--text-muted); }
@@ -542,7 +576,9 @@ button.btn { width: auto; }
   font: inherit;
   color: var(--ink);
   background: #fffaf0;
-  border: 1px solid rgba(36, 26, 18, 0.35);
+  /* 0.55, not 0.35: the blended border measured 2.13:1 on the card at 390px
+     (needs 3:1 for a control's boundary). */
+  border: 1px solid rgba(36, 26, 18, 0.55);
   border-radius: var(--radius-control);
   padding: 0.6rem 0.75rem;
   min-height: 44px;
@@ -580,7 +616,7 @@ button.btn { width: auto; }
 .band .tool-card .field input, .band .tool-card .field textarea, .band .tool-card .field select {
   color: var(--ink);
   background: #fffaf0;
-  border-color: rgba(36, 26, 18, 0.35);
+  border-color: rgba(36, 26, 18, 0.55);
 }
 .band .tool-card .field input::placeholder, .band .tool-card .field textarea::placeholder { color: rgba(36, 26, 18, 0.65); }
 
@@ -765,14 +801,16 @@ button.btn { width: auto; }
 
 /* ---- faq / closing / legal ---- */
 
-.faq-list { display: grid; gap: 1.4rem; max-width: 52rem; margin: 0; }
+/* The FAQ, legal body and closing are single reading columns: centered, so
+   the container's right half never sits empty beside them. */
+.faq-list { display: grid; gap: 1.4rem; max-width: 52rem; margin-inline: auto; }
 .faq-item dt { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.4rem; }
 .faq-item dd { margin: 0; color: var(--text-muted); }
 
-.closing { max-width: 46rem; }
+.closing { max-width: 46rem; margin-inline: auto; }
 .closing p { color: var(--text-muted); }
 
-.legal-body { max-width: 46rem; }
+.legal-body { max-width: 46rem; margin-inline: auto; }
 .legal-body h3 { margin-top: 1.75rem; }
 .legal-body ul { padding-left: 1.3rem; }
 .legal-body li { margin-bottom: 0.4rem; }
