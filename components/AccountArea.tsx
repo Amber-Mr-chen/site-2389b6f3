@@ -6,9 +6,12 @@
 // <AccountArea layout="list" /> in the phone menu. Its look is the site's: the CSS variables its globals.css defines
 // (--accent, --on-accent, --surface, --text, --text-muted, --line, --radius, --radius-control); every word is a prop.
 //
-//   - Signed out: one "Sign in" control (data-shipsite-google-login) from GET /api/auth/config: ready, a link to
-//     /api/auth/google/start?return=<this page> (the Worker reads the `return` query param); not ready or no answer,
-//     a disabled "Sign-in coming soon" button.
+//   - Signed out: one "Sign in" control (data-shipsite-google-login) — always the same <a>, from the first render,
+//     with href /api/auth/google/start?return=<this page> (the Worker reads the `return` query param) immediately,
+//     while the account is still loading too: the element never swaps identity and is never a disabled button,
+//     so a click on it always lands on the Google consent page even when /api/auth/config is slow or fails.
+//     Only when /api/auth/config explicitly answers sign_in_ready === false does the link show the disabled state
+//     (still the same <a>, href off, aria-disabled) — the config answer is the only thing that gates the href.
 //   - Signed in: the avatar (the Google picture, else the initial) and the name or the email before the @
 //     (data-shipsite-account), opening a menu: the plan, Manage subscription (/api/pay/portal) for a subscriber or
 //     Upgrade (/pricing/) on the free plan, and Sign out (POST /api/auth/logout with X-Requested-With: fetch,
@@ -66,8 +69,10 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 }
 
 async function readAccount(): Promise<void> {
+  // Fail open: only an explicit sign_in_ready === false means sign-in is off. A slow or failed config fetch must
+  // never gate the href — the sign-in link navigates to /api/auth/google/start regardless (finding D08).
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
-    .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
+    .then((response) => response.ok ? response.json() : null).then((body) => body?.sign_in_ready !== false).catch(() => true);
   // Always ask: the hint cookie is unreliable (one combined Set-Cookie header some browsers drop), and this
   // site's /api/auth/me answers 200 {"signed_in": false} without a session, so there is no 401 to avoid.
   try {
@@ -193,12 +198,16 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
 
   if (account.status !== "signed-in") {
-    const ready = account.status === "signed-out" && account.signInReady;
+    // The same <a data-shipsite-google-login> element on every render, never a disabled button and never an
+    // element swap: the default href (this page's return target) is there from the very first render, while the
+    // account is still loading too, so a click on the control always lands on /api/auth/google/start. Only an
+    // explicit sign_in_ready === false from /api/auth/config shows the disabled state — still the same <a>.
+    const off = account.status === "signed-out" && account.signInReady === false;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
-        {ready
-          ? <a href={`/api/auth/google/start?return=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
-          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+        {off
+          ? <a data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }} aria-disabled="true">{words.comingSoon}</a>
+          : <a href={`/api/auth/google/start?return=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>}
       </div>
     );
   }
