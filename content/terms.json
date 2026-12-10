@@ -19,18 +19,24 @@
     {
       "id": "using-the-site",
       "title": "Using the site",
-      "body": "Everlight Memorial is an independent site run by its owner. For legal questions, including copyright or takedown matters, write to [hello@onlinememorial.shop](mailto:hello@onlinememorial.shop). You may use the free tools without an account. Buying a paid plan creates an account tied to your checkout, which is how you reach what you paid for.",
+      "body": "Everlight Memorial is an independent site run by its owner. For legal questions, including copyright or takedown matters, write to [hello@onlinememorial.shop](mailto:hello@onlinememorial.shop). You may use the free tools without an account. Buying a paid plan creates an account tied to your checkout, which is how you reach what you paid for.\n\nLast Updated: December 10, 2026.",
       "items": [
         {
-          "title": "Your content and your responsibility",
-          "body": "Only publish a memorial page for a person you have a rightful connection to, and only photos and text you have the right to use. Do not post abuse, spam or impersonation in a guestbook. We remove pages and messages on a verified request from the page's owner or the person depicted."
+          "body": "Only publish a memorial page for a person you have a rightful connection to, and only photos and text you have the right to use. Do not post abuse, spam or impersonation in a guestbook. We remove pages and messages on a verified request from the page's owner or the person depicted.",
+          "title": "Your content and your responsibility"
         }
       ]
     },
     {
       "id": "prohibited-conduct",
-      "title": "Prohibited conduct",
-      "body": "To keep Everlight Memorial a safe place of remembrance, you agree not to use the site to publish or do any of the following:\n\n• Publish photos or text you do not have the right to use, or content that impersonates, harasses or defames a person.\n• Contains spam, malware, automated scraping, or attempts to abuse, overload, or bypass our free tier, payment flow, or AI drafting limits.\n• Use a memorial page, guestbook or candle for advertising, link schemes, or anything unrelated to remembering the person the page honours."
+      "title": "Prohibited Conduct, Violations & Termination",
+      "body": "You agree not to use Everlight Memorial to upload, publish, or transmit any content that:\n\n- Infringes any copyright, trademark, privacy, or publicity rights of others;\n- Is defamatory, harassing, hateful, abusive, fraudulent, sexually explicit, or otherwise unlawful or disrespectful to the deceased and their family;\n- Contains spam, malware, automated scraping, or attempts to abuse, overload, or bypass our free tier, payment flow, or AI drafting limits.",
+      "items": [
+        {
+          "body": "Because free memorial pages can be created without traditional account registration, enforcement applies directly to memorial pages, guestbook entries, management access links/tokens, and associated orders. If we reasonably determine or receive a valid report that a memorial page or user violates these Terms:\n\n1. **Review & Notice:** We may investigate reported content and, where appropriate, notify the page creator via the provided contact email or require prompt correction.\n2. **Content Removal & Access Restriction:** We reserve the right, at our sole discretion and with or without prior notice, to hide, edit, or permanently delete infringing or inappropriate photos, guestbook comments, or entire memorial pages.\n3. **Suspension or Termination:** For severe, repeated, or unlawful violations (including copyright infringement, harassment, or payment abuse), we may immediately restrict, suspend, or permanently terminate your access to the service and revoke upgraded features without refund.\n4. **Reporting & Appeals:** Users or rights holders may report violations or request a review of moderation actions by contacting us at hello@onlinememorial.shop with the relevant memorial page URL and supporting details.",
+          "title": "Enforcement actions & moderation process"
+        }
+      ]
     },
     {
       "id": "violations-and-termination",
@@ -43,15 +49,25 @@
       "body": "The paid plans are one-time purchases, not subscriptions: each lasts 31 days from purchase and does not renew or charge again. What each plan includes and its exact price are on the pricing page. If a plan does not work as described, or you are not satisfied, you can ask for a refund within 7 days of purchase — our refund policy explains how.",
       "items": [
         {
-          "title": "What the service is not",
-          "body": "Everlight Memorial is a place to publish a tribute. It is not a funeral provider, funeral director or estate service, and nothing on the site is legal advice."
+          "body": "Everlight Memorial is a place to publish a tribute. It is not a funeral provider, funeral director or estate service, and nothing on the site is legal advice.",
+          "title": "What the service is not"
         }
       ]
     },
     {
       "id": "disclaimer",
-      "title": "Disclaimer & Limitation of Liability",
-      "body": "The service is provided on an \"as is\" and \"as available\" basis, without warranties of any kind, express or implied. We do not promise that the site will be uninterrupted, error-free or available at any particular time, and we are not responsible for the accuracy, completeness, lawfulness or reliability of content published by users on memorial pages or in guestbooks.\n\nTo the fullest extent permitted by law, Everlight Memorial and its operator are not liable for any indirect, incidental, special or consequential damages, and our total liability for any claim arising from the service or these terms is capped at the amount you paid us for the plan the claim concerns. You agree to indemnify us against claims arising from content you publish or your misuse of the service."
+      "title": "Disclaimer of Warranties & Limitation of Liability",
+      "body": "Everlight Memorial (https://onlinememorial.shop/) and all related features — including the guided memorial builder, photo galleries, virtual candle wall, moderated guestbook, on-device obituary templates, and cloud AI obituary drafting — are provided on an \"AS IS\" and \"AS AVAILABLE\" basis without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, uninterrupted availability, or error-free operation.",
+      "items": [
+        {
+          "body": "Memorial pages, biographies, service schedules, photos, and guestbook messages are created and submitted by users and visitors. Everlight Memorial does not verify, endorse, or guarantee the accuracy, completeness, authenticity, or legality of any user-generated content, third-party links, or AI-assisted draft outputs, and assumes no responsibility or liability for errors, omissions, or disputes arising from content posted on the platform.",
+          "title": "No responsibility for user-generated content & accuracy"
+        },
+        {
+          "body": "To the maximum extent permitted by applicable law, Everlight Memorial and its operator shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, goodwill, or emotional distress resulting from your access to, use of, or inability to use the service. In all cases, our total aggregate liability for any claim arising out of or relating to the service or any paid upgrade (Tribute $19 or Legacy $49 one-time plans) shall not exceed the total amount you actually paid to Everlight Memorial during the twelve (12) months preceding the event giving rise to the claim (or $50 USD if no paid upgrade was purchased).",
+          "title": "Limitation of liability"
+        }
+      ]
     },
     {
       "id": "changes",

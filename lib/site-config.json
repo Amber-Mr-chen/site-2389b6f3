@@ -419,7 +419,7 @@
       "copyContractRef": "copy:7b44bea12b4483e7b8af7cb7fef505515257f38d5b9569a9bcedb9a60a5a99e6",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-08"
+      "lastModified": "2026-12-10"
     },
     {
       "path": "/cookies/",
@@ -3068,6 +3068,7 @@
     }
   ],
   "footerNote": "Everlight Memorial is an independent site run by its owner and is not affiliated with any funeral home, memorial brand or service named in comparisons. Memorial pages are free and permanent; Tribute and Legacy are one-time purchases that never renew.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-JVPWRJ5V4Z",
     "cloudflare": "0dc4bf82fafe49ff89173376c6e7a40e",
