@@ -141,7 +141,7 @@ export function SiteFooter({ config = siteConfig, language }: ChromeProps) {
       <div className="sm-footnote">
         <p>© {new Date().getFullYear()} Everlight Memorial</p>
         <p>
-          Support: <a href="mailto:support@onlinememorial.shop">support@onlinememorial.shop</a>
+          Contact: <a href="mailto:hello@onlinememorial.shop">hello@onlinememorial.shop</a>
         </p>
         <p>Operated by Everlight Memorial · onlinememorial.shop</p>
         {siteConfig.footerNote ? <p>{siteConfig.footerNote}</p> : null}

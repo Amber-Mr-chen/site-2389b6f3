@@ -19,13 +19,23 @@
     {
       "id": "using-the-site",
       "title": "Using the site",
-      "body": "Everlight Memorial is an independent site run by its owner. For legal questions, including copyright or takedown matters, write to [support@onlinememorial.shop](mailto:support@onlinememorial.shop). You may use the free tools without an account. Buying a paid plan creates an account tied to your checkout, which is how you reach what you paid for.",
+      "body": "Everlight Memorial is an independent site run by its owner. For legal questions, including copyright or takedown matters, write to [hello@onlinememorial.shop](mailto:hello@onlinememorial.shop). You may use the free tools without an account. Buying a paid plan creates an account tied to your checkout, which is how you reach what you paid for.",
       "items": [
         {
           "title": "Your content and your responsibility",
           "body": "Only publish a memorial page for a person you have a rightful connection to, and only photos and text you have the right to use. Do not post abuse, spam or impersonation in a guestbook. We remove pages and messages on a verified request from the page's owner or the person depicted."
         }
       ]
+    },
+    {
+      "id": "prohibited-conduct",
+      "title": "Prohibited conduct",
+      "body": "To keep Everlight Memorial a safe place of remembrance, you agree not to use the site to publish or do any of the following:\n\n• Publish photos or text you do not have the right to use, or content that impersonates, harasses or defames a person.\n• Contains spam, malware, automated scraping, or attempts to abuse, overload, or bypass our free tier, payment flow, or AI drafting limits.\n• Use a memorial page, guestbook or candle for advertising, link schemes, or anything unrelated to remembering the person the page honours."
+    },
+    {
+      "id": "violations-and-termination",
+      "title": "Violations, Moderation & Termination",
+      "body": "Review & Notice: We may investigate reported content and, where appropriate, notify the page creator via the provided contact email or require prompt correction.\n\nContent Removal & Access Restriction: We reserve the right, at our sole discretion and with or without prior notice, to hide, edit, or permanently delete infringing or inappropriate photos, guestbook comments, or entire memorial pages.\n\nSuspension or Termination: For severe, repeated, or unlawful violations (including copyright infringement, harassment, or payment abuse), we may immediately restrict, suspend, or permanently terminate your access to the service and revoke upgraded features without refund.\n\nReporting & Appeals: Users or rights holders may report violations or request a review of moderation actions by contacting us at [hello@onlinememorial.shop](mailto:hello@onlinememorial.shop) with the relevant memorial page URL and supporting details."
     },
     {
       "id": "paid-plans",
@@ -37,6 +47,11 @@
           "body": "Everlight Memorial is a place to publish a tribute. It is not a funeral provider, funeral director or estate service, and nothing on the site is legal advice."
         }
       ]
+    },
+    {
+      "id": "disclaimer",
+      "title": "Disclaimer & Limitation of Liability",
+      "body": "The service is provided on an \"as is\" and \"as available\" basis, without warranties of any kind, express or implied. We do not promise that the site will be uninterrupted, error-free or available at any particular time, and we are not responsible for the accuracy, completeness, lawfulness or reliability of content published by users on memorial pages or in guestbooks.\n\nTo the fullest extent permitted by law, Everlight Memorial and its operator are not liable for any indirect, incidental, special or consequential damages, and our total liability for any claim arising from the service or these terms is capped at the amount you paid us for the plan the claim concerns. You agree to indemnify us against claims arising from content you publish or your misuse of the service."
     },
     {
       "id": "changes",

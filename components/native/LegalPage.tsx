@@ -11,6 +11,7 @@ export default function LegalPage({ content, config }: { route: Route; content: 
       <div className="band">
         <Container>
           <PageHead content={content} config={config} ledeOnly />
+          <p className="legal-updated">Last updated: 10 December 2026</p>
         </Container>
       </div>
       {content.sections.map((s) => (
