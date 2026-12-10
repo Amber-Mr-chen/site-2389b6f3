@@ -15,6 +15,9 @@ export default function ContactPage({ content, config }: { route: Route; content
       <div className="band">
         <Container>
           <PageHead content={content} config={config} ledeOnly />
+          <p className="contact-email-line">
+            Email: <a href="mailto:support@onlinememorial.shop">support@onlinememorial.shop</a>
+          </p>
           <Section id="contact-form" title={content.sections[0]?.title}>
             <ContactMessage t={t} id="contact-form-tool" />
           </Section>
