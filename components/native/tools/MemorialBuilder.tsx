@@ -200,6 +200,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
             <label className="field-label" htmlFor={`${id}-privacy`}>{t.mbPrivacyLabel}</label>
             <select
               id={`${id}-privacy`}
+              aria-describedby={`${id}-privacy-note`}
               data-tool-input="privacy"
               value={privacy}
               onChange={(event) => setPrivacy(event.target.value === "unlisted" ? "unlisted" : "public")}
@@ -207,6 +208,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
               <option value="public">{t.mbPrivacyOpen}</option>
               <option value="unlisted">{t.mbPrivacyRestricted}</option>
             </select>
+            <p id={`${id}-privacy-note`} className="field-hint">{privacy === "unlisted" ? "An unlisted memorial is not searchable. Anyone with its link can open it." : "People can find and share a public memorial."} <a href="/privacy/">Privacy policy</a></p>
           </div>
           <div className="tool-frame two">
             <div className="field">

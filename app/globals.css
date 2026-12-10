@@ -108,6 +108,7 @@
      min() keeps narrow fonts natural below the cap. */
   --measure: min(62ch, 700px);
   --container: 72rem;
+  --gutter: clamp(1.1rem, 4vw, 2.5rem);
 }
 
 * { box-sizing: border-box; }
@@ -250,14 +251,11 @@ main p, main li, main dd { text-wrap: pretty; }
 .section-grid > :only-child { grid-column: 1 / -1; max-width: var(--measure); margin-inline: auto; }
 /* A short figure beside a long text column reads as a void below the picture:
    the figure sticks, so it stays alongside the column for the whole scroll. */
-.section-grid > .section-figure { position: sticky; top: 5.5rem; }
-/* Tool-first pages: the tool is the page's subject and takes the wider track;
-   its side text is short, so it centers against the tool instead of leaving a
-   blank band beside it. */
-.section-grid-tool-first { align-items: center; }
-@media (min-width: 900px) {
-  .section-grid-tool-first { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); }
-}
+@media (min-width: 900px) { .section-grid > .section-figure:not(:has(+ .draft-table)) { position: sticky; top: 5.5rem; } }
+/* Keep variable-height forms and their notes in a centered reading flow. */
+.section-grid-tool-first { grid-template-columns: minmax(0, 1fr); width: min(100%, 48rem); margin-inline: auto; }
+.section-wide { width: min(100%, 48rem); margin-inline: auto; }
+.section-grid > :is(.draft-table, .section-wide) { grid-column: 1 / -1; }
 .prose-col { max-width: var(--measure); min-width: 0; }
 .section-figure { margin: 0; }
 .section-figure img { width: 100%; height: auto; border-radius: var(--radius); }
@@ -526,6 +524,7 @@ button.btn { width: auto; }
   gap: 2rem;
   grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
 }
+@media (max-width: 440px) { .sm-footergrid > :first-child { grid-column: 1 / -1; } }
 .sm-footgroup { display: flex; flex-direction: column; gap: 0.45rem; }
 .sm-footheading { font-family: var(--font-display); font-size: 1rem; color: var(--text); margin: 0 0 0.35rem; }
 .sm-footlink { color: var(--text-muted); text-decoration: none; padding: 0.3rem 0; min-height: 24px; display: inline-block; }

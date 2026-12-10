@@ -129,8 +129,8 @@ export function LegalSection({ s }: { s: PageSection }) {
   return (
     <section className="band" id={s.id}>
       <Container_>
-        <h2>{s.title}</h2>
         <div className="legal-body">
+          <h2>{s.title}</h2>
           <Rich text={s.body} />
         </div>
       </Container_>

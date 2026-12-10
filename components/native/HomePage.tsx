@@ -66,6 +66,19 @@ export default function HomePage({ route, content, config }: Props) {
                   <div>
                     <h2>{section.title}</h2>
                     <div className="prose"><Rich text={section.body} /></div>
+
+                  </div>
+                  {section.image ? (
+                    <figure className="section-figure">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={section.image.src} alt={section.image.alt} width={imageSize(section.image.src).width} height={imageSize(section.image.src).height} loading="lazy" />
+                      <figcaption>
+                        {section.image.credit ? (
+                          <a href={section.image.sourceUrl} rel="noopener">{section.image.credit}</a>
+                        ) : null}
+                      </figcaption>
+                    </figure>
+                  ) : null}
                     {section.items?.length ? (
                       <table className="draft-table">
                         <thead>
@@ -81,18 +94,6 @@ export default function HomePage({ route, content, config }: Props) {
                         </tbody>
                       </table>
                     ) : null}
-                  </div>
-                  {section.image ? (
-                    <figure className="section-figure">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={section.image.src} alt={section.image.alt} width={imageSize(section.image.src).width} height={imageSize(section.image.src).height} loading="lazy" />
-                      <figcaption>
-                        {section.image.credit ? (
-                          <a href={section.image.sourceUrl} rel="noopener">{section.image.credit}</a>
-                        ) : null}
-                      </figcaption>
-                    </figure>
-                  ) : null}
                 </div>
               </section>
             );
@@ -130,7 +131,6 @@ export default function HomePage({ route, content, config }: Props) {
                     </div>
                     <a className="btn btn-secondary" href="/light-a-virtual-candle/">{t.homeCandleRitualCta}</a>
                   </div>
-                  <div className="ritual-side">
                     {section.image ? (
                       <figure className="section-figure">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -142,6 +142,7 @@ export default function HomePage({ route, content, config }: Props) {
                         </figcaption>
                       </figure>
                     ) : null}
+                  <div className="section-wide">
                     <CandleLighter t={t} id="home-candle" />
                   </div>
                 </div>
@@ -154,6 +155,18 @@ export default function HomePage({ route, content, config }: Props) {
                 <div>
                   <h2>{section.title}</h2>
                   <div className="prose"><Rich text={section.body} /></div>
+                </div>
+                {section.image ? (
+                  <figure className="section-figure">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={section.image.src} alt={section.image.alt} width={imageSize(section.image.src).width} height={imageSize(section.image.src).height} loading="lazy" />
+                    <figcaption>
+                      {section.image.credit ? (
+                        <a href={section.image.sourceUrl} rel="noopener">{section.image.credit}</a>
+                      ) : null}
+                    </figcaption>
+                  </figure>
+                ) : null}
                   {section.items?.length ? (
                     <table className="draft-table">
                       <thead>
@@ -169,18 +182,6 @@ export default function HomePage({ route, content, config }: Props) {
                       </tbody>
                     </table>
                   ) : null}
-                </div>
-                {section.image ? (
-                  <figure className="section-figure">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={section.image.src} alt={section.image.alt} width={imageSize(section.image.src).width} height={imageSize(section.image.src).height} loading="lazy" />
-                    <figcaption>
-                      {section.image.credit ? (
-                        <a href={section.image.sourceUrl} rel="noopener">{section.image.credit}</a>
-                      ) : null}
-                    </figcaption>
-                  </figure>
-                ) : null}
               </div>
             </section>
           );
