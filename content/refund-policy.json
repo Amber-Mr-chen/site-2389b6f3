@@ -1,8 +1,8 @@
 {
   "title": "Refund Policy — Everlight Memorial",
-  "description": "Everlight Memorial's plans are one-time purchases that never renew. If a plan does not work as described, write to us and we will review a refund.",
+  "description": "Everlight Memorial's plans are one-time purchases that never renew, and each is refundable within 7 days of purchase if you're not satisfied. One message is enough: the plan name, the purchase email and the purchase date.",
   "h1": "Refund Policy",
-  "heroText": "",
+  "heroText": "Every paid plan is a one-time purchase, and we refund it within 7 days of purchase if the plan did not work as described or you are not satisfied. One message is enough: include the plan name, the purchase email and the date of purchase.",
   "ctas": [
     {
       "label": "Request a refund",
@@ -14,18 +14,12 @@
     {
       "id": "one-time-purchases",
       "title": "One-time purchases, nothing to cancel",
-      "body": "Tribute and Legacy are one-time purchases. Neither renews, and neither charges again, so there is no subscription to cancel. Each plan runs for 31 days from the day you buy it, and its generations end when the plan does.",
-      "items": [
-        {
-          "title": "If a plan does not work as described",
-          "body": "Write through the form on our contact page with the email you used at checkout and what went wrong. We review each request individually and refund in the clear cases, and we will tell you honestly when we cannot."
-        }
-      ]
+      "body": "Tribute and Legacy are one-time purchases. Neither renews, and neither charges again, so there is no subscription to cancel. Each plan runs for 31 days from the day you buy it, and its generations end when the plan does.\n\nIf a plan does not work as described — or you are simply not satisfied with it — refunds are given within 7 days of purchase. Write through the form on our contact page with the email you used at checkout and what went wrong; one message is enough. We will tell you honestly if a request arrives after the 7-day window."
     },
     {
       "id": "how-to-request",
       "title": "How to ask for a refund",
-      "body": "One message is enough. Tell us which plan you bought, the email used at checkout, and the date of the purchase.",
+      "body": "One message is enough. Tell us which plan you bought, the email used at checkout, and the date of the purchase — and send it within 7 days of buying, because that is the refund window.",
       "steps": [
         {
           "title": "1. Write through the contact form",
@@ -45,7 +39,7 @@
     },
     {
       "question": "What should I include in a refund request?",
-      "answer": "The plan name, the purchase date, the email you used at checkout, and what did not work as described. We review each request individually and reply to all of them."
+      "answer": "The plan name, the purchase date, the email you used at checkout, and what did not work as described — or simply that you are not satisfied. Requests within 7 days of purchase are refunded, and we reply to all of them."
     }
   ],
   "schema": {
