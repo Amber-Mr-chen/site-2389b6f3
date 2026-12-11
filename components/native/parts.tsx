@@ -108,11 +108,11 @@ export function FaqSection({ faq, config, id, image }: { faq: NonNullable<PageCo
   );
 }
 
-export function ClosingSection({ config, heading, body, cta, href }: { config: SiteConfig; heading: string; body: string; cta: string; href: string }) {
+export function ClosingSection({ config, heading, body, cta, href, alignWithSections }: { alignWithSections?: boolean; config: SiteConfig; heading: string; body: string; cta: string; href: string }) {
   return (
     <section className="band band-warm">
       <Container_>
-        <div className="closing">
+        <div className={alignWithSections ? "prose" : "closing"}>
           <h2>{heading}</h2>
           <p className="lede">{body}</p>
           <a className="btn btn-primary" href={href}>
