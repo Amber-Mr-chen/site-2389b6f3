@@ -11,7 +11,7 @@
     },
     {
       "label": "See a finished example",
-      "href": "/examples/",
+      "href": "/m/margaret-ellis/",
       "primary": false
     }
   ],
@@ -39,7 +39,7 @@
         },
         {
           "title": "Your privacy choice",
-          "body": "Publish openly with a public link, or keep the page findable only by the people you send it to."
+          "body": "Choose a public or unlisted page. Anyone who receives an unlisted link can open it."
         }
       ],
       "image": {
@@ -68,7 +68,7 @@
         },
         {
           "title": "Set the privacy",
-          "body": "Decide who finds the page. A public link suits a family inviting a whole community; a private link suits a small family circle. You choose this before publishing and can change it later."
+          "body": "Decide who finds the page. A public link suits a family inviting a whole community; an unlisted link is not listed publicly, but can still be forwarded. You choose this before publishing and can change it later."
         },
         {
           "title": "Publish and share",
@@ -141,7 +141,7 @@
     },
     {
       "question": "Can we keep the page private?",
-      "answer": "Yes. When you publish, you choose a public link or a private one. A private page is reached only by people you send the link to."
+      "answer": "Choose Unlisted to keep the page out of public listings. This is not an invitation or password check: anyone with the link can open it."
     },
     {
       "question": "Can we edit the page after publishing?",
@@ -185,7 +185,7 @@
             "name": "Can we keep the page private?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. When you publish, you choose a public link or a private one. A private page is reached only by people you send the link to."
+              "text": "Choose Unlisted to keep the page out of public listings. This is not an invitation or password check: anyone with the link can open it."
             }
           },
           {

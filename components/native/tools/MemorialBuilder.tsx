@@ -67,7 +67,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
   const [died, setDied] = useState("");
   const [story, setStory] = useState("");
   const [service, setService] = useState("");
-  const [privacy, setPrivacy] = useState<"public" | "unlisted">("public");
+  const [privacy, setPrivacy] = useState<"public" | "unlisted">("unlisted");
   const [photos, setPhotos] = useState<File[]>([]);
   const [thumbs, setThumbs] = useState<string[]>([]);
   const [limitHit, setLimitHit] = useState(false);
@@ -258,6 +258,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
     <PaywallMoments>
       <section className="tool-card" id={id} data-tool="memorial-builder" data-capability="memorial-builder" data-operation="tool-spec" data-state={busy ? "working" : result ? "success" : error ? "error" : "idle"} aria-label={t.mbHeading}>
         <h2>{t.mbHeading}</h2>
+        {id === "builder-tool" && <p className="field-hint"><a href="/m/margaret-ellis/" target="_blank" rel="noopener noreferrer">See a sample memorial (opens in a new tab)</a></p>}
         <div className="tool-frame">
           <div className="field">
             <label className="field-label" htmlFor={`${id}-name`}>{t.mbNameLabel}</label>
@@ -285,7 +286,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
               <option value="public">{t.mbPrivacyOpen}</option>
               <option value="unlisted">{t.mbPrivacyRestricted}</option>
             </select>
-            <p id={`${id}-privacy-note`} className="field-hint">{privacy === "unlisted" ? "An unlisted memorial is not searchable. Anyone with its link can open it." : "People can find and share a public memorial."} <a href="/privacy/">Privacy policy</a></p>
+            <p id={`${id}-privacy-note`} className="field-hint">{privacy === "unlisted" ? "Not listed publicly. Anyone with the link can open it, even if it’s forwarded." : "Anyone can view and share this page. It may appear in search results."} <a href="/privacy/">Privacy policy</a></p>
           </div>
           {optionalFields}
         </div>
