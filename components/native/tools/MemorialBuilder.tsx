@@ -21,6 +21,7 @@ type Strings = {
   mbServiceLabel: string;
   mbServicePlaceholder: string;
   mbPrivacyLabel: string;
+  mbSampleLink: string;
   mbPrivacyOpen: string;
   mbPrivacyRestricted: string;
   mbPhotosLabel: string;
@@ -67,7 +68,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
   const [died, setDied] = useState("");
   const [story, setStory] = useState("");
   const [service, setService] = useState("");
-  const [privacy, setPrivacy] = useState<"public" | "unlisted">("public");
+  const [privacy, setPrivacy] = useState<"public" | "unlisted">("unlisted");
   const [photos, setPhotos] = useState<File[]>([]);
   const [thumbs, setThumbs] = useState<string[]>([]);
   const [limitHit, setLimitHit] = useState(false);
@@ -272,6 +273,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
               onChange={(event) => setName(event.target.value)}
               aria-required="true"
             />
+            {id === "builder-tool" && <a className="field-hint" href="/m/margaret-ellis/">{t.mbSampleLink}</a>}
           </div>
           <div className="field">
             <label className="field-label" htmlFor={`${id}-privacy`}>{t.mbPrivacyLabel}</label>
@@ -285,7 +287,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
               <option value="public">{t.mbPrivacyOpen}</option>
               <option value="unlisted">{t.mbPrivacyRestricted}</option>
             </select>
-            <p id={`${id}-privacy-note`} className="field-hint">{privacy === "unlisted" ? "An unlisted memorial is not searchable. Anyone with its link can open it." : "People can find and share a public memorial."} <a href="/privacy/">Privacy policy</a></p>
+            <p id={`${id}-privacy-note`} className="field-hint">{privacy === "unlisted" ? "An unlisted memorial is not searchable. Anyone with the link can open it, even if it was forwarded to them." : "People can find and share a public memorial."} <a href="/privacy/">Privacy policy</a></p>
           </div>
           {optionalFields}
         </div>
