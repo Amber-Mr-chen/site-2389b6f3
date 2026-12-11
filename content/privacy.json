@@ -1,39 +1,45 @@
 {
-  "title": "Privacy Policy | Everlight Memorial",
-  "description": "See how Everlight Memorial handles memorial content, obituary drafts, payments and requests to correct or remove information.",
+  "title": "Privacy Policy — Everlight Memorial",
+  "description": "Privacy Policy for Everlight Memorial: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "This privacy policy explains how Everlight Memorial handles information when you create or visit a memorial, draft an obituary, make a purchase or contact the site.",
+  "heroText": "This page states the privacy policy for Everlight Memorial. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "memorial-information",
-      "title": "Memorial content and access",
-      "body": "We store the details, photos and tributes you submit to display and manage the memorial. Only add information and images you have permission to share."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser, or Google Gemini for the paid tools that run on a server; legal basis: contract); Account email (source: the visitor, at sign-in; purpose: sign-in, purchases and the receipts and notices that go with them; retention: while the account is open, then deleted on request; processor: the site's sign-in provider; legal basis: contract); Payment details (source: the visitor, at checkout; purpose: to take payment; retention: held by the payment provider, never by this site; processor: the hosted payment provider; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "obituary-drafts",
-      "title": "How drafts are processed",
-      "body": "Free obituary drafts are made on your own device and are not uploaded. For paid cloud drafting, your answers are sent to our server to produce editable text."
+      "id": "processors",
+      "title": "Processors",
+      "body": "Who processes this data: the visitor's own browser, or Google Gemini for the paid tools that run on a server handles What a visitor gives the tool (files, text, settings); the site's sign-in provider handles Account email; the hosted payment provider handles Payment details. No other party receives it."
     },
     {
-      "id": "purchases-and-measurement",
-      "title": "Purchases and site use",
-      "body": "We use purchase information to provide paid access and handle billing questions. We do not sell information to data brokers; the [cookie policy](/cookies/) explains how we measure site use."
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it; Account email: while the account is open, then deleted on request; Payment details: held by the payment provider, never by this site. When that period ends, the data is deleted."
     },
     {
-      "id": "corrections-and-deletion",
-      "title": "Corrections and removal",
-      "body": "Use the [contact form](/contact/) to ask us to correct or remove a page, tribute or account. Identify the content without sending a management link; we may need to verify that you have authority to make the request."
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Photos that you add to a memorial are stored for display on that page. An unlisted page is accessible to anyone who receives or forwards its visitor link. For a removal request or image complaint, [contact Everlight Memorial](/contact/). Do not include a private management link."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Privacy Policy",
-        "url": "https://onlinememorial.shop/privacy/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-11"
   }
 }

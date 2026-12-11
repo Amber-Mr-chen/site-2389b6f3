@@ -7,51 +7,26 @@ import { CtaLink, PageHead, Rich } from "./parts";
 import { RecordTable } from "./content-parts";
 
 export default function PricingPage({ content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
-  const plans = content.sections.find((s) => s.id === "plans");
-  const comparison = content.sections.find((s) => s.id === "comparison");
-  const faqNote = content.sections.find((s) => s.id === "faq");
   return (
-    <main id="main">
-      <div className="band">
-        <Container>
-          <PageHead content={content} config={config} />
-        </Container>
-      </div>
-      {plans ? (
-        <Section id={plans.id} title={plans.title} lead={plans.body}>
-          <div className="grid-cards">
-            {plans.items?.map((plan) => (
-              <div key={plan.title} className="card plan-card">
-                <h3>{plan.title}</h3>
-                <Rich text={plan.body} />
-              </div>
-            ))}
-          </div>
+    <main id="main" className="plans-page">
+      <div className="band"><Container><PageHead content={{...content, ctas: []}} config={config} /></Container></div>
+      {content.sections.map(section => section.table ? (
+        <section className="band" id={section.id} key={section.id}><Container>
+          <details className="plan-comparison"><summary>{section.title}</summary><Rich text={section.body} /><RecordTable table={section.table} /></details>
+        </Container></section>
+      ) : (
+        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          {section.items ? <div className="grid-cards plan-grid">{section.items.map(plan => {
+            const button = content.ctas?.find(c => c.product === plan.title.toLowerCase()) ?? content.ctas?.find(c => !c.product);
+            const price = plan.body.match(/^\$\d+(?: once)?/);
+            return <article key={plan.title} className="card plan-card"><h3>{plan.title}</h3>
+              {price && <p className="plan-price">{price[0]}</p>}
+              <Rich text={price ? plan.body.slice(price[0].length).replace(/^\.\s*/, '') : plan.body} />
+              {button && <CtaLink cta={button} config={config} />}
+            </article>;
+          })}</div> : section.id === 'faq' && content.faq && <FaqInline faq={content.faq} />}
         </Section>
-      ) : null}
-      {comparison ? (
-        <Section id={comparison.id} title={comparison.title} lead={comparison.body} band>
-          {comparison.table ? <RecordTable table={comparison.table} /> : null}
-        </Section>
-      ) : null}
-      {faqNote ? (
-        <section className="band band-warm" id="faq">
-          <Container>
-            <h2>{faqNote.title}</h2>
-            <div className="prose measure">
-              <Rich text={faqNote.body} />
-            </div>
-            {content.faq?.length ? <FaqInline faq={content.faq} /> : null}
-            {content.ctas?.length ? (
-              <div className="cta-row">
-                {content.ctas.map((cta) => (
-                  <CtaLink key={cta.label} cta={cta} config={config} />
-                ))}
-              </div>
-            ) : null}
-          </Container>
-        </section>
-      ) : null}
+      ))}
     </main>
   );
 }

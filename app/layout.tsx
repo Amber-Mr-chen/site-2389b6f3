@@ -21,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {children}
       <FunnelEvents />
       {process.env.NEXT_PUBLIC_BUILD_ENV === "production" && (
-        <ProductionAnalytics tags={config.analyticsTags} requiresConsent={config.runtimePrivacy.requiresConsent} />
+        <ProductionAnalytics tags={(config as typeof config & { analyticsTags?: React.ComponentProps<typeof ProductionAnalytics>["tags"] }).analyticsTags ?? {}} requiresConsent={config.runtimePrivacy.requiresConsent} />
       )}
     </>
   );

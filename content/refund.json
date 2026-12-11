@@ -1,25 +1,25 @@
 {
-  "title": "Refund Policy | Everlight Memorial",
-  "description": "See when you can get a refund for an Everlight Memorial purchase and what to include in your request.",
+  "title": "Refund Policy — Everlight Memorial",
+  "description": "Refund Policy for Everlight Memorial: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "If your paid plan did not work as described or you are not satisfied, we will refund your purchase if you request it within 7 days of buying.",
+  "heroText": "This page states the refund policy for Everlight Memorial. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "request",
-      "title": "Request a refund",
-      "body": "Use the [contact form](/contact/) and include the plan name, the purchase date, and the email you used at checkout. Tell us what didn’t work or that you weren’t satisfied."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Tribute and Legacy are one-time purchases. If your plan did not work as described or you are not satisfied, request a refund within 7 days of purchase. Use the [contact form](/contact/) and include the plan name, purchase date and checkout email. See the [full refund policy](/refund-policy/)."
     },
     {
-      "id": "renewal",
-      "title": "No renewal to cancel",
-      "body": "Tribute and Legacy are one-time purchases, so there’s no subscription to cancel. Read the [full refund policy](/refund-policy/) for the terms that apply to your purchase."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Refund Policy",
-    "url": "https://onlinememorial.shop/refund/"
+    "dateModified": "2026-12-11"
   }
 }

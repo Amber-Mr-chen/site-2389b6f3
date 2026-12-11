@@ -39,7 +39,7 @@ export function RecordTable({ table }: { table: PageTable }) {
             <tr key={i}>
               <th scope="row">{row.cells[0]}</th>
               {table.columns.slice(1).map((_, j) => (
-                <td key={j}>{row.cells[j + 1] ?? "—"}</td>
+                <td key={j} data-column={table.columns[j + 1]}>{row.cells[j + 1] ?? "—"}</td>
               ))}
             </tr>
           ))}

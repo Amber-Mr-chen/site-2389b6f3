@@ -27,6 +27,8 @@ type Strings = {
   mbPhotosLabel: string;
   mbPhotosButton: string;
   mbPhotosHint: string;
+  mbPhotoRights: string;
+  mbPhotoContact: string;
   mbRemovePhoto: string;
   mbNameRequired: string;
   mbCreateReady: string;
@@ -227,6 +229,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
                 {t.mbPhotosButton}
               </button>
               <p className="hint">{photos.length > 0 ? countLabel : t.mbPhotosHint}</p>
+              <p className="hint">{t.mbPhotoRights} <a href="/contact/">{t.mbPhotoContact}</a></p>
             </div>
             {photos.length > 0 ? (
               <div className="photo-strip">
@@ -305,6 +308,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
             className="btn btn-primary"
             data-tool-primary
             data-jtbd-action="run"
+            aria-disabled={!ready || busy || undefined}
             aria-busy={busy ? "true" : undefined}
             onClick={publish}
           >
@@ -322,7 +326,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
             <p className="result-sub">
               <span className="field-label" style={{ display: "block", marginBottom: "0.3rem" }}>{t.mbShareLinkLabel}</span>
               <span className="share-row">
-                <input type="text" readOnly value={new URL(result.url, window.location.href).href} aria-label={t.mbShareLinkLabel} />
+                <input type="text" readOnly onFocus={event => event.currentTarget.select()} value={new URL(result.url, window.location.href).href} aria-label={t.mbShareLinkLabel} />
                 <button type="button" className="btn btn-secondary" onClick={copyLink}>
                   {copied ? t.mbCopied : t.mbCopyLink}
                 </button>

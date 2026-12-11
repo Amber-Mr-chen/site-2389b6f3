@@ -220,7 +220,9 @@ export default {
       void preview;
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers: merged });
     }
-    if (pathname === "/m" || pathname.startsWith("/m/")) {
+    // Only the three published fictional examples are static. Keep all family and editor routes dynamic.
+    const staticExample = /^\/m\/(?:margaret-ellis|peter-lawton|barney)\/?$/.test(pathname);
+    if (!staticExample && (pathname === "/m" || pathname.startsWith("/m/"))) {
       const { ensureSchema } = await import("./backend/core.mjs");
       await ensureSchema(env.DB);
       const { handleMemorialRoute } = await import("./backend/page-m.mjs");
