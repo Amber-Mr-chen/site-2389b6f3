@@ -16,7 +16,7 @@ const LIMITS = {
   tribute: { memorial_pages: 1, video_tribute_seconds: 180, photos_per_memorial: 100, metered_units_per_month: 60 },
   legacy: { memorial_pages: 1, video_tribute_seconds: 300, photos_per_memorial: 1000, metered_units_per_month: 300 },
 };
-const REFUSED_EVENTS = new Set(["checkout_started", "checkout_completed", "purchase", "refund"]);
+const REFUSED_EVENTS = new Set(["checkout_auth_required", "checkout_completed", "checkout_error", "checkout_opened", "checkout_started", "purchase", "refund"]);
 
 const err = (status, error, detail) => json({ error, ...(detail ? { detail } : {}) }, status);
 
@@ -159,7 +159,7 @@ export async function handleApi(request, env, ctx) {
       }
       const state = hex(16);
       const returnTo = secureOrigin(url, url.searchParams.get("return") || "/");
-      const headers = { "set-cookie": `w_state=${state}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=600` };
+      const headers = { "set-cookie": [`w_state=${state}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=600`, `w_return=${encodeURIComponent(returnTo.slice(url.origin.length))}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=600`] };
       const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
       auth.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
       auth.searchParams.set("redirect_uri", `${url.origin}/api/auth/google/callback`);
@@ -204,11 +204,14 @@ export async function handleApi(request, env, ctx) {
         "INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, visitor_id, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
       ).bind(nano("sess", 8), await sha256Hex(token), sub, email, visitorKey(request), nowIso(),
         new Date(Date.now() + 30 * 864e5).toISOString()).run();
-      const returnTo = secureOrigin(url, url.searchParams.get("return") || "/");
+      const saved = (request.headers.get("cookie") || "").match(/(?:^|;\s*)w_return=([^;]+)/);
+      const returnTo = secureOrigin(url, saved ? decodeURIComponent(saved[1]) : "/");
       // Two cookies: the HttpOnly session the Worker reads, plus a JS-readable hint so the
       // page knows a session is stored before it asks /api/auth/me.
       return redirect(returnTo, 302, {
         "set-cookie": [
+          "w_return=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
+          "w_state=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
           `shipsite_session=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000`,
           "shipsite_session_hint=1; Secure; SameSite=Lax; Path=/; Max-Age=2592000",
         ],
@@ -245,6 +248,7 @@ export async function handleApi(request, env, ctx) {
       if (!tier) return err(400, "invalid_plan", "Choose the Tribute or Legacy pass.");
       const session = await getSession(db, request);
       if (!session) {
+        await siteEvent(db, "checkout_auth_required", "/pricing/", { plan_id: plan, offer_id: offer || null });
         const backQuery = offer ? `plan=${plan}&offer=${encodeURIComponent(offer)}` : `plan=${plan}`;
         const back = `/api/auth/google/start?return=${encodeURIComponent(`/api/pay/checkout?${backQuery}`)}`;
         if (htmlPlease) return redirect(back, 302);
@@ -253,6 +257,7 @@ export async function handleApi(request, env, ctx) {
       const client = waffo(env);
       const productId = plan === "tribute" ? env.WOFFO_PRODUCT_TRIBUTE : env.WOFFO_PRODUCT_LEGACY;
       if (!client || !productId || !env.WOFFO_STORE_ID) {
+        await siteEvent(db, "checkout_error", "/pricing/", { plan_id: plan, reason: "payment_not_configured" }, session.user_email);
         if (htmlPlease) return redirect("/pricing/?checkout=unavailable", 302);
         return err(503, "payment_not_configured");
       }
@@ -269,7 +274,9 @@ export async function handleApi(request, env, ctx) {
           buyerEmail: session.user_email,
           orderMerchantExternalId: orderId,
         });
+        if (new URL(checkout.checkoutUrl).protocol !== "https:") throw new Error("Invalid checkout URL");
       } catch (e) {
+        await siteEvent(db, "checkout_error", "/pricing/", { plan_id: plan, order_id: orderId, reason: "provider_failure" }, session.user_email);
         await db.prepare("UPDATE orders SET status = 'failed', updated_at = ? WHERE id = ?").bind(nowIso(), orderId).run();
         return err(502, "checkout_failed", "The payment provider did not return a checkout. Nothing was charged.");
       }
@@ -280,6 +287,7 @@ export async function handleApi(request, env, ctx) {
         order_id: orderId,
         provider: "waffo",
       }, session.user_email);
+      await siteEvent(db, "checkout_opened", "/pricing/", { plan_id: plan, order_id: orderId, provider: "waffo" }, session.user_email);
       return redirect(checkout.checkoutUrl, 303);
     }
     if (path === "/api/pay/return" && method === "GET") {

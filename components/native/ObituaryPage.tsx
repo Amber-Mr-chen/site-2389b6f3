@@ -90,13 +90,7 @@ export default function ObituaryPage({ content, config }: Props) {
           <div className="hero-copy hero-copy-narrow">
             <h1>{content.h1}</h1>
             <p className="lede">{withLinks(content.heroText)}</p>
-            {content.ctas?.length ? (
-              <div className="cta-row">
-                {content.ctas.map((cta) => (
-                  <CtaLink key={cta.label} cta={cta} config={config} />
-                ))}
-              </div>
-            ) : null}
+
           </div>
         </section>
 
@@ -105,6 +99,13 @@ export default function ObituaryPage({ content, config }: Props) {
             <ObituaryWriter t={t} offer={offer} id="writer-tool" />
             <div className="prose-col">
               <h2>{toolSection?.title}</h2>
+            {content.ctas?.length ? (
+              <div className="cta-row">
+                {content.ctas.map((cta) => (
+                  <CtaLink key={cta.label} cta={cta} config={config} />
+                ))}
+              </div>
+            ) : null}
               <div className="prose">{toolSection ? <Rich text={toolSection.body} /> : null}</div>
             </div>
           </div>

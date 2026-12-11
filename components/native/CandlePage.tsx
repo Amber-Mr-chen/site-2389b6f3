@@ -16,7 +16,7 @@ function SectionText({ section }: { section: PageSection }) {
       <h2>{section.title}</h2>
       <div className="prose"><Rich text={section.body} /></div>
       {section.steps?.length ? (
-        <ol className="step-list">
+        <ol className="step-list ss-cards">
           {section.steps.map((step) => (
             <li key={step.title}>
               <h3>{step.title}</h3>
@@ -65,22 +65,15 @@ export default function CandlePage({ content, config }: Props) {
         <section className="band hero-band hero-band-tight">
           <div className="hero-copy hero-copy-narrow">
             <h1>{content.h1}</h1>
-            <p className="lede">{withLinks(content.heroText)}</p>
-            {content.ctas?.length ? (
-              <div className="cta-row">
-                {content.ctas.map((cta) => (
-                  <CtaLink key={cta.label} cta={cta} config={config} />
-                ))}
-              </div>
-            ) : null}
+            <p className="lede">{withLinks(content.heroText.split(". ")[0].replace(/\.?$/, "."))}</p>
           </div>
+          <div><CandleLighter t={t} id="candle-tool" /></div>
         </section>
-
-        <section className="band" id="candle-tool">
-          <div className="section-grid section-grid-tool-first">
-            <CandleLighter t={t} id="candle-tool" />
+        <section className="band" id="candle-guide">
+          <div>
             <div className="prose-col">
               <h2>{toolSection?.title}</h2>
+              {content.heroText.includes(". ") ? <p>{withLinks(content.heroText.split(". ").slice(1).join(". "))}</p> : null}
               <div className="prose">{toolSection ? <Rich text={toolSection.body} /> : null}</div>
             </div>
           </div>
@@ -104,7 +97,7 @@ export default function CandlePage({ content, config }: Props) {
         {rest.map((section, index) => (
           <section className={index % 2 === 0 ? "band band-warm" : "band"} key={section.id} id={section.id}>
             <div className={section.image ? "section-grid" : undefined}>
-              <SectionText section={section} />
+              <div><SectionText section={section} /></div>
               <SectionFigure section={section} />
             </div>
           </section>

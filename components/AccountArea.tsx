@@ -36,7 +36,7 @@ export type AccountUser = { email: string; name: string | null; picture: string 
 export type Account =
   | { status: "loading" }
   | { status: "signed-out"; signInReady: boolean }
-  | { status: "signed-in"; user: AccountUser; plan: string; subscription: boolean };
+  | { status: "signed-in"; user: AccountUser; plan: string; validUntil?: string; subscription: boolean };
 
 const HINT_COOKIE = "shipsite_session_hint";
 
@@ -51,7 +51,7 @@ function clearSessionHint(): void {
 
 /** The signed-in user in an account answer, whatever its envelope ({data: …}, signedIn or authenticated, or this
  * site's {signed_in, email, account_id, pass} with pass.tier as the plan). */
-export function accountOf(body: unknown): { user: AccountUser; plan: string; subscription: boolean } | null {
+export function accountOf(body: unknown): { user: AccountUser; plan: string; validUntil?: string; subscription: boolean } | null {
   const outer = body && typeof body === "object" ? body as Record<string, unknown> : null;
   const data = outer && outer.data && typeof outer.data === "object" ? outer.data as Record<string, unknown> : outer;
   if (!data || data.signedIn === false || data.authenticated === false || data.signed_in === false) return null;
@@ -63,6 +63,7 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
   return {
     user: { email, name: raw?.name ? String(raw.name) : null, picture: typeof raw?.picture === "string" && /^https:\/\//.test(raw.picture) ? raw.picture : null },
     plan,
+    validUntil: typeof pass?.valid_until === "string" && Number.isFinite(Date.parse(pass.valid_until)) ? pass.valid_until : undefined,
     subscription: data.subscription === true
       || (data.subscription === undefined && pass != null && pass.tier !== "free" && plan !== "free"),
   };
@@ -186,7 +187,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const [here, setHere] = useState("/");
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
-  useEffect(() => { const u = new URL(document.URL); setHere(`${u.pathname}${u.search}`); }, []);
+  useEffect(() => { const u = new URL(document.URL); setHere(`${u.pathname}${u.search}${u.hash}`); }, []);
   useEffect(() => {
     if (!open) return;
     const away = (event: MouseEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
@@ -216,7 +217,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const shownPlan = planName?.(plan) ?? (plan === "free" ? "Free" : plan.charAt(0).toUpperCase() + plan.slice(1));
   const items = (
     <>
-      <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
+      <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}{account.validUntil && plan !== "free" ? ` · Ends ${new Date(account.validUntil).toLocaleDateString("en-US", { dateStyle: "medium" })}` : ""}</p>
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
         : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}

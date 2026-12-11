@@ -87,22 +87,22 @@ export function FaqSection({ faq, config, id, image }: { faq: NonNullable<PageCo
     <section className="band band-warm" id={id}>
       <Container_>
         <h2>{t.faqHeading}</h2>
-        <dl className="faq-list">
-          {faq.map((entry, i) => (
-            <Fragment key={entry.question}>
-              <div className="faq-item">
-                <dt>{entry.question}</dt>
-                <dd>{withLinks(entry.answer)}</dd>
-              </div>
-              {image && i === 2 ? (
-                <figure className="faq-figure">
-                  <img src={image.src} alt={image.alt} width={1200} height={400} loading="lazy" decoding="async" />
-                  {image.credit ? <figcaption>{image.credit}{image.sourceUrl ? <> · <a href={image.sourceUrl} rel="noopener">source</a></> : null}</figcaption> : null}
-                </figure>
-              ) : null}
-            </Fragment>
+        <div className={image ? "media-split" : undefined}>
+        <div className="faq-list">
+          {faq.map(entry => (
+            <details className="faq-item" key={entry.question}>
+              <summary>{entry.question}</summary>
+              <p>{withLinks(entry.answer)}</p>
+            </details>
           ))}
-        </dl>
+        </div>
+        {image ? (
+          <figure className="faq-figure">
+            <img src={image.src} alt={image.alt} width={1200} height={400} loading="lazy" decoding="async" />
+            {image.credit ? <figcaption>{image.credit}{image.sourceUrl ? <> · <a href={image.sourceUrl} rel="noopener">source</a></> : null}</figcaption> : null}
+          </figure>
+        ) : null}
+        </div>
       </Container_>
     </section>
   );
@@ -114,7 +114,7 @@ export function ClosingSection({ config, heading, body, cta, href }: { config: S
       <Container_>
         <div className="closing">
           <h2>{heading}</h2>
-          <p>{body}</p>
+          <p className="lede">{body}</p>
           <a className="btn btn-primary" href={href}>
             {cta}
           </a>
@@ -129,8 +129,8 @@ export function LegalSection({ s }: { s: PageSection }) {
   return (
     <section className="band" id={s.id}>
       <Container_>
-        <h2>{s.title}</h2>
         <div className="legal-body">
+          <h2>{s.title}</h2>
           <Rich text={s.body} />
         </div>
       </Container_>
