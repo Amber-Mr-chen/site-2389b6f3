@@ -31,6 +31,7 @@ type Strings = {
   mbPhotoContact: string;
   mbRemovePhoto: string;
   mbNameRequired: string;
+  mbShowResult: string;
   mbCreateReady: string;
   mbCreateWaiting: string;
   mbCreating: string;
@@ -40,7 +41,7 @@ type Strings = {
   mbUnlistedNote: string;
   mbShareLinkLabel: string;
   mbCopyLink: string;
-  mbCopied: string;
+  mbCopied: string; mbManual: string; mbManage: string; mbRetry: string; mbOpenVisitor: string;
   mbLimitTitle: string;
   mbLimitFree: string;
   mbLimitPaid: string;
@@ -59,7 +60,7 @@ type Strings = {
   mbPhotosFailed: string;
 };
 
-type Published = { slug: string; url: string; name: string; dates: string; unlisted: boolean };
+type Published = { edit: string; story: string; slug: string; url: string; name: string; dates: string; unlisted: boolean };
 
 const FREE_PHOTOS = 10;
 const PAID_PHOTOS = 100;
@@ -77,6 +78,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Published | null>(null);
+  const [manual, setManual] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const nameRef = useRef<HTMLInputElement | null>(null);
@@ -99,6 +101,19 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
     setThumbs((prev) => prev.filter((_, i) => i !== index));
   };
 
+  const [remaining, setRemaining] = useState<File[]>([]);
+  const uploadRemaining = async (slug: string, token: string, files: File[]) => {
+    setBusy(true); setError(null);
+    try {
+      for (let i = 0; i < files.length; i++) {
+        setRemaining(files.slice(i));
+        const form = new FormData(); form.append("token", token); form.append("file", files[i]);
+        const response = await fetch(`/api/memorials/${encodeURIComponent(slug)}/photos`, { method: "POST", body: form, signal: AbortSignal.timeout(20000) });
+        if (!response.ok) throw Error();
+      }
+      setRemaining([]);
+    } catch { setError(t.mbPhotosFailed); } finally { setBusy(false); }
+  };
   const publish = async () => {
     if (!ready) {
       setError(t.mbNameRequired);
@@ -128,37 +143,17 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
         | null;
       if (!res.ok || !data?.slug) throw new Error(data?.error || "publish_failed");
       const slug = data.slug;
-      // The photos endpoint authenticates each upload with the manage token
-      // the create call returned (form field "token"), and takes one photo
-      // per request in the form field "file".
-      let photosFailed = false;
-      if (photos.length > 0 && data.manage_token) {
-        for (const file of photos) {
-          const form = new FormData();
-          form.append("token", data.manage_token);
-          form.append("file", file);
-          const up = await fetch(`/api/memorials/${encodeURIComponent(slug)}/photos`, {
-            method: "POST",
-            body: form,
-            signal: AbortSignal.timeout(20000),
-          });
-          if (!up.ok) {
-            photosFailed = true;
-            break;
-          }
-        }
-      }
       const dates = [born.trim(), died.trim()].filter(Boolean).join(" – ");
       // The page itself is saved regardless: a photo that will not upload is
       // a warning beside the result, never a reason to throw the page away.
       setResult({
-        slug,
+        slug, story: story.trim(), edit: data.manage_token ? `/m/${encodeURIComponent(slug)}/edit/?token=${encodeURIComponent(data.manage_token)}` : "",
         url: data.memorial_url || `/m/${slug}/`,
         name: name.trim(),
         dates,
         unlisted: privacy === "unlisted",
       });
-      if (photosFailed) setError(t.mbPhotosFailed);
+      if (photos.length && data.manage_token) await uploadRemaining(slug, data.manage_token, photos);
     } catch {
       setError(t.mbPublishError);
     } finally {
@@ -171,9 +166,9 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
     try {
       await navigator.clipboard.writeText(new URL(result.url, window.location.href).href);
     } catch {
-      /* the input is selectable either way */
+      setManual(true); setCopied(false); return;
     }
-    setCopied(true);
+    setManual(false); setCopied(true);
   };
 
   const notReadyLabel = `${t.mbCreateWaiting} · ${t.mbNameRequired}`;
@@ -310,15 +305,16 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
             data-jtbd-action="run"
             aria-disabled={!ready || busy || undefined}
             aria-busy={busy ? "true" : undefined}
-            onClick={publish}
+            onClick={result ? () => document.getElementById(`${id}-result`)?.scrollIntoView() : publish}
           >
-            {busy ? t.mbCreating : ready ? t.mbCreateReady : notReadyLabel}
+            {busy ? t.mbCreating : result ? t.mbShowResult : ready ? t.mbCreateReady : notReadyLabel}
           </button>
         </p>
 
         {result ? (
-          <div className="result-card" data-tool-output="result" role="region" aria-label={t.mbResultLabel}>
+          <div id={`${id}-result`} className="result-card" data-tool-output="result" role="region" aria-label={t.mbResultLabel}>
             <h3 className="result-name">{result.name}</h3>
+            {result.story && <p>{result.story}</p>}
             <p className="result-sub">
               {result.dates ? `${t.mbSubtitlePrefix} ${result.dates}. ` : ""}
               {result.unlisted ? t.mbUnlistedNote : t.mbPrivacyOpen + "."}
@@ -331,10 +327,13 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
                   {copied ? t.mbCopied : t.mbCopyLink}
                 </button>
                 <a className="btn btn-accent" href={result.url}>
-                  {t.mbResultLabel}
+                  {t.mbOpenVisitor}
                 </a>
               </span>
             </p>
+            {manual && <p role="status">{t.mbManual}</p>}
+            {result.edit && <a href={result.edit} rel="noreferrer">{t.mbManage}</a>}
+            {remaining.length > 0 && !busy && <button className="btn btn-secondary" onClick={() => uploadRemaining(result.slug, new URL(result.edit, location.origin).searchParams.get("token") || "", remaining)}>{t.mbRetry}</button>}
             <OfferCard
               moment="result"
               offer={offer}

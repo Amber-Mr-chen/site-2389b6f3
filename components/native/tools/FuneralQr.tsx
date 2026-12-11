@@ -13,8 +13,10 @@ type Strings = {
   qrInputLabel: string;
   qrInputPlaceholder: string;
   qrGenerateReady: string;
+  qrWorking: string;
   qrGenerateWaiting: string;
   qrInvalid: string;
+  qrPrivate: string;
   qrDownload: string;
   qrDownloadSvg: string;
   qrPrintHint: string;
@@ -32,17 +34,27 @@ export default function FuneralQr({ t, id }: { t: Strings; id: string }) {
   const urlRef = useRef<HTMLInputElement | null>(null);
   const ready = url.trim().length > 0;
 
+  function validate(raw: string) {
+    try {
+      const u = new URL(raw);
+      if (!['http:', 'https:'].includes(u.protocol)) return t.qrInvalid;
+      if (u.username || u.password || u.search || u.hash || /\/(edit|manage)(?:\/|$)/i.test(decodeURIComponent(u.pathname))) return t.qrPrivate;
+      return null;
+    } catch { return t.qrInvalid; }
+  }
+
   const generate = async () => {
     const target = url.trim();
-    if (!/^https?:\/\/.+/i.test(target)) {
-      setError(t.qrInvalid);
+    const invalid = validate(target);
+    if (invalid) {
+      setError(invalid);
       urlRef.current?.focus();
       return;
     }
     setError(null);
     setBusy(true);
     try {
-      const opts = { errorCorrectionLevel: "M" as const, margin: 3, width: 660, color: { dark: "#201611", light: "#fdf8ef" } };
+      const opts = { errorCorrectionLevel: "M" as const, margin: 4, width: 660, color: { dark: "#201611", light: "#fdf8ef" } };
       const dataUrl = await QRCode.toDataURL(target, opts);
       const svgText = await QRCode.toString(target, { ...opts, type: "svg" });
       setPng(dataUrl);
@@ -71,39 +83,38 @@ export default function FuneralQr({ t, id }: { t: Strings; id: string }) {
   const notReadyLabel = `${t.qrGenerateWaiting}`;
 
   return (
-    <section className="tool-card" id={id} data-tool="funeral-qr" data-capability="funeral-qr" data-operation="tool-spec" data-state={busy ? "working" : error ? "error" : png ? "success" : "idle"} aria-label={t.qrHeading}>
+    <section className="tool-card" id={id} data-tool="visitor-qr" data-capability="visitor-qr" data-operation="tool-spec" data-state={busy ? "working" : error ? "error" : png ? "success" : "idle"} aria-label={t.qrHeading}>
       <h2>{t.qrHeading}</h2>
       <div className="tool-frame">
         <div className="field">
           <label className="field-label" htmlFor={`${id}-url`}>{t.qrInputLabel}</label>
           <input
             ref={urlRef}
-          id={`${id}-url`}
-          name="memorial_url"
+            id={`${id}-url`}
+            name="memorial_url"
             type="url"
-            data-tool-input="memorial-url"
+            data-tool-input="url"
             inputMode="url"
             value={url}
             placeholder={t.qrInputPlaceholder}
             onChange={(event) => {
               const next = event.target.value;
               setUrl(next);
-              // A pasted or typed link that is not a full http(s) address is
-              // called out as soon as it is entered, so the mistake is visible
-              // before the visitor presses the button.
-              if (next.trim().length > 0 && !/^https?:\/\/.+/i.test(next.trim())) {
-                setError(t.qrInvalid);
-              } else {
-                setError(null);
-              }
+              setPng(null);
+              setSvg(null);
+              setValue("");
+              setError(next.trim() ? validate(next.trim()) : null);
             }}
+            readOnly={busy}
+            aria-invalid={!!error}
+            aria-describedby={error ? `${id}-error` : undefined}
             aria-required="true"
           />
+          {error ? <p id={`${id}-error`} className="field-error" role="alert">{error}</p> : null}
         </div>
         <p className="hint">{t.qrPrintHint}</p>
       </div>
 
-      {error ? <p className="field-error" role="alert">{error}</p> : null}
 
       <p style={{ marginTop: "1.25rem" }}>
         <button
@@ -111,9 +122,11 @@ export default function FuneralQr({ t, id }: { t: Strings; id: string }) {
           className="btn btn-primary"
           data-tool-primary
           aria-busy={busy ? "true" : undefined}
+          disabled={busy}
+          aria-disabled={!ready || busy}
           onClick={generate}
         >
-          {busy ? t.qrGenerateWaiting : ready ? t.qrGenerateReady : notReadyLabel}
+          {busy ? t.qrWorking : ready ? t.qrGenerateReady : notReadyLabel}
         </button>
       </p>
 

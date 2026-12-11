@@ -140,7 +140,7 @@ async function run(browser, tag, { mobile = false, real = false } = {}) {
 
   // Funeral QR — generate, PNG present, download typed.
   await page.goto(URL_ + "/funeral-qr-code/", { waitUntil: "load" });
-  const qr = page.locator('[data-tool="funeral-qr"]');
+  const qr = page.locator('[data-tool="visitor-qr"]');
   await qr.locator('input[id$="-url"]').fill(`${URL_}/m/example-thomas-reed`);
   await qr.locator("[data-tool-primary]").click();
   await qr.locator('[data-tool-output="result"]').waitFor({ timeout: 60000 });

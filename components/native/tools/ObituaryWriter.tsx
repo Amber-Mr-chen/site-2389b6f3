@@ -103,10 +103,10 @@ export default function ObituaryWriter({ t, offer, id }: { t: Strings; offer: Pa
       answers.work.trim() ? `and spent the working years as ${answers.work.trim()}.` : answers.lived.trim() ? "where the life was lived among friends and neighbours." : "",
     ]);
     const close = sentence([
-      answers.qualities.trim() ? `${first} will be remembered for ${answers.qualities.trim()}.` : "",
+      answers.qualities.trim() ? answers.qualities.trim() : "",
       answers.family.trim() ? `${first} is survived by ${answers.family.trim()}.` : "",
     ]);
-    const closing = style === "formal" ? "A service will be held privately with the family." : "A gathering to share memories will be announced by the family.";
+    const closing = "";
     const body = [opener, middle, close, style === "brief" ? "" : closing].filter(Boolean).join("\n\n");
     setDraft(body);
   };
@@ -178,7 +178,7 @@ export default function ObituaryWriter({ t, offer, id }: { t: Strings; offer: Pa
     { key: "lived", spec: "lived-in", label: t.owLivedLabel, placeholder: t.owLivedPlaceholder },
     { key: "work", spec: "work", label: t.owWorkLabel, placeholder: t.owWorkPlaceholder },
     { key: "family", spec: "family", label: t.owFamilyLabel, placeholder: t.owFamilyPlaceholder },
-    { key: "qualities", spec: "qualities", label: t.owQualitiesLabel, placeholder: t.owQualitiesPlaceholder, textarea: true },
+    { key: "qualities", spec: "memory", label: t.owQualitiesLabel, placeholder: t.owQualitiesPlaceholder, textarea: true },
   ];
 
   return (

@@ -2,7 +2,7 @@
 // main object; the sections answer what it is, how it works, where codes get
 // used, and how to start the page behind the code.
 
-import { FaqSection, ClosingSection, Rich, withLinks, CtaLink } from "@/components/native/parts";
+import { FaqSection, ClosingSection, Rich, withLinks } from "@/components/native/parts";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
 import FuneralQr from "./tools/FuneralQr";
@@ -61,31 +61,12 @@ export default function FuneralQrPage({ content, config }: Props) {
   return (
     <>
       <main id="main">
-        <section className="band hero-band">
-          <div className="hero-copy hero-copy-narrow">
-            <h1>{content.h1}</h1>
-            <p className="lede">{withLinks(content.heroText)}</p>
-            {content.ctas?.length ? (
-              <div className="cta-row">
-                {content.ctas.map((cta) => (
-                  <CtaLink key={cta.label} cta={cta} config={config} />
-                ))}
-              </div>
-            ) : null}
-          </div>
+        <section className="band qr-workspace" id="tool">
+          <h1>{content.h1}</h1>
+          <FuneralQr t={t} id="qr-tool" />
         </section>
-
-        <section className="band" id="qr-tool-band">
-          <div className="section-grid section-grid-tool-first">
-            <FuneralQr t={t} id="qr-tool" />
-            <div className="prose-col">
-              <h2>{sections[0]?.title}</h2>
-              <div className="prose">{sections[0] ? <Rich text={sections[0].body} /> : null}</div>
-            </div>
-          </div>
-        </section>
-
-        {sections.slice(1).map((section, index) => (
+        <div className="band qr-intro"><p className="lede">{withLinks(content.heroText)}</p></div>
+        {sections.map((section, index) => (
           <section className={index % 2 === 0 ? "band band-warm" : "band"} key={section.id} id={section.id}>
             <div className={section.image ? "section-grid" : undefined}>
               <SectionText section={section} />
@@ -100,8 +81,8 @@ export default function FuneralQrPage({ content, config }: Props) {
           config={config}
           heading={t.toolClosingHeading}
           body={t.qrClosingBody}
-          cta={t.qrClosingCta}
-          href="#qr-tool"
+          cta={content.ctas?.[0]?.label ?? t.qrClosingCta}
+          href="#tool"
         />
       </main>
     </>
