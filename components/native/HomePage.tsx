@@ -49,6 +49,7 @@ export default function HomePage({ route, content, config }: Props) {
                   </div>
 
                     {section.items?.length ? (
+                      <details className="reading-details"><summary>See the memorial page features</summary>
                       <table className="draft-table">
                         <thead>
                           <tr><th scope="col">Part of the page</th><th scope="col">What it holds</th></tr>
@@ -61,7 +62,7 @@ export default function HomePage({ route, content, config }: Props) {
                             </tr>
                           ))}
                         </tbody>
-                      </table>
+                      </table></details>
                     ) : null}
                 </div>
               </section>
@@ -79,16 +80,16 @@ export default function HomePage({ route, content, config }: Props) {
           if (section.id === "candle-ritual") {
             return (
               <section className="band" key={section.id} id={section.id}>
-                <div className="media-split">
+                <div>
                   <div>
                     <h2>{section.title}</h2>
                     <div className="prose"><Rich text={section.body} /></div>
                     <a className="btn btn-secondary" href="/light-a-virtual-candle/">{t.homeCandleRitualCta}</a>
                   </div>
 
-                  <div>
+                  <details className="reading-details"><summary>Light a candle here</summary>
                     <CandleLighter t={t} id="home-candle" />
-                  </div>
+                  </details>
                 </div>
               </section>
             );
@@ -102,6 +103,7 @@ export default function HomePage({ route, content, config }: Props) {
                 </div>
 
                   {section.items?.length ? (
+                    <details className="reading-details"><summary>Compare free and paid features</summary>
                     <table className="draft-table">
                       <thead>
                         <tr><th scope="col">What you get</th><th scope="col">What it means</th></tr>
@@ -114,7 +116,7 @@ export default function HomePage({ route, content, config }: Props) {
                           </tr>
                         ))}
                       </tbody>
-                    </table>
+                    </table></details>
                   ) : null}
               </div>
             </section>
