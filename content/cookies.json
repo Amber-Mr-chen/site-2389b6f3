@@ -1,25 +1,29 @@
 {
-  "title": "Cookie Policy — Everlight Memorial",
-  "description": "Cookie Policy for Everlight Memorial: data practices, commitments, and how to reach the operator.",
+  "title": "Cookie Policy | Everlight Memorial",
+  "description": "Learn how Everlight Memorial uses cookies and counts page views and clicks without identifying visitors.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Everlight Memorial. Practices change only after this page is updated.",
+  "heroText": "Everlight Memorial does not use non-essential cookies.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "site-measurement",
+      "title": "Site measurement",
+      "body": "We count page views and clicks in aggregate, without analytics cookies, visitor or session identifiers, or storage on your device for those counts. We do not count browsers that send Do Not Track or Global Privacy Control."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "policy-changes",
+      "title": "If our use changes",
+      "body": "If we introduce analytics or advertising cookies, we will update this policy and ask for consent before using them. See the [privacy policy](/privacy/) for how we handle information you provide."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-08"
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Cookie Policy",
+        "url": "https://onlinememorial.shop/cookies/"
+      }
+    ]
   }
 }

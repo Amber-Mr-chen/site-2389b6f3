@@ -1,609 +1,770 @@
 {
-  "title": "Everlight Memorial — Free Online Memorial Pages",
-  "description": "Create a free online memorial page with photos, a candle wall and a guestbook. Light a virtual candle, share one link, keep it online. One payment, no subscription.",
+  "title": "Everlight Memorial | Online Memorial",
+  "description": "Create an online memorial to share photos, a life story, candles and condolences with family and friends.",
   "brandName": "Everlight Memorial",
   "domain": "onlinememorial.shop",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Everlight Memorial — Free Online Memorial Pages",
-      "description": "Create a free online memorial page in minutes: photos, life story, service details, a candle wall and a moderated guestbook. No sign-up. One-time plans for more.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Home",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "4ae2c1a4069af5871526091238ef406a594651c8074537425984fd631edbc96b",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:78eaa53eb4a77479b561dc6130798715ecc639a28a81a465a824cd84b06e5f04",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/light-a-virtual-candle/",
-      "contentKey": "light-a-virtual-candle",
-      "title": "Light a Virtual Candle — Free Online Memorial Candle",
-      "description": "Light a virtual candle for someone you are remembering. Free, no account needed. Your candle is recorded with their name and stays lit on the page.",
-      "index": true,
-      "canonical": "/light-a-virtual-candle/",
-      "navLabel": "Light a Candle",
-      "role": "tool",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/light-a-virtual-candle/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "4f0b1ed4e29d1b8e64999879cd7cc0fd9a64d015401967627aada9d2f8aa9358",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:6a8151d5e63af77d7208f416cb4a540e85cf164f229ac1f8eecd13d74dd1c509",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/online-obituary-writer/",
-      "contentKey": "online-obituary-writer",
-      "title": "Free Online Obituary Writer — Draft in Minutes",
-      "description": "A free online obituary writer: answer a few questions about the person and get an editable draft in minutes, made on your device. No account needed.",
-      "index": true,
-      "canonical": "/online-obituary-writer/",
-      "navLabel": "Obituary Writer",
-      "role": "tool",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/online-obituary-writer/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "804e3a96ceb9ffe3719c6a50d49cef6f5d9c13f1c6bb5609a9b0eb7983c8af52",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:93ea3d6b074b3fe1da1fec6cbe0f4d333f9290291111dc150695284a93584d2a",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/create-a-memorial-page/",
-      "contentKey": "create-a-memorial-page",
-      "title": "Create a Memorial Page — Free, Permanent, Shareable",
-      "description": "Build a free online memorial page in minutes: photos, life story, service details, a candle wall and a moderated guestbook. No sign-up needed.",
-      "index": true,
-      "canonical": "/create-a-memorial-page/",
-      "navLabel": "Create a Page",
-      "role": "tool",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/create-a-memorial-page/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "1ea6392feb5de783131b89d1f664773c987bd7506cc8c792e55c8640fd2d263a",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:79275c65020c39977bcc9f6e7472392d63425c7360bba699addcd820f6f8b10d",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Online Memorial Cost — Free Pages, Pay Once to Unlock More",
-      "description": "Free memorial pages cost nothing and stay online. Pay $19 or $49 once for 31 days of cloud obituary drafting. No subscription, nothing renews — and every paid plan is refundable within 7 days if you're not satisfied.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "edbbac6967246173055b21b2040bc6ae335b8c7bd07224f26fabf40a1f980634",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:6ee97061cbcb5b52200cba60d9c26e2652f914054beedf0272740a083f467cdc",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/what-is-an-online-memorial/",
-      "contentKey": "what-is-an-online-memorial",
-      "title": "What Is an Online Memorial? A Plain-English Guide | Everlight Memorial",
-      "description": "An online memorial is a shareable web page that holds a person's photos, life story, funeral service details and guestbook. See what one includes, how it differs from an obituary, and build a free page in minutes.",
-      "index": true,
-      "canonical": "/what-is-an-online-memorial/",
-      "navLabel": "What Is a Memorial",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/what-is-an-online-memorial/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "692ed0b5a3bcc61d55f14d88f1da55e7c3fe619a7a082a2c3105728e5c1f17f7",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:71b8004a068ef5d95351a61070622ca2408f5b0294f506b2082340804cb7b11d",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/free-online-memorial-websites/",
-      "contentKey": "free-online-memorial-websites",
-      "title": "Everlight Memorial — Free Online Memorial Websites, Compared",
-      "description": "Free online memorial websites compared side by side: what each free plan includes, what paid plans cost, and how to pick the right template for your family.",
-      "index": true,
-      "canonical": "/free-online-memorial-websites/",
-      "navLabel": "Free Memorial Websites",
-      "role": "compare",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/free-online-memorial-websites/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "5f23dbfe3b191b37ca880e881ffa6533d3038a07a605c33fada862b848a4eca7",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:73ba02a499c4eea50e220bee9affec6bd028c8ae20adaead4d563f3a6c89b06d",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/examples/",
-      "contentKey": "examples",
-      "title": "Memorial Page Examples — Everlight Memorial",
-      "description": "See what an Everlight memorial page example looks like: photo gallery, life timeline, guestbook, candle wall and service details, before you build your own.",
-      "index": false,
-      "canonical": "/examples/",
-      "navLabel": "Examples",
-      "role": "directory",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/examples/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "2b0994ed011303b66884c0ce1c67b7a8db99c551db714134997753c9e5d9f3ea",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:3848e25cd5b023a4657c7ecf8266ca0bcfb398d491a29b1c5ab33f764a143aa2",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/memorial-page-examples/",
-      "contentKey": "memorial-page-examples",
-      "title": "Memorial Page Examples: Three Real Pages to Learn From — Everlight Memorial",
-      "description": "Memorial page examples you can open in full: a teacher, a boatyard craftsman and a much-missed dog, each built with the same free builder you can use.",
-      "index": true,
-      "canonical": "/memorial-page-examples/",
-      "navLabel": null,
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "lastModified": "2026-12-09"
-    },
-    {
-      "path": "/how-to-write-an-obituary/",
-      "contentKey": "how-to-write-an-obituary",
-      "title": "How to Write an Obituary: Steps, Templates and Examples",
-      "description": "A clear, step-by-step guide to how to write an obituary: what to include, the order to write it in, a worked example, and a free obituary writer to draft it in minutes.",
-      "index": true,
-      "canonical": "/how-to-write-an-obituary/",
-      "navLabel": "Writing an Obituary",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/how-to-write-an-obituary/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "f5c5df5f7b9458d2fee8baf5f5bdae24e6649e8e9981a525f4082a98de62be2a",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:84ab2bf71c74fcc444e29244574ef1693eab769ec2f5023071c624a85f4b7c45",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/funeral-qr-code/",
-      "contentKey": "funeral-qr-code",
-      "title": "Funeral QR Code — Make One for a Memorial Page | Everlight Memorial",
-      "description": "A funeral QR code lets guests open the memorial page from a printed program, card or marker with one scan. See where it works and how to make one in minutes.",
-      "index": true,
-      "canonical": "/funeral-qr-code/",
-      "navLabel": "Funeral QR Code",
-      "role": "tool_adjacent",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/funeral-qr-code/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "b9c1628659249df2308bb52ea681b465d840fc3cd5eb80ac08b0caa25a60aeee",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:70d2999a8a0cf445cf8760838e9a22bcc4853ecdbb78bffbd764f623a212ed92",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/about/",
-      "contentKey": "about",
-      "title": "About Everlight Memorial",
-      "description": "Everlight Memorial is an independent site run by its owner. See how the memorial tools work, where your words are processed, and how to reach us.",
-      "index": true,
-      "canonical": "/about/",
-      "navLabel": "About",
-      "role": "about",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/about/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "27eefd6c72fe7c776f4848d4760280052f362f71514a213363ab12e2a1f7444f",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:2c4c2639b69867bbe144e1670bc14c0918531b30d2e2e4ba276e1ef33d4f2e82",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Everlight Memorial",
-      "description": "Write to Everlight Memorial about a memorial page, a billing question, a privacy request or a result that looks wrong. Every message is read by the owner.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "675ed4487bb4a894d7397373566370f4bef7d1bad20776adcf09ca2f9b83d5a8",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:d1178609823f84f0e3dc7f56a0c0a9dd097f3ac3e0521196df67db07bc0ba117",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy — Everlight Memorial",
-      "description": "How Everlight Memorial handles the information you enter on a memorial page, in the guestbook, in the obituary writer and at checkout.",
-      "index": true,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "60661667c31c1899b8821e50938560192c92c5c4161074bf273275d72894aba1",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:b2aff3b00769e81ce52ad1870db3a114ae92f14ad7ade81f0fb43d09e64eb6bd",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Service — Everlight Memorial",
-      "description": "The terms for using Everlight Memorial: building memorial pages, guestbook rules, paid plans, and what the service is not.",
-      "index": true,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "9893acecd2dfabfa5d9a2186acd3634e71b568adae9b39cc62ef9805a9abe562",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:7b44bea12b4483e7b8af7cb7fef505515257f38d5b9569a9bcedb9a60a5a99e6",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-10"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookie Policy — Everlight Memorial",
-      "description": "Cookie Policy for Everlight Memorial: data practices, commitments, and how to reach the operator.",
-      "index": true,
-      "canonical": "/cookies/",
-      "navLabel": "Cookies",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/cookies/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "b1dfa9fcf4adf18dc7ad628000e2c0b00a4da1b681b6f95eb07a0137221354ac",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:7d8fd03415227b5f93645684e4626a34c58b8ef20d9571cac72f2bc6fc57c059",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/refund-policy/",
-      "contentKey": "refund-policy",
-      "title": "Refund Policy — Everlight Memorial",
-      "description": "Everlight Memorial's plans are one-time purchases that never renew, and each is refundable within 7 days of purchase if you're not satisfied. One message is enough: the plan name, the purchase email and the purchase date.",
-      "index": true,
-      "canonical": "/refund-policy/",
-      "navLabel": "Refund Policy",
-      "role": "legal",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund-policy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "f5865f672920c26897ac479db45e39825dfaca0218d7091a989f017115aadbe6",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:b90e9930561aee0c527d602aee4ebf699d888f9500e5726f06c29c5891ed1ba6",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/memorial-website-templates/",
-      "contentKey": "memorial-website-templates",
-      "role": "guide",
-      "title": "Memorial Website Templates: Layouts & How to Choose",
-      "description": "A plain-English guide to memorial website templates: common layouts, what to check before choosing one, and how to start free with Everlight Memorial.",
-      "index": true,
-      "navLabel": "Memorial Templates",
-      "lastModified": "2026-12-09",
-      "canonical": "/memorial-website-templates/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Create a Free Online Memorial | Everlight Memorial",
+    "description": "Create a free online memorial without signing in. Share a life story and photos, and give friends and family a place to light candles and leave memories.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Online Memorial",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "342de7f2b496a658a9509979b76cfd956764d6660ee06b0a3e0900a1f37328b9",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:6e806dde0b615053f2f4478a20660a5f0d3d02866b54636c00db13f3b993b7c4",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/light-a-virtual-candle/",
+    "contentKey": "light-a-virtual-candle",
+    "title": "Light a Virtual Candle | Everlight Memorial",
+    "description": "Light a virtual candle in memory of someone. Leave a short message if you wish and see your candle recorded on the remembrance page.",
+    "index": true,
+    "canonical": "/light-a-virtual-candle/",
+    "navLabel": "Light a Virtual Candle",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/light-a-virtual-candle/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2d70f1e99a8fcacae3df0b6449577991df6bc2392cc92ecbaf0a0df78bf7ba01",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:3a88e515571032ea2b7c01ee801eb93d274f256144094f4effe2700c7da634c1",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/online-obituary-writer/",
+    "contentKey": "online-obituary-writer",
+    "title": "Online Obituary Writer | Everlight Memorial",
+    "description": "Use the free online obituary writer to turn your notes into an editable draft on your device. No sign-in is needed to start.",
+    "index": true,
+    "canonical": "/online-obituary-writer/",
+    "navLabel": "Obituary Writer",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/online-obituary-writer/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3a56fe36e63817325239f77f1ccc161525fb7c816933489f5985574ae3171e35",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:0d25b6a4148fa56fc1d49d86b48f220cca1462d363e86c6faece5a48a00841e7",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/create-a-memorial-page/",
+    "contentKey": "create-a-memorial-page",
+    "title": "Create an Online Memorial Page | Everlight Memorial",
+    "description": "Create an online memorial page for free. Gather a life story, photos and service details in one place, then share the visitor link with family and friends.",
+    "index": true,
+    "canonical": "/create-a-memorial-page/",
+    "navLabel": "Create a Memorial Page",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/create-a-memorial-page/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e1bfa58bf862181b2964c9a0f22ed62c21964b9aa1aee8a40ead5767fb799f69",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:6921576a35fa03bbc51078e278943c04c57665f8b32af9542f676cf593af4de4",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Online Memorial Cost & Pricing | Everlight Memorial",
+    "description": "Compare Remember, Tribute, and Legacy at Everlight Memorial. Start with a free memorial or choose a one-time paid upgrade.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "3fb4e0878ea864a8f42f1dacaa8609b7fb430af30e429fa6623165e0f083a507",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:08e82fd2333ad9b05af7f76dff48752695ff123c74c9406d7cf4e19614001a5d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/what-is-an-online-memorial/",
+    "contentKey": "what-is-an-online-memorial",
+    "title": "What Is an Online Memorial? | Everlight Memorial",
+    "description": "What is an online memorial? See how a tribute differs from an obituary, what to include, and how to share it with family and friends.",
+    "index": true,
+    "canonical": "/what-is-an-online-memorial/",
+    "navLabel": "What Is an Online Memorial?",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/what-is-an-online-memorial/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "724b287eb84028f938369d89e22a16a1e490fafa352c2de898c758f074cb51f3",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:7f761ed8dc8960870c18a2b5b95e738b1104a4d527efbd19aec340054d0ff835",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/free-online-memorial-websites/",
+    "contentKey": "free-online-memorial-websites",
+    "title": "Free Online Memorial Websites Compared | Everlight Memorial",
+    "description": "Compare free online memorial websites, including Everlight Memorial. See what families can share for free, what changes later, and when an upgrade matters.",
+    "index": true,
+    "canonical": "/free-online-memorial-websites/",
+    "navLabel": "Free Memorial Websites",
+    "role": "compare",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/free-online-memorial-websites/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "32e0dfdfe58c9a505831de3997d2db4703e144fcf519419d15cb2aa98c173702",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c4765b8e6f811bc608e19806c2c95b5ee23ef96aab9622d51d6b1a3dba69dd53",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/examples/",
+    "contentKey": "examples",
+    "title": "Memorial Example Collection | Everlight Memorial",
+    "description": "Browse the memorial example collection and open the pages for Margaret Anne Ellis, Peter James Lawton, and Barney.",
+    "index": false,
+    "canonical": "/examples/",
+    "navLabel": "Example Collection",
+    "role": "directory",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/examples/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5962f8e6e29641e923fc5caf8fccba808c3111f50d3e04efe487ec33416c2602",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:246fb3615a3da92c48b4920ebd5d53a1f8fc0596fea098957aa0807b4eee032c",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/memorial-page-examples/",
+    "contentKey": "memorial-page-examples",
+    "title": "Memorial Page Examples | Everlight Memorial",
+    "description": "Open three memorial page examples and see how to turn a life story, service details, or a favorite memory into a tribute of your own.",
+    "index": true,
+    "canonical": "/memorial-page-examples/",
+    "navLabel": "Memorial Page Examples",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/memorial-page-examples/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "435fe32603e2ccd5739eb7ede8a53cf376870e6eabc031f84055b4bf9d8ef3b1",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:05c132a999f866c01c8a30533cc24db1b87a1b205166f4f330e2dbb51aae0594",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/how-to-write-an-obituary/",
+    "contentKey": "how-to-write-an-obituary",
+    "title": "How to Write an Obituary | Everlight Memorial",
+    "description": "Learn how to write an obituary from first notes to a checked draft. Follow a step-by-step guide and read a complete example you can adapt.",
+    "index": true,
+    "canonical": "/how-to-write-an-obituary/",
+    "navLabel": "How to Write an Obituary",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/how-to-write-an-obituary/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "d69165d5eb83b6ab4a7275e0f645ad592e506242422e54cf241921d6e06be0a3",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:957da1631a56fc6828ee1490f3842336721add47e590861faebf9fbc0092a523",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/funeral-qr-code/",
+    "contentKey": "funeral-qr-code",
+    "title": "Funeral QR Code Generator | Everlight Memorial",
+    "description": "Make a funeral QR code from a memorial visitor link. Download it for a service program or remembrance card, and check where it opens before printing.",
+    "index": true,
+    "canonical": "/funeral-qr-code/",
+    "navLabel": "Funeral QR Code",
+    "role": "tool_adjacent",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/funeral-qr-code/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f1bc44a9cea6d5d1b542f6435a1a4ba0fe8b4741c368d04412a19ccd051320c3",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:d3c85b34c580c2ede49bfab11f725aeb6e7cded53eec04563add20ca5c9211ad",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About Everlight Memorial",
+    "description": "Find out who runs Everlight Memorial and how it helps families make and share a remembrance page.",
+    "index": true,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "ca81d7de4dd45f65c268b9170de7d260420839b2ac24e9e4e1fd95f03240de5e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b6a080f68b3203dfd354c01154eda5020178db2cc3d263b51877cac105dbf0f7",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Everlight Memorial",
+    "description": "Use the contact form to ask about a memorial page, a tool result, a purchase or your information.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "68ece2a8a7c4d3e8502ef00a31454ed3443e2b8d8eb03de3e288f56f68e05e17",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:19b4863baa4a35994e2e3d82b8c88a6adb616d3d796792973615aa95fb357f6b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy | Everlight Memorial",
+    "description": "See how Everlight Memorial handles memorial content, obituary drafts, payments and requests to correct or remove information.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy Policy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:4a3159692762ab64b4a26840ff64c985f9de35721cc7020c1cb544f27ddce08d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service | Everlight Memorial",
+    "description": "Read the terms for creating, sharing and visiting a memorial, using obituary drafts and buying paid access.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms of Service",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:cdb77e7dc7ec17b6177b8687e911a6e0de4b72856a53a39b5ede4caa680592d1",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy | Everlight Memorial",
+    "description": "Learn how Everlight Memorial uses cookies and counts page views and clicks without identifying visitors.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:22dbd6d9b382c29330700bd27308f3793dc7606cf512304424ede7be9292b8e7",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/refund-policy/",
+    "contentKey": "refund-policy",
+    "title": "Refund Policy | Everlight Memorial",
+    "description": "Request a refund within 7 days of purchase if your plan did not work as described or you are not satisfied.",
+    "index": true,
+    "canonical": "/refund-policy/",
+    "navLabel": "Refund Policy",
+    "role": "legal",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund-policy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b9bab1d2ff6b20bd97292dc8e8f67c5c36755edfc69837ba951676e06c745df3",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/memorial-website-templates/",
+    "contentKey": "memorial-website-templates",
+    "title": "Memorial Website Templates | Everlight Memorial",
+    "description": "Use these memorial website templates to plan a life story, service notice, family remembrance, or pet tribute, with sample openings you can adapt.",
+    "index": true,
+    "canonical": "/memorial-website-templates/",
+    "navLabel": "Memorial Website Templates",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/memorial-website-templates/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f08bd1f108e104648d8161cad0aeff73dfc27bbaa47ee32100640feb52482a32",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:8187fdd848e8f9b8a426640daa4d24649546d0d4c9fe1912fe1ade3c1adad58a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/m/margaret-ellis/",
+    "contentKey": "memorial-margaret-ellis",
+    "title": "Margaret Ellis Memorial | Everlight Memorial",
+    "description": "Visit the Margaret Ellis example memorial on Everlight Memorial.",
+    "index": false,
+    "canonical": "/m/margaret-ellis/",
+    "navLabel": "Margaret Ellis Memorial",
+    "role": "detail",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/m/margaret-ellis/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5c3a823e18646d13439c4fc7f125c4e5239c06a76a7b94652e6934769e538230",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:88f05a89b842bdd110bb502a6e6f4c7b93e041a49bc954b1c20125a9947a20d5",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/m/peter-lawton/",
+    "contentKey": "memorial-peter-lawton",
+    "title": "Peter Lawton Memorial | Everlight Memorial",
+    "description": "Visit the Peter James Lawton example memorial, with memories of his workshop, allotment and years at the boatyard.",
+    "index": false,
+    "canonical": "/m/peter-lawton/",
+    "navLabel": "Peter Lawton Memorial",
+    "role": "detail",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/m/peter-lawton/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "fbad0317a7f9c181c56505166e1ec40b2c1a02d034db4389082c28fe685ab59e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:4b3d7ea7fd9f4eb12287aecd1ce9517dd8e6d2dcbf43ff287dc08c2917116d7c",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/m/barney/",
+    "contentKey": "memorial-barney",
+    "title": "Barney Memorial | Everlight Memorial",
+    "description": "Remember Barney, a golden retriever who greeted the school bus every afternoon, in this example memorial from Everlight Memorial.",
+    "index": false,
+    "canonical": "/m/barney/",
+    "navLabel": "Barney Memorial",
+    "role": "detail",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/m/barney/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "49969dd83869a485e57a0113ed3ad04e2d5756ac8fbedbb52c377583c694a782",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:bb696f3fe11026ccb9d2c1ce6917cf441eab95b280727fe56eb01938a3ed1e7c",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy | Everlight Memorial",
+    "description": "See when you can get a refund for an Everlight Memorial purchase and what to include in your request.",
+    "index": false,
+    "canonical": "/refund-policy/",
+    "navLabel": "Refund Policy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:ad652675000290ba78c9650fb46dd7c889fa9a14556aba1c7149b73ff5700eba",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  }
+],
   "nav": [
-    {
-      "label": "Home",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    }
-  ],
+  {
+    "label": "Online Memorial",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
   "navGroups": [
-    {
-      "label": "Guides",
-      "items": [
-        {
-          "label": "Create a Page",
-          "href": "/create-a-memorial-page/"
-        },
-        {
-          "label": "Light a Candle",
-          "href": "/light-a-virtual-candle/"
-        },
-        {
-          "label": "Obituary Writer",
-          "href": "/online-obituary-writer/"
-        },
-        {
-          "label": "Memorial Templates",
-          "href": "/memorial-website-templates/"
-        }
-      ]
-    }
-  ],
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Obituary Writer",
+        "href": "/online-obituary-writer/"
+      },
+      {
+        "label": "Example Collection",
+        "href": "/examples/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#201611",
-    "surface": "#2c2118",
-    "text": "#f4ead9",
-    "accent": "#e8a13c",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#513732",
+  "surface": "#392622",
+  "text": "#fff6ee",
+  "accent": "#ffce89",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "One committed dark vigil ground per page; the tool card is t",
-    "navigationModel": "Header with four task links plus Pricing; guides and remaini",
-    "heroComposition": "On tool routes: headline, one lede sentence and one quiet li",
-    "radiusFamily": "One soft radius family: 14px cards, 9px controls and images,",
-    "buttonGeometry": "Primary: deep amber #9a5a0e fill with near-white #fffdf6 lab",
-    "surfaceTreatment": "Depth only by lightness: dark ground, slightly raised dark s",
-    "backgroundTexture": "None painted on; the ground stays flat dark so the candle ph",
-    "dataDisplay": "Comparisons as real tables that restack into labelled row ca",
-    "iconLanguage": "One-weight line icons drawn from the subject: flame, arch, e",
-    "sectionSequence": [
-      "tool-first-screen",
-      "what-the-page-includes",
-      "how-it-works",
-      "the-candle-ritual",
-      "why-trust-this-site",
-      "questions",
-      "one-closing-action-back-to-the-tool"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "The candle flame flickers slowly on code-drawn flames, still",
-      "The published page preview fades and rises 8px into place wh",
-      "Buttons answer a press by deepening one tone step"
-    ],
-    "typeScale": 1.44,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 78,
-    "maxWidth": 1160,
-    "colors": {
-      "background": "#201611",
-      "surface": "#2c2118",
-      "text": "#f4ead9",
-      "accent": "#e8a13c",
-      "secondary": "#9fb8a8",
-      "gradient": {
-        "angle": 180,
-        "from": "#382716",
-        "to": "#5c401e"
-      },
-      "font": "'Public Sans',system-ui,-apple-system,sans-serif",
-      "headingFont": "'Newsreader',Georgia,'Times New Roman',serif"
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    ""
+  ],
+  "typeScale": 1.25,
+  "headingWeight": 500,
+  "headingCase": "none",
+  "contentMeasure": 80,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#513732",
+    "surface": "#392622",
+    "text": "#fff6ee",
+    "accent": "#ffce89",
+    "secondary": "#c9bdb8",
+    "gradient": {
+      "angle": 180,
+      "from": "#66493c",
+      "to": "#85644c"
     },
-    "variantDefaults": {
-      "hero": "Display serif headline in near-white on the dark ground, one",
-      "tool": "One large near-white card with a soft warm radius, every con"
-    },
-    "aestheticDirection": "",
-    "customDialect": {
-      "space": {
-        "related": 0.9,
-        "group": 1,
-        "section": 1.15
-      },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.8,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "One link holds the whole family.",
-      "lede": "Create a free, permanent online memorial page in minutes and share it with a single link."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Source Sans 3', Arial, sans-serif",
+    "headingFont": "Lora, Georgia, serif"
   },
+  "variantDefaults": {
+    "tool": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.85,
+      "group": 1.1,
+      "section": 1.15
+    },
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.8,
+      "ease": "ease-out"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "A place for their familiar name",
+    "lede": "Share their story with family and friends, and keep a separate link to care for the page yourself."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero"
+      },
+      {
+        "type": "tool",
+        "variant": "姓名变为成品标题，访客地址在故事下，管理地址另存",
+        "capability": "memorial-builder"
+      },
+      {
+        "type": "prose",
+        "source": "builder"
+      },
+      {
+        "type": "steps",
+        "source": "how-it-works"
+      },
+      {
+        "type": "prose",
+        "source": "candle-ritual"
+      },
+      {
+        "type": "prose",
+        "source": "why-us"
+      },
+      {
+        "type": "faq"
+      },
+      {
+        "type": "actions",
+        "source": "create-now"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/light-a-virtual-candle/": {
     "root": {
       "type": "shell",
       "children": [
@@ -611,137 +772,27 @@
           "type": "nav"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "opening statement with the h1, one lede paragraph and the tw",
-                  "source": "opening",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "statusStrip",
-                  "variant": "one quiet line under the hero naming what the free page incl",
-                  "source": "builder",
-                  "emphasis": "quiet"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "tool",
-                  "variant": "one large light card on the dark ground: details fields, sto",
-                  "sticky": true,
-                  "capability": "memorial-builder"
-                }
-              ]
-            }
-          ]
+          "type": "hero"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "builder"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 4,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "tall warm photograph of a family table, captioned",
-                  "source": "how-it-works"
-                }
-              ]
-            }
-          ]
+          "type": "tool",
+          "capability": "saved-candle"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "candle-ritual"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "votive wall photograph behind a code-drawn candle-wall strip",
-                  "source": "candle-ritual"
-                }
-              ]
-            }
-          ]
+          "type": "steps",
+          "source": "how-it-works"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "why-us"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 4,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "small quiet desk photograph beside the pricing honesty list",
-                  "source": "why-us"
-                }
-              ]
-            }
-          ]
+          "type": "prose",
+          "source": "words-to-leave"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "faq",
-                  "source": "faq"
-                },
-                {
-                  "type": "actions",
-                  "variant": "the page's one closing action, wording the tool's own verb a",
-                  "label": "Create a memorial page"
-                }
-              ]
-            }
-          ]
+          "type": "prose",
+          "source": "when-a-candle-is-enough"
+        },
+        {
+          "type": "actions",
+          "source": "light-now"
         },
         {
           "type": "footer"
@@ -749,2332 +800,1206 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/light-a-virtual-candle/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "short headline and one sentence, dark ground",
-            "source": "candle-tool",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "one light card: a name field beside a large code-drawn unlit",
-                    "capability": "candle-lighter"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "candle-tool",
-                    "emphasis": "quiet"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "when-to-light"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "candle-and-page"
-                  },
-                  {
-                    "type": "actions",
-                    "variant": "closing action back to the candle tool on this page",
-                    "label": "Light a candle"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/online-obituary-writer/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "headline and one sentence promising a draft in minutes, made",
-            "source": "writer-tool",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "question fields stacked in the order they are asked, one Gen",
-                    "capability": "obituary-writer"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "writer-tool",
-                    "emphasis": "quiet"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "what-draft-includes"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "free-vs-cloud"
-                  },
-                  {
-                    "type": "actions",
-                    "variant": "closing action back to the writer on this page",
-                    "label": "Draft the obituary"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/create-a-memorial-page/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "headline and one sentence; the variant page for building the",
-            "source": "what-you-get",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "the same builder card as home, preset for this page's job",
-                    "capability": "memorial-builder"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-you-get",
-                    "emphasis": "quiet"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "steps",
-                    "source": "steps"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "steps"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "tips"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "after-publish"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "start-today"
-                  },
-                  {
-                    "type": "actions",
-                    "variant": "closing action back to the builder on this page",
-                    "label": "Create the page"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "short headline: free and permanent pages, pay once if you wa",
-            "label": "Pricing",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "three plan cards side by side on one desktop screen - Free,",
-                    "source": "plans"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "small quiet photograph under the plans",
-                    "source": "faq"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "table",
-                    "source": "comparison",
-                    "mobilePresentation": "cards"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "faq",
-                    "source": "faq"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/what-is-an-online-memorial/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "editorial headline, generous single measure",
-            "source": "definition",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "definition"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "definition",
-                    "sticky": true
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "elements"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "vs-obituary"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "choose"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "start"
-                  },
-                  {
-                    "type": "actions",
-                    "variant": "one link into the tool page, where the reader is ready to tr",
-                    "label": "Create a memorial page"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/free-online-memorial-websites/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "headline giving the answer, not a question",
-            "source": "answer",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "answer"
-                  },
-                  {
-                    "type": "table",
-                    "variant": "the deciding facts as columns: free photos, guestbook, candl",
-                    "source": "comparison-table",
-                    "mobilePresentation": "cards"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "methodology"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "answer",
-                    "sticky": true
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/examples/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "headline over the example index",
-            "source": "showcase",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "example entries scannable by who the page is for, each showi",
-                    "source": "showcase"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "showcase"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "using-the-examples"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/how-to-write-an-obituary/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "editorial headline, generous single measure",
-            "source": "answer",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "answer"
-                  },
-                  {
-                    "type": "steps",
-                    "source": "steps"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "example"
-                  },
-                  {
-                    "type": "actions",
-                    "variant": "one link into the obituary writer, where the reader is ready",
-                    "label": "Draft an obituary free"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "steps",
-                    "sticky": true
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/funeral-qr-code/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "headline and one sentence",
-            "source": "what-it-is",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "one light card: paste the memorial link, the QR draws in the",
-                    "capability": "funeral-qr"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-it-is",
-                    "emphasis": "quiet"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "how-it-works"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "use-cases"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "start-yours"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "actions",
-                    "variant": "closing action back to the QR tool on this page",
-                    "label": "Make the QR code"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/about/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "headline naming the site and its independence",
-            "source": "who-runs-it",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "how-it-works"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "limits"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "who-runs-it"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "who runs it and how to reach the owner through the contact p",
-                    "source": "who-runs-it"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "headline and one line about what to write",
-            "source": "write-about",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-to-expect"
-                  },
-                  {
-                    "type": "media",
-                    "source": "what-to-expect"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "not-help-with"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "document headline in the site's type",
-            "source": "what-we-collect",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-we-collect"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "how-the-tools-run"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "removal"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "your-files"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "document headline in the site's type",
-            "source": "using-the-site",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "using-the-site"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "paid-plans"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "changes"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "document headline in the site's type",
-            "source": "cookies",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "cookies"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "non-affiliation"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund-policy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "document headline in the site's type",
-            "source": "one-time-purchases",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "one-time-purchases"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "how-to-request"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "opening statement with the h1, one lede paragraph and the tw",
-                    "source": "opening",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "statusStrip",
-                    "variant": "one quiet line under the hero naming what the free page incl",
-                    "source": "builder",
-                    "emphasis": "quiet"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "one large light card on the dark ground: details fields, sto",
-                    "sticky": true,
-                    "capability": "memorial-builder"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "builder"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "tall warm photograph of a family table, captioned",
-                    "source": "how-it-works"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "candle-ritual"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "votive wall photograph behind a code-drawn candle-wall strip",
-                    "source": "candle-ritual"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "why-us"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "small quiet desk photograph beside the pricing honesty list",
-                    "source": "why-us"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "faq",
-                    "source": "faq"
-                  },
-                  {
-                    "type": "actions",
-                    "variant": "the page's one closing action, wording the tool's own verb a",
-                    "label": "Create a memorial page"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/online-obituary-writer/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "tool",
+          "capability": "obituary-writer"
+        },
+        {
+          "type": "steps",
+          "source": "how-it-works"
+        },
+        {
+          "type": "prose",
+          "source": "share-the-obituary"
+        },
+        {
+          "type": "prose",
+          "source": "drafting-options"
+        },
+        {
+          "type": "actions",
+          "source": "draft-now"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
-  "capabilities": [
-    {
-      "id": "memorial-builder",
-      "routes": [
-        "/",
-        "/create-a-memorial-page/"
-      ]
-    },
-    {
-      "id": "candle-lighter",
-      "routes": [
-        "/light-a-virtual-candle/"
-      ]
-    },
-    {
-      "id": "obituary-writer",
-      "routes": [
-        "/online-obituary-writer/"
-      ]
-    },
-    {
-      "id": "funeral-qr",
-      "routes": [
-        "/funeral-qr-code/"
-      ]
-    },
-    {
-      "id": "contact-message",
-      "routes": [
-        "/contact/"
+  "/create-a-memorial-page/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "tool",
+          "capability": "memorial-builder"
+        },
+        {
+          "type": "steps",
+          "source": "steps"
+        },
+        {
+          "type": "prose",
+          "source": "tips"
+        },
+        {
+          "type": "prose",
+          "source": "guestbook"
+        },
+        {
+          "type": "actions",
+          "source": "create-now"
+        },
+        {
+          "type": "footer"
+        }
       ]
     }
-  ],
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/what-is-an-online-memorial/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "definition"
+        },
+        {
+          "type": "cards",
+          "source": "elements"
+        },
+        {
+          "type": "prose",
+          "source": "vs-obituary"
+        },
+        {
+          "type": "actions",
+          "source": "sharing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/free-online-memorial-websites/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "answer"
+        },
+        {
+          "type": "table",
+          "source": "comparison-table",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "methodology"
+        },
+        {
+          "type": "prose",
+          "source": "before-sharing"
+        },
+        {
+          "type": "prose",
+          "source": "from-obituary"
+        },
+        {
+          "type": "prose",
+          "source": "writing-costs"
+        },
+        {
+          "type": "actions",
+          "source": "family-handoff"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/examples/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "showcase"
+        },
+        {
+          "type": "actions",
+          "source": "from-reading-to-sharing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/memorial-page-examples/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "finished-examples"
+        },
+        {
+          "type": "actions",
+          "source": "write-your-version"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/how-to-write-an-obituary/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "answer"
+        },
+        {
+          "type": "steps",
+          "source": "steps"
+        },
+        {
+          "type": "prose",
+          "source": "example"
+        },
+        {
+          "type": "actions",
+          "source": "sharing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/funeral-qr-code/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "tool",
+          "capability": "visitor-qr"
+        },
+        {
+          "type": "steps",
+          "source": "how-it-works"
+        },
+        {
+          "type": "prose",
+          "source": "use-cases"
+        },
+        {
+          "type": "prose",
+          "source": "sharing-notes"
+        },
+        {
+          "type": "actions",
+          "source": "generate-now"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "steps",
+          "source": "how-it-works"
+        },
+        {
+          "type": "prose",
+          "source": "scope"
+        },
+        {
+          "type": "actions",
+          "source": "ownership"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "actions",
+          "variant": "既有站点联系表单与发送状态，data-shipsite-contact"
+        },
+        {
+          "type": "prose",
+          "source": "what-to-include"
+        },
+        {
+          "type": "prose",
+          "source": "outside-our-scope"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/memorial-website-templates/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "gallery"
+        },
+        {
+          "type": "prose",
+          "source": "how-to-choose"
+        },
+        {
+          "type": "prose",
+          "source": "family-material"
+        },
+        {
+          "type": "actions",
+          "source": "prepare"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/m/margaret-ellis/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "statusStrip",
+          "source": "guest-view"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "actions",
+          "source": "share-the-page"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/m/peter-lawton/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "statusStrip"
+        },
+        {
+          "type": "prose",
+          "source": "life-remembered"
+        },
+        {
+          "type": "prose",
+          "source": "service"
+        },
+        {
+          "type": "actions",
+          "source": "other-examples"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/m/barney/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "statusStrip"
+        },
+        {
+          "type": "prose",
+          "source": "life-story"
+        },
+        {
+          "type": "prose",
+          "source": "service"
+        },
+        {
+          "type": "actions",
+          "source": "example"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund-policy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "tool",
+          "variant": "姓名变为成品标题，访客地址在故事下，管理地址另存",
+          "capability": "memorial-builder"
+        },
+        {
+          "type": "prose",
+          "source": "builder"
+        },
+        {
+          "type": "steps",
+          "source": "how-it-works"
+        },
+        {
+          "type": "prose",
+          "source": "candle-ritual"
+        },
+        {
+          "type": "prose",
+          "source": "why-us"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "actions",
+          "source": "create-now"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
   "toolSpecs": [
-    {
-      "id": "memorial-builder",
-      "title": "Memorial page builder",
-      "jtbd": "Build a permanent shareable online memorial page from the visitor's input: person's name, dates, photos, life story or obituary text, service details and privacy choice, published with a public link, a candle wall and a moderated guestbook.",
-      "inputs": [
-        {
-          "id": "name",
+  {
+    "id": "memorial-builder",
+    "title": "Create memorial",
+    "jtbd": "Build a shareable online memorial from a name, dates, photos, life story, service details and privacy choice, returning a visitor link with a candle wall and moderated guestbook and a separate private management link.",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Name to remember",
+        "required": true
+      },
+      {
+        "id": "born",
+        "kind": "text",
+        "label": "Date of birth"
+      },
+      {
+        "id": "died",
+        "kind": "text",
+        "label": "Date of death"
+      },
+      {
+        "id": "story",
+        "kind": "text",
+        "label": "Life story",
+        "multiline": true,
+        "typical": {
           "kind": "text",
-          "label": "Their name",
-          "placeholder": "Ada Whitfield",
-          "required": true
-        },
-        {
-          "id": "date-of-birth",
-          "kind": "text",
-          "label": "Date of birth",
-          "placeholder": "12 March 1938"
-        },
-        {
-          "id": "date-of-passing",
-          "kind": "text",
-          "label": "Date of passing",
-          "placeholder": "2 December 2026"
-        },
-        {
-          "id": "story",
-          "kind": "text",
-          "label": "Life story / obituary text",
-          "placeholder": "A few lines about their life, work and the people they loved",
-          "multiline": true,
-          "typical": {
-            "kind": "text",
-            "profile": "3-10 sentences of life story pasted or typed, 200-1200 characters"
+          "profile": "One page of family memories"
+        }
+      },
+      {
+        "id": "service",
+        "kind": "text",
+        "label": "Service details"
+      },
+      {
+        "id": "photos",
+        "kind": "file",
+        "label": "Choose photos",
+        "required": true,
+        "multiple": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "12 MP phone JPEG, 3–6 MB"
+        }
+      },
+      {
+        "id": "privacy",
+        "kind": "select",
+        "label": "Who can visit?",
+        "options": [
+          {
+            "value": "unlisted",
+            "label": "Anyone with the link"
+          },
+          {
+            "value": "public",
+            "label": "Public"
+          },
+          {
+            "value": "password",
+            "label": "Password required"
           }
-        },
-        {
-          "id": "photos",
-          "kind": "file",
-          "label": "Photos (up to 4)",
-          "required": true,
-          "multiple": true,
-          "typical": {
-            "kind": "photo",
-            "profile": "1-4 phone JPEGs, 2-6 MB each"
-          }
-        },
-        {
-          "id": "privacy",
-          "kind": "select",
-          "label": "Privacy",
-          "options": [
-            {
-              "value": "public",
-              "label": "Public — listed and shareable"
-            },
-            {
-              "value": "unlisted",
-              "label": "Unlisted — link only"
-            }
-          ]
-        }
-      ],
-      "output": {
-        "label": "Published memorial page",
-        "description": "A public link to the permanent page — photo gallery, life story, candle wall and moderated guestbook — with a Copy link control beside it"
+        ]
       },
-      "acceptance": [
-        {
-          "id": "publish-public",
-          "given": {
-            "name": "Ada Whitfield",
-            "date-of-birth": "12 March 1938",
-            "date-of-passing": "2 December 2026",
-            "privacy": "public"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Ada Whitfield"
-            },
-            {
-              "kind": "contains",
-              "value": "1938"
-            },
-            {
-              "kind": "contains",
-              "value": "/m/"
-            },
-            {
-              "kind": "contains",
-              "value": "Copy link"
-            }
-          ],
-          "files": {
-            "photos": {
-              "name": "ada.png",
-              "mimeType": "image/png",
-              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
-            }
-          }
-        },
-        {
-          "id": "publish-unlisted",
-          "given": {
-            "name": "Rowan Ellis",
-            "privacy": "unlisted"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Rowan Ellis"
-            },
-            {
-              "kind": "contains",
-              "value": "link only"
-            }
-          ]
-        },
-        {
-          "id": "missing-name",
-          "given": {
-            "name": ""
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Enter their name"
-            }
-          ],
-          "expectedState": "error"
-        }
-      ],
-      "execution": "server",
-      "privacy": "upload-ephemeral",
-      "privacyNote": "Publishing sends the page content and photos to the site's server so the public page exists; drafts shown before publishing are generated in the visitor's browser and never leave the device."
-    },
-    {
-      "id": "candle-lighter",
-      "title": "Virtual candle",
-      "jtbd": "Record a visitor's lit virtual candle for a named person on a memorial page or the standalone candle page: store the name with the candle, increment a real server-side count and keep the candle lit.",
-      "inputs": [
-        {
-          "id": "your-name",
-          "kind": "text",
-          "label": "Your name",
-          "placeholder": "Your name",
-          "required": true
-        }
-      ],
-      "output": {
-        "label": "Your candle on the wall",
-        "description": "A lit flame carrying the visitor's name on the candle wall, with the wall's real server-side count shown beside it"
-      },
-      "acceptance": [
-        {
-          "id": "light-candle",
-          "given": {
-            "your-name": "Sam"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Sam"
-            },
-            {
-              "kind": "contains",
-              "value": "candle"
-            }
-          ]
-        },
-        {
-          "id": "missing-name",
-          "given": {
-            "your-name": ""
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Add your name"
-            }
-          ],
-          "expectedState": "error"
-        }
-      ],
-      "execution": "server",
-      "privacy": "upload-ephemeral",
-      "privacyNote": "The name and the candle are stored on the site's server so the wall's count is real and shared; nothing else is collected."
-    },
-    {
-      "id": "obituary-writer",
-      "title": "Free obituary writer",
-      "jtbd": "Draft an obituary from the visitor's answers about the person: free drafts generated on the visitor's device from templates; AI drafting on the site owner's Gemini Flash key for paid tiers only, returning editable text.",
-      "inputs": [
-        {
-          "id": "name",
-          "kind": "text",
-          "label": "Their name",
-          "placeholder": "Ada Whitfield",
-          "required": true
-        },
-        {
-          "id": "born",
-          "kind": "text",
-          "label": "Born (year and place)",
-          "placeholder": "1938 in Cardiff"
-        },
-        {
-          "id": "died",
-          "kind": "text",
-          "label": "Passed away",
-          "placeholder": "2 December 2026"
-        },
-        {
-          "id": "lived-in",
-          "kind": "text",
-          "label": "Where did they live most of their life?",
-          "placeholder": "Bristol"
-        },
-        {
-          "id": "work",
-          "kind": "text",
-          "label": "Work or life calling?",
-          "placeholder": "A schoolteacher for 35 years"
-        },
-        {
-          "id": "family",
-          "kind": "text",
-          "label": "Family members to mention",
-          "placeholder": "Survived by her son Mark"
-        },
-        {
-          "id": "qualities",
-          "kind": "text",
-          "label": "Two qualities people loved about them",
-          "placeholder": "Kindness and stubborn humour"
-        }
-      ],
-      "output": {
-        "label": "Editable obituary draft",
-        "description": "A four-paragraph draft obituary in a bordered, editable text panel — announcement, life, family and service details — ready to copy or refine"
-      },
-      "acceptance": [
-        {
-          "id": "full-draft",
-          "given": {
-            "name": "Ada Whitfield",
-            "born": "1938 in Cardiff",
-            "died": "2 December 2026",
-            "lived-in": "Bristol",
-            "work": "a schoolteacher for 35 years",
-            "family": "survived by her son Mark",
-            "qualities": "kindness and stubborn humour"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Ada Whitfield"
-            },
-            {
-              "kind": "contains",
-              "value": "1938"
-            },
-            {
-              "kind": "contains",
-              "value": "schoolteacher"
-            },
-            {
-              "kind": "contains",
-              "value": "Bristol"
-            },
-            {
-              "kind": "contains",
-              "value": "kindness"
-            }
-          ]
-        },
-        {
-          "id": "name-and-dates-only",
-          "given": {
-            "name": "Rowan Ellis",
-            "died": "2 December 2026"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Rowan Ellis"
-            },
-            {
-              "kind": "contains",
-              "value": "2026"
-            }
-          ]
-        },
-        {
-          "id": "missing-name",
-          "given": {
-            "name": ""
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Enter their name"
-            }
-          ],
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The free draft is assembled in the visitor's browser from templates; nothing is uploaded. Cloud AI drafting exists only on paid plans and runs on the site owner's Gemini Flash key."
-    },
-    {
-      "id": "funeral-qr",
-      "title": "Funeral QR code",
-      "jtbd": "Turn a memorial page's public link into a printable QR code the visitor can download as a PNG for a funeral program, card or marker.",
-      "inputs": [
-        {
-          "id": "memorial-url",
-          "kind": "text",
-          "label": "Memorial page link",
-          "placeholder": "https://onlinememorial.shop/m/ada-whitfield",
-          "required": true
-        }
-      ],
-      "output": {
-        "label": "Printable QR code",
-        "description": "A QR code drawn on the page from the link, with a Download QR button that saves a PNG sized for print"
-      },
-      "acceptance": [
-        {
-          "id": "qr-downloads",
-          "given": {
-            "memorial-url": "https://onlinememorial.shop/m/ada-whitfield"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "type",
-              "target": "input[name=memorial_url]",
-              "text": "https://onlinememorial.shop/m/ada-whitfield"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "download",
-              "target": "Download QR",
-              "minBytes": 500,
-              "type": "png"
-            }
-          ]
-        },
-        {
-          "id": "bad-url",
-          "given": {
-            "memorial-url": "not-a-link"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Paste the memorial link"
-            }
-          ],
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The QR is drawn in the visitor's browser from the link they paste; the link is never sent anywhere."
-    },
-    {
-      "id": "contact-message",
-      "title": "Message the owner",
-      "jtbd": "Deliver a visitor's message about a memorial page, billing, privacy or a wrong result to the site owner, and confirm on the page that it was sent.",
-      "inputs": [
-        {
-          "id": "name",
-          "kind": "text",
-          "label": "Your name",
-          "required": true
-        },
-        {
-          "id": "email",
-          "kind": "text",
-          "label": "Your email",
-          "required": true
-        },
-        {
-          "id": "message",
-          "kind": "text",
-          "label": "What can we help with?",
-          "required": true,
-          "multiline": true
-        }
-      ],
-      "output": {
-        "label": "Sent confirmation",
-        "description": "A status line on the contact page confirming the message was sent and when to expect a reply"
-      },
-      "acceptance": [
-        {
-          "id": "send-ok",
-          "given": {
-            "name": "Sam",
-            "email": "sam@example.com",
-            "message": "Please remove a test page."
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "sent"
-            }
-          ]
-        },
-        {
-          "id": "missing-message",
-          "given": {
-            "name": "Sam",
-            "email": "sam@example.com",
-            "message": ""
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Write your message"
-            }
-          ],
-          "expectedState": "error"
-        }
-      ],
-      "execution": "server",
-      "privacy": "upload-ephemeral",
-      "privacyNote": "The message and reply address are sent to the site owner only."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Build a permanent shareable online memorial page from the visitor's input: person's name, dates, photos, life story or obituary text, service details and privacy choice, published with a public link, a candle wall and a moderated guestbook.",
-      "Record a visitor's lit virtual candle for a named person on a memorial page or the standalone candle page: store the name with the candle, increment a real server-side count and keep the candle lit.",
-      "Draft an obituary from the visitor's answers about the person: free drafts generated on the visitor's device from templates; AI drafting on the site owner's Gemini Flash key for paid tiers only, returning editable text."
+      {
+        "id": "password",
+        "kind": "text",
+        "label": "Visitor password"
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": true
+    "output": {
+      "label": "Your memorial",
+      "description": "Saved name, story and accepted photos; visitor page with candles and a moderated guestbook; separate private management link."
+    },
+    "acceptance": [
+      {
+        "id": "shareable-story",
+        "given": {
+          "name": "Robin Vale",
+          "story": "Robin taught us to mend a sail.",
+          "service": "Friends will meet by the lake.",
+          "privacy": "unlisted"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Robin Vale"
+          },
+          {
+            "kind": "contains",
+            "value": "Robin taught us to mend a sail."
+          },
+          {
+            "kind": "contains",
+            "value": "Open visitor page"
+          },
+          {
+            "kind": "contains",
+            "value": "Save your private management link"
+          }
+        ],
+        "files": {
+          "photos": {
+            "name": "memory.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jWZkAAAAASUVORK5CYII="
+          }
+        }
+      }
+    ],
+    "execution": "server",
+    "privacy": "upload-ephemeral",
+    "privacyNote": "Everlight Memorial stores the memorial and its photos so others can visit. Save the private management link for yourself. Anyone with a visitor link can forward it."
   },
+  {
+    "id": "saved-candle",
+    "title": "Light a candle",
+    "jtbd": "Record a visitor's lit candle and optional message for a named person, displaying the candle and an updated saved count on the memorial or standalone candle page.",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "In memory of",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Optional message"
+      }
+    ],
+    "output": {
+      "label": "Your candle",
+      "description": "Saved dedication, message and updated candle count read from the server, never an animated local tally."
+    },
+    "acceptance": [
+      {
+        "id": "dedication",
+        "given": {
+          "name": "Robin Vale",
+          "message": "For all the afternoons by the lake."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Robin Vale"
+          },
+          {
+            "kind": "contains",
+            "value": "For all the afternoons by the lake."
+          }
+        ]
+      }
+    ],
+    "execution": "server",
+    "privacy": "upload-ephemeral",
+    "privacyNote": "Everlight Memorial saves your candle and message for other visitors to see."
+  },
+  {
+    "id": "obituary-writer",
+    "title": "Draft obituary",
+    "jtbd": "Generate an editable obituary from the visitor's answers about a person using structured writing on device or model-assisted drafting for entitled customers.",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Name",
+        "required": true
+      },
+      {
+        "id": "dates",
+        "kind": "text",
+        "label": "Dates"
+      },
+      {
+        "id": "family",
+        "kind": "text",
+        "label": "Family"
+      },
+      {
+        "id": "memory",
+        "kind": "text",
+        "label": "A memory or detail",
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "One or two paragraphs of family recollections"
+        }
+      },
+      {
+        "id": "service",
+        "kind": "text",
+        "label": "Service details"
+      }
+    ],
+    "output": {
+      "label": "Editable obituary",
+      "description": "Editable text built from supplied facts, with a handoff to create a memorial. No guessed dates or family relationships."
+    },
+    "acceptance": [
+      {
+        "id": "local-story",
+        "given": {
+          "name": "Robin Vale",
+          "memory": "Robin taught us to mend a sail."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Robin Vale"
+          },
+          {
+            "kind": "contains",
+            "value": "mend a sail"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Free structured drafting stays on this device. Paid model-assisted drafting sends the details you submit to the site's server."
+  },
+  {
+    "id": "visitor-qr",
+    "title": "Generate QR code",
+    "jtbd": "Encode a visitor's memorial URL into a downloadable QR code that opens that same visitor page when scanned.",
+    "inputs": [
+      {
+        "id": "url",
+        "kind": "text",
+        "label": "Memorial visitor link",
+        "required": true
+      }
+    ],
+    "output": {
+      "label": "Funeral QR code",
+      "description": "Scannable image, exact destination and PNG download. Reject private management and credential-bearing addresses."
+    },
+    "acceptance": [
+      {
+        "id": "visitor-download",
+        "given": {
+          "url": "https://onlinememorial.shop/m/barney/"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "https://onlinememorial.shop/m/barney/"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "https://onlinememorial.shop/m/barney/"
+          },
+          {
+            "do": "download",
+            "target": "Download PNG",
+            "type": "png"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The QR code is made on your device and contains only the visitor link."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Build a shareable online memorial from a name, dates, photos, life story, service details and privacy choice, returning a visitor link with a candle wall and moderated guestbook and a separate private management link.","Record a visitor's lit candle and optional message for a named person, displaying the candle and an updated saved count on the memorial or standalone candle page.","Generate an editable obituary from the visitor's answers about a person using structured writing on device or model-assisted drafting for entitled customers.","Encode a visitor's memorial URL into a downloadable QR code that opens that same visitor page when scanned."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "a0e995a64933e04ad24984dec061e145bac80a1e555e0ecadc856aefd6b864d8",
   "assetPlan": [
-    {
-      "path": "/images/candle-hero.png",
-      "subject": "Three white pillar candles burning on a dark table in a dim room, warm orange light",
-      "purpose": "",
-      "alt": "Three white pillar candles burning in a dim room, their flames the only light",
-      "source": "https://images.pexels.com/photos/8564630/pexels-photo-8564630.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/lighted-candles-in-close-up-photography-8564630/",
-      "license": "pexels-license",
-      "attribution": "Nothing Ahead via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set as a dimmed full-bleed backdrop under a dark scrim at the top of the home, so the tool card reads as the lit object in the room"
-    },
-    {
-      "path": "/images/family-gathering.png",
-      "subject": "Four people seated around an outdoor dining table with a white tablecloth, sharing food",
-      "purpose": "",
-      "alt": "A family seated around an outdoor table sharing a meal",
-      "source": "https://images.pexels.com/photos/8841182/pexels-photo-8841182.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-family-having-a-picnic-8841182/",
-      "license": "pexels-license",
-      "attribution": "Julia M Cameron via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "how-it-works",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Tall portrait crop beside the how-it-works steps, warm-toned, captioned"
-    },
-    {
-      "path": "/images/votive-wall.png",
-      "subject": "Rows of small red votive candles in glass holders glowing in the dark",
-      "purpose": "",
-      "alt": "Rows of small votive candles glowing in the dark",
-      "source": "https://images.pexels.com/photos/31098134/pexels-photo-31098134.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/serene-glow-of-red-votive-candles-31098134/",
-      "license": "pexels-license",
-      "attribution": "Freek Wolsink via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "candle-ritual",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set wide behind a code-drawn candle-wall strip carrying names and the real count, so the photograph and the drawn wall read as one motif"
-    },
-    {
-      "path": "/images/desk-notes.png",
-      "subject": "A wooden desk at night lit by a small lamp with an open laptop and a coffee cup",
-      "purpose": "",
-      "alt": "A desk at night lit by a small lamp beside a laptop and coffee",
-      "source": "https://images.pexels.com/photos/30149857/pexels-photo-30149857.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/cozy-workspace-with-coffee-and-laptop-lamp-30149857/",
-      "license": "pexels-license",
-      "attribution": "Han via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "why-us",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Small quiet photograph beside the honesty list - the late night a family member spends arranging things"
-    },
-    {
-      "path": "/images/lighting-candle-hands.png",
-      "subject": "A hand lighting a red glass votive candle with a match on a metal table",
-      "purpose": "",
-      "alt": "A hand lighting a red votive candle with a match",
-      "source": "https://images.pexels.com/photos/35213703/pexels-photo-35213703.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/lighting-red-candles-for-a-festive-ceremony-35213703/",
-      "license": "pexels-license",
-      "attribution": "yuan yuan via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/light-a-virtual-candle/",
-      "sectionId": "when-to-light",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Close warm crop beside the when-to-light list, echoing the tool's lit wick"
-    },
-    {
-      "path": "/images/writing-letter.png",
-      "subject": "A person writing with a dip pen at a desk covered with calligraphy sheets and ink bottles",
-      "purpose": "",
-      "alt": "A person writing with a dip pen at a desk of papers and ink",
-      "source": "https://images.pexels.com/photos/7333517/pexels-photo-7333517.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-a-paper-7333517/",
-      "license": "pexels-license",
-      "attribution": "MART PRODUCTION via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/online-obituary-writer/",
-      "sectionId": "what-draft-includes",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Tall crop beside the draft's four paragraphs, the hand-written world the draft helps with"
-    },
-    {
-      "path": "/images/quiet-workspace.png",
-      "subject": "A dark desk with a lamp, books and a cup in front of a large window with sheer curtains",
-      "purpose": "",
-      "alt": "A quiet desk by a window with a lamp and books",
-      "source": "https://images.pexels.com/photos/12020986/pexels-photo-12020986.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/desk-by-window-12020986/",
-      "license": "pexels-license",
-      "attribution": "Karolis Samuolis via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/create-a-memorial-page/",
-      "sectionId": "after-publish",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Small calm figure beside the after-publish text - the stillness once the page is live"
-    },
-    {
-      "path": "/images/remembrance-table.png",
-      "subject": "A wooden table with a lace runner holding a framed vintage portrait photograph and a brass candlestick",
-      "purpose": "",
-      "alt": "A framed portrait photograph and a candlestick on a table with a lace runner",
-      "source": "https://images.pexels.com/photos/9824037/pexels-photo-9824037.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/candle-and-old-photograph-on-table-by-window-9824037/",
-      "license": "pexels-license",
-      "attribution": "Oksana Shchegolkova via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/what-is-an-online-memorial/",
-      "sectionId": "definition",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Sticky aside figure beside the definition - the physical remembrance table the online page mirrors"
-    },
-    {
-      "path": "/images/sympathy-card.png",
-      "subject": "A hand writing with a dip pen on dark paper cards",
-      "purpose": "",
-      "alt": "A hand writing with a dip pen on dark cards",
-      "source": "https://images.pexels.com/photos/6149064/pexels-photo-6149064.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/greeting-card-in-close-up-shot-6149064/",
-      "license": "pexels-license",
-      "attribution": "olia danilevich via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/free-online-memorial-websites/",
-      "sectionId": "answer",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Small figure beside the answer text - the condolence the guestbook collects"
-    },
-    {
-      "path": "/images/example-candles.png",
-      "subject": "Lit white pillar and votive candles on a wooden board beside a mirrored wall in a dim bar",
-      "purpose": "",
-      "alt": "Lit candles lined up on a wooden board beside a mirrored wall",
-      "source": "https://images.pexels.com/photos/5864472/pexels-photo-5864472.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/lit-candles-lined-up-on-windowsi-5864472/",
-      "license": "pexels-license",
-      "attribution": "Rachel Claire via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/examples/",
-      "sectionId": "showcase",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Wide header figure above the example index, echoed by each example card's drawn candle strip"
-    },
-    {
-      "path": "/images/white-flowers.png",
-      "subject": "Clusters of small white star-shaped flowers against soft light",
-      "purpose": "",
-      "alt": "Small white wildflowers in soft light",
-      "source": "https://images.pexels.com/photos/14898893/pexels-photo-14898893.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/close-up-of-wildflowers-growing-in-garden-14898893/",
-      "license": "pexels-license",
-      "attribution": "Sonny Sixteen via Pexels",
-      "kind": "decorative",
-      "role": "gallery-media",
-      "route": "/examples/{slug}/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "One gallery frame among the example's photographs, flowers as the family chose to remember"
-    },
-    {
-      "path": "/images/funeral-program.png",
-      "subject": "A printed funeral order-of-service program on a table",
-      "purpose": "",
-      "alt": "A printed order of service lying on a table",
-      "source": "https://images.pexels.com/photos/34542608/pexels-photo-34542608.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/elegant-wedding-ceremony-program-details-34542608/",
-      "license": "pexels-license",
-      "attribution": "NUDE Nahum via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/funeral-qr-code/",
-      "sectionId": "start-yours",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Small figure beside the closing action - the printed place the QR lands"
-    },
-    {
-      "path": "/images/writing-obituary.png",
-      "subject": "A hand writing a letter on paper at a desk",
-      "purpose": "",
-      "alt": "A hand writing a letter on paper",
-      "source": "https://images.pexels.com/photos/7333515/pexels-photo-7333515.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-a-paper-7333515/",
-      "license": "pexels-license",
-      "attribution": "MART PRODUCTION via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/how-to-write-an-obituary/",
-      "sectionId": "steps",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Sticky aside figure beside the steps, the writing the guide teaches"
-    },
-    {
-      "path": "/images/pricing-candle-desk.png",
-      "subject": "A single lit candle on a quiet desk",
-      "purpose": "",
-      "alt": "A single candle lit on a desk",
-      "source": "https://images.pexels.com/photos/4790468/pexels-photo-4790468.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/glowing-wax-candle-in-bowl-on-table-4790468/",
-      "license": "pexels-license",
-      "attribution": "Anete Lusina via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/pricing/",
-      "sectionId": "faq",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "One small calm figure below the FAQ, keeping the page in the vigil world"
-    },
-    {
-      "path": "/images/about-candle-window.png",
-      "subject": "A candle burning by a window in daylight",
-      "purpose": "",
-      "alt": "A candle burning by a window",
-      "source": "https://images.pexels.com/photos/3847547/pexels-photo-3847547.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/candles-by-the-window-3847547/",
-      "license": "pexels-license",
-      "attribution": "ready made via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/about/",
-      "sectionId": "who-runs-it",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Small figure beside the who-runs-it text - the one light, kept by one person"
-    },
-    {
-      "path": "/images/contact-note.png",
-      "subject": "A handwritten note card and envelope on a table",
-      "purpose": "",
-      "alt": "A handwritten note beside an envelope",
-      "source": "https://images.pexels.com/photos/7318933/pexels-photo-7318933.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/close-up-of-woman-taking-out-a-blank-piece-of-paper-form-an-envelope-7318933/",
-      "license": "pexels-license",
-      "attribution": "Angela Roma via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/contact/",
-      "sectionId": "what-to-expect",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Small figure beside the expectations text - every message read like a letter"
-    },
-    {
-      "path": "/images/entities/plan-price.svg",
-      "subject": "Price today",
-      "purpose": "",
-      "alt": "Price today",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "plan-price",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/plan-drafts.svg",
-      "subject": "Cloud drafts included",
-      "purpose": "",
-      "alt": "Cloud drafts included",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "plan-drafts",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/plan-duration.svg",
-      "subject": "How long the plan runs",
-      "purpose": "",
-      "alt": "How long the plan runs",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "plan-duration",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/plan-fit.svg",
-      "subject": "Best for",
-      "purpose": "",
-      "alt": "Best for",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "plan-fit",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/everlight-pricing.svg",
-      "subject": "Everlight Memorial",
-      "purpose": "",
-      "alt": "Everlight Memorial",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "everlight-pricing",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/quickmemorial.svg",
-      "subject": "QuickMemorial",
-      "purpose": "",
-      "alt": "QuickMemorial",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "quickmemorial",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/creatememorial.svg",
-      "subject": "CreateMemorial",
-      "purpose": "",
-      "alt": "CreateMemorial",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "creatememorial",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/getmemorial.svg",
-      "subject": "GetMemorial",
-      "purpose": "",
-      "alt": "GetMemorial",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "getmemorial",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/forevermissed.svg",
-      "subject": "ForeverMissed",
-      "purpose": "",
-      "alt": "ForeverMissed",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "forevermissed",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/memoriesnet.svg",
-      "subject": "Memories.net",
-      "purpose": "",
-      "alt": "Memories.net",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "memoriesnet",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/example-part-gallery.svg",
-      "subject": "Photo gallery",
-      "purpose": "",
-      "alt": "Photo gallery",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "example-part-gallery",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/example-part-timeline.svg",
-      "subject": "Life timeline",
-      "purpose": "",
-      "alt": "Life timeline",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "example-part-timeline",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/example-part-guestbook.svg",
-      "subject": "Guestbook condolences",
-      "purpose": "",
-      "alt": "Guestbook condolences",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "example-part-guestbook",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/example-part-candles.svg",
-      "subject": "Candle wall",
-      "purpose": "",
-      "alt": "Candle wall",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "example-part-candles",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/example-part-service.svg",
-      "subject": "Service details",
-      "purpose": "",
-      "alt": "Service details",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "example-part-service",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#201611;--surface:#2c2118;--surface-raised:#f4ead9;--text:#f4ead9;--text-on-light:#2a1e14;--accent:#e8a13c;--accent-deep:#9a5a0e;--accent-ink:#fffdf6;--secondary:#9fb8a8;--radius:14px;--radius-small:9px;--space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:40px;--space-6:64px;--measure:78ch;--container:1160px;--font-display:'Newsreader',Georgia,'Times New Roman',serif;--font-body:'Public Sans',system-ui,sans-serif;} html{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6;} h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;letter-spacing:-0.01em;color:var(--text);} a{color:var(--accent);} a:hover{text-decoration-thickness:2px;} :focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .tool-card{background:var(--surface-raised);color:var(--text-on-light);border-radius:var(--radius);padding:var(--space-5);} .tool-card input,.tool-card select,.tool-card textarea{background:#fff;border:1.5px solid #8a7663;border-radius:var(--radius-small);padding:12px 14px;font:inherit;color:var(--text-on-light);} .tool-card input:hover,.tool-card select:hover,.tool-card textarea:hover{border-color:#5f4d3a;} .tool-card input:focus-visible,.tool-card select:focus-visible,.tool-card textarea:focus-visible{outline:2px solid #b06f14;outline-offset:1px;} .btn-primary{background:var(--accent-deep);color:var(--accent-ink);border:none;border-radius:var(--radius-small);padding:14px 28px;font:inherit;font-weight:600;min-height:48px;cursor:pointer;} .btn-primary:hover{background:#b06f14;} .btn-primary:active{background:#7c4a0a;} .btn-primary[aria-disabled='true'],.btn-primary:disabled{opacity:.45;cursor:not-allowed;} .btn-secondary{background:transparent;color:var(--text-on-light);border:1.5px solid #8a7663;border-radius:var(--radius-small);padding:14px 28px;min-height:48px;cursor:pointer;} .btn-secondary:hover{border-color:#5f4d3a;background:#eadfce;} .dropzone{border:2px dashed #8a7663;border-radius:var(--radius-small);padding:var(--space-4);text-align:center;} .dropzone:hover,.dropzone.dragover{border-color:#b06f14;background:#faf3e6;} .flame{transform-origin:50% 100%;animation:flicker 3.2s ease-in-out infinite;} @keyframes flicker{0%,100%{transform:scale(1) skewX(0deg);}30%{transform:scale(1.04,0.97) skewX(1.2deg);}60%{transform:scale(0.97,1.03) skewX(-1deg);}} @media (prefers-reduced-motion:reduce){.flame{animation:none;}} .menu-btn{display:none;background:none;border:1.5px solid #8a7663;border-radius:var(--radius-small);min-height:44px;min-width:44px;color:var(--text);cursor:pointer;} @media (max-width:900px){nav{display:none;}.menu-btn{display:inline-flex;align-items:center;justify-content:center;}} img{border-radius:var(--radius-small);max-width:100%;display:block;} table{border-collapse:collapse;width:100%;} th,td{padding:12px 16px;text-align:left;border-bottom:1px solid #3d2f22;}",
+  {
+    "path": "/images/entities/everlight-plan-photos.svg",
+    "subject": "Photos per memorial page",
+    "purpose": "",
+    "alt": "Photos per memorial page",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "everlight-plan-photos",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/everlight-plan-cloud-generations.svg",
+    "subject": "Cloud generations",
+    "purpose": "",
+    "alt": "Cloud generations",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "everlight-plan-cloud-generations",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ever-loved-standard.svg",
+    "subject": "Ever Loved",
+    "purpose": "",
+    "alt": "Ever Loved",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ever-loved-standard",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/quickmemorial-remember.svg",
+    "subject": "QuickMemorial",
+    "purpose": "",
+    "alt": "QuickMemorial",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "quickmemorial-remember",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/forevermissed-basic.svg",
+    "subject": "ForeverMissed",
+    "purpose": "",
+    "alt": "ForeverMissed",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "forevermissed-basic",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/unforgettable-free-period.svg",
+    "subject": "Unforgettable Memorials",
+    "purpose": "",
+    "alt": "Unforgettable Memorials",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "unforgettable-free-period",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/everlight-free-memorial.svg",
+    "subject": "Everlight Memorial",
+    "purpose": "",
+    "alt": "Everlight Memorial",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "everlight-free-memorial",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/margaret-ellis.svg",
+    "subject": "Margaret Anne Ellis",
+    "purpose": "",
+    "alt": "Margaret Anne Ellis",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "margaret-ellis",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/peter-lawton.svg",
+    "subject": "Peter James Lawton",
+    "purpose": "",
+    "alt": "Peter James Lawton",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "peter-lawton",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/barney.svg",
+    "subject": "Barney",
+    "purpose": "",
+    "alt": "Barney",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "barney",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#513732;--surface:#392622;--text:#fff6ee;--accent:#ffce89;--on-accent:#302017;--entry:#eee9e5;--ink:#322321;--line:#795f55;--radius:12px}body{background:var(--background);color:var(--text);font-family:'Source Sans 3',Arial,sans-serif;line-height:1.55}h1,h2,h3,.ss-brand{font-family:Lora,Georgia,serif;font-weight:500;text-wrap:balance}p{text-wrap:pretty}.ss-header,.ss-footer{background:var(--surface)}.ss-tool{background:var(--entry);color:var(--ink);border-radius:var(--radius)}a,summary{text-underline-offset:.2em;text-decoration:underline;color:inherit}a:hover,summary:hover{text-decoration-thickness:3px}.ss-primary{background:#654337;color:white;border-radius:6px}.ss-primary:hover{background:#513126}.ss-primary:active{background:#39231c;transform:translateY(2px)}.ss-primary:disabled,.ss-primary[aria-disabled=true]{background:#775d53;color:white}.ss-secondary{background:transparent;color:inherit;border:2px solid currentColor;border-radius:6px}.ss-secondary:hover{outline:2px solid currentColor}.ss-secondary:active{transform:translateY(2px)}input,select,textarea,.ss-drop{background:white;color:var(--ink);border:2px solid var(--line);border-radius:5px;font:inherit}input:hover,select:hover,textarea:hover,.ss-drop:hover{border-color:#302017}.ss-drop.is-dragging{background:#f8e2bd;border-color:#302017}select,progress{appearance:none}input,select{accent-color:#654337}:focus-visible{outline:3px solid currentColor;outline-offset:3px}.ss-tool :focus-visible{outline-color:#513732}progress::-webkit-progress-bar{background:#d2c3ba}progress::-webkit-progress-value{background:#654337}progress::-moz-progress-bar{background:#654337}[data-tool-output]{overflow-wrap:anywhere}table{font-variant-numeric:tabular-nums}img{height:auto;object-fit:contain}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "memorial-builder",
-      "candle-lighter",
-      "obituary-writer",
-      "funeral-qr",
-      "contact-message"
-    ],
-    "authE2E": true,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "memorial-builder",
+    "saved-candle",
+    "obituary-writer",
+    "visitor-qr"
   ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap"],
   "ogImage": "/images/candle-hero.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Tools",
-      "links": [
-        {
-          "label": "Create a Page",
-          "href": "/create-a-memorial-page/"
-        },
-        {
-          "label": "Light a Candle",
-          "href": "/light-a-virtual-candle/"
-        },
-        {
-          "label": "Obituary Writer",
-          "href": "/online-obituary-writer/"
-        },
-        {
-          "label": "Funeral QR Code",
-          "href": "/funeral-qr-code/"
-        },
-        {
-          "label": "Examples",
-          "href": "/examples/"
-        }
-      ]
-    },
-    {
-      "title": "Guides",
-      "links": [
-        {
-          "label": "What Is a Memorial",
-          "href": "/what-is-an-online-memorial/"
-        },
-        {
-          "label": "Writing an Obituary",
-          "href": "/how-to-write-an-obituary/"
-        },
-        {
-          "label": "Free Memorial Websites",
-          "href": "/free-online-memorial-websites/"
-        },
-        {
-          "label": "Memorial Templates",
-          "href": "/memorial-website-templates/"
-        },
-        {
-          "label": "Memorial Page Examples",
-          "href": "/memorial-page-examples/"
-        }
-      ]
-    },
-    {
-      "title": "Site",
-      "links": [
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "About",
-          "href": "/about/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookies",
-          "href": "/cookies/"
-        },
-        {
-          "label": "Refund Policy",
-          "href": "/refund-policy/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Everlight Memorial is an independent site run by its owner and is not affiliated with any funeral home, memorial brand or service named in comparisons. Memorial pages are free and permanent; Tribute and Legacy are one-time purchases that never renew.",
-  "attribution": false,
-  "analyticsTags": {
-    "ga4": "G-JVPWRJ5V4Z",
-    "cloudflare": "0dc4bf82fafe49ff89173376c6e7a40e",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "onlinememorial.shop"
-    }
+  {
+    "title": "Create and share",
+    "links": [
+      {
+        "label": "Online Memorial",
+        "href": "/"
+      },
+      {
+        "label": "Create a Memorial Page",
+        "href": "/create-a-memorial-page/"
+      },
+      {
+        "label": "Light a Virtual Candle",
+        "href": "/light-a-virtual-candle/"
+      },
+      {
+        "label": "Obituary Writer",
+        "href": "/online-obituary-writer/"
+      },
+      {
+        "label": "Funeral QR Code",
+        "href": "/funeral-qr-code/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Writing and planning",
+    "links": [
+      {
+        "label": "What Is an Online Memorial?",
+        "href": "/what-is-an-online-memorial/"
+      },
+      {
+        "label": "Free Memorial Websites",
+        "href": "/free-online-memorial-websites/"
+      },
+      {
+        "label": "Memorial Page Examples",
+        "href": "/memorial-page-examples/"
+      },
+      {
+        "label": "How to Write an Obituary",
+        "href": "/how-to-write-an-obituary/"
+      },
+      {
+        "label": "Memorial Website Templates",
+        "href": "/memorial-website-templates/"
+      }
+    ]
+  },
+  {
+    "title": "Fictional examples",
+    "links": [
+      {
+        "label": "Example Collection",
+        "href": "/examples/"
+      },
+      {
+        "label": "Margaret Anne Ellis",
+        "href": "/m/margaret-ellis/"
+      },
+      {
+        "label": "Peter James Lawton",
+        "href": "/m/peter-lawton/"
+      },
+      {
+        "label": "Barney",
+        "href": "/m/barney/"
+      }
+    ]
+  },
+  {
+    "title": "Help and policies",
+    "links": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund-policy/"
+      },
+      {
+        "label": "Refund Requests",
+        "href": "/refund/"
+      }
+    ]
   }
+],
+  "footerNote": "Everlight Memorial is an independent site run by its owner. It is not affiliated with the funeral homes or memorial services named in comparisons."
 }

@@ -1,131 +1,231 @@
 {
-  "title": "How to Write an Obituary: Steps, Templates and Examples",
-  "description": "How to write an obituary: what to include, the order to write it in, and a free writer that drafts one in minutes.",
+  "title": "How to Write an Obituary | Everlight Memorial",
+  "description": "Learn how to write an obituary from first notes to a checked draft. Follow a step-by-step guide and read a complete example you can adapt.",
   "h1": "How to Write an Obituary",
-  "heroText": "You have been asked to write the obituary for someone who has died, and you want to get it right. This guide gives you the order to write it in, the details to gather first, a full example you can copy the shape of, and a free obituary writer that turns your answers into an editable draft in minutes.",
+  "heroText": "Here’s how to write an obituary: open with the news of the death, tell readers something about the person’s life, and close with any arrangements you want to share. Begin with what you know. You can draft the parts you’re sure of while you wait for other details.",
   "ctas": [
     {
-      "label": "Draft my obituary free",
+      "label": "Draft an obituary",
       "href": "/online-obituary-writer/",
       "primary": true
-    },
-    {
-      "label": "Create a memorial page",
-      "href": "/create-a-memorial-page/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "answer",
-      "title": "What an obituary needs to say",
-      "body": "An obituary is a short public notice of a death that also tells the person's story: who they were, who survives them, and what happens next. Every obituary carries the same seven facts, in roughly this order — the full name, the dates of birth and death, where they lived, a few lines on their life and work, the surviving family, the [funeral service details](/what-is-an-online-memorial/), and where donations or flowers should go instead, if the family prefers.",
+      "title": "What to Include",
+      "body": "An obituary gives people who knew someone at different points in life a way to recognize and remember them. The right details depend on who will read it and what they need to know.",
       "items": [
         {
-          "title": "Gather before you write",
-          "body": "Collect the dates, places, family names and one or two specific memories before you start. Writing goes faster when nothing has to be looked up mid-sentence, and family members can check the facts on the page in front of them."
+          "title": "A name people recognize",
+          "body": "Use the name the person went by. If they were known by another name at work or in an earlier part of life, include it if it will help readers identify them."
         },
         {
-          "title": "Two jobs in one text",
-          "body": "The same text can be submitted to a newspaper and published online. Newspapers charge by the line and cut anything over their limit, while your own memorial page keeps the full version and lets you add photographs."
+          "title": "A brief life story",
+          "body": "Choose the parts of their life that explain what they cared about. A longtime friendship, a craft they taught themselves, or a place they always returned to can matter more than a list of jobs."
+        },
+        {
+          "title": "People close to them",
+          "body": "Name relatives or describe them by relationship, depending on what they are comfortable sharing. Friends, chosen family, and caregivers can belong here too. Decide how to handle names before the draft circulates."
+        },
+        {
+          "title": "A closing readers can use",
+          "body": "If the family is welcoming guests, end with what they need to attend. If there won’t be a public gathering, the last line can simply thank the people who helped care for them."
         }
       ]
     },
     {
       "id": "steps",
-      "title": "Writing an obituary, step by step",
-      "body": "The order below is the one that works under pressure: facts first, story second, arrangements last. Each step takes a few minutes once the information is gathered.",
+      "title": "From Notes to Draft",
+      "body": "An obituary writer can make an editable draft from your answers about the person. If a detail is missing, put it on a list to check rather than filling the gap with a guess.",
       "steps": [
         {
-          "title": "1. Confirm the core facts",
-          "body": "Full legal name (and the name they went by), date and place of birth, date and place of death, and the town they lived in most recently. Check spelling with a family member — this is the text people will quote for decades, so a wrong date here matters more than a missing adjective."
+          "title": "Collect a few memories",
+          "body": "Ask someone who knew them in a different setting for a detail you wouldn’t know. Instead of asking what they were like, ask a former coworker what the person did on an ordinary afternoon. Write down who told you each story so you can check it later."
         },
         {
-          "title": "2. Write the opening line",
-          "body": "One sentence: name, age, town, and the date they died. \"Margaret Ellis, 84, of Cedar Falls, died on Tuesday, 12 May 2026, at home.\" Plain and exact. Everything warm comes after this; the opening line exists so a reader knows immediately who the notice is about."
+          "title": "Write the first line",
+          "body": "Put the person’s name and the news in the first sentence. Add their age, date of death, or town if those facts are confirmed and the family wants them included. ‘Died’ is clear; ‘passed away’ is fine if it sounds more like the people writing the notice."
         },
         {
-          "title": "3. Tell the life in three to five sentences",
-          "body": "Where they grew up, what work they did or what they dedicated their time to, whom they married, and one specific thing they were known for — the garden, the radio show, the twenty years coaching little league. Specific beats summary: one true detail tells a reader more than three lines of praise."
+          "title": "Turn a trait into a scene",
+          "body": "Underline a word in your notes such as ‘patient.’ Then describe something they did that shows it: they sat through every beginner’s tune at the piano without finishing the melody for anyone. One action gives readers enough to picture the person without being told how to feel."
         },
         {
-          "title": "4. List the family, correctly",
-          "body": "Name the surviving close family — partner, children, siblings, and grandchildren by number — then the people who died before them. Keep the order consistent and spell every name out in full the first time. If the list is long, \"and many nieces and nephews\" is an accepted shorthand."
+          "title": "Give the story an order",
+          "body": "When the details span several places, try a loose timeline: where they started, where they settled, and what they made of life there. If one interest ties their years together, you can start with that and move between periods. Keep time markers where readers might lose their place."
         },
         {
-          "title": "5. Give the funeral service details",
-          "body": "Date, time and place of the service or visitation, and whether it is open to everyone or family only. If there is no public service, say so plainly — \"a private family service will be held\" — so nobody waits for an invitation that is not coming."
+          "title": "Check the family wording",
+          "body": "When listing survivors and people who died before them, use separate sentences so readers can tell who belongs in each group. Ask a relative to check that the wording reflects the relationships as people understand them. If a list would leave someone out unfairly, use a broader description."
         },
         {
-          "title": "6. Say where donations go",
-          "body": "If the family asks for donations to a hospice, a charity or a scholarship instead of flowers, name the organisation exactly as it should be searched for. If there is no preference, leave this out; an obituary does not have to ask for anything."
+          "title": "Confirm the arrangements",
+          "body": "Check the day against the date. Confirm the time, venue, address, and whether the gathering is open to everyone with whoever is organizing it. If arrangements are unsettled, say that details will be shared separately; don’t turn a tentative date into an invitation."
         },
         {
-          "title": "7. Read it aloud and cut",
-          "body": "Read the draft out loud once. Cut every sentence that could appear in anyone's obituary — they touched many lives, they will be dearly missed — until only sentences unique to this person remain. Aim for 200 to 400 words for online publication."
+          "title": "Read it aloud",
+          "body": "Listen for a sentence that takes two breaths, or a pronoun whose meaning changes halfway through the paragraph. Break that sentence or put the person’s name back in. If a phrase wouldn’t sound natural coming from anyone in the family, try saying it in your everyday words."
         },
         {
-          "title": "8. Publish and share",
-          "body": "Submit to the newspaper if the family wants one, and publish the full version online where the length limit does not apply. A page you control keeps the text permanently and gives relatives one [memorial link to share](/create-a-memorial-page/) instead of a photocopy."
+          "title": "Ask for two kinds of review",
+          "body": "Give one reader the job of checking facts, including unusual spellings and place names. Ask another to mark anything that might surprise the family if it appeared in public. Share a copy marked ‘Draft’ and ask for changes by a specific time if you have a deadline."
+        },
+        {
+          "title": "Save the approved version",
+          "body": "Keep a clean copy of the text the family agreed to use. If someone asks for a change later, make it in that copy first. When notices have gone to several places, keep a note of where each was sent so you know whom to contact about a correction."
         }
       ]
     },
     {
       "id": "example",
-      "title": "A worked example",
-      "body": "The obituary below shows the shape the eight steps produce, at about 200 words. The person is invented; the structure is what you copy.",
+      "title": "A Sample Obituary",
+      "body": "This fictional example uses one familiar routine to connect a person’s working life with the way neighbors knew her. The notes show what you can keep or change when you write your own.",
       "items": [
         {
-          "title": "The example",
-          "body": "Margaret Ellis, 84, of Cedar Falls, died on Tuesday, 12 May 2026, at home, with her daughter at her side. Born 3 March 1942 in Waterloo, Iowa, to Frank and Helen Ellis, she trained as a nurse and worked at Cedar Falls General for 31 years, most of them in the children's ward. She married Robert Ellis in 1965; he died in 2019. She is survived by her daughter Susan, her son David, four grandchildren, and her brother Paul. A son, Thomas, died in infancy. Margaret was known for the vegetable garden she kept into her eighties and for the cookies she shipped to every grandchild at exam time. A visitation will be held Friday, 16 May, from 4 to 7 pm at Hagen Funeral Home, Cedar Falls; the funeral service follows Saturday at 10 am at First Presbyterian Church. In place of flowers, the family asks for donations to the Cedar Falls Public Library children's wing."
+          "title": "Opening",
+          "body": "Rosa Elena Vega of Bell Crossing died on October 8, 2026, at the age of 74. To her neighbors on Orchard Lane, she was the person who could mend a winter coat by supper."
         },
         {
-          "title": "Why it reads well",
-          "body": "Every sentence carries a fact you cannot swap between people: the ward she worked in, the years, the garden. There is no line of generic praise. The service details sit in their own sentence where a reader scanning for them can find them in seconds."
+          "title": "Work and home",
+          "body": "Rosa learned to sew from her aunt and spent much of her working life altering uniforms. After she retired, she kept a tin of spare buttons on the kitchen windowsill for anyone who needed one."
         },
         {
-          "title": "After it is written",
-          "body": "Publish the text where it will stay put. On an Everlight Memorial page the obituary sits above a candle wall and a guestbook where visitors leave condolences, so the same link serves the announcement and the remembering that follows it."
+          "title": "A detail friends remember",
+          "body": "She didn’t charge children for repairs. Her only rule was that they sit at the kitchen table and learn how to thread the needle while she finished the first seam."
+        },
+        {
+          "title": "Family",
+          "body": "Rosa is survived by her daughter, Maribel, and her grandson, Tomas. She was preceded in death by her sister, Elena, who used to bring coffee on the mornings Rosa took in alterations."
+        },
+        {
+          "title": "Gathering",
+          "body": "Friends and neighbors are welcome at a remembrance gathering on Saturday, October 24, at 2 p.m. at the Orchard Lane Community Room. Visitors are invited to bring a story to share."
+        },
+        {
+          "title": "What holds it together",
+          "body": "The coat, the button tin, and the kitchen lesson belong to the same part of Rosa’s life. If your notes contain several stories that make the same point, keep the clearest one."
+        },
+        {
+          "title": "What you can change",
+          "body": "You don’t need the same number of paragraphs. For someone whose life crossed many places, the story might take more room. If there’s no gathering, the family paragraph can close the piece."
+        }
+      ]
+    },
+    {
+      "id": "sharing",
+      "title": "After the Draft",
+      "body": "Decide where people will first read the obituary: in print, in a notice from the funeral home, or on a page the family shares. Each place may call for a different version.",
+      "items": [
+        {
+          "title": "Prepare a print version",
+          "body": "Ask the publisher about its deadline, word limit, and how it handles corrections before sending the text. If space is tight, cut a secondary anecdote before cutting information a guest needs to arrive."
+        },
+        {
+          "title": "Give the story a home",
+          "body": "Once the wording is ready, you can [create a memorial page](/create-a-memorial-page/) around it. If you’re deciding between sending a notice and keeping a place for people to return to, read [what an online memorial is](/what-is-an-online-memorial/)."
+        },
+        {
+          "title": "Send or print the visitor link",
+          "body": "Share the link meant for visitors with family and friends, not the private link you use to manage the page. For a printed program, make a [funeral QR code](/funeral-qr-code/) from the visitor link."
+        },
+        {
+          "title": "Check the printed destination",
+          "body": "Scan a proof of the program with a phone and read the name at the top of the page it opens. Leave room for a written address or directions for guests who can’t scan it."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "How long should an obituary be?",
-      "answer": "For a newspaper, expect a charge per line and check the paper's limit before you write; most accept 200 words comfortably. Online there is no limit, and 200 to 400 words is enough to tell the story without padding. Write the full version first, then shorten it for print."
+      "question": "Do you have to include the cause of death in an obituary?",
+      "answer": "No. You can leave out the cause of death. If relatives disagree about disclosing it, a plain announcement of the death lets you publish without sharing medical or personal information."
     },
     {
-      "question": "Who usually writes the obituary?",
-      "answer": "Usually a close family member, sometimes with the funeral director's help. If the task has landed on you and the words will not come, the [free obituary writer](/online-obituary-writer/) on this site asks simple questions about the person and returns an editable draft made on your own device, which you can fix in your own voice."
+      "question": "Is an obituary the same as a eulogy?",
+      "answer": "No. An obituary is written for readers, including those who won’t attend the service. A eulogy is spoken to people gathered to remember the person and can address them directly or spend longer on a single memory."
     },
     {
-      "question": "When should an obituary be published?",
-      "answer": "As soon as the service details are confirmed — typically within a day or two of the death, so people who knew the person learn of the death with time to attend. If arrangements are not final, publish the notice first and add the service details to the same page when they are set."
+      "question": "Can I write an obituary before someone dies?",
+      "answer": "Yes. You can prepare a private draft of their life story ahead of time. If they want to be involved, ask how they’d like to be described. Leave the announcement and any arrangements unwritten until the facts are known."
     },
     {
-      "question": "Is an obituary the same as a death notice?",
-      "answer": "No. A death notice is the short paid classified: name, dates, service time. An obituary is longer and tells the life story. Newspapers often use the word interchangeably, so when you enquire, ask what their per-line rate includes and whether the longer text runs at all."
+      "question": "Can I write the obituary in the first person?",
+      "answer": "Yes. A family may prefer ‘we’ when speaking together. If the piece is from one person’s point of view, make that relationship clear near the start, so a reader knows who ‘I’ refers to."
     },
     {
-      "question": "Where does the obituary live after the funeral?",
-      "answer": "Newspaper websites keep notices only briefly, and their archives are hard to search. A [memorial page](/create-a-memorial-page/) keeps the text, photographs and guestbook together at one address for good, so family can return to it on anniversaries. Visitors can [light a virtual candle](/light-a-virtual-candle/) there too, and each flame stays lit with the name of the person who lit it."
+      "question": "Can two people share one obituary?",
+      "answer": "Yes. A joint obituary can tell a shared story. Give each person a passage of their own before describing the years they spent together. If there are separate services, label each set of arrangements with the name it belongs to."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "How to Write an Obituary — Steps, Templates and Examples",
-    "description": "A step-by-step guide to writing an obituary: what to include, the order to write it in, a worked example, and a free drafting tool.",
-    "author": {
-      "@type": "Organization",
-      "name": "Everlight Memorial"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Everlight Memorial",
-      "url": "https://onlinememorial.shop/"
-    },
-    "mainEntityOfPage": "https://onlinememorial.shop/how-to-write-an-obituary/"
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://onlinememorial.shop/how-to-write-an-obituary/#article",
+        "headline": "How to Write an Obituary",
+        "mainEntityOfPage": "https://onlinememorial.shop/how-to-write-an-obituary/",
+        "inLanguage": "en",
+        "author": {
+          "@id": "https://onlinememorial.shop/#organization"
+        },
+        "publisher": {
+          "@id": "https://onlinememorial.shop/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://onlinememorial.shop/#organization",
+        "name": "Everlight Memorial",
+        "url": "https://onlinememorial.shop/"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://onlinememorial.shop/how-to-write-an-obituary/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do you have to include the cause of death in an obituary?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You can leave out the cause of death. If relatives disagree about disclosing it, a plain announcement of the death lets you publish without sharing medical or personal information."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is an obituary the same as a eulogy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. An obituary is written for readers, including those who won’t attend the service. A eulogy is spoken to people gathered to remember the person and can address them directly or spend longer on a single memory."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I write an obituary before someone dies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can prepare a private draft of their life story ahead of time. If they want to be involved, ask how they’d like to be described. Leave the announcement and any arrangements unwritten until the facts are known."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I write the obituary in the first person?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A family may prefer ‘we’ when speaking together. If the piece is from one person’s point of view, make that relationship clear near the start, so a reader knows who ‘I’ refers to."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can two people share one obituary?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A joint obituary can tell a shared story. Give each person a passage of their own before describing the years they spent together. If there are separate services, label each set of arrangements with the name it belongs to."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

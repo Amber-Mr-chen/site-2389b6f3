@@ -1,113 +1,185 @@
 {
-  "title": "Memorial Website Templates: Layouts & How to Choose",
-  "description": "A plain-English guide to memorial website templates: common layouts, what to check before choosing one, and how to start free with Everlight Memorial.",
-  "h1": "Memorial Website Templates: Layouts and How to Choose One",
-  "heroText": "A template is a ready-made page shape for a memorial: the sections already laid out, waiting for your photos, words and service details. This guide explains the common layouts, what to check before you commit, and how to start one free — so in the hardest week of the year, you are choosing a page, not designing one.",
+  "title": "Memorial Website Templates | Everlight Memorial",
+  "description": "Use these memorial website templates to plan a life story, service notice, family remembrance, or pet tribute, with sample openings you can adapt.",
+  "h1": "Memorial Website Templates",
+  "heroText": "These memorial website templates give you a starting point when you know whom you want to remember but don't know what to put first. Each outline shows what belongs near the top, what can go farther down, and how an opening might sound in your own words.",
   "ctas": [
     {
-      "label": "Start a free memorial page",
+      "label": "Create a memorial page",
       "href": "/create-a-memorial-page/",
       "primary": true
-    },
-    {
-      "label": "New to memorial pages? Start here",
-      "href": "/what-is-an-online-memorial/"
     }
   ],
   "sections": [
     {
-      "id": "what-is-a-template",
-      "title": "What a memorial website template is, and when it helps",
-      "body": "A memorial website template is a page whose structure is already built for you: places for a photo, a life story, service details and messages from visitors, arranged in the order families usually want them. You fill it in rather than design it.\n\nThat matters in the days between a death and the service. Your real job in that week is writing the obituary, calling relatives and arranging the details — not learning a website builder. Starting from a template means the layout decisions are made before the grief makes them hard; you only supply the words and pictures.\n\nBuilding a page from scratch makes sense in a different situation: a long-planned tribute for an anniversary, where you have time to arrange things exactly as you like. If you are reading this because someone has just died, a template is the kinder path. (If the idea of an online memorial itself is new, our [plain-English guide](/what-is-an-online-memorial/) explains what these pages do.)"
-    },
-    {
-      "id": "layouts",
-      "title": "The common layouts, explained",
-      "body": "Almost every memorial template is assembled from the same four sections. Knowing what each does helps you judge whether a template will actually serve your family's visitors.",
+      "id": "gallery",
+      "title": "Four Template Outlines",
+      "body": "Use the quoted lines as examples, not as details to copy. The templates below are writing outlines; the [memorial example collection](/examples/) brings together separate pages you can open and read.",
       "items": [
         {
-          "title": "Tribute wall",
-          "body": "The stream of messages, candles and condolences from visitors, usually near the top. This is the living part of the page — the section people return to — so it should be easy to find and easy to write in."
+          "title": "Life story: the opening",
+          "body": "Start with a scene that catches a habit: ‘Ruth kept a stool by the kitchen door so any neighbor could stay for a cup of tea.’ Let that detail introduce the person."
         },
         {
-          "title": "Photo gallery",
-          "body": "A grid or album of pictures. Look for a gallery that family members can keep adding to after the page is live, because the photos that matter most often surface weeks later."
+          "title": "Life story: the order",
+          "body": "Follow with chapters such as early life, work, and home. Give each chapter one detail people can picture. If the story jumps across decades, add a year where the reader might lose their place."
         },
         {
-          "title": "Life timeline",
-          "body": "A chronological telling of the person's life: where they grew up, work and family, the memories people share. A timeline works well when the family wants to tell a whole life story rather than a single paragraph."
+          "title": "Service notice: the opening",
+          "body": "Put the invitation first: ‘We’ll gather to remember Sam on Saturday at 2 p.m. at the community hall.’ Use the full calendar date on the page so a forwarded message won’t leave anyone guessing."
         },
         {
-          "title": "Service details",
-          "body": "The date, time and place of the funeral or wake, with directions. In practice this section quietly saves you dozens of repeat phone calls from guests who lost the paper invitation."
-        }
-      ]
-    },
-    {
-      "id": "what-to-check",
-      "title": "What to look for before you choose",
-      "body": "Templates look alike in screenshots; they differ in the terms underneath. Four checks separate the pages that last from the ones that quietly disappoint.",
-      "items": [
-        {
-          "title": "How many photos the free tier really allows",
-          "body": "Many competitors cap the free plan at 5–10 photos — often fewer than one short album. Everlight Memorial's free tier allows 6 or more photos and never restricts them to display-only use, so check any site's photo allowance before you start filling a gallery."
+          "title": "Service notice: the order",
+          "body": "After the invitation, put the street address and any practical arrival notes together. If there is a reception at another location, give it a separate line. Set the remembrance below those details."
         },
         {
-          "title": "Candles and guestbook condolences",
-          "body": "These are the features that let distant relatives take part. Confirm the template includes a guestbook where you can approve messages before they appear, and a virtual candle visitors can light — on Everlight Memorial the candle is the first screen of the page, not an afterthought."
+          "title": "Family memories: the opening",
+          "body": "Build the page around a phrase people recognize: ‘If there was room for another chair, Jo found it.’ A short opening like this gives relatives a way into the story without speaking for them."
         },
         {
-          "title": "How it shares on a phone",
-          "body": "Most links to a memorial page are sent by text and opened on a phone. Open the template's demo on your own mobile before committing: the tribute wall and service details should read clearly on a small screen."
+          "title": "Family memories: the order",
+          "body": "Group recollections by place or occasion. For a photo gallery, put the picture that sets the scene first, then use captions to explain details a reader wouldn’t know, such as where a reunion happened."
         },
         {
-          "title": "Whether the hosting is permanent",
-          "body": "Ask what happens when a free trial ends. Some services expire pages after 30 days unless you subscribe. Everlight Memorial pages are hosted permanently, and a one-time payment — never a subscription — unlocks extras, so the link you share keeps working for every anniversary."
+          "title": "Pet tribute: the opening",
+          "body": "Lead with a routine: ‘Every evening, Moss carried his blanket into the kitchen while supper was cooking.’ Readers who never met your pet can still picture what it was like to share a home."
+        },
+        {
+          "title": "Pet tribute: the order",
+          "body": "Follow that opening with the story of how your pet came home, then a favorite walk or game. End with something the household still notices, like the quiet at the time you used to walk together."
         }
       ]
     },
     {
       "id": "how-to-choose",
-      "title": "How to choose: match the layout to who will visit",
-      "body": "The right template is the one your visitors can use without instructions. Work it out from what they will actually come to do.",
-      "items": [
+      "title": "Choose What Comes First",
+      "body": "The right outline depends on what a reader needs on their first visit. Combine parts of different memorial website templates if you need to, but settle on one clear opening.",
+      "steps": [
         {
-          "title": "If most visitors are there to mourn from afar",
-          "body": "Lead with the tribute wall and the candle. Scattered relatives and old friends mostly want one small action — light a candle, leave a message — and the reassurance that others have done the same."
+          "title": "Picture one reader",
+          "body": "Imagine a cousin who lives far away or a friend who only knew the person through work. Decide what that reader would need explained. If the person went by different names, introduce the familiar name alongside the one in the announcement."
         },
         {
-          "title": "If the family wants to tell the whole story",
-          "body": "Lead with the life timeline. It suits a well-documented life and a family who will enjoy gathering the material together over the following weeks."
+          "title": "Separate urgent from lasting",
+          "body": "If people have to make travel plans, give the event information its own heading. If the gathering is over, lead with the part of the person’s life you want readers to remember. A dated event notice can sit farther down as a record."
         },
         {
-          "title": "If the page is carrying the service",
-          "body": "Lead with the service details, and make them the first thing a share link opens on. This is the layout for the days before the funeral, when guests mainly need the where and when."
+          "title": "Leave room for decisions",
+          "body": "When relatives disagree about an episode or a date, leave that passage out while you check it. If a detail is sensitive, ask whether it belongs on the page at all, not just whether there is room for it."
         },
         {
-          "title": "If photographs say most of it",
-          "body": "Lead with the gallery, and choose a site whose photo allowance will not cut you off halfway through the album."
+          "title": "Plan who should read it",
+          "body": "Decide which details are suitable for people beyond your first group of recipients. A link can be forwarded, so leave private addresses and family arrangements for direct messages, even when you intend to send the page only to people you know."
         }
       ]
     },
     {
-      "id": "start-free",
-      "title": "Starting from a template on Everlight Memorial",
-      "body": "You do not install or configure anything: the [memorial page builder](/create-a-memorial-page/) gives you the template as you go."
+      "id": "family-material",
+      "title": "Ask for Specific Memories",
+      "body": "A relative may have a story you’ve never heard simply because you’ve never asked about that part of the person’s life. Ask about a place, a habit, or something they used to do together.",
+      "steps": [
+        {
+          "title": "Ask about a moment",
+          "body": "Instead of asking what someone was like, ask what they did on the first day at a new job or what they brought to a gathering. An ordinary detail can say more than a string of adjectives."
+        },
+        {
+          "title": "Give the memory its setting",
+          "body": "If a story begins with everyone at the lake, ask which lake and why people were there. Keep enough of the answer to orient a reader who wasn’t there, without making them learn the whole family history."
+        },
+        {
+          "title": "Read the draft aloud",
+          "body": "Listen for any sentence that could describe almost anyone. If there’s a detail in your notes that belongs only to this person, try it there. Then check that the passage still sounds like something you would say."
+        }
+      ]
     },
     {
-      "id": "compare",
-      "title": "Choosing between the sites that offer templates",
-      "body": "If you are weighing Everlight Memorial against other free options, our [honest comparison of free online memorial websites](/free-online-memorial-websites/) sets out the free tiers, photo allowances and expiry terms side by side — the same checks this page describes, applied to the named providers."
+      "id": "prepare",
+      "title": "Gather the Source Material",
+      "body": "Before you build the page, make a short working note with confirmed facts, possible photos, and anything that still needs a relative’s approval. That note can take corrections without circulating several versions of the tribute.",
+      "steps": [
+        {
+          "title": "Start with what you have",
+          "body": "If an obituary is already written, pull out the paragraph that best introduces the person. If you only have replies from relatives and a few dates, use the [online obituary writer](/online-obituary-writer/) to draft text you can revise before building the page."
+        },
+        {
+          "title": "Check who took each photo",
+          "body": "Ask the photographer or rights holder before posting a photograph you don’t have permission to use. The [U.S. Copyright Office’s photography guidance](https://www.copyright.gov/engage/photographers/) explains why owning a copy of a photo doesn’t necessarily mean owning its copyright."
+        },
+        {
+          "title": "Describe a meaningful image",
+          "body": "If you can add alternative text to a picture, use it for the detail that matters to the story, following [Section508.gov’s alternative text guidance](https://section508.gov/create/alternative-text). For example, ‘June holding her first pottery bowl’ tells readers more than ‘photo of June.’"
+        },
+        {
+          "title": "Check the printed destination",
+          "body": "Once your memorial has a visitor link, use that address for a [funeral QR code](/funeral-qr-code/). Scan a proof from a phone before printing the full batch, and check that the page shows the name you meant to share."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Are memorial website templates free to use?",
-      "answer": "On Everlight Memorial, yes. Starting from a template, publishing the page and sharing the link are all free, and the free page is permanent. You only pay if you choose Tribute ($19) or Legacy ($49) — one-time plans that add cloud drafting and more photo room — and there is no subscription."
+      "question": "Do I have to open with ‘In loving memory’?",
+      "answer": "No. Use it if it sounds right to your family. A name on its own or a phrase the person often said can work just as well. If you choose a familiar saying, keep the wording they actually used."
     },
     {
-      "question": "Can I change the template after the page is published?",
-      "answer": "Yes. A template is a starting layout, not a locked design: you can rearrange sections, add photos, edit the life story and update the service details at any time, and the changes appear on the same link your family is already using."
+      "question": "How long should the first remembrance be?",
+      "answer": "One short paragraph can stand on its own. Stop when it gives the reader a complete thought. If you move from a childhood scene to a story about retirement, a paragraph break gives that change in time room to land."
+    },
+    {
+      "question": "Can I write the tribute in the first person?",
+      "answer": "Yes. First person works when you’re telling a memory you witnessed. If several relatives are contributing, put a name or relationship next to each account, with their permission, so readers know whose memory they’re reading."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://onlinememorial.shop/memorial-website-templates/#article",
+        "url": "https://onlinememorial.shop/memorial-website-templates/",
+        "headline": "Memorial Website Templates",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "name": "Everlight Memorial",
+          "url": "https://onlinememorial.shop/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Everlight Memorial",
+          "url": "https://onlinememorial.shop/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://onlinememorial.shop/memorial-website-templates/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I have to open with ‘In loving memory’?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Use it if it sounds right to your family. A name on its own or a phrase the person often said can work just as well. If you choose a familiar saying, keep the wording they actually used."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long should the first remembrance be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One short paragraph can stand on its own. Stop when it gives the reader a complete thought. If you move from a childhood scene to a story about retirement, a paragraph break gives that change in time room to land."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I write the tribute in the first person?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. First person works when you’re telling a memory you witnessed. If several relatives are contributing, put a name or relationship next to each account, with their permission, so readers know whose memory they’re reading."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

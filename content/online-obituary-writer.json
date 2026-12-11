@@ -1,117 +1,161 @@
 {
-  "title": "Free Online Obituary Writer — Draft in Minutes",
-  "description": "A free online obituary writer: answer a few questions about the person and get an editable draft in minutes, made on your device. No account needed.",
-  "h1": "Free Online Obituary Writer",
-  "heroText": "Answer a few questions about the person and get an editable obituary draft in minutes — built on your own device, nothing uploaded, no account.",
+  "title": "Online Obituary Writer | Everlight Memorial",
+  "description": "Use the free online obituary writer to turn your notes into an editable draft on your device. No sign-in is needed to start.",
+  "h1": "Online Obituary Writer",
+  "heroText": "The free online obituary writer turns your answers into an editable draft on your own device, without uploading the draft or asking you to sign in. Start with the details you know instead of a blank page.",
   "ctas": [
     {
-      "label": "Start my free draft",
+      "label": "Draft my obituary",
       "href": "/online-obituary-writer/",
       "primary": true
     },
     {
-      "label": "See what paid plans add",
-      "href": "/pricing/",
+      "label": "Read the obituary writing guide",
+      "href": "/how-to-write-an-obituary/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "writer-tool",
-      "title": "The obituary writer on this page",
-      "body": "The writer asks you about the person: their full name, the dates that frame their life, the family and work that shaped it, and the funeral or [celebration of life](/create-a-memorial-page/) details guests need. From your answers it builds a structured draft — the announcement, the life story, the surviving family and the service information, in the order an obituary is read.\n\nThe free draft is produced on your device, so your answers never leave it and there is nothing to sign up for. The text comes back editable: change a sentence, cut a paragraph, or hand it to a relative to check names and dates before it is published. For help with wording and structure, the guide on [how to write an obituary](/how-to-write-an-obituary/) covers each part in depth."
+      "title": "Start with your notes",
+      "body": "Start with a detail that sounds like them. “Ruth repaired bicycles for the neighborhood” gives the draft a place and an action; “Ruth was kind” leaves the reader to imagine what her kindness looked like."
     },
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "From questions to a finished draft in a few minutes.",
+      "title": "From notes to obituary",
+      "body": "Start with what relatives need to know, then add the details that help them recognize the person on the page.",
       "steps": [
         {
-          "title": "Answer questions about the person",
-          "body": "The writer asks for the facts an obituary is built from: full name, dates, where they lived, the people they leave behind, and the service details guests will look for. You answer in plain words — full sentences are not required."
+          "title": "Identify the person",
+          "body": "Write the name you want readers to see. If they went by a nickname, put it alongside the full name on first mention and use the familiar name naturally after that."
         },
         {
-          "title": "Get your free draft on your device",
-          "body": "Your answers become a complete, structured draft, written from obituary templates and assembled on your own device. Nothing is uploaded, and no account or payment is asked for first."
+          "title": "Find a story worth keeping",
+          "body": "Try a question someone could answer in a sentence: What did they do for a neighbor? Which recipe did they never write down? Put the strongest detail ahead of a long list of milestones."
         },
         {
-          "title": "Edit until it sounds like them",
-          "body": "The draft is a starting point, not a verdict. Rewrite anything, remove anything, and keep what fits. When it reads right, publish it on a memorial page so one link carries the obituary, photos and guestbook together."
+          "title": "Check the names and dates",
+          "body": "Ask one relative to check spellings and dates against their own records. Leave a detail out if nobody can confirm it; don’t let a polished sentence make a guess sound like a fact."
+        },
+        {
+          "title": "Read the service notice alone",
+          "body": "Check the funeral service details as though you were making the trip yourself. An arrival time is easy to misread if a visitation and a service are listed together. State clearly if attendance is by invitation."
         }
       ]
     },
     {
-      "id": "free-vs-cloud",
-      "title": "Free draft or cloud drafting",
-      "body": "The free draft is a template built from your answers, and it is genuinely usable — many families publish it with light edits. Paid plans add drafting by a stronger cloud model, which reads your answers and writes prose that carries more of the person's tone, length and detail than a template can. Prices and what each plan includes are on the [pricing page](/pricing/). Either way the finished text is yours to edit word by word before it goes anywhere.",
-      "image": {
-        "src": "/images/writing-letter.png",
-        "alt": "A person writing by hand at a table",
-        "credit": "MART PRODUCTION via Pexels",
-        "sourceUrl": "https://images.pexels.com/photos/7333517/pexels-photo-7333517.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-      }
-    },
-    {
-      "id": "what-draft-includes",
-      "title": "What the draft includes",
-      "body": "Every draft follows the shape obituaries have kept for decades, so readers know where to find each thing.",
-      "items": [
+      "id": "share-the-obituary",
+      "title": "Give the draft a home",
+      "body": "Once the family is happy with the wording, decide how people should receive it. A memorial page can hold the notice alongside the longer story when there is more to share.",
+      "steps": [
         {
-          "title": "The announcement",
-          "body": "Name, age, dates and place of death in the first lines, so a reader knows within seconds whose life the page honors."
+          "title": "Create the page",
+          "body": "[Create a memorial page with the obituary](/create-a-memorial-page/) by adding the final text to the life story. Check the opening paragraph on your phone, where a relative may first read it."
         },
         {
-          "title": "The life story",
-          "body": "Where they grew up, the work and family that filled the years, and the interests people will remember — the paragraph guests read twice."
+          "title": "Send the visitor link",
+          "body": "Share the visitor link with relatives, not the separate management link. Save the management link for yourself so you can return to edit the page. Anyone who receives the visitor link can forward it."
         },
         {
-          "title": "Surviving family",
-          "body": "The close relatives who survive them, named correctly, with those who predeceased them noted where the family wants it."
-        },
-        {
-          "title": "Service details",
-          "body": "The date, time and place of the funeral or celebration of life, and where to send flowers or donations if the family chooses."
+          "title": "Prepare a printed program",
+          "body": "Use the visitor link to [make a funeral QR code](/funeral-qr-code/). Scan the code from the printed proof before making copies and check that it opens the memorial for the right person."
         }
       ]
+    },
+    {
+      "id": "drafting-options",
+      "title": "When wording feels difficult",
+      "body": "If your notes still read like a list, the [paid obituary drafting plans](/pricing/) use a cloud model to turn them into more personal, editable prose. Each cloud generation sends your input to the site’s server."
+    },
+    {
+      "id": "draft-now",
+      "title": "Begin with what you remember",
+      "body": "[Draft an obituary now](/online-obituary-writer/#writer-tool)"
     }
   ],
-  "faqImage": {
-    "src": "/images/writing-obituary.png",
-    "alt": "A person writing an obituary by hand"
-  },
   "faq": [
     {
-      "question": "Is the obituary writer really free?",
-      "answer": "Yes. The template draft costs nothing, and the paid plans add cloud drafting — the difference is on the pricing page."
+      "question": "Is the draft published automatically?",
+      "answer": "No. Writing the draft does not publish an obituary or send it to a newspaper. You decide where to use the finished text and can leave out details you would rather keep in the family."
     },
     {
-      "question": "What does the paid cloud drafting add?",
-      "answer": "Longer, more personal prose: tone, length and detail follow the person instead of a fixed template. The result is editable text like the free draft, and it needs an internet connection."
+      "question": "Is there a limit on free drafts?",
+      "answer": "There’s no count limit for drafts made on your device. Cloud generations are available only on paid plans; there are no free cloud generations."
     },
     {
-      "question": "Is what I type uploaded anywhere?",
-      "answer": "On the free path, no — the draft is made on your own device and your answers never leave it. Cloud drafting, which is paid, does send your answers to the site's server so the model can write from them."
+      "question": "What if my paid drafting allowance runs out?",
+      "answer": "You can keep writing with the free draft on your device. The end of a paid drafting allowance doesn’t stop you from working on an obituary locally."
     },
     {
-      "question": "Can I edit the draft it gives me?",
-      "answer": "Yes. Every draft, free or cloud-written, comes back as editable text. Change wording, cut paragraphs, and let a relative check names and dates before you publish."
+      "question": "Do I have to include a cause of death?",
+      "answer": "No. Leave it out if the family wants to keep it private. The obituary can state that the person died and move directly into their life story."
     },
     {
-      "question": "Where do I publish the finished obituary?",
-      "answer": "On a memorial page. Publishing there puts the obituary beside photos, a candle wall and a guestbook, and gives you one link to send to family and friends."
+      "question": "Can I use the same text for a newspaper?",
+      "answer": "Yes, as a draft. Check the newspaper’s submission deadline and length rules first. If you need to cut words, keep the identifying details and service notice, then choose one memory to stand for the longer story."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Everlight Memorial Obituary Writer",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Web",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "url": "https://onlinememorial.shop/online-obituary-writer/"
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Online Obituary Writer",
+        "url": "https://onlinememorial.shop/online-obituary-writer/",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web browser",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Everlight Memorial",
+          "url": "https://onlinememorial.shop/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the draft published automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Writing the draft does not publish an obituary or send it to a newspaper. You decide where to use the finished text and can leave out details you would rather keep in the family."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a limit on free drafts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There’s no count limit for drafts made on your device. Cloud generations are available only on paid plans; there are no free cloud generations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my paid drafting allowance runs out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can keep writing with the free draft on your device. The end of a paid drafting allowance doesn’t stop you from working on an obituary locally."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to include a cause of death?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Leave it out if the family wants to keep it private. The obituary can state that the person died and move directly into their life story."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the same text for a newspaper?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, as a draft. Check the newspaper’s submission deadline and length rules first. If you need to cut words, keep the identifying details and service notice, then choose one memory to stand for the longer story."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

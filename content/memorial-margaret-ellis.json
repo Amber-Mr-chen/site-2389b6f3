@@ -1,0 +1,29 @@
+{
+  "title": "Margaret Ellis Memorial | Everlight Memorial",
+  "description": "Visit the Margaret Ellis example memorial on Everlight Memorial.",
+  "h1": "Margaret Ellis Memorial",
+  "heroText": "This is a finished example of the page a guest receives, separate from the example collection.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "guest-view",
+      "title": "Reading the tribute",
+      "body": "The life story and service details give guests a place to start before they read the tributes left on the page."
+    },
+    {
+      "id": "share-the-page",
+      "title": "Sharing a memorial",
+      "body": "When you want to share a memorial link, send the visitor link for that page rather than the [example collection](/examples/). For a printed keepsake, make a [QR code for the visitor page](/funeral-qr-code/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Margaret Ellis Memorial",
+        "url": "https://onlinememorial.shop/m/margaret-ellis/"
+      }
+    ]
+  }
+}

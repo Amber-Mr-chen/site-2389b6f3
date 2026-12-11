@@ -1,158 +1,199 @@
 {
-  "title": "What Is an Online Memorial? A Plain-English Guide | Everlight Memorial",
-  "description": "What an online memorial page is, what it includes and how it helps a scattered family — plus how to make one in minutes.",
+  "title": "What Is an Online Memorial? | Everlight Memorial",
+  "description": "What is an online memorial? See how a tribute differs from an obituary, what to include, and how to share it with family and friends.",
   "h1": "What Is an Online Memorial?",
-  "heroText": "",
+  "heroText": "What is an online memorial? It’s a web page dedicated to remembering a person or pet. It gives people who knew them in different ways a place to come together, even if they can’t be in the same room.",
   "ctas": [
     {
-      "label": "Create a free memorial page",
-      "href": "/create-a-memorial-page/",
+      "label": "Create a free online memorial",
+      "href": "/",
       "primary": true
-    },
-    {
-      "label": "Read the honest comparison",
-      "href": "/free-online-memorial-websites/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "definition",
-      "title": "What an online memorial is",
-      "body": "An online memorial is a web page dedicated to a person who has died. It gathers their photos, life story, funeral service details and messages from family and friends in one place, and it lives at a link you can share with anyone, anywhere in the world."
+      "title": "Who it’s for",
+      "body": "Think of the page as a place for memories that might otherwise stay in separate photo albums, letters, and conversations. The people you expect to read it can help you decide what belongs there.",
+      "items": [
+        {
+          "title": "Family living apart",
+          "body": "Someone who moved away years ago may remember a different chapter of the person’s life. A short introduction can connect that earlier chapter with the place they settled or the work they did later."
+        },
+        {
+          "title": "Friends from different years",
+          "body": "A former coworker may know someone as a patient mentor, while a childhood friend knows them as the person who taught everyone to skate. Both memories belong without anyone having to settle on a single portrait."
+        },
+        {
+          "title": "Children in the family",
+          "body": "A child who was too young to remember a grandparent may find a familiar detail easier to hold onto than a list of accomplishments. Start with something they can picture, like pancakes made before anyone else woke up."
+        },
+        {
+          "title": "People who miss the gathering",
+          "body": "A neighbor on a night shift or a relative abroad may want to take part without interrupting a service. A virtual candle gives them a small gesture they can make even when they have no words."
+        },
+        {
+          "title": "One person coordinating",
+          "body": "If relatives are sending material to several people, agree on one person to collect it. Ask contributors to include who or what appears in each item so the coordinator isn’t left guessing."
+        },
+        {
+          "title": "Readers who never met",
+          "body": "Write out a nickname or place name the first time it appears. A detail as simple as explaining that ‘the shop’ was the bicycle repair store on Main Street makes a family reference understandable."
+        },
+        {
+          "title": "A page to look through",
+          "body": "Browse [memorial page examples](/memorial-page-examples/) to see how a tribute can introduce someone to a reader who arrives without any background."
+        }
+      ]
     },
     {
       "id": "elements",
-      "title": "What a memorial page includes",
-      "body": "Most online memorial pages are built from the same small set of elements. You choose which to include and in what order; the page grows over time as people visit.",
-      "items": [
+      "title": "What to include",
+      "body": "A first draft can start with the name people called them and one memory you know you want to keep. Add the other details as you find them.",
+      "steps": [
         {
-          "title": "Photos",
-          "body": "A main photo of the person, often with a gallery that family can add to later."
+          "title": "Check names and dates",
+          "body": "Write the name as the family wants it read, including accents and any preferred nickname. Check dates with someone who has the record instead of guessing. If you only know a year, leave the day and month out of the written story."
         },
         {
-          "title": "Life story",
-          "body": "A short biography in the family's own words: where they grew up, what they did, what people remember."
+          "title": "Choose a lead photo",
+          "body": "Pick a picture where people can recognize them at a glance. For the photo gallery, add images from different parts of their life rather than several near-identical portraits. In each caption, name the occasion or place if you know it; ‘opening day at the bakery’ tells readers more than ‘early years.’"
         },
         {
-          "title": "Funeral service details",
-          "body": "The date, time and place of the service or wake, so guests who lost the paper invitation still find them."
+          "title": "Check who can share it",
+          "body": "Ask before posting a photograph that identifies a living person who may not want to appear. Owning a print is not the same as owning the copyright; see the [U.S. Copyright Office’s guidance on photographs](https://www.copyright.gov/engage/photographers) before sharing someone else’s work."
         },
         {
-          "title": "Guestbook",
-          "body": "A place for condolences and shared memories. A moderated guestbook lets you approve messages before they appear."
+          "title": "Tell one small story",
+          "body": "Show what they did that was unmistakably theirs. ‘Each December she mailed homemade marmalade to all six grandchildren’ gives readers a way to remember her. If a life timeline helps, place that memory beside an event that explains it, such as the year she planted the orange tree."
         },
         {
-          "title": "A virtual candle",
-          "body": "Visitors can [light a virtual candle](/light-a-virtual-candle/) for the person. Each lit candle is a small, visible gesture that the page is still being visited."
+          "title": "Check service information",
+          "body": "If the family is inviting people to a funeral or celebration of life, give the date, local time, and venue name. For a place people could confuse with another, include the street address. Leave out the address of a private gathering unless the hosts agree to share it."
         },
         {
-          "title": "A shareable link",
-          "body": "One address to send in a text, an email or a printed card. Everyone who opens it sees the same page."
+          "title": "Make room for guests",
+          "body": "A guestbook gives visitors somewhere to leave condolences or a memory. If you’re reviewing guestbook entries, decide with the family how to handle posts that name children, reveal contact details, or share a story the people involved would rather keep within the family."
         }
       ]
     },
     {
       "id": "vs-obituary",
-      "title": "How it differs from an obituary",
-      "body": "An obituary announces a death; an online memorial continues afterwards. They work together, and most families use both.",
+      "title": "Memorial or obituary?",
+      "body": "An obituary announces a death and records key facts about a life. A memorial page can hold memories that don’t fit the announcement, including pictures and stories from people who knew the person at different times.",
       "steps": [
         {
-          "title": "Write the obituary first",
-          "body": "An obituary is a short public notice: who died, when, and the funeral service details. Newspapers and funeral homes have a fixed format, and it is usually written once, in a hurry, within days of the death. If the wording is hard, our [guide on how to write an obituary](/how-to-write-an-obituary/) walks it through step by step."
+          "title": "Write the announcement first",
+          "body": "If people are waiting for word, draft the notice before collecting material for the tribute. The [obituary writing guide](/how-to-write-an-obituary/) explains what belongs in the notice. If you have the facts but need a starting draft, use the [online obituary writer](/online-obituary-writer/)."
         },
         {
-          "title": "Then give it a home",
-          "body": "An online memorial is not bound to a publication date. The obituary text becomes the page's first life story, and everything the notice could not hold — photos, guestbook messages, candles lit months later — gathers around it."
+          "title": "Pick what carries over",
+          "body": "When the notice is ready, bring the parts you want to keep into the memorial page. A paragraph about their years teaching can stay, for example, even if a sentence asking attendees to arrive early only made sense before the service."
         },
         {
-          "title": "Keep it growing",
-          "body": "Years on, the obituary is a record. The memorial page is still alive: people add memories on birthdays and anniversaries, and new visitors light a virtual candle long after the funeral service details have passed."
+          "title": "Ask before reusing a notice",
+          "body": "If a newspaper or funeral home edited or published the version you want to use, ask whether you may post that version. If you can’t confirm permission, write in your own words from the facts the family has agreed to share."
+        },
+        {
+          "title": "Give each piece a job",
+          "body": "Picture two readers: someone who has just heard the news and someone who returns on an anniversary. The first needs the facts quickly. For the second, a description of how the person spent an ordinary Sunday may mean more than a formal notice."
         }
       ]
     },
     {
-      "id": "choose",
-      "title": "How to choose where to build one",
-      "body": "Families usually choose between three options: a page on a funeral home's site, a general website builder, or a purpose-built memorial site. A purpose-built site gives you the guestbook and candle features without you configuring anything. Once you have picked the site, our [memorial website templates guide](/memorial-website-templates/) walks through the common layouts so you can match one to who will visit.",
-      "items": [
-        {
-          "title": "Match the features to the job",
-          "body": "List what you actually need: a guestbook, a shareable link, a place for funeral service details, a photo gallery. Skip anything you would never use."
-        },
-        {
-          "title": "Check the price honestly",
-          "body": "Large platforms pack many tools behind paid plans — Memories.net, for example, includes its AI obituary and eulogy writers inside its paid tiers (as of 30 Nov 2026). Some sites keep the memorial page itself free and charge only for extras."
-        },
-        {
-          "title": "Check that the page will last",
-          "body": "Ask how long the page stays online and what happens after a trial ends. A memorial that disappears in 30 days is a message board, not a memorial."
-        }
-      ]
-    },
-    {
-      "id": "start",
-      "title": "Build yours today",
-      "body": "You can have a finished page before the next phone call.",
+      "id": "sharing",
+      "title": "Share the right link",
+      "body": "At Everlight Memorial, the link for visitors and the private link for managing the page serve different purposes. Decide which one you’re using before you send a message or print anything.",
       "steps": [
         {
-          "title": "Create the page",
-          "body": "Enter the person's name and dates, add a photo and a few paragraphs, and choose whether the page is public or private. It takes minutes, and the page is free to make — [create your memorial page](/create-a-memorial-page/) now.",
-          "image": {
-            "src": "/images/remembrance-table.png",
-            "alt": "A candle and an old photograph on a table by a window, a quiet scene of remembering",
-            "credit": "Oksana Shchegolkova via Pexels",
-            "sourceUrl": "https://www.pexels.com/photo/candle-and-old-photograph-on-table-by-window-9824037/"
-          }
+          "title": "Read it as a visitor",
+          "body": "Before sharing the page, have someone who didn’t write it check for details they would have to ask you about. ‘The service is this Saturday’ may be clear today, but a calendar date still makes sense if a relative reads the message next week."
+        },
+        {
+          "title": "Check who can open it",
+          "body": "For a page shared by link, assume the recipient may forward it. Remove medical details, contact information, or anything else you wouldn’t want reaching someone outside the group you originally sent it to."
+        },
+        {
+          "title": "Save the management link",
+          "body": "Keep the management link somewhere only you can access, such as a protected note. Use the visitor link in family messages and on printed material. Open it in a private browser window and confirm it shows the memorial you meant to share."
+        },
+        {
+          "title": "Test before printing",
+          "body": "If people will visit from a program or remembrance card, [make a funeral QR code](/funeral-qr-code/) from the visitor link. Print a proof at the size you actually plan to use, scan it with a phone, and check the name on the page it opens."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "How much does an online memorial cost?",
-      "answer": "It depends on the site. Some platforms charge subscription fees for the page itself; others keep a basic page free and charge for extras like printed keepsakes. On Everlight Memorial, creating and sharing a memorial page is free — you only pay if you want the site's paid writing tools. Our [comparison of free online memorial websites](/free-online-memorial-websites/) goes through this in detail."
+      "question": "Can I use part of a eulogy on the memorial page?",
+      "answer": "Yes, if the person who wrote it agrees. An excerpt can read better online than the full speech. Start where the memory begins and cut directions meant for the room, such as asking people to stand."
     },
     {
-      "question": "How long does a memorial page stay online?",
-      "answer": "It varies by provider, which is why you should ask before building. Everlight Memorial pages are permanent: the link you share keeps working, so anniversaries and birthday visits land on the same page every year."
+      "question": "How long should a memorial story be?",
+      "answer": "There’s no set length. For a first draft, try a short paragraph for each part of the person’s life you want to cover. Read it aloud once. If a paragraph shifts from their work to a family tradition, that’s a natural place to start another."
     },
     {
-      "question": "Can an online memorial be private?",
-      "answer": "Yes. When you create the page you choose who can see it: a public link anyone can open, or a private page only people you share it with can view. Guestbook messages can also be moderated, so nothing appears until you approve it."
+      "question": "Is an online memorial an official record of death?",
+      "answer": "No. A memorial is a tribute, not a death certificate. If someone requests proof of death for an administrative purpose, ask which official document they accept rather than sending the memorial as a substitute."
     },
     {
-      "question": "Who can leave messages or light a candle?",
-      "answer": "Anyone who opens the link. Visitors sign the guestbook with a short message or light a virtual candle for the person, and each candle is stored with the visitor's name. On a moderated page, you approve guestbook entries before they are shown."
-    },
-    {
-      "question": "Is this the same as a Facebook tribute page?",
-      "answer": "No. A social media tribute is buried in a feed, mixed with everything else, and controlled by the platform's own rules. An online memorial is a dedicated page: one link, only about the person, with the guestbook and funeral service details where visitors expect them — and no account needed to visit."
-    },
-    {
-      "question": "Do I need to write the life story myself?",
-      "answer": "No. If you already have an obituary, paste it in as the first draft of the life story. If you are starting from scratch, the [free obituary writer](/online-obituary-writer/) drafts the text from your answers, and you edit it before it goes on the page."
+      "question": "Can I make a memorial years after someone died?",
+      "answer": "Yes. You don’t need to tie it to a service or an anniversary. If a particular memory prompted you to start, mention that in the opening so readers understand why you’re sharing it now."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "What Is an Online Memorial? A Plain-English Guide",
-    "description": "A plain-English guide to what an online memorial is, what a memorial page includes, how it differs from an obituary, and how to choose where to build one.",
-    "url": "https://onlinememorial.shop/what-is-an-online-memorial/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Everlight Memorial",
-      "url": "https://onlinememorial.shop/"
-    },
-    "mainEntityOfPage": "https://onlinememorial.shop/what-is-an-online-memorial/",
-    "inLanguage": "en"
-  },
-  "hero": {
-    "src": "/images/candle-hero.png",
-    "alt": "Lit candles glowing in close-up, the kind of quiet light families associate with remembering someone online",
-    "caption": "A candle is one of the most common ways visitors interact with an online memorial.",
-    "credit": "Nothing Ahead via Pexels",
-    "sourceUrl": "https://www.pexels.com/photo/lighted-candles-in-close-up-photography-8564630/"
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://onlinememorial.shop/what-is-an-online-memorial/#article",
+        "headline": "What Is an Online Memorial?",
+        "mainEntityOfPage": "https://onlinememorial.shop/what-is-an-online-memorial/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Everlight Memorial",
+          "url": "https://onlinememorial.shop/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://onlinememorial.shop/what-is-an-online-memorial/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use part of a eulogy on the memorial page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, if the person who wrote it agrees. An excerpt can read better online than the full speech. Start where the memory begins and cut directions meant for the room, such as asking people to stand."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long should a memorial story be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There’s no set length. For a first draft, try a short paragraph for each part of the person’s life you want to cover. Read it aloud once. If a paragraph shifts from their work to a family tradition, that’s a natural place to start another."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is an online memorial an official record of death?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A memorial is a tribute, not a death certificate. If someone requests proof of death for an administrative purpose, ask which official document they accept rather than sending the memorial as a substitute."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I make a memorial years after someone died?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You don’t need to tie it to a service or an anniversary. If a particular memory prompted you to start, mention that in the opening so readers understand why you’re sharing it now."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

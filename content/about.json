@@ -1,56 +1,39 @@
 {
   "title": "About Everlight Memorial",
-  "description": "Everlight Memorial is an independent site run by its owner. See how the memorial tools work, where your words are processed, and how to reach us.",
+  "description": "Find out who runs Everlight Memorial and how it helps families make and share a remembrance page.",
   "h1": "About Everlight Memorial",
-  "heroText": "Everlight Memorial is an independent site run by its owner. It makes free online memorial pages: a person's name, dates, photos, life story and service details, published at a permanent public link with a candle wall and a moderated guestbook.",
-  "ctas": [
-    {
-      "label": "Create a Free Memorial Page",
-      "href": "/create-a-memorial-page/",
-      "primary": true
-    }
-  ],
+  "heroText": "Everlight Memorial is for families and friends who want a place to remember someone together, even when they can't gather in person.",
+  "ctas": [],
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How Results Are Made",
-      "body": "The free tools run on your own device and your own words. The free obituary drafts are assembled on your device from templates, and that working file is never uploaded. The memorial page itself is stored by the site so its public link keeps working, and each lit candle is recorded and counted on the server.",
-      "items": [
-        {
-          "title": "Cloud drafting, and where it stops",
-          "body": "A stronger cloud model adapts the obituary's tone, length and detail in a way a device template cannot. Each cloud generation sends the words you typed to the site's server and returns editable text. Cloud drafting is part of the paid plans only; there is no free trial of it."
-        }
-      ]
+      "title": "How a Memorial Works",
+      "body": "The [memorial builder](/) uses the name, dates, story, photos, service details and privacy choice you provide to make a page hosted online. It gives you a visitor link for friends and family and a separate management link to keep for yourself."
     },
     {
-      "id": "limits",
-      "title": "What Everlight Memorial Does Not Do",
-      "body": "These are choices about scope, not technical limits.",
-      "items": [
-        {
-          "title": "No funeral arrangements",
-          "body": "The site does not book venues, order flowers, print programs or arrange services. It makes the page and the words that go with it."
-        },
-        {
-          "title": "No physical keepsakes",
-          "body": "Nothing here ships to your door. If you print a program or a plaque from your page, that printing is yours to arrange."
-        },
-        {
-          "title": "No livestreaming or video",
-          "body": "Memorial pages carry photos and text. The site does not host service video."
-        }
-      ]
+      "id": "scope",
+      "title": "What We Leave Out",
+      "body": "Everlight Memorial does not arrange services or place death notices in newspapers."
     },
     {
-      "id": "who-runs-it",
-      "title": "Who Runs It",
-      "body": "Everlight Memorial is an independent site run by its owner, and it charges less by keeping the free page genuinely usable. There is no team and no company behind the name. If something on the site looks wrong or a feature is missing, [write to the owner](/contact/); every message is read personally.",
-      "items": [
-        {
-          "title": "How it stays affordable",
-          "body": "The site sells small one-time passes for cloud drafting instead of subscriptions, so paying is a decision about one funeral, not a recurring bill. [Pricing](/pricing/) shows both passes and what stays free."
-        }
-      ]
+      "id": "ownership",
+      "title": "Who Runs the Site",
+      "body": "Everlight Memorial is an independent site run by its owner. If a tribute page isn't working as expected, tell the owner what happened through the [Everlight Memorial contact form](/contact/)."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "name": "About Everlight Memorial",
+        "url": "https://onlinememorial.shop/about/",
+        "mainEntity": {
+          "@type": "Organization",
+          "name": "Everlight Memorial",
+          "url": "https://onlinememorial.shop/"
+        }
+      }
+    ]
+  }
 }

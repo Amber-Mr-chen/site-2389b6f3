@@ -1,0 +1,34 @@
+{
+  "title": "Peter Lawton Memorial | Everlight Memorial",
+  "description": "Visit the Peter James Lawton example memorial, with memories of his workshop, allotment and years at the boatyard.",
+  "h1": "Peter James Lawton Memorial",
+  "heroText": "12 June 1954 to 8 September 2025. This example shows a memorial as guests see it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "life-remembered",
+      "title": "A life remembered",
+      "body": "Peter ran the boatyard on the Ouse for thirty years. He shared an allotment with James and spent Saturday mornings repairing whatever people brought to his workshop."
+    },
+    {
+      "id": "service",
+      "title": "The boatyard gathering",
+      "body": "Friends and family gathered at the boatyard on Saturday 27 September. The gate stayed open all afternoon, as Peter had asked."
+    },
+    {
+      "id": "other-examples",
+      "title": "Compare another tribute",
+      "body": "The [example collection](/examples/) has other finished pages to read before you decide what to include in a memorial of your own."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Peter James Lawton Memorial",
+        "url": "https://onlinememorial.shop/m/peter-lawton/"
+      }
+    ]
+  }
+}

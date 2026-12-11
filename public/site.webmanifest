@@ -1,11 +1,11 @@
 {
   "name": "Everlight Memorial",
   "short_name": "Everlight Memorial",
-  "description": "Create a free online memorial page with photos, a candle wall and a guestbook. Light a virtual candle, share one link, keep it online. One payment, no subscription.",
+  "description": "Create an online memorial to share photos, a life story, candles and condolences with family and friends.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#201611",
-  "theme_color": "#201611",
+  "background_color": "#513732",
+  "theme_color": "#513732",
   "icons": [
     {
       "src": "/favicon.svg",

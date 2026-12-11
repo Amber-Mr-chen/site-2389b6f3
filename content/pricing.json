@@ -1,26 +1,26 @@
 {
-  "title": "Online Memorial Cost — Free Pages, Pay Once to Unlock More",
-  "description": "Free memorial pages cost nothing and stay online. Pay $19 or $49 once for 31 days of cloud obituary drafting. No subscription, nothing renews — and every paid plan is refundable within 7 days if you're not satisfied.",
-  "h1": "Everlight Memorial pricing",
-  "heroText": "",
+  "title": "Online Memorial Cost & Pricing | Everlight Memorial",
+  "description": "Compare online memorial cost at Everlight Memorial: start with a free page or choose a paid plan for help writing an obituary or eulogy.",
+  "h1": "Memorial Page Pricing",
+  "heroText": "Choose a plan for the page you want to share or for help finding the words for a service.",
   "ctas": [
     {
       "label": "Start a free memorial page",
       "href": "/",
-      "primary": true
+      "primary": false
     },
     {
-      "label": "Get Tribute — $19",
-      "href": "/",
-      "primary": false,
+      "label": "Get Tribute",
+      "href": "/pricing/",
+      "primary": true,
       "action": "checkout",
       "product": "tribute",
       "provider": "stripe"
     },
     {
-      "label": "Get Legacy — $49",
-      "href": "/",
-      "primary": false,
+      "label": "Get Legacy",
+      "href": "/pricing/",
+      "primary": true,
       "action": "checkout",
       "product": "legacy",
       "provider": "stripe"
@@ -29,31 +29,31 @@
   "sections": [
     {
       "id": "plans",
-      "title": "Three plans, one honest split",
-      "body": "Every plan includes a permanent, shareable memorial page with a candle wall and a moderated guestbook. The paid plans add cloud drafting for obituaries and eulogies, for the times when writing feels too heavy. Tribute and Legacy are one-time purchases, and each is refundable within 7 days of purchase if you're not satisfied — email us with the plan name, the purchase email and the purchase date.",
+      "title": "Choose Your Plan",
+      "body": "Every plan includes a shareable memorial page with a candle wall and a moderated guestbook.",
       "items": [
         {
-          "title": "Remember — for the page itself",
-          "body": "$0, forever. Build and publish your memorial page, light and collect candles, and invite guests to sign the moderated guestbook. Obituary drafts come from fill-in templates, written right on your own device. The page keeps up to 10 photos. No sign-up, and the page stays online."
+          "title": "Remember",
+          "body": "$0. Write an obituary on your own device with the [free obituary writer](/online-obituary-writer/), with no sign-in or usage count."
         },
         {
-          "title": "Tribute — for one family, one service",
-          "body": "$19 once. Runs for 31 days. Includes 60 cloud obituary and eulogy drafts from a stronger cloud model, so the text is written for your person, in the tone and length you ask for. Up to 100 photos sit on the page. Everything in Remember is included."
+          "title": "Tribute",
+          "body": "$19 once. Get editable drafts shaped around the person you remember, with room to try another opening before the service."
         },
         {
-          "title": "Legacy — for repeated use and fuller stories",
-          "body": "$49 once. Runs for 31 days. Includes 300 cloud drafts — enough for an obituary, a eulogy, readings and thank-you notes across a whole service, or for several people in the same family. Up to 1,000 photos sit on the page. Everything in Tribute is included."
+          "title": "Legacy",
+          "body": "$49 once. Give a longer writing project room for separate drafts for the notice and the spoken tribute."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What separates the plans",
-      "body": "",
+      "title": "Compare Plans",
+      "body": "Check how much writing and room for photos each plan includes.",
       "table": {
-        "caption": "Everlight Memorial plans compared",
+        "caption": "Plan allowances",
         "columns": [
-          "What you get",
+          "Feature",
           "Remember",
           "Tribute",
           "Legacy"
@@ -61,80 +61,56 @@
         "rows": [
           {
             "cells": [
-              "Price today",
-              "$0",
-              "$19 once",
-              "$49 once"
+              "Photos per memorial page",
+              "Up to 10",
+              "Up to 100",
+              "Up to 1,000"
             ],
             "status": "working",
-            "recordKey": "plan-price",
-            "observedAt": "2026-12-03"
+            "recordKey": "everlight-plan-photos",
+            "evidenceRefs": [
+              "ev_223"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://onlinememorial.shop/pricing/"
           },
           {
             "cells": [
-              "Photos on the page",
-              "Up to 10 photos",
-              "Up to 100 photos",
-              "Up to 1,000 photos"
-            ],
-            "status": "working",
-            "recordKey": "plan-photos",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "Cloud drafts included",
-              "None — templates on your device",
+              "Cloud generations",
+              "None",
               "60 over 31 days",
               "300 over 31 days"
             ],
             "status": "working",
-            "recordKey": "plan-drafts",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "How long the plan runs",
-              "The memorial page is permanent",
-              "31 days",
-              "31 days"
+            "recordKey": "everlight-plan-cloud-generations",
+            "evidenceRefs": [
+              "ev_223"
             ],
-            "status": "working",
-            "recordKey": "plan-duration",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "Best for",
-              "A page to share, written yourself",
-              "One person, one service",
-              "Repeated use and fuller stories"
-            ],
-            "status": "working",
-            "recordKey": "plan-fit",
-            "observedAt": "2026-12-03"
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://onlinememorial.shop/pricing/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-11"
       }
     },
     {
       "id": "faq",
-      "title": "Pricing questions",
-      "body": "The questions people ask before they pay. Anything not answered here, the refund policy or the contact form covers."
+      "title": "Billing Questions",
+      "body": "Secure checkout."
     }
   ],
   "faq": [
     {
-      "question": "How do I pay, and what happens after?",
-      "answer": "Checkout runs on our payment provider's secure payment page. Tribute and Legacy are one-time payments: your card is charged once, the plan runs for 31 days from purchase, and nothing renews or charges again."
+      "question": "Do I need to cancel my plan?",
+      "answer": "No. The paid plans do not renew or charge you again."
     },
     {
-      "question": "What is a cloud draft, and how is it different from the free templates?",
-      "answer": "A cloud draft is an obituary, eulogy or reading written for your person by a stronger cloud model, in the tone and length you ask for — [the free obituary writer](/online-obituary-writer/) shows how the templates on your device compare. Remember's free templates run on your own device and follow a fixed fill-in structure instead."
+      "question": "Can I get a refund?",
+      "answer": "Yes. If the plan did not work as described or you are not satisfied, request a refund within 7 days of purchase through the [contact form](/contact/). Include the plan name, purchase email and purchase date. See the [refund policy](/refund-policy/) for the terms."
     },
     {
-      "question": "Can I get a refund on Tribute or Legacy?",
-      "answer": "Yes. Tribute and Legacy are one-time purchases, and each is refundable within 7 days of purchase if you're not satisfied — whether the drafts did not work as described or the plan simply wasn't right for you. Email us through the [contact page](/contact/) with the plan name, the purchase email and the purchase date; the [refund policy](/refund-policy/) has the full terms."
+      "question": "Where do the details for a cloud draft go?",
+      "answer": "Each cloud generation sends the details you enter to the site's server. Leave out details you do not want to send."
     }
   ],
   "schema": {
@@ -142,24 +118,22 @@
     "@graph": [
       {
         "@type": "Product",
-        "name": "Everlight Memorial Tribute",
-        "description": "31 days of cloud obituary and eulogy drafting, on top of the permanent free memorial page.",
+        "name": "Tribute",
         "offers": {
           "@type": "Offer",
           "price": "19",
           "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
+          "url": "https://onlinememorial.shop/pricing/"
         }
       },
       {
         "@type": "Product",
-        "name": "Everlight Memorial Legacy",
-        "description": "31 days with 300 cloud drafts for a family planning several texts.",
+        "name": "Legacy",
         "offers": {
           "@type": "Offer",
           "price": "49",
           "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
+          "url": "https://onlinememorial.shop/pricing/"
         }
       },
       {
@@ -167,26 +141,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How do I pay, and what happens after?",
+            "name": "Do I need to cancel my plan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Checkout runs on our payment provider's secure payment page. Tribute and Legacy are one-time payments: your card is charged once, the plan runs for 31 days from purchase, and nothing renews or charges again."
+              "text": "No. The paid plans do not renew or charge you again."
             }
           },
           {
             "@type": "Question",
-            "name": "What is a cloud draft, and how is it different from the free templates?",
+            "name": "Can I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A cloud draft is an obituary, eulogy or reading written for your person by a stronger cloud model, in the tone and length you ask for. Remember's free templates run on your own device and follow a fixed fill-in structure instead."
+              "text": "Yes. If the plan did not work as described or you are not satisfied, request a refund within 7 days of purchase through the contact form. Include the plan name, purchase email and purchase date. See the refund policy for the terms."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I get a refund on Tribute or Legacy?",
+            "name": "Where do the details for a cloud draft go?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Tribute and Legacy are one-time purchases, and each is refundable within 7 days of purchase if you're not satisfied. Email us through the contact page with the plan name, the purchase email and the purchase date; the refund policy has the full terms."
+              "text": "Each cloud generation sends the details you enter to the site's server. Leave out details you do not want to send."
             }
           }
         ]

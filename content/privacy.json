@@ -1,85 +1,39 @@
 {
-  "title": "Privacy Policy — Everlight Memorial",
-  "description": "How Everlight Memorial handles the information you enter on a memorial page, in the guestbook, in the obituary writer and at checkout.",
+  "title": "Privacy Policy | Everlight Memorial",
+  "description": "See how Everlight Memorial handles memorial content, obituary drafts, payments and requests to correct or remove information.",
   "h1": "Privacy Policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Contact the site owner",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "This privacy policy explains how Everlight Memorial handles information when you create or visit a memorial, draft an obituary, make a purchase or contact the site.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-collect",
-      "title": "What we collect",
-      "body": "Everlight Memorial stores only what you enter and what a purchase needs. There is no advertising on this site, and we do not sell or share your information with data brokers.",
-      "items": [
-        {
-          "title": "Memorial page content",
-          "body": "The name, dates, photos, life timeline entries, life story or obituary text, service details and privacy choice you enter when you build a memorial page."
-        },
-        {
-          "title": "Guestbook and candles",
-          "body": "The condolences a visitor leaves in the guestbook and the name a visitor gives when lighting a virtual candle."
-        },
-        {
-          "title": "Purchases and contact",
-          "body": "What checkout needs to deliver a paid plan, and the messages you send through the contact form."
-        }
-      ]
+      "id": "memorial-information",
+      "title": "Memorial content and access",
+      "body": "We store the details, photos and tributes you submit to display and manage the memorial. Only add information and images you have permission to share."
     },
     {
-      "id": "how-the-tools-run",
-      "title": "How the tools handle your text",
-      "body": "The free obituary drafts are written on your own device, so that text never leaves your browser. When a paid plan generates a draft in the cloud, your answers are sent to our server, where the draft is written and returned to you as editable text.",
-      "items": [
-        {
-          "title": "Your memorial pages",
-          "body": "A page you publish stays up at its link until you ask us to remove it. Guestbook messages are moderated before they appear."
-        }
-      ]
+      "id": "obituary-drafts",
+      "title": "How drafts are processed",
+      "body": "Free obituary drafts are made on your own device and are not uploaded. For paid cloud drafting, your answers are sent to our server to produce editable text."
     },
     {
-      "id": "removal",
-      "title": "Asking for changes or deletion",
-      "body": "You can ask us to correct or remove a memorial page, a guestbook message or your account. Write to [hello@onlinememorial.shop](mailto:hello@onlinememorial.shop) or through the form on our contact page and say which page or name the request is about. We action requests as quickly as we can.",
-      "steps": [
-        {
-          "title": "1. Write to us",
-          "body": "Use the contact form and include the memorial page link or the name on it."
-        },
-        {
-          "title": "2. We verify and act",
-          "body": "We confirm the request comes from the page's owner and then remove or correct the content."
-        }
-      ]
+      "id": "purchases-and-measurement",
+      "title": "Purchases and site use",
+      "body": "We use purchase information to provide paid access and handle billing questions. We do not sell information to data brokers; the [cookie policy](/cookies/) explains how we measure site use."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Does the free obituary writer send my text anywhere?",
-      "answer": "No. Free drafts are generated on your own device from templates, and that text never leaves your browser. Only a paid plan's cloud generation sends your answers to our server so a stronger cloud model can write the draft."
-    },
-    {
-      "question": "How do I get a memorial page removed?",
-      "answer": "Send the page link and the name on it through the form on our contact page. Once we confirm the request comes from the page's owner, we remove it."
+      "id": "corrections-and-deletion",
+      "title": "Corrections and removal",
+      "body": "Use the [contact form](/contact/) to ask us to correct or remove a page, tribute or account. Identify the content without sending a management link; we may need to verify that you have authority to make the request."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Everlight Memorial",
-      "url": "https://onlinememorial.shop/"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Privacy Policy",
+        "url": "https://onlinememorial.shop/privacy/"
+      }
+    ]
   }
 }

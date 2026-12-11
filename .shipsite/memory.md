@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-11 · 本站站方配图只等站主提供带清单的分支，以其中火苗加大的原创写实静物为准。先核对清单、给预览，看样确认后才发布。不再找图或生成，不发布旧图库或矢量插画，不影响无关工单。 — owner's words: "用户已选定全套原创 AI 写实静物并要求加大火苗。最终17张在渲染中，稍后单独提供带清单的仓库分支。请勿发布之前的图库或矢量插画替换，不用另行找图或生成；其他无关工单不变。" — why: 新决定取代先前的图库和插画方案。 (from dijiang:turn_1724f1628401476ea408)
 - 2026-12-10 · 本站联系邮箱是 hello@onlinememorial.shop（业主早已在 Cloudflare 配好邮件路由），全站一律用这个地址，绝不用 support@。 — owner's words: "hello@onlinememorial.shop 这个才是同域名邮箱，早就搞好了" — why: 业主明确纠正：之前误记为 support@；Waffo 商业资质自检要求网站上有可联系邮箱。 (from dijiang:turn_364a8467ff534f7896db)
 - 2026-12-10 · 退款条款（业主原话，写入全站定价与退款政策） — owner's words: "付款后不满意7天内可以退款" — why: 业主 2026-12-10 定下：付款后不满意 7 天内可退款；所有报价旁与退款政策页都按此写。 (from dijiang:turn_76ce387314ec443891f9)
 - 2026-12-07 · Everlight Memorial 是纯英文站：任何页面任何访客可见的文字（按钮、提示、占位符、无障碍标签）都不允许出现中文或中英混合，每次改动都要逐页核对语言一致性。 — owner's words: "这种小错误不要再犯了，仔细检查网站所有页面和语种" — examples, not rules: 首页照片上传处出现「选择文件」中英混合; 每次改版或新增页面后逐页核对语言 — why: 业主 2026-12-07 在首页照片上传处看到中英混合后明确要求，属于长期规则，每次构建和检查都要先读。 (from dijiang:turn_922a6d3513e94041a3b8)
@@ -45,6 +46,6 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Lessons
+- 2026-12-11 · 纪念页创建成功要读回已保存的姓名和故事，再给访客链接；照片失败在同一页重试，管理入口单独保存。 — why: 首页成功态草图只给姓名和分享操作，无法让家属在转发前核对自己刚写的内容。 (from run_ac0863ca-385-design)
 - 2026-12-10 · Pricing copy rule for this site: each fact appears once, at the decision point — the 7-day refund sentence lives in the /pricing/ plans intro (above the checkout CTAs) and the FAQ answer, never repeated verbatim on indiv — why: Platform re-check ver_ae108edc-893 flagged the identical refund sentence duplicated across the Tribute and Legacy plan cards and the keyword missing from the title (run_970ca252-cd6-bc22); edits must keep the single-statement placement or the finding returns. (from run_970ca252-cd6)
 - 2026-12-10 · The header's signed-out sign-in control must always render the same <a data-shipsite-google-login> element from the first render with href /api/auth/google/start?return=<page> immediately (loading state too); never swap  — why: QA D08: the old code rendered a disabled <button> during load then swapped to an <a>, so automated clicks landed on a control that vanished and never reached the Google consent page; owner repeatedly reported "click sign-in, nothing happens" (orq_r45j6hqn1l).  (from run_dfcf3e44-961)
-- 2026-12-10 · Analytics load via components/site/AnalyticsTags.tsx (client component, useEffect, production build only via NEXT_PUBLIC_BUILD_ENV) reading lib/site-config.json analyticsTags; any new vendor host must be added to scripts — why: Shipsite's live check found GA4/Plausible/Cloudflare missing from the production page (this repair); ids live in the config so a later id change needs no code. (from run_f07f3ccf-456)

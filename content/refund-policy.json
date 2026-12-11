@@ -1,55 +1,29 @@
 {
-  "title": "Refund Policy — Everlight Memorial",
-  "description": "Everlight Memorial's plans are one-time purchases that never renew, and each is refundable within 7 days of purchase if you're not satisfied. One message is enough: the plan name, the purchase email and the purchase date.",
+  "title": "Refund Policy | Everlight Memorial",
+  "description": "Request a refund within 7 days of purchase if your plan did not work as described or you are not satisfied.",
   "h1": "Refund Policy",
-  "heroText": "Every paid plan is a one-time purchase, and we refund it within 7 days of purchase if the plan did not work as described or you are not satisfied. One message is enough: include the plan name, the purchase email and the date of purchase.",
-  "ctas": [
-    {
-      "label": "Request a refund",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "Everlight Memorial refunds requests made within 7 days of purchase if the plan did not work as described or you are not satisfied.",
+  "ctas": [],
   "sections": [
     {
-      "id": "one-time-purchases",
-      "title": "One-time purchases, nothing to cancel",
-      "body": "Tribute and Legacy are one-time purchases. Neither renews, and neither charges again, so there is no subscription to cancel. Each plan runs for 31 days from the day you buy it, and its generations end when the plan does.\n\nIf a plan does not work as described — or you are simply not satisfied with it — refunds are given within 7 days of purchase. Write through the form on our contact page with the email you used at checkout and what went wrong; one message is enough. We will tell you honestly if a request arrives after the 7-day window."
+      "id": "request-a-refund",
+      "title": "Request a refund",
+      "body": "Use the [contact form](/contact/) and include the plan name, purchase date, checkout email and a short note about why you are asking for a refund."
     },
     {
-      "id": "how-to-request",
-      "title": "How to ask for a refund",
-      "body": "One message is enough. Tell us which plan you bought, the email used at checkout, and the date of the purchase — and send it within 7 days of buying, because that is the refund window. Write to [hello@onlinememorial.shop](mailto:hello@onlinememorial.shop) or through the form on our contact page.",
-      "steps": [
-        {
-          "title": "1. Write through the contact form",
-          "body": "Include the plan name, the purchase date and the checkout email, plus what did not work as described."
-        },
-        {
-          "title": "2. We review and reply",
-          "body": "We reply to every request. Where a refund is due, it goes back to the original payment method."
-        }
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "question": "How do I stop future charges?",
-      "answer": "There are none to stop. Every plan is a one-time purchase that ends after 31 days and never renews, so no future charge can occur."
-    },
-    {
-      "question": "What should I include in a refund request?",
-      "answer": "The plan name, the purchase date, the email you used at checkout, and what did not work as described — or simply that you are not satisfied. Requests within 7 days of purchase are refunded, and we reply to all of them."
+      "id": "one-time-payment",
+      "title": "No renewal to cancel",
+      "body": "Tribute and Legacy are one-time purchases. Neither renews or charges again automatically."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Everlight Memorial",
-      "url": "https://onlinememorial.shop/"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Refund Policy",
+        "url": "https://onlinememorial.shop/refund-policy/"
+      }
+    ]
   }
 }

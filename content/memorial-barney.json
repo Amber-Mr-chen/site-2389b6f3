@@ -1,0 +1,40 @@
+{
+  "title": "Barney Memorial | Everlight Memorial",
+  "description": "Remember Barney, a golden retriever who greeted the school bus every afternoon, in this example memorial from Everlight Memorial.",
+  "h1": "Barney Memorial",
+  "heroText": "March 2008 to October 2024. Barney was a golden retriever whose afternoon post was at the end of the drive, waiting for the school bus.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "life-story",
+      "title": "A life remembered",
+      "body": "For eleven years he waited there, rain or snow, and once at the fete he fell asleep in the lost-property box. His morning walk around the common took forty minutes because every bench needed inspecting.",
+      "items": [
+        {
+          "title": "Around the house",
+          "body": "He knew the sound of the lead drawer from three rooms away and could find a dropped chip under any table."
+        },
+        {
+          "title": "What he left behind",
+          "body": "The Hartley family, one chewed football, and a whole street that still looks for him at four o'clock."
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "title": "The service",
+      "body": "Barney was laid to rest under the walnut tree at the bottom of the garden. The family asks that donations go to the local animal shelter he came from."
+    },
+    {
+      "id": "example",
+      "title": "About this example",
+      "body": "Barney’s memorial is one finished page in the [memorial example collection](/examples/). If you’re preparing a celebration of life, you can [create a memorial page](/create-a-memorial-page/) for your own stories and service details."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Barney Memorial",
+    "url": "https://onlinememorial.shop/m/barney/"
+  }
+}
