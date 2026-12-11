@@ -1,0 +1,121 @@
+[
+  {
+    "filename": "candle-hero.svg",
+    "replaces": "candle-hero.png",
+    "subject": "candles",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "295199d572d43cd831695a55ecfe4320b9196db7563c89f8fe10d78b33fab10f"
+  },
+  {
+    "filename": "lighting-candle-hands.svg",
+    "replaces": "lighting-candle-hands.png",
+    "subject": "taper",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "46058936ba7a89437f3a9bb8f304dc9baf64c76a3c8747acfa633676497b853b"
+  },
+  {
+    "filename": "about-candle-window.svg",
+    "replaces": "about-candle-window.png",
+    "subject": "window",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "243613aae302100d566062dc419336c039e0034f98f085afa2a3e645d3f8aa9c"
+  },
+  {
+    "filename": "votive-wall.svg",
+    "replaces": "votive-wall.png",
+    "subject": "votives",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "74b64fe001fb62e7efd27d7a801f7c01665b8bb218fa5e0473ea9f51382a543a"
+  },
+  {
+    "filename": "example-candles.svg",
+    "replaces": "example-candles.png",
+    "subject": "pair",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "ddf7468d79c7c9b1a9b6f7a60515cd9fc9ad3aa4bac17fe1f8a47208de289ef3"
+  },
+  {
+    "filename": "pricing-candle-desk.svg",
+    "replaces": "pricing-candle-desk.png",
+    "subject": "desk",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "3053cf8904742b42ce8b2cfb0bcddd607b87bf03c03bfb6887dd497c8a41ee5b"
+  },
+  {
+    "filename": "family-gathering.svg",
+    "replaces": "family-gathering.png",
+    "subject": "tree",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "77ff5df1c0545c2217d3d8e5598ac93a03d129341b41ee2ebc0bde51e2b7553b"
+  },
+  {
+    "filename": "white-flowers.svg",
+    "replaces": "white-flowers.png",
+    "subject": "flowers",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "54f58886d1ecb54b1b2be5770b5336c00c8fd0aeae091287fdda999bd29e7cc9"
+  },
+  {
+    "filename": "remembering-flowers.svg",
+    "replaces": "remembering-flowers.png",
+    "subject": "vase",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "2dc5f0b45f8e79d526ac568d03eb5fa0d7974a89e7cd6fe7eca63d6db7a39353"
+  },
+  {
+    "filename": "remembrance-table.svg",
+    "replaces": "remembrance-table.png",
+    "subject": "frame",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "fed4c1ec403c885686df4a1553d8d364c3733b2706a44964e02f092630799ddb"
+  },
+  {
+    "filename": "quiet-workspace.svg",
+    "replaces": "quiet-workspace.png",
+    "subject": "book",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "8685283decb531311d38c1408ef1744fdab9032fc9b0d287c4bf89772c08cce4"
+  },
+  {
+    "filename": "desk-notes.svg",
+    "replaces": "desk-notes.png",
+    "subject": "notes",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "31ad3c9ddd4a29d50e8bbbfcf4cbbe3df76291ce738eb03242c3fafb7f576b88"
+  },
+  {
+    "filename": "contact-note.svg",
+    "replaces": "contact-note.png",
+    "subject": "envelope",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "463a28f4cd06ed1f4aa3e545838f58371c1d8d898f442ba4a12bf17a08e0aa64"
+  },
+  {
+    "filename": "writing-letter.svg",
+    "replaces": "writing-letter.png",
+    "subject": "letter",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "f65c6e088938dde94dea7b8174df78dedb75740a1b6bea8b52bfe04004dfb782"
+  },
+  {
+    "filename": "sympathy-card.svg",
+    "replaces": "sympathy-card.png",
+    "subject": "card",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "253c2a27f93ecf0fea5dbeadaa16ba3eb70e947f96287c23f11874dbd3a09f14"
+  },
+  {
+    "filename": "funeral-program.svg",
+    "replaces": "funeral-program.png",
+    "subject": "program",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "66f2e7eca898c13688089c095953d25156a2fd84120684941525416e42b08353"
+  },
+  {
+    "filename": "writing-obituary.svg",
+    "replaces": "writing-obituary.png",
+    "subject": "journal",
+    "method": "AI-authored procedural vector illustration, no external image inputs",
+    "sha256": "4f33edeba5037502200a46997ec9953099d74b00d5c19400117f612161d0f0e2"
+  }
+]
