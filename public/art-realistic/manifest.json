@@ -1,0 +1,124 @@
+{
+  "origin": "AI-authored Blender procedural 3D renders, no input photos, external textures, people or third-party models. Reproduce with scene.py, EL_INDEX, EL_GROUP and EL_OUTPUT.",
+  "assets": [
+    {
+      "old": "/images/candle-hero.png",
+      "new": "/art-realistic/candle-hero.jpg",
+      "index": 0,
+      "group": "tribute",
+      "sha256": "b15050b9eb95d13ac2bc21123cb1b256af7a482c85bb01adff79a83391e84854"
+    },
+    {
+      "old": "/images/lighting-candle-hands.png",
+      "new": "/art-realistic/lighting-candle-hands.jpg",
+      "index": 1,
+      "group": "vigil",
+      "sha256": "f4048265b37cbbd2a3b2d2864664b6e9870e9266eb5a615c45b53e2885538715"
+    },
+    {
+      "old": "/images/about-candle-window.png",
+      "new": "/art-realistic/about-candle-window.jpg",
+      "index": 2,
+      "group": "tribute",
+      "sha256": "e5a0ae79fa60ed6dd308505d5d915c007c2cc12b63758da92d51b297b1a3720f"
+    },
+    {
+      "old": "/images/votive-wall.png",
+      "new": "/art-realistic/votive-wall.jpg",
+      "index": 3,
+      "group": "vigil",
+      "sha256": "cf5a5e43827e58a360a90f968ba28e6e12bd0347187893ff127b7e6ad0a8ecb4"
+    },
+    {
+      "old": "/images/example-candles.png",
+      "new": "/art-realistic/example-candles.jpg",
+      "index": 4,
+      "group": "vigil",
+      "sha256": "fae373ecbae7a19d597f6bb18ea27d5efa6515048b1b863056606b9dfa85a565"
+    },
+    {
+      "old": "/images/pricing-candle-desk.png",
+      "new": "/art-realistic/pricing-candle-desk.jpg",
+      "index": 5,
+      "group": "tribute",
+      "sha256": "bce8aec2db84df569d844debeb1d44397cb92e2c9235feeb25891511b31952ab"
+    },
+    {
+      "old": "/images/family-gathering.png",
+      "new": "/art-realistic/family-gathering.jpg",
+      "index": 6,
+      "group": "flowers",
+      "sha256": "6b5e2e9dfaa5f1bb30051687064b0e32c2e6087741e7fe8069eb1af3cdd6a83c"
+    },
+    {
+      "old": "/images/white-flowers.png",
+      "new": "/art-realistic/white-flowers.jpg",
+      "index": 7,
+      "group": "flowers",
+      "sha256": "fcb0ebe1eb29fcd74721e37105071eb641f4a282ae2b7b0fcb87eb7988d7cea7"
+    },
+    {
+      "old": "/images/remembering-flowers.png",
+      "new": "/art-realistic/remembering-flowers.jpg",
+      "index": 8,
+      "group": "flowers",
+      "sha256": "f509eda17c7c1a797fc8f5325bf15bc3b9ee3b1cd3624035548dc7da527fae27"
+    },
+    {
+      "old": "/images/remembrance-table.png",
+      "new": "/art-realistic/remembrance-table.jpg",
+      "index": 9,
+      "group": "tribute",
+      "sha256": "abb537e91f82329ee76fb5dc129b693b6f6716d363f093c778247953872b531e"
+    },
+    {
+      "old": "/images/quiet-workspace.png",
+      "new": "/art-realistic/quiet-workspace.jpg",
+      "index": 10,
+      "group": "writing",
+      "sha256": "bc27427ca67cc062bf4c2473bd1ece7ecfd794420a2a0634ee3b3f4011119cce"
+    },
+    {
+      "old": "/images/desk-notes.png",
+      "new": "/art-realistic/desk-notes.jpg",
+      "index": 11,
+      "group": "writing",
+      "sha256": "360c76ccedd6c9d2dc3c30364859286b1c536981617bb3ff3518e8a50c4ddbe3"
+    },
+    {
+      "old": "/images/contact-note.png",
+      "new": "/art-realistic/contact-note.jpg",
+      "index": 12,
+      "group": "writing",
+      "sha256": "acb42ad6d36341c088f922ad48d0a84f79dfdedfde45e485f334b725e49ba7d2"
+    },
+    {
+      "old": "/images/writing-letter.png",
+      "new": "/art-realistic/writing-letter.jpg",
+      "index": 13,
+      "group": "writing",
+      "sha256": "5b9d6b60b0ae34b0a7d4478340c48eb5a7d8d4753ce3737386d6fcd43fdd9c54"
+    },
+    {
+      "old": "/images/sympathy-card.png",
+      "new": "/art-realistic/sympathy-card.jpg",
+      "index": 14,
+      "group": "writing",
+      "sha256": "93890d143782c7bc687eecc5361bc762b993c4d630e3d9b21a99926c5fc7a3b1"
+    },
+    {
+      "old": "/images/funeral-program.png",
+      "new": "/art-realistic/funeral-program.jpg",
+      "index": 15,
+      "group": "writing",
+      "sha256": "3f0f7f0d5713a201106ab37c60cd7d931f3db0c39bd3d5bc9766049fecf89497"
+    },
+    {
+      "old": "/images/writing-obituary.png",
+      "new": "/art-realistic/writing-obituary.jpg",
+      "index": 16,
+      "group": "writing",
+      "sha256": "63ccb1757e2a6f7068186346089d5af42b817ceeb9cfdfe87f65404e997a562b"
+    }
+  ]
+}
