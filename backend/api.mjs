@@ -79,7 +79,7 @@ function waffo(env) {
 }
 
 async function siteEvent(db, name, path, props, sid) {
-  const id = nano("evt", 8);
+  const id = nano(REFUSED_EVENTS.has(name) ? "evs" : "evt", 8);
   await db.prepare(
     "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
   ).bind(id, name, path, JSON.stringify(props || {}), nowIso(), sid || null).run();
@@ -244,11 +244,15 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/pay/checkout") {
       const plan = url.searchParams.get("plan") || "";
       const offer = String(url.searchParams.get("offer") || "").slice(0, 64);
+      const track = (name, props) => siteEvent(db, name, "/pricing/", {
+        plan, plan_id: plan, offer_id: offer || null,
+        ...(request.headers.has("x-shipsite-probe") ? { probe: 1 } : {}), ...props,
+      });
       const tier = TIERS[plan];
       if (!tier) return err(400, "invalid_plan", "Choose the Tribute or Legacy pass.");
       const session = await getSession(db, request);
       if (!session) {
-        await siteEvent(db, "checkout_auth_required", "/pricing/", { plan_id: plan, offer_id: offer || null });
+        await track("checkout_auth_required", {});
         const backQuery = offer ? `plan=${plan}&offer=${encodeURIComponent(offer)}` : `plan=${plan}`;
         const back = `/api/auth/google/start?return=${encodeURIComponent(`/api/pay/checkout?${backQuery}`)}`;
         if (htmlPlease) return redirect(back, 302);
@@ -257,7 +261,7 @@ export async function handleApi(request, env, ctx) {
       const client = waffo(env);
       const productId = plan === "tribute" ? env.WOFFO_PRODUCT_TRIBUTE : env.WOFFO_PRODUCT_LEGACY;
       if (!client || !productId || !env.WOFFO_STORE_ID) {
-        await siteEvent(db, "checkout_error", "/pricing/", { plan_id: plan, reason: "payment_not_configured" }, session.user_email);
+        await track("checkout_error", { reason: "payment_not_configured" });
         if (htmlPlease) return redirect("/pricing/?checkout=unavailable", 302);
         return err(503, "payment_not_configured");
       }
@@ -276,18 +280,13 @@ export async function handleApi(request, env, ctx) {
         });
         if (new URL(checkout.checkoutUrl).protocol !== "https:") throw new Error("Invalid checkout URL");
       } catch (e) {
-        await siteEvent(db, "checkout_error", "/pricing/", { plan_id: plan, order_id: orderId, reason: "provider_failure" }, session.user_email);
+        await track("checkout_error", { order_id: orderId, reason: "provider_failure" });
         await db.prepare("UPDATE orders SET status = 'failed', updated_at = ? WHERE id = ?").bind(nowIso(), orderId).run();
         return err(502, "checkout_failed", "The payment provider did not return a checkout. Nothing was charged.");
       }
-      await siteEvent(db, "checkout_started", "/pricing/", {
-        plan_id: plan,
-        offer_id: offer || null,
-        plan,
-        order_id: orderId,
-        provider: "waffo",
-      }, session.user_email);
-      await siteEvent(db, "checkout_opened", "/pricing/", { plan_id: plan, order_id: orderId, provider: "waffo" }, session.user_email);
+      const handoff = { order_id: orderId, provider: "waffo" };
+      await track("checkout_started", handoff);
+      await track("checkout_opened", handoff);
       return redirect(checkout.checkoutUrl, 303);
     }
     if (path === "/api/pay/return" && method === "GET") {
