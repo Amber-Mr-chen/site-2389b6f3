@@ -177,39 +177,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
   const countLabel =
     photos.length === 1 ? t.mbPhotoCountOne : t.mbPhotoCountMany.replace("{count}", String(photos.length));
 
-  return (
-    <PaywallMoments>
-      <section className="tool-card" id={id} data-tool="memorial-builder" data-capability="memorial-builder" data-operation="tool-spec" data-state={busy ? "working" : result ? "success" : error ? "error" : "idle"} aria-label={t.mbHeading}>
-        <h2>{t.mbHeading}</h2>
-        <div className="tool-frame">
-          <div className="field">
-            <label className="field-label" htmlFor={`${id}-name`}>{t.mbNameLabel}</label>
-            <input
-              ref={nameRef}
-              id={`${id}-name`}
-              type="text"
-              data-tool-input="name"
-              value={name}
-              placeholder={t.mbNamePlaceholder}
-              autoComplete="off"
-              onChange={(event) => setName(event.target.value)}
-              aria-required="true"
-            />
-          </div>
-          <div className="field">
-            <label className="field-label" htmlFor={`${id}-privacy`}>{t.mbPrivacyLabel}</label>
-            <select
-              id={`${id}-privacy`}
-              aria-describedby={`${id}-privacy-note`}
-              data-tool-input="privacy"
-              value={privacy}
-              onChange={(event) => setPrivacy(event.target.value === "unlisted" ? "unlisted" : "public")}
-            >
-              <option value="public">{t.mbPrivacyOpen}</option>
-              <option value="unlisted">{t.mbPrivacyRestricted}</option>
-            </select>
-            <p id={`${id}-privacy-note`} className="field-hint">{privacy === "unlisted" ? "An unlisted memorial is not searchable. Anyone with its link can open it." : "People can find and share a public memorial."} <a href="/privacy/">Privacy policy</a></p>
-          </div>
+  const fields = <div className="tool-frame">
           <div className="tool-frame two">
             <div className="field">
               <label className="field-label" htmlFor={`${id}-born`}>{t.mbBornLabel}</label>
@@ -284,6 +252,42 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
               />
             ) : null}
           </div>
+  </div>;
+  const optionalFields = id === "builder-tool" ? <details className="form-options"><summary>More options</summary>{fields}</details> : fields;
+  return (
+    <PaywallMoments>
+      <section className="tool-card" id={id} data-tool="memorial-builder" data-capability="memorial-builder" data-operation="tool-spec" data-state={busy ? "working" : result ? "success" : error ? "error" : "idle"} aria-label={t.mbHeading}>
+        <h2>{t.mbHeading}</h2>
+        <div className="tool-frame">
+          <div className="field">
+            <label className="field-label" htmlFor={`${id}-name`}>{t.mbNameLabel}</label>
+            <input
+              ref={nameRef}
+              id={`${id}-name`}
+              type="text"
+              data-tool-input="name"
+              value={name}
+              placeholder={t.mbNamePlaceholder}
+              autoComplete="off"
+              onChange={(event) => setName(event.target.value)}
+              aria-required="true"
+            />
+          </div>
+          <div className="field">
+            <label className="field-label" htmlFor={`${id}-privacy`}>{t.mbPrivacyLabel}</label>
+            <select
+              id={`${id}-privacy`}
+              aria-describedby={`${id}-privacy-note`}
+              data-tool-input="privacy"
+              value={privacy}
+              onChange={(event) => setPrivacy(event.target.value === "unlisted" ? "unlisted" : "public")}
+            >
+              <option value="public">{t.mbPrivacyOpen}</option>
+              <option value="unlisted">{t.mbPrivacyRestricted}</option>
+            </select>
+            <p id={`${id}-privacy-note`} className="field-hint">{privacy === "unlisted" ? "An unlisted memorial is not searchable. Anyone with its link can open it." : "People can find and share a public memorial."} <a href="/privacy/">Privacy policy</a></p>
+          </div>
+          {optionalFields}
         </div>
 
         {error ? (

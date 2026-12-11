@@ -114,7 +114,7 @@ export function ClosingSection({ config, heading, body, cta, href }: { config: S
       <Container_>
         <div className="closing">
           <h2>{heading}</h2>
-          <p>{body}</p>
+          <p className="lede">{body}</p>
           <a className="btn btn-primary" href={href}>
             {cta}
           </a>
