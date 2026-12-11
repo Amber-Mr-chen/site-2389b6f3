@@ -27,16 +27,14 @@ export default function HomePage({ route, content, config }: Props) {
   return (
     <>
       <main id="main">
-        <section className="band hero-band">
-          <div className="hero-grid">
-            <div className="hero-copy">
+        <section className="band hero-band hero-band-tight">
+            <div className="hero-copy prose">
               <h1>{content.h1}</h1>
               <p className="lede">{withLinks(content.heroText)}</p>
             </div>
             <div className="hero-tool">
               <MemorialBuilder t={t} offer={offer} id="builder-tool" />
             </div>
-          </div>
         </section>
 
         {sections.map((section) => {
@@ -81,7 +79,7 @@ export default function HomePage({ route, content, config }: Props) {
           if (section.id === "candle-ritual") {
             return (
               <section className="band" key={section.id} id={section.id}>
-                <div>
+                <div className="media-split">
                   <div>
                     <h2>{section.title}</h2>
                     <div className="prose"><Rich text={section.body} /></div>

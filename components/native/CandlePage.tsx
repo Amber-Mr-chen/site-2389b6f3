@@ -16,7 +16,7 @@ function SectionText({ section }: { section: PageSection }) {
       <h2>{section.title}</h2>
       <div className="prose"><Rich text={section.body} /></div>
       {section.steps?.length ? (
-        <ol className="step-list">
+        <ol className="step-list ss-cards">
           {section.steps.map((step) => (
             <li key={step.title}>
               <h3>{step.title}</h3>

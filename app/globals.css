@@ -805,8 +805,8 @@ button.btn { width: auto; }
 /* The FAQ, legal body and closing are single reading columns: centered, so
    the container's right half never sits empty beside them. */
 .faq-list { display: grid; gap: 1.4rem; max-width: 52rem; margin-inline: auto; }
-.faq-item dt { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.4rem; }
-.faq-item dd { margin: 0; color: var(--text-muted); }
+.faq-item :is(dt, summary) { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.4rem; }
+.faq-item :is(dd, p) { margin: 0; color: var(--text-muted); }
 
 .closing { max-width: 880px; margin-inline: auto; }
 .closing p { text-wrap: balance; color: var(--text-muted); }

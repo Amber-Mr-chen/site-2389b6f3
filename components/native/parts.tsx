@@ -87,22 +87,22 @@ export function FaqSection({ faq, config, id, image }: { faq: NonNullable<PageCo
     <section className="band band-warm" id={id}>
       <Container_>
         <h2>{t.faqHeading}</h2>
-        <dl className="faq-list">
-          {faq.map((entry, i) => (
-            <Fragment key={entry.question}>
-              <div className="faq-item">
-                <dt>{entry.question}</dt>
-                <dd>{withLinks(entry.answer)}</dd>
-              </div>
-              {image && i === 2 ? (
-                <figure className="faq-figure">
-                  <img src={image.src} alt={image.alt} width={1200} height={400} loading="lazy" decoding="async" />
-                  {image.credit ? <figcaption>{image.credit}{image.sourceUrl ? <> · <a href={image.sourceUrl} rel="noopener">source</a></> : null}</figcaption> : null}
-                </figure>
-              ) : null}
-            </Fragment>
+        <div className={image ? "media-split" : undefined}>
+        <div className="faq-list">
+          {faq.map(entry => (
+            <details className="faq-item" key={entry.question}>
+              <summary>{entry.question}</summary>
+              <p>{withLinks(entry.answer)}</p>
+            </details>
           ))}
-        </dl>
+        </div>
+        {image ? (
+          <figure className="faq-figure">
+            <img src={image.src} alt={image.alt} width={1200} height={400} loading="lazy" decoding="async" />
+            {image.credit ? <figcaption>{image.credit}{image.sourceUrl ? <> · <a href={image.sourceUrl} rel="noopener">source</a></> : null}</figcaption> : null}
+          </figure>
+        ) : null}
+        </div>
       </Container_>
     </section>
   );
