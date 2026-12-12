@@ -15,6 +15,12 @@
 
 import { useEffect } from "react";
 
+declare global {
+  interface Window {
+    clarity?: (...args: unknown[]) => void;
+  }
+}
+
 const SEEN_KEY = "shipsite-funnel-seen";
 const SID_KEY = "shipsite-sid";
 
@@ -43,6 +49,12 @@ function sessionKey(key: string): boolean {
 }
 
 function send(name: string, props: Record<string, string>) {
+  try {
+    window.clarity?.("event", name);
+    window.clarity?.("set", "funnel_step", name);
+  } catch {
+    /* a vendor failure must not prevent the site's own event report */
+  }
   try {
     let sid = "";
     try {
