@@ -76,6 +76,9 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Published | null>(null);
   const [copied, setCopied] = useState(false);
+  const [manageUrl, setManageUrl] = useState("");
+  const uploadQueue = useRef<{ slug: string; token: string; files: File[] } | null>(null);
+  const [pendingPhotos, setPendingPhotos] = useState(0);
 
   const nameRef = useRef<HTMLInputElement | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
@@ -97,7 +100,31 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
     setThumbs((prev) => prev.filter((_, i) => i !== index));
   };
 
+  // Keep the queue and the created page when an upload fails. Retry never
+  // calls the creation endpoint and removes only confirmed uploads.
+  const retryPhotos = async () => {
+    const queue = uploadQueue.current;
+    if (!queue) return;
+    setBusy(true);
+    setError(null);
+    try {
+      while (queue.files.length) {
+        const form = new FormData();
+        form.append("token", queue.token);
+        form.append("file", queue.files[0]);
+        const response = await fetch(`/api/memorials/${encodeURIComponent(queue.slug)}/photos`, {
+          method: "POST", body: form, signal: AbortSignal.timeout(20000),
+        });
+        if (!response.ok) throw new Error("upload_failed");
+        queue.files.shift();
+        setPendingPhotos(queue.files.length);
+      }
+    } catch { setError(t.mbPhotosFailed); }
+    finally { setBusy(false); }
+  };
+
   const publish = async () => {
+    if (busy || result) return;
     if (!ready) {
       setError(t.mbNameRequired);
       nameRef.current?.focus();
@@ -126,37 +153,15 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
         | null;
       if (!res.ok || !data?.slug) throw new Error(data?.error || "publish_failed");
       const slug = data.slug;
-      // The photos endpoint authenticates each upload with the manage token
-      // the create call returned (form field "token"), and takes one photo
-      // per request in the form field "file".
-      let photosFailed = false;
-      if (photos.length > 0 && data.manage_token) {
-        for (const file of photos) {
-          const form = new FormData();
-          form.append("token", data.manage_token);
-          form.append("file", file);
-          const up = await fetch(`/api/memorials/${encodeURIComponent(slug)}/photos`, {
-            method: "POST",
-            body: form,
-            signal: AbortSignal.timeout(20000),
-          });
-          if (!up.ok) {
-            photosFailed = true;
-            break;
-          }
-        }
-      }
+      // Persist the created page before any optional upload can fail.
       const dates = [born.trim(), died.trim()].filter(Boolean).join(" – ");
-      // The page itself is saved regardless: a photo that will not upload is
-      // a warning beside the result, never a reason to throw the page away.
-      setResult({
-        slug,
-        url: data.memorial_url || `/m/${slug}/`,
-        name: name.trim(),
-        dates,
-        unlisted: privacy === "unlisted",
-      });
-      if (photosFailed) setError(t.mbPhotosFailed);
+      setResult({ slug, url: data.memorial_url || `/m/${slug}/`, name: name.trim(), dates, unlisted: privacy === "unlisted" });
+      if (data.manage_token) setManageUrl(`/m/${slug}/edit/?token=${encodeURIComponent(data.manage_token)}`);
+      if (photos.length > 0 && data.manage_token) {
+        uploadQueue.current = { slug, token: data.manage_token, files: [...photos] };
+        setPendingPhotos(photos.length);
+        await retryPhotos();
+      }
     } catch {
       setError(t.mbPublishError);
     } finally {
@@ -168,10 +173,11 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
     if (!result) return;
     try {
       await navigator.clipboard.writeText(new URL(result.url, window.location.href).href);
+      setCopied(true);
     } catch {
-      /* the input is selectable either way */
+      setCopied(false);
+      setError("Copy was not available. Select the visitor link above and copy it manually.");
     }
-    setCopied(true);
   };
 
   const notReadyLabel = `${t.mbCreateWaiting} · ${t.mbNameRequired}`;
@@ -305,6 +311,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
             className="btn btn-primary"
             data-tool-primary
             data-jtbd-action="run"
+            disabled={busy || !!result}
             aria-busy={busy ? "true" : undefined}
             onClick={publish}
           >
@@ -331,6 +338,8 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
                 </a>
               </span>
             </p>
+            {manageUrl ? <p><strong>Private management access — save this yourself; never share it.</strong><br /><a href={manageUrl} rel="noreferrer">Manage this memorial</a></p> : null}
+            {pendingPhotos > 0 ? <p><button type="button" className="btn btn-secondary" disabled={busy} onClick={retryPhotos}>Retry remaining photos ({pendingPhotos}) on this page</button></p> : null}
             <OfferCard
               moment="result"
               offer={offer}

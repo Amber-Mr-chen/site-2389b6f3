@@ -1,0 +1,7 @@
+.invitation-preview { --text: #302923; --text-muted: #584F47; --ink: #302923; --ink-muted: #584F47; --bg: #F7F4EE; --surface: #FFFDF9; color: #302923; background: #F7F4EE; }
+.invitation-preview input, .invitation-preview textarea { background: #FFFDF9; color: #302923; border-color: #584F47; }
+.invitation-preview a { color: #314E3E; text-decoration: underline; }
+.invitation-preview button, .invitation-preview .btn { background: #385245; color: white; }
+.invitation-preview .ss-tool { background: #EEE8DF; color: #302923; }
+.invitation-preview article { background: #FFFDF9; }
+@media print { body:has(.invitation-preview) header, body:has(.invitation-preview) footer, .invitation-preview button, .invitation-preview > section:first-child, .invitation-preview > section:last-child, .invitation-preview .ss-tool-part:first-child { display: none; } .invitation-preview article { break-inside: avoid; color: #302923; background: white; } }

@@ -220,7 +220,8 @@ function gatePage(slug, wrong) {
 
 function memorialPage(slug, data) {
   const { row, photos, candleCount, candles, messages } = data;
-  const portrait = photos[0];
+  const fictional = ["margaret-ellis", "peter-lawton", "barney"].includes(slug);
+  const portrait = fictional ? null : photos[0];
   const candleItems = candles
     .map(
       (c) => `<li>${candleSvg()}<span class="who">${e(c.person)}</span>${
@@ -229,7 +230,7 @@ function memorialPage(slug, data) {
     )
     .join("");
   const gallery =
-    photos.length > 1
+    !fictional && photos.length > 1
       ? `<section class="m-section" id="gallery"><h2>Photo gallery</h2><hr class="m-rule"><div class="m-gallery">${photos
           .slice(1)
           .map(
@@ -251,6 +252,7 @@ function memorialPage(slug, data) {
     `<header class="m-bar"><a class="m-brand" href="/">Everlight Memorial</a><nav><a href="/">Create a page</a></nav></header>
 <main>
 <p class="m-count"><span id="candle-count">${candleCount}</span> candles lit for ${e(row.name)}</p>
+${fictional ? `<p class="m-note">Fictional memorial example — not a real family’s page.</p><div class="m-note" role="img" aria-label="Initials">${e(row.name.split(/\s+/).map(n => n[0]).join(""))}</div>` : ""}
 <h1 class="m-name">${e(row.name)}</h1>
 <p class="m-dates">${e(row.birth_date)} &ndash; ${e(row.death_date)}</p>
 ${

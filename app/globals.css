@@ -144,7 +144,7 @@ h2 { font-size: var(--type-title); }
 h3 { font-size: var(--type-heading); }
 
 p { margin: 0 0 1em; text-wrap: pretty; }
-a { color: var(--accent); }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; }
 a:hover { color: #f3b95e; }
 img { max-width: 100%; height: auto; display: block; }
 :focus-visible {
@@ -314,7 +314,7 @@ main p:not(.lede), main li, main dd { text-wrap: pretty; }
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 80ms ease;
 }
 .btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--secondary); color: var(--secondary-ink); border-color: var(--secondary-line); }
+.btn-primary { background: var(--accent-deep, var(--secondary)); color: var(--secondary-ink); border-color: var(--secondary-line); }
 .btn-primary:hover { background: #8a4e0b; color: var(--secondary-ink); }
 .btn-accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-line); }
 .btn-accent:hover { background: #f3b95e; color: var(--accent-ink); }
@@ -462,7 +462,7 @@ button.btn { width: auto; }
     align-items: center;
     min-height: 44px;
     padding: 0.5rem 1.1rem;
-    background: var(--secondary);
+    background: var(--accent-deep, var(--secondary));
     color: var(--secondary-ink);
     border-radius: var(--radius-control);
     font-weight: 600;
@@ -672,6 +672,7 @@ button.btn { width: auto; }
 .result-card {
   margin-top: 1.5rem;
   background: #fffaf0;
+  color: var(--ink);
   border: 1px solid rgba(36, 26, 18, 0.25);
   border-radius: var(--radius);
   padding: 1.5rem 1.4rem;

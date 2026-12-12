@@ -5,6 +5,7 @@
 // the site's recipe sheet.
 import "./globals.css";
 
+import CheckoutRecovery from "@/components/site/CheckoutRecovery";
 import FunnelEvents from "@/components/site/FunnelEvents";
 
 import ProductionAnalytics from "@/components/site/ProductionAnalytics";
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <>
       {children}
       <FunnelEvents />
+      <CheckoutRecovery />
       {process.env.NEXT_PUBLIC_BUILD_ENV === "production" && (
         <ProductionAnalytics tags={config.analyticsTags} requiresConsent={config.runtimePrivacy.requiresConsent} />
       )}
