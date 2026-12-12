@@ -221,8 +221,6 @@ export default {
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers: merged });
     }
     if (pathname === "/m" || pathname.startsWith("/m/")) {
-      const { ensureSchema } = await import("./backend/core.mjs");
-      await ensureSchema(env.DB);
       const { handleMemorialRoute } = await import("./backend/page-m.mjs");
       const { headers } = finalize(request, env, new Response(null, { status: 200 }));
       const response = await handleMemorialRoute(request, env);
