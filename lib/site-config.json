@@ -42,7 +42,7 @@
       "copyContractRef": "copy:78eaa53eb4a77479b561dc6130798715ecc639a28a81a465a824cd84b06e5f04",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-08"
+      "lastModified": "2026-12-13"
     },
     {
       "path": "/light-a-virtual-candle/",
@@ -279,7 +279,7 @@
       "copyContractRef": "copy:84ab2bf71c74fcc444e29244574ef1693eab769ec2f5023071c624a85f4b7c45",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-08"
+      "lastModified": "2026-12-13"
     },
     {
       "path": "/funeral-qr-code/",

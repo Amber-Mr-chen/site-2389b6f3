@@ -18,76 +18,127 @@
   "sections": [
     {
       "id": "answer",
-      "title": "What an obituary needs to say",
-      "body": "An obituary is a short public notice of a death that also tells the person's story: who they were, who survives them, and what happens next. Every obituary carries the same seven facts, in roughly this order — the full name, the dates of birth and death, where they lived, a few lines on their life and work, the surviving family, the [funeral service details](/what-is-an-online-memorial/), and where donations or flowers should go instead, if the family prefers.",
+      "title": "Gather confirmed facts before you write",
+      "body": "If you are wondering how to write an obituary, start with a fact sheet rather than polished sentences. An obituary announces a death, tells something of the person's life and gives readers any arrangements the family wishes to share. Confirm details with a family member or the person arranging the service; mark anything uncertain as 'to confirm' in your notes, not as a fact in the published notice.",
       "items": [
         {
+          "title": "Your working fact sheet",
+          "body": "Write down the person's full name and preferred name; confirmed birth and death dates; age if checked; the community they called home; important work, relationships and interests; one or two specific memories; relatives the family wants named; and any confirmed public service or donation instructions. Note who supplied each detail so you can resolve differences before publishing."
+        },
+        {
           "title": "Gather before you write",
-          "body": "Collect the dates, places, family names and one or two specific memories before you start. Writing goes faster when nothing has to be looked up mid-sentence, and family members can check the facts on the page in front of them."
+          "body": "Collect dates, places, family names and specific memories before you start. Ask the family which details may be shared publicly. You do not need every item to begin: leave out unconfirmed information rather than guessing."
         },
         {
           "title": "Two jobs in one text",
-          "body": "The same text can be submitted to a newspaper and published online. Newspapers charge by the line and cut anything over their limit, while your own memorial page keeps the full version and lets you add photographs."
+          "body": "The same text can be adapted for a newspaper and an online memorial. Ask the newspaper about its word limit, deadline and charges before submitting. Keep a fuller version for the memorial, where you can also add photographs."
         }
       ]
     },
     {
       "id": "steps",
-      "title": "Writing an obituary, step by step",
-      "body": "The order below is the one that works under pressure: facts first, story second, arrangements last. Each step takes a few minutes once the information is gathered.",
+      "title": "Turn the facts into a short obituary",
+      "body": "Write the announcement first, the life story second and confirmed arrangements last. A short, accurate draft is enough to start; it does not need to cover every part of a life.",
       "steps": [
         {
           "title": "1. Confirm the core facts",
-          "body": "Full legal name (and the name they went by), date and place of birth, date and place of death, and the town they lived in most recently. Check spelling with a family member — this is the text people will quote for decades, so a wrong date here matters more than a missing adjective."
+          "body": "Check the full name and preferred name, birth and death dates, age and town with an appropriate family contact. Keep private locations out unless the family wants them published."
         },
         {
           "title": "2. Write the opening line",
-          "body": "One sentence: name, age, town, and the date they died. \"Margaret Ellis, 84, of Cedar Falls, died on Tuesday, 12 May 2026, at home.\" Plain and exact. Everything warm comes after this; the opening line exists so a reader knows immediately who the notice is about."
+          "body": "Use a plain sentence: '[Full name], [confirmed age], of [community], died on [confirmed date].' The brackets are placeholders, not facts to publish. You may omit the age or community if the family prefers."
         },
         {
-          "title": "3. Tell the life in three to five sentences",
-          "body": "Where they grew up, what work they did or what they dedicated their time to, whom they married, and one specific thing they were known for — the garden, the radio show, the twenty years coaching little league. Specific beats summary: one true detail tells a reader more than three lines of praise."
+          "title": "3. Tell the life in a few sentences",
+          "body": "Choose meaningful work, relationships, interests and one specific memory. A garden tended for years or a habit of helping neighbours says more than general praise. Include only details the family has confirmed and agreed to share."
         },
         {
-          "title": "4. List the family, correctly",
-          "body": "Name the surviving close family — partner, children, siblings, and grandchildren by number — then the people who died before them. Keep the order consistent and spell every name out in full the first time. If the list is long, \"and many nieces and nephews\" is an accepted shorthand."
+          "title": "4. List family accurately",
+          "body": "Separate surviving relatives from those who died earlier. Check names, relationship terms and the family's preferred order; do not assume a partner's marital status or that everyone shares a surname. A collective phrase may be more suitable than a long list of names."
         },
         {
-          "title": "5. Give the funeral service details",
-          "body": "Date, time and place of the service or visitation, and whether it is open to everyone or family only. If there is no public service, say so plainly — \"a private family service will be held\" — so nobody waits for an invitation that is not coming."
+          "title": "5. Give confirmed service details",
+          "body": "If public, include the date, time, time zone where relevant, venue and attendance instructions. If private, say 'A private family service will be held' without publishing the address. If arrangements are unsettled, omit them or say details will be shared when confirmed."
         },
         {
-          "title": "6. Say where donations go",
-          "body": "If the family asks for donations to a hospice, a charity or a scholarship instead of flowers, name the organisation exactly as it should be searched for. If there is no preference, leave this out; an obituary does not have to ask for anything."
+          "title": "6. Add donation wishes only if requested",
+          "body": "Use the organisation's correct name and verify any destination before sharing it. If the family has no preference, leave this out; an obituary does not have to ask for flowers or donations."
         },
         {
-          "title": "7. Read it aloud and cut",
-          "body": "Read the draft out loud once. Cut every sentence that could appear in anyone's obituary — they touched many lives, they will be dearly missed — until only sentences unique to this person remain. Aim for 200 to 400 words for online publication."
+          "title": "7. Read aloud and edit",
+          "body": "Remove repetition and generic praise while keeping details that sound like this person. A few short paragraphs can be enough. For print, follow the publication's actual length requirements rather than assuming a universal limit."
         },
         {
-          "title": "8. Publish and share",
-          "body": "Submit to the newspaper if the family wants one, and publish the full version online where the length limit does not apply. A page you control keeps the text permanently and gives relatives one [memorial link to share](/create-a-memorial-page/) instead of a photocopy."
+          "title": "8. Publish and share after review",
+          "body": "Have a family reviewer approve the final text and arrangements. Submit the agreed version to the chosen publication, or put it on a [memorial page](/create-a-memorial-page/) and share the link according to the family's wishes."
         }
       ]
     },
     {
       "id": "example",
-      "title": "A worked example",
-      "body": "The obituary below shows the shape the eight steps produce, at about 200 words. The person is invented; the structure is what you copy.",
+      "title": "A short fictional example, explained",
+      "body": "Fictional writing example only: every person, place and arrangement below is invented. This is not a real death notice or an invitation. Copy the structure, never the invented facts.",
       "items": [
         {
-          "title": "The example",
-          "body": "Margaret Ellis, 84, of Cedar Falls, died on Tuesday, 12 May 2026, at home, with her daughter at her side. Born 3 March 1942 in Waterloo, Iowa, to Frank and Helen Ellis, she trained as a nurse and worked at Cedar Falls General for 31 years, most of them in the children's ward. She married Robert Ellis in 1965; he died in 2019. She is survived by her daughter Susan, her son David, four grandchildren, and her brother Paul. A son, Thomas, died in infancy. Margaret was known for the vegetable garden she kept into her eighties and for the cookies she shipped to every grandchild at exam time. A visitation will be held Friday, 16 May, from 4 to 7 pm at Hagen Funeral Home, Cedar Falls; the funeral service follows Saturday at 10 am at First Presbyterian Church. In place of flowers, the family asks for donations to the Cedar Falls Public Library children's wing."
+          "title": "Fictional example — not a real obituary",
+          "body": "Alex Morgan, 76, of Willowbrook, died on 8 November 2026. Alex spent many years repairing bicycles and teaching neighbours how to keep theirs on the road. Family remember patient lessons in the workshop and a vegetable garden shared with friends. Alex is survived by a partner, Jamie, and two children, Sam and Robin. A private family gathering will be held. The family asks that memories be shared with them directly."
         },
         {
-          "title": "Why it reads well",
-          "body": "Every sentence carries a fact you cannot swap between people: the ward she worked in, the years, the garden. There is no line of generic praise. The service details sit in their own sentence where a reader scanning for them can find them in seconds."
+          "title": "What each part does",
+          "body": "The opening identifies the person and gives a date. The workshop and garden supply concrete details instead of generic praise. The family sentence uses the relationships chosen for this invented example. The arrangements sentence makes clear that the gathering is private and gives no address. The final sentence shares the family's wishes without inventing a donation request."
+        },
+        {
+          "title": "Adapt the shape, not the details",
+          "body": "Replace each statement with a confirmed fact from your own list. Leave out any sentence that does not fit. Longer versions can add education, work, meaningful relationships and memories, but there is no need to invent detail to fill space."
         },
         {
           "title": "After it is written",
-          "body": "Publish the text where it will stay put. On an Everlight Memorial page the obituary sits above a candle wall and a guestbook where visitors leave condolences, so the same link serves the announcement and the remembering that follows it."
+          "body": "A memorial page can hold the agreed obituary and give relatives a place to remember together. Review what the family wants public before publishing or sharing a link."
         }
       ]
+    },
+    {
+      "id": "fact-check",
+      "title": "Check dates, family relationships and service information",
+      "body": "Before publishing, give the draft and fact sheet to a family reviewer. Ask them to check names and arrangements separately from the writing style: a warm paragraph cannot correct a wrong date.",
+      "items": [
+        {
+          "title": "Dates and ages",
+          "body": "Read each date back to its source. If you include both a weekday and a date, check that they match. Verify age against the birth and death dates rather than estimating from birth year alone. Use a clear date format to avoid confusion between day and month."
+        },
+        {
+          "title": "Names and relationship terms",
+          "body": "Check spelling, accents, preferred names and family relationships with someone who knows them. Confirm which relatives are surviving and which died earlier. Ask about sensitive omissions privately; do not resolve disagreements by guessing."
+        },
+        {
+          "title": "Arrangements and links",
+          "body": "Check the latest details with the organiser: date, time, location, public or private attendance, accessibility or livestream instructions if supplied. Test any public link and verify donation destinations. If plans change, correct the shared notice and tell recipients rather than leaving conflicting versions."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Private details you can leave out",
+      "body": "An obituary does not need to reveal a cause of death, medical history, a home address, financial details or a complete family history. Share only what the family is comfortable making public.",
+      "items": [
+        {
+          "title": "Protect living relatives",
+          "body": "Avoid children's full names, exact locations or other identifying details unless the family has considered and agreed to their publication. A phrase such as 'grandchildren and extended family' can be enough."
+        },
+        {
+          "title": "Keep private arrangements private",
+          "body": "A private gathering needs no public address or access instructions. Send those directly to invited guests. Only-link sharing can still be forwarded; do not use a shared link as a substitute for keeping sensitive information out of the notice."
+        },
+        {
+          "title": "When something is unknown",
+          "body": "Leave it out or keep it in private notes for confirmation. Do not invent a cause of death, a relationship, a donation request or a service date simply to make the notice feel complete."
+        }
+      ]
+    },
+    {
+      "id": "writer-handoff",
+      "title": "Take your fact sheet to the obituary writer",
+      "body": "When your confirmed facts are ready, [use the obituary writer](/online-obituary-writer/) to organise them into an editable draft. Keep your fact sheet beside you, enter only details you want included and review every sentence against it before publishing. The draft is a starting point, not a substitute for family approval."
     }
   ],
   "faq": [

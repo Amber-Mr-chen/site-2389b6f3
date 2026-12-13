@@ -2,7 +2,7 @@
   "title": "Everlight Memorial — Free Online Memorial Pages",
   "description": "Create a free online memorial page in minutes: photos, life story, a candle wall and a moderated guestbook. No account needed.",
   "h1": "Create a Free Online Memorial Page",
-  "heroText": "Turn a name, a few dates and a life story into a permanent online memorial page you share with one link. Free, no account needed, ready before the funeral.",
+  "heroText": "Create a place to remember someone, beginning with their name and the memories you want to share. Add dates, photographs and a life story when you are ready, then choose who can open the memorial.",
   "ctas": [
     {
       "label": "Create a memorial page",
@@ -162,7 +162,7 @@
     },
     {
       "question": "Who can see and take part in the page?",
-      "answer": "Whoever you decide. A public page appears to anyone; a link-only page is seen only by people you send it to. Guests take part without signing in, on any phone or computer with the link."
+      "answer": "Choose public or link-only access when creating the memorial. Anyone who receives a link-only address can open it, including people who receive a forwarded copy. Leave out addresses, private contact details and other information the family does not want shared."
     },
     {
       "question": "Can I get help writing the obituary itself?",
