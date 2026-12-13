@@ -5,7 +5,8 @@
 //   GET  /m/{slug}/export/{kind}.pdf    signed keepsake downloads
 //   GET  /m/{slug}/edit/?token=...      the family edit page
 // Rendered in the site's own design; forms post to the site's own API.
-import { pbkdf2Verify, escapeHtml } from "./core.mjs";
+import examples from "./fictional-examples.json" with { type: "json" };
+import { pbkdf2Verify, escapeHtml, ensureSchema } from "./core.mjs";
 import { buildQrPosterPdf, buildBookletPdf, buildKeepsakePdf } from "./pdf.mjs";
 
 const CSS = `:root{--bg:#1f2830;--surface:#2a3640;--text:#f4eee3;--soft:#c3cdc9;--faint:#8b9aa3;--accent:#e2a35c;--sage:#9db8ac;--edge:#78868f;--ink:#26201a}
@@ -582,8 +583,19 @@ export async function handleMemorialRoute(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
   const db = env.DB;
-  if (!db) return notFound();
   try {
+    // Fixed fictional examples must stay readable even when D1 is unavailable.
+    const example = path.match(/^\/m\/(margaret-ellis|peter-lawton|barney)\/?$/);
+    if (example && (request.method === "GET" || request.method === "HEAD")) {
+      if (!path.endsWith("/")) {
+        url.pathname += "/";
+        return new Response(null, { status: 308, headers: { location: url.href } });
+      }
+      const response = memorialPage(example[1], examples[example[1]]);
+      return request.method === "HEAD" ? new Response(null, response) : response;
+    }
+    if (!db) return notFound();
+    await ensureSchema(db);
     let m = path.match(/^\/m\/([a-z0-9-]+)\/?$/i);
     if (m) {
       if (!path.endsWith("/")) return new Response(null, { status: 308, headers: { location: `/m/${m[1]}/` } });

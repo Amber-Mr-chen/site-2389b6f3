@@ -5,6 +5,7 @@
 // this file never imports lib/site-config.
 
 import { useRef, useState } from "react";
+import { preparePhoto } from "@/lib/photo-processing";
 
 import { LimitCard, OfferCard, PaywallMoments, type PaywallOffer } from "@/components/Paywall";
 
@@ -87,15 +88,33 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
 
   const ready = name.trim().length > 0;
 
-  const pickPhotos = (list: FileList | null) => {
+  const selectionVersion = useRef(0);
+  const pickPhotos = async (list: FileList | null) => {
     if (!list || list.length === 0) return;
+    const version = ++selectionVersion.current;
     const files = Array.from(list).filter((f) => f.type.startsWith("image/"));
     if (files.length > FREE_PHOTOS) setLimitHit(true);
-    setPhotos(files.slice(0, FREE_PHOTOS));
-    setThumbs(files.slice(0, FREE_PHOTOS).map((f) => URL.createObjectURL(f)));
+    const selected = files.slice(0, FREE_PHOTOS);
+    setPhotos(selected);
+    setThumbs(selected.map((f) => URL.createObjectURL(f)));
+    const previews = await Promise.all(selected.map(async (file) => {
+      try {
+        const processed = await preparePhoto(file);
+        return URL.createObjectURL(processed.thumbnail);
+      } catch {
+        // Keep the source and its original preview; publishing can be retried.
+        return URL.createObjectURL(file);
+      }
+    }));
+    if (version === selectionVersion.current) setThumbs((old) => {
+      old.forEach(URL.revokeObjectURL);
+      return previews;
+    });
+    else previews.forEach(URL.revokeObjectURL);
   };
 
   const removePhoto = (index: number) => {
+    selectionVersion.current++;
     setPhotos((prev) => prev.filter((_, i) => i !== index));
     setThumbs((prev) => prev.filter((_, i) => i !== index));
   };
@@ -111,7 +130,10 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
       while (queue.files.length) {
         const form = new FormData();
         form.append("token", queue.token);
-        form.append("file", queue.files[0]);
+        // Keep queue.files[0] unchanged until the server confirms success.
+        // A decoding/encoding failure leaves the original available for retry.
+        const prepared = await preparePhoto(queue.files[0]);
+        form.append("file", prepared.display);
         const response = await fetch(`/api/memorials/${encodeURIComponent(queue.slug)}/photos`, {
           method: "POST", body: form, signal: AbortSignal.timeout(20000),
         });

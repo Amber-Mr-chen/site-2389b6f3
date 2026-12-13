@@ -85,7 +85,7 @@ export default function HomePage({ route, content, config }: Props) {
                     <div className="prose"><Rich text={section.body} /></div>
                     <a className="btn btn-secondary" href="/light-a-virtual-candle/">{t.homeCandleRitualCta}</a>
 
-                  <details className="reading-details"><summary>Light a candle here</summary>
+                  <details className="reading-details" open><summary>Light a candle here</summary>
                     <CandleLighter t={t} id="home-candle" />
                   </details>
                 </Container>

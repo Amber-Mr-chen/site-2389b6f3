@@ -29,5 +29,6 @@ export function shareCardFrom(list: ShareCards, src: string | null | undefined):
 
 /** The card a page shares for a picture (the page's hero, the site's share image, its logo). */
 export function shareCard(src: string | null | undefined): ShareCard | null {
-  return shareCardFrom(cards, src);
+  // Do not distribute unapproved editorial images through social previews either.
+  return src?.includes("logo") ? shareCardFrom(cards, src) : null;
 }

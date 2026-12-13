@@ -170,6 +170,10 @@ function sanitizeProse(value: string): string {
 export function sanitizePageContent(page: PageContent): PageContent {
   return {
     ...page,
+    // Editorial artwork is on hold until the owner supplies and approves the new manifest.
+    hero: undefined,
+    gallery: [],
+    faqImage: undefined,
     // title/description are the frozen SERP contract. Visitor-heading cleanup
     // may normalize H1/section prose, but it must never rewrite the H1 to the
     // SERP title (semantic:route:*:h1 binds the rendered heading to freeze)
@@ -180,10 +184,11 @@ export function sanitizePageContent(page: PageContent): PageContent {
     heroText: sanitizeProse(page.heroText),
     sections: (page.sections ?? []).map((section) => ({
       ...section,
+      image: undefined,
       title: sanitizeHeading(section.title) || "Overview",
       body: section.body.split(/\n\n+/).map(sanitizeProse).filter(Boolean).join("\n\n"),
-      items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
-      steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
+      items: section.items?.map((item) => ({ ...item, image: undefined, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
+      steps: section.steps?.map((step) => ({ ...step, image: undefined, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
       table: section.table
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,
