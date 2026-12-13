@@ -161,7 +161,7 @@ main { display: block; }
 .band-warm { background: var(--surface); }
 /* Hero band: a candle photograph behind a warm dark wash gives the page its
    first visual layer; the tool card beside the copy stays the hero's subject. */
-.hero-band { background: linear-gradient(180deg, rgba(32, 22, 17, 0.78), rgba(32, 22, 17, 0.93)), url("/images/candle-hero.png") center / cover no-repeat; }
+.hero-band { background: linear-gradient(180deg, #201611, #291d16); }
 .hero-figure { margin: 1.9rem 0 0; }
 .hero-figure img { border-radius: var(--radius); }
 .hero-figure figcaption { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.6rem; }
@@ -555,7 +555,7 @@ button.btn { width: auto; }
 }
 .tool-card h2, .tool-card h3 { color: var(--ink); }
 .tool-card p { color: var(--ink-muted); }
-.tool-card a { color: var(--secondary); }
+.tool-card a { color: #314e3e; }
 .tool-card a:hover { color: #8a4e0b; }
 .tool-card .field-label, .tool-card label { color: var(--ink); }
 .tool-card .hint { color: var(--ink-muted); }

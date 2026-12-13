@@ -44,6 +44,8 @@ export function CtaLink({ cta, config }: { cta: PageCta; config: SiteConfig }) {
   if (cta.action === "checkout" && cta.product) {
     // Selling is open (lib/selling.ts): every paid tier goes straight to checkout.
     return (
+      <>
+      {cta.product === "legacy" ? <p className="small">Plans start with Tribute — $19 once: 60 cloud drafts and 100 photos. Free includes 10 photos. Legacy below keeps its own price and allowances.</p> : null}
       <a
         className={cls}
         href={`/api/pay/checkout?plan=${cta.product}`}
@@ -55,6 +57,7 @@ export function CtaLink({ cta, config }: { cta: PageCta; config: SiteConfig }) {
       >
         {cta.label}
       </a>
+      </>
     );
   }
   return (
