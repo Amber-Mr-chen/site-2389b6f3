@@ -143,6 +143,7 @@ export function SiteFooter({ config = siteConfig, language }: ChromeProps) {
         <p>
           Contact: <a href="mailto:hello@onlinememorial.shop">hello@onlinememorial.shop</a>
         </p>
+        <p><a href="mailto:hello@onlinememorial.shop?subject=Image%20complaint">Report an image concern</a> — include the page link and identify the photo.</p>
         <p>Operated by Everlight Memorial · onlinememorial.shop</p>
         {siteConfig.footerNote ? <p>{siteConfig.footerNote}</p> : null}
       </div>
