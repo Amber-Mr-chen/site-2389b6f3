@@ -245,6 +245,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
                 ref={fileRef}
                 id={`${id}-photos`}
                 type="file"
+                aria-describedby={`${id}-photo-rights`}
                 data-tool-input="photos"
                 accept="image/*"
                 multiple
@@ -255,6 +256,7 @@ export default function MemorialBuilder({ t, offer, id }: { t: Strings; offer: P
                 {t.mbPhotosButton}
               </button>
               <p className="hint">{photos.length > 0 ? countLabel : t.mbPhotosHint}</p>
+              <p className="hint" id={`${id}-photo-rights`}>Only upload photos you own or have permission to share. <a href="mailto:hello@onlinememorial.shop?subject=Image%20complaint">Report an image concern</a> — include the page link and identify the photo.</p>
             </div>
             {photos.length > 0 ? (
               <div className="photo-strip">
