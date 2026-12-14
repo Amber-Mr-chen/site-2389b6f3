@@ -1,0 +1,42 @@
+{
+  "title": "Digital Obituary with QR Code | Everlight Memorial",
+  "description": "Check your digital obituary destination, then turn its published URL into a QR code to download and scan-test before sharing.",
+  "h1": "Digital Obituary with QR Code",
+  "heroText": "Already published your obituary? Paste its full visitor URL below to generate a downloadable QR code. Still preparing it? Follow the checks below before encoding the address.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "prepare-and-review",
+      "title": "Prepare the obituary before sharing its address",
+      "body": "Use the [online obituary writer](/online-obituary-writer/) to prepare an editable draft. The writer does not publish your obituary or create a public destination. Review and edit the draft with the family before copying it to the place where it will be published.",
+      "items": [
+        { "title": "Verify names and dates", "body": "Check spelling, preferred names, birth and death dates, and any service date, time, time zone and location. Leave unconfirmed details out until the family has checked them." },
+        { "title": "Confirm permission", "body": "Agree with the family on what may be shared. Use only text and photos you have permission to publish, and omit home addresses and sensitive personal information." }
+      ]
+    },
+    {
+      "id": "check-destination",
+      "title": "Publish at a destination you can check",
+      "body": "Publish the reviewed obituary at an existing destination you control or are authorized to use, such as a funeral home's obituary page or a memorial page. If you need a place for the tribute, [create a memorial page](/create-a-memorial-page/) and complete its publishing steps first. This QR tool does not publish, host or verify the destination.",
+      "steps": [
+        { "title": "Open the visitor page", "body": "Open the published page in a signed-out or private browser window. Check that visitors see the intended obituary rather than an editor, management screen or unfinished draft. Do not encode a private management link." },
+        { "title": "Check access and copy the full URL", "body": "Confirm any destination access requirements with the family. Copy the complete published visitor address, including https:// and any required path or query, from the browser address bar. Avoid temporary preview links." }
+      ]
+    },
+    {
+      "id": "download-and-test",
+      "title": "Generate, download and scan-test",
+      "body": "Paste the checked address into the tool above and choose Make the QR code. Download PNG or SVG for your intended use. The code contains the URL you enter; generating it does not check whether that page is published or correct.",
+      "steps": [
+        { "title": "Test the downloaded code", "body": "Scan the downloaded QR image with another device. Confirm it opens the correct obituary and that names, dates and access match the family's intention." },
+        { "title": "Test a printed proof", "body": "Before making multiple copies, scan a proof at its final size and on the intended material. Include a readable web address as a fallback. See the [funeral QR code guide](/funeral-qr-code/) for printing guidance." }
+      ]
+    },
+    {
+      "id": "access-and-availability",
+      "title": "A QR code is a URL, not access control",
+      "body": "A QR code encodes a URL. It does not add a password, restrict recipients or make a page private. Forwarding the QR image or its URL grants the same destination access as sharing the original link, subject to any access controls at that destination. Agree on that reach before distributing it.\n\nAvailability depends on the destination and its policies, not the QR image. Keep the published address working and recheck it before reuse. If the URL changes, generate and distribute a new code; a downloaded code cannot be updated. Do not rely on the QR code as an archive or a promise of permanent hosting."
+    }
+  ],
+  "faq": []
+}
