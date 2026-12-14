@@ -1,8 +1,8 @@
 {
-  "title": "Free Online Obituary Writer — Draft in Minutes",
-  "description": "A free online obituary writer: answer a few questions about the person and get an editable draft in minutes, made on your device. No account needed.",
+  "title": "Free Online Obituary Writer — Editable Template Draft",
+  "description": "Create an editable obituary draft from a free template. Gather the facts, check names and dates with family, then copy or download your revised text.",
   "h1": "Free Online Obituary Writer",
-  "heroText": "Answer a few questions about the person and get an editable obituary draft in minutes — built on your own device, nothing uploaded, no account.",
+  "heroText": "Start with their name and the facts you know. Build a free template-based obituary draft, edit it in your own words, and check it with family before sharing.",
   "ctas": [
     {
       "label": "Start my free draft",
@@ -19,31 +19,31 @@
     {
       "id": "writer-tool",
       "title": "The obituary writer on this page",
-      "body": "The writer asks you about the person: their full name, the dates that frame their life, the family and work that shaped it, and the funeral or [celebration of life](/create-a-memorial-page/) details guests need. From your answers it builds a structured draft — the announcement, the life story, the surviving family and the service information, in the order an obituary is read.\n\nThe free draft is produced on your device, so your answers never leave it and there is nothing to sign up for. The text comes back editable: change a sentence, cut a paragraph, or hand it to a relative to check names and dates before it is published. For help with wording and structure, the guide on [how to write an obituary](/how-to-write-an-obituary/) covers each part in depth."
+      "body": "Have these facts to hand: full name, birth and death dates, where they lived, work, surviving family, and qualities you remember. Only the name is required; leave uncertain details out until you can confirm them.\n\nThe free writer assembles a template on your device. Its wording is a starting point, not a verified account of someone’s life. Edit the result directly, then copy or download it as text. Ask a relative to check names, dates and family relationships. The guide on [how to write an obituary](/how-to-write-an-obituary/) offers more help with wording and structure."
     },
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "From questions to a finished draft in a few minutes.",
+      "body": "Gather the facts, make a draft, then review it with someone who knew them.",
       "steps": [
         {
-          "title": "Answer questions about the person",
-          "body": "The writer asks for the facts an obituary is built from: full name, dates, where they lived, the people they leave behind, and the service details guests will look for. You answer in plain words — full sentences are not required."
+          "title": "Enter the facts you know",
+          "body": "Add their name and any confirmed dates, place, work, surviving family and personal qualities. Choose warm, formal or brief wording. There is no service-details input in this writer."
         },
         {
-          "title": "Get your free draft on your device",
-          "body": "Your answers become a complete, structured draft, written from obituary templates and assembled on your own device. Nothing is uploaded, and no account or payment is asked for first."
+          "title": "Build a template draft",
+          "body": "Use the free draft option to assemble your answers into editable text. Read every sentence: template wording may not fit the person, and missing details are not independently researched."
         },
         {
-          "title": "Edit until it sounds like them",
-          "body": "The draft is a starting point, not a verdict. Rewrite anything, remove anything, and keep what fits. When it reads right, publish it on a memorial page so one link carries the obituary, photos and guestbook together."
+          "title": "Review, edit and save",
+          "body": "Verify names and dates with family. Remove or replace generic service wording with confirmed arrangements, or leave it out. Copy or download the revised text; you can then add it to a [memorial page](/create-a-memorial-page/)."
         }
       ]
     },
     {
       "id": "free-vs-cloud",
       "title": "Free draft or cloud drafting",
-      "body": "The free draft is a template built from your answers, and it is genuinely usable — many families publish it with light edits. Paid plans add drafting by a stronger cloud model, which reads your answers and writes prose that carries more of the person's tone, length and detail than a template can. Prices and what each plan includes are on the [pricing page](/pricing/). Either way the finished text is yours to edit word by word before it goes anywhere.",
+      "body": "The free option uses a fixed template assembled on your device. The separate paid cloud option sends your answers to the server for rewriting and requires an eligible plan. Both results need your review; neither verifies facts. See the [pricing page](/pricing/) for current allowances and terms. You do not need a cloud draft to use the free template.",
       "image": {
         "src": "/images/writing-letter.png",
         "alt": "A person writing by hand at a table",
@@ -54,23 +54,23 @@
     {
       "id": "what-draft-includes",
       "title": "What the draft includes",
-      "body": "Every draft follows the shape obituaries have kept for decades, so readers know where to find each thing.",
+      "body": "Use these parts as a review checklist, not a promise that every detail will be filled in.\n\nFictional example — not a real person or family: “Alex Rowan (1940–2024) was a Willowford librarian who loved gardening. Family and friends remember Alex’s patience and gentle humor.” These invented details illustrate wording only; use confirmed facts for your own draft.",
       "items": [
         {
           "title": "The announcement",
-          "body": "Name, age, dates and place of death in the first lines, so a reader knows within seconds whose life the page honors."
+          "body": "Check the name and any birth or death dates you supplied. Do not infer an age or place of death from incomplete information."
         },
         {
           "title": "The life story",
-          "body": "Where they grew up, the work and family that filled the years, and the interests people will remember — the paragraph guests read twice."
+          "body": "Review wording based on the place, work and qualities you entered. Add a specific memory yourself if you wish."
         },
         {
           "title": "Surviving family",
-          "body": "The close relatives who survive them, named correctly, with those who predeceased them noted where the family wants it."
+          "body": "Check every name and relationship in the family text you supplied. Ask family what they want included."
         },
         {
-          "title": "Service details",
-          "body": "The date, time and place of the funeral or celebration of life, and where to send flowers or donations if the family chooses."
+          "title": "Service wording to review",
+          "body": "The writer has no service-details field. Remove any generic service sentence or replace it in the editable draft with confirmed time, place and other arrangements."
         }
       ]
     }
@@ -82,23 +82,23 @@
   "faq": [
     {
       "question": "Is the obituary writer really free?",
-      "answer": "Yes. The template draft costs nothing, and the paid plans add cloud drafting — the difference is on the pricing page."
+      "answer": "Yes. The template draft is free. Optional paid cloud rewriting is separate; see the [pricing page](/pricing/) for allowances and terms."
     },
     {
       "question": "What does the paid cloud drafting add?",
-      "answer": "Longer, more personal prose: tone, length and detail follow the person instead of a fixed template. The result is editable text like the free draft, and it needs an internet connection."
+      "answer": "It offers cloud rewriting from your answers rather than the fixed local template. It requires an eligible plan and an internet connection. Review the result for accuracy before using it."
     },
     {
       "question": "Is what I type uploaded anywhere?",
-      "answer": "On the free path, no — the draft is made on your own device and your answers never leave it. Cloud drafting, which is paid, does send your answers to the site's server so the model can write from them."
+      "answer": "The free template is assembled in your browser. Choosing the separate cloud option sends your answers to the server for rewriting. Publishing text on a memorial page is a separate action that sends that content to the site."
     },
     {
       "question": "Can I edit the draft it gives me?",
-      "answer": "Yes. Every draft, free or cloud-written, comes back as editable text. Change wording, cut paragraphs, and let a relative check names and dates before you publish."
+      "answer": "Yes. Edit the result directly, then copy or download the text. Ask family to verify names, dates and relationships, and remove any service wording you have not confirmed."
     },
     {
       "question": "Where do I publish the finished obituary?",
-      "answer": "On a memorial page. Publishing there puts the obituary beside photos, a candle wall and a guestbook, and gives you one link to send to family and friends."
+      "answer": "You can copy the revised text into a [memorial page](/create-a-memorial-page/) or submit it to your chosen publisher. Check the publisher’s requirements before sending it."
     }
   ],
   "schema": {
