@@ -102,7 +102,7 @@ export default function CreateMemorialPage({ content, config }: Props) {
         <ClosingSection
           config={config}
           heading={t.toolClosingHeading}
-          body={t.toolClosingBody}
+          body="Prepare the details you want visitors to see, then create the page in the builder above. Save the management link separately; anyone receiving the visitor link, including a forwarded link, can open an unlisted page."
           cta={t.mbClosingCta}
           href="#builder-tool-page"
         />

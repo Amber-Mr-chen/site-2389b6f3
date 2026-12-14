@@ -1,8 +1,8 @@
 {
-  "title": "Create a Memorial Page — Free, Permanent, Shareable",
-  "description": "Build a free online memorial page in minutes: photos, life story, service details, a candle wall and a moderated guestbook. No sign-up needed.",
+  "title": "Create a Memorial Page — Prepare, Build and Share",
+  "description": "Prepare photos and a life story, create a free memorial page, and share its visitor link. Learn how editing works and what unlisted access means.",
   "h1": "Create a free memorial page in six steps",
-  "heroText": "A memorial page is one address you can share with everyone who loved the person — their photos and story, the service details, a candle wall and a guestbook.",
+  "heroText": "Bring their story, photos and service details together on a memorial page. Prepare what you want to share, create the page, then keep its management link separate from the visitor link.",
   "ctas": [
     {
       "label": "Start building the page",
@@ -19,27 +19,27 @@
     {
       "id": "what-you-get",
       "title": "What the page includes",
-      "body": "One Everlight Memorial page carries everything people look for after a death, in one place:",
+      "body": "Start with a name. Add the details your family is ready to share; you do not need to complete every field at once.",
       "items": [
         {
           "title": "Photos and a life story",
-          "body": "Upload photographs and write the story in your own words, or start from a fill-in draft built on your device."
+          "body": "Add a life story and optional photographs you have permission to share. You can prepare wording with the [free obituary writer](/online-obituary-writer/) before creating the page."
         },
         {
           "title": "Service details",
-          "body": "The date, time and place of the funeral or celebration of life, so nobody has to ask twice."
+          "body": "Include confirmed service arrangements in the service-details field. Leave out uncertain information and update the page when plans are settled."
         },
         {
           "title": "A candle wall",
-          "body": "Visitors light a virtual candle for the person, with their name kept beside it and a real count of candles lit."
+          "body": "Visitors can light a virtual candle and leave their name beside it."
         },
         {
           "title": "A moderated guestbook",
-          "body": "Family and friends leave memories and condolences; you approve what appears, so the page stays kind."
+          "body": "Visitors can submit memories and condolences. Use the management page to approve pending entries before they appear in the guestbook."
         },
         {
-          "title": "Your privacy choice",
-          "body": "Publish openly with a public link, or keep the page findable only by the people you send it to."
+          "title": "Public or unlisted sharing",
+          "body": "An unlisted page is not shown in the site’s public directory. Anyone receiving its link, including through forwarding, can open it. Unlisted does not mean access is restricted to named people."
         }
       ],
       "image": {
@@ -52,31 +52,31 @@
     {
       "id": "steps",
       "title": "How to create a memorial page",
-      "body": "It fits into one quiet hour. Nothing is uploaded to build the first draft; it happens on your own device.",
+      "body": "Check names and dates with family, choose what to publish, and keep a copy of your text and original photos. Creating the page sends the details you enter to the site; selected photos are uploaded afterward.",
       "steps": [
         {
           "title": "Gather the basics",
-          "body": "Write down the full name, the dates of birth and death, and two or three photographs you have the rights to share. If a funeral is planned, add its date, time and location."
+          "body": "Prepare the name, confirmed birth and death dates, and any service arrangements you want visitors to see. Leave uncertain details out."
         },
         {
-          "title": "Choose the words",
-          "body": "Write a short life story, or use the free obituary writer to draft one from a few answers about the person. Our guide on how to write an obituary walks through tone and structure if you are unsure where to start."
+          "title": "Prepare the story",
+          "body": "Write a short life story in your own words. For a starting draft, use the [obituary writer](/online-obituary-writer/); for guidance, read [how to write an obituary](/how-to-write-an-obituary/). Review the wording with family."
         },
         {
-          "title": "Pick the photos",
-          "body": "Choose one photograph as the main picture — a face, unhurried, well lit works best — and two or three more that show the life, not only the last months."
+          "title": "Choose photos with permission",
+          "body": "Select photographs you own or have permission to upload and share. Check the people pictured are comfortable with publication. Keep your originals and follow the upload-rights guidance beside the photo control."
         },
         {
-          "title": "Set the privacy",
-          "body": "Decide who finds the page. A public link suits a family inviting a whole community; a private link suits a small family circle. You choose this before publishing and can change it later."
+          "title": "Choose public or unlisted",
+          "body": "Choose the access setting before creating the page. Unlisted keeps it out of the site’s public directory, but anyone with the link, including a forwarded link, can open it."
         },
         {
-          "title": "Publish and share",
-          "body": "Publishing gives you one permanent link. Send it by message or email, and if there is a printed order of service, a funeral QR code lets guests open the page from their phone."
+          "title": "Create and save both links",
+          "body": "Create the page from the builder. Keep the separate management link private; it provides editing access. Share only the visitor link by message or email. Creation publishes the information you entered, rather than saving a private local draft."
         },
         {
-          "title": "Invite the candles and the guestbook",
-          "body": "Ask the first few people to light a candle and sign the guestbook. A page with twenty candles and a dozen memories feels alive from the day it goes up — and you approve every entry first."
+          "title": "Edit and invite contributions",
+          "body": "Open the management link to update the life story, service details or access setting and save changes. Use it to approve pending guestbook messages. Invite visitors to share a memory or light a candle."
         }
       ],
       "image": {
@@ -89,27 +89,27 @@
     {
       "id": "tips",
       "title": "Tips for a page people return to",
-      "body": "The pages that help a family most share a few habits:",
+      "body": "A few thoughtful checks can make the page easier for family and friends to use.",
       "items": [
         {
           "title": "Lead with the person, not the death",
-          "body": "Open the life story with who they were — a trade, a joke, a place — not with the date they died. Visitors light a candle because they remember that person."
+          "body": "Describe something that made them themselves: a habit, an interest or a shared memory. There is no need to tell every part of their life."
         },
         {
-          "title": "Use an in loving memory heading",
-          "body": "A simple \"in loving memory of [name]\" line above the photo sets the tone in one glance and reads well when the link is shared."
+          "title": "Use a simple opening",
+          "body": "A line such as “In loving memory of [name]” can introduce the story. Replace the bracketed name and check spelling before publishing."
         },
         {
           "title": "Keep the service details current",
-          "body": "If a time or venue changes, update the page before anyone prints anything. The page is the one address everyone already has."
+          "body": "Use the management link to save confirmed changes to the time or venue. Check the visitor page afterward, and tell guests if plans have changed."
         },
         {
           "title": "Invite stories, not just signatures",
-          "body": "In your invitation, ask one question — \"what is the story you always tell about her?\" Guests write more when they are asked for a story."
+          "body": "A specific invitation can help: “What is a small moment you remember?” Let people contribute when they feel ready."
         },
         {
           "title": "Read the guestbook with the family",
-          "body": "Entries you approve become part of the memorial. Reading them together a week later is one of the quieter comforts the page gives."
+          "body": "Review pending messages through the management page. Approve the entries you want to display, and read them with family when it feels right."
         }
       ],
       "image": {
@@ -122,12 +122,12 @@
     {
       "id": "after-publish",
       "title": "After the page is live",
-      "body": "The link works for as long as you want the page, and there is no charge for keeping it. If you want cloud-written obituary and eulogy drafts — a stronger cloud model writing in the tone you ask for — the pricing page lists two one-time plans that unlock them for 31 days; the free templates on your own device always remain. So the full answer to what a memorial page costs: free to build, free to keep."
+      "body": "Open the visitor link to check what others see. Keep the management link private and use it for supported edits and guestbook approval. Keep your own copies of important text and photos; this page does not promise permanent hosting or photo retention. For current plan allowances and terms, see [pricing](/pricing/). For an image-rights concern, use the complaint guidance beside the upload control or email [hello@onlinememorial.shop](mailto:hello@onlinememorial.shop?subject=Image%20complaint)."
     },
     {
       "id": "start-today",
-      "title": "Start the page today",
-      "body": "Nothing else prepares you better than a page everyone can find. One button and a few minutes of gathering photographs."
+      "title": "Begin when you are ready",
+      "body": "A name and a short memory are enough to begin. Check what you want visitors to see before creating the page, and share its visitor link when you are ready."
     }
   ],
   "faqImage": {
@@ -137,19 +137,19 @@
   "faq": [
     {
       "question": "How much does a memorial page cost on Everlight Memorial?",
-      "answer": "Nothing. Building and publishing the page is free, and the page stays online permanently. The optional paid plans, from $19 once, only add cloud-written obituary and eulogy drafts for 31 days."
+      "answer": "Building and publishing a memorial page is free within the Free plan’s allowances. Optional paid plans start at $19 once and add cloud drafts and photo capacity. See [pricing](/pricing/) for allowances, the 31-day paid-plan period and terms. This is not a promise of permanent hosting."
     },
     {
-      "question": "Can we keep the page private?",
-      "answer": "Yes. When you publish, you choose a public link or a private one. A private page is reached only by people you send the link to."
+      "question": "What does an unlisted page mean?",
+      "answer": "It is not shown in the site’s public directory. Anyone who receives its link, including through forwarding, can open it. It is not restricted to people you personally invite. Keep the separate management link private."
     },
     {
       "question": "Can we edit the page after publishing?",
-      "answer": "Yes. Photographs, the life story, service details and the privacy setting can all be changed after the page is live, which matters when a service time moves."
+      "answer": "Yes. The separate management link opens the editor for the life story, service details and access setting. Save your changes and check the visitor page. Do not share the management link with guests."
     },
     {
       "question": "Who sees guestbook entries?",
-      "answer": "Only you, until you approve them. The guestbook is moderated, so nothing appears on the page that the family has not accepted first."
+      "answer": "Submitted entries wait for approval before appearing in the public guestbook. Use the management link to review and approve pending messages; moderation is not a guarantee about what someone may submit."
     }
   ],
   "schema": {
@@ -158,7 +158,7 @@
       {
         "@type": "Article",
         "headline": "Create a free memorial page in six steps",
-        "description": "Build a free online memorial page in minutes: photos, life story, service details, a candle wall and a moderated guestbook.",
+        "description": "Prepare photos and a life story, create a free memorial page, and share its visitor link. Learn how editing works and what unlisted access means.",
         "author": {
           "@type": "Organization",
           "name": "Everlight Memorial"
@@ -177,15 +177,15 @@
             "name": "How much does a memorial page cost on Everlight Memorial?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nothing. Building and publishing the page is free, and the page stays online permanently. The optional paid plans, from $19 once, only add cloud-written obituary and eulogy drafts for 31 days."
+              "text": "Building and publishing a memorial page is free within the Free plan’s allowances. Optional paid plans start at $19 once and add cloud drafts and photo capacity. See [pricing](/pricing/) for allowances, the 31-day paid-plan period and terms. This is not a promise of permanent hosting."
             }
           },
           {
             "@type": "Question",
-            "name": "Can we keep the page private?",
+            "name": "What does an unlisted page mean?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. When you publish, you choose a public link or a private one. A private page is reached only by people you send the link to."
+              "text": "It is not shown in the site’s public directory. Anyone who receives its link, including through forwarding, can open it. It is not restricted to people you personally invite. Keep the separate management link private."
             }
           },
           {
@@ -193,7 +193,7 @@
             "name": "Can we edit the page after publishing?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Photographs, the life story, service details and the privacy setting can all be changed after the page is live, which matters when a service time moves."
+              "text": "Yes. The separate management link opens the editor for the life story, service details and access setting. Save your changes and check the visitor page. Do not share the management link with guests."
             }
           },
           {
@@ -201,7 +201,7 @@
             "name": "Who sees guestbook entries?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Only you, until you approve them. The guestbook is moderated, so nothing appears on the page that the family has not accepted first."
+              "text": "Submitted entries wait for approval before appearing in the public guestbook. Use the management link to review and approve pending messages; moderation is not a guarantee about what someone may submit."
             }
           }
         ]
