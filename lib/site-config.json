@@ -7,6 +7,19 @@
   "locales": [],
   "routes": [
     {
+      "path": "/digital-obituary-with-qr-code/",
+      "contentKey": "digital-obituary-with-qr-code",
+      "title": "Digital Obituary with QR Code | Everlight Memorial",
+      "description": "Check a published digital obituary destination, then encode its full URL as a downloadable QR code. Prepare, verify, publish and scan-test before sharing.",
+      "index": false,
+      "indexPolicy": "noindex",
+      "canonical": "/digital-obituary-with-qr-code/",
+      "navLabel": "Digital obituary with QR code",
+      "publicExposure": false,
+      "holdGoLive": true,
+      "routeArchetype": "tool"
+    },
+    {
       "path": "/",
       "contentKey": "home",
       "title": "Everlight Memorial — Free Online Memorial Pages",
