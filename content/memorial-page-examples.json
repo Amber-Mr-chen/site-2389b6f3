@@ -1,8 +1,8 @@
 {
-  "title": "Memorial Page Examples: Three Real Pages You Can Open — Everlight Memorial",
+  "title": "Memorial Page Examples",
   "description": "Memorial page examples you can open in full: a teacher, a boatyard craftsman and a much-missed dog, each built with the free Everlight builder. See what a finished page holds before you make your own.",
   "h1": "Memorial Page Examples",
-  "heroText": "Three memorial page examples built with the free Everlight builder: a teacher, a boatyard craftsman and a much-missed dog. Open each one and see what a finished page holds.",
+  "heroText": "See how a finished memorial can bring together a life story, photographs, condolences, candles and service details in one gentle place.",
   "ctas": [
     {
       "label": "Create a memorial page",
@@ -16,6 +16,21 @@
     }
   ],
   "sections": [
+    {
+      "id": "complete-memorial-page",
+      "title": "What a complete memorial page can hold",
+      "body": "A memorial page can be simple or detailed. Families often begin with a short life story, then add photographs, service information and a space where friends can leave a message. You can add only what feels right and return later when you are ready."
+    },
+    {
+      "id": "ways-families-use-a-memorial",
+      "title": "Three ways families use a memorial page",
+      "body": "A family may share a page before a service so people can find the details. They may keep it as a lasting place for memories and photographs. Or they may use it privately at first, then share the link when the family is comfortable."
+    },
+    {
+      "id": "before-you-create-one",
+      "title": "Before you create one",
+      "body": "Gather the name and dates you want to show, choose the words that feel true to the person, and decide which details should be public. Check every name, date and service detail before sharing the link."
+    },
     {
       "id": "the-examples",
       "title": "Three memorial page examples, start to finish",
