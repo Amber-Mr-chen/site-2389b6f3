@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-15 · 上线后可改进的16条排在既有要求之后，不抢占原有验收和修改顺序。 — owner's words: "现在就做这一项：上线后可改进 16 条：排在你提的要求之后 [post-launch:after_queue]" — why: 按本次指定的优先级推进后续工作；本条是执行顺序指示，不代表16条已经开工。 (from dijiang:turn_eb37c8b551bf482d9ca5)
 - 2026-12-11 · 本站站方配图只等站主提供带清单的分支，以其中火苗加大的原创写实静物为准。先核对清单、给预览，看样确认后才发布。不再找图或生成，不发布旧图库或矢量插画，不影响无关工单。 — owner's words: "用户已选定全套原创 AI 写实静物并要求加大火苗。最终17张在渲染中，稍后单独提供带清单的仓库分支。请勿发布之前的图库或矢量插画替换，不用另行找图或生成；其他无关工单不变。" — why: 新决定取代先前的图库和插画方案。 (from dijiang:turn_1724f1628401476ea408)
 - 2026-12-10 · 本站联系邮箱是 hello@onlinememorial.shop（业主早已在 Cloudflare 配好邮件路由），全站一律用这个地址，绝不用 support@。 — owner's words: "hello@onlinememorial.shop 这个才是同域名邮箱，早就搞好了" — why: 业主明确纠正：之前误记为 support@；Waffo 商业资质自检要求网站上有可联系邮箱。 (from dijiang:turn_364a8467ff534f7896db)
 - 2026-12-10 · 退款条款（业主原话，写入全站定价与退款政策） — owner's words: "付款后不满意7天内可以退款" — why: 业主 2026-12-10 定下：付款后不满意 7 天内可退款；所有报价旁与退款政策页都按此写。 (from dijiang:turn_76ce387314ec443891f9)
