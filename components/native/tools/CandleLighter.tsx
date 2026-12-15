@@ -21,6 +21,9 @@ export default function CandleLighter({ t, id }: { t: UiStrings; id: string }) {
   const [wall, setWall] = useState<Candle[]>([]);
   const [count, setCount] = useState<number | null>(null);
 
+  const submitting = useRef(false);
+  const candleKeys = useRef(new Map<string, string>());
+
   const nameRef = useRef<HTMLInputElement | null>(null);
   const flameRef = useRef<HTMLDivElement | null>(null);
 
@@ -41,11 +44,19 @@ export default function CandleLighter({ t, id }: { t: UiStrings; id: string }) {
   }, []);
 
   const light = async () => {
+    if (submitting.current) return;
     if (!yourName.trim()) {
       setError(t.vcNameRequired);
       nameRef.current?.focus();
       return;
     }
+    submitting.current = true;
+    const signature = JSON.stringify([yourName.trim(), forName.trim(), message.trim()]);
+    let key = candleKeys.current.get(signature);
+    try { key = key || sessionStorage.getItem(`candle:${signature}`) || undefined; } catch {}
+    key = key || crypto.randomUUID();
+    candleKeys.current.set(signature, key);
+    try { sessionStorage.setItem(`candle:${signature}`, key); } catch {}
     setBusy(true);
     setError(null);
     try {
@@ -53,6 +64,7 @@ export default function CandleLighter({ t, id }: { t: UiStrings; id: string }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          request_id: key,
           person: yourName.trim(),
           message: forName.trim() ? `For ${forName.trim()}${message.trim() ? ` — ${message.trim()}` : ""}` : message.trim(),
           memorial_slug: "community",
@@ -65,6 +77,7 @@ export default function CandleLighter({ t, id }: { t: UiStrings; id: string }) {
     } catch {
       setError(t.toolError);
     } finally {
+      submitting.current = false;
       setBusy(false);
     }
   };
