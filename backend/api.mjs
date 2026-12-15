@@ -623,13 +623,20 @@ export async function handleApi(request, env, ctx) {
       if (slug !== "community" && !(await db.prepare("SELECT id FROM memorials WHERE slug = ?").bind(slug).first())) {
         return err(404, "not_found");
       }
-      const id = nano("cnd", 8);
+      // A stable request id makes retries and relighting atomic, without
+      // merging dedications from different visitors sharing a name or IP.
+      const requestId = String(body.request_id || "");
+      const id = /^[a-f0-9-]{36}$/i.test(requestId) ? `cnd_${requestId}` : nano("cnd", 8);
       const lit = nowIso();
-      await db.prepare("INSERT INTO candles (id, memorial_slug, person, message, created_at) VALUES (?, ?, ?, ?, ?)")
+      await db.prepare("INSERT OR IGNORE INTO candles (id, memorial_slug, person, message, created_at) VALUES (?, ?, ?, ?, ?)")
         .bind(id, slug, person, message, lit).run();
+      const saved = await db.prepare("SELECT person, message, memorial_slug, created_at FROM candles WHERE id = ?").bind(id).first();
+      if (saved.person !== person || saved.message !== message || saved.memorial_slug !== slug) {
+        return err(409, "request_id_conflict", "This request was already used for a different dedication. Please try a new request.");
+      }
       const count = (await db.prepare("SELECT COUNT(*) AS c FROM candles WHERE memorial_slug = ?").bind(slug).first()).c;
       const candle_url = slug === "community" ? `/light-a-virtual-candle/?candle=${encodeURIComponent(id)}` : `/m/${slug}/`;
-      return json({ candle_id: count, rank: count, id, person, message, lit: true, lit_at: lit, count, candle_url }, 201);
+      return json({ candle_id: count, rank: count, id, person: saved.person, message: saved.message, lit: true, lit_at: saved.created_at, count, candle_url }, 201);
     }    if (path === "/api/candles" && method === "GET") {
       const slug = url.searchParams.get("memorial") || url.searchParams.get("slug") || "";
       const rows = slug
