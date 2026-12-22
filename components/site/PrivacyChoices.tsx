@@ -11,13 +11,23 @@ function choice() {
   try { return localStorage.getItem(key); } catch { return null; }
 }
 async function clearStats() {
-  if (!window.cookieStore) return;
+  // Remove legacy identifiers even when session measurement is disabled.
   try {
-    for (const {name, domain, path} of await cookieStore.getAll()) {
-      if (name && /^(?:_ga(?:_.+)?|_gid|_gat(?:_.+)?|_clck|_clsk|_gcl_\w+)$/.test(name)) {
-        await cookieStore.delete({name, domain: domain || undefined, path: path || '/'});
-        await cookieStore.delete({name, path: '/'});
-      }
+    sessionStorage.removeItem('shipsite_sid');
+    sessionStorage.removeItem('shipsite_synth_links');
+  } catch { /* Session storage may be unavailable independently of cookies. */ }
+  try {
+    const store = window.cookieStore;
+    if (!store) return;
+    const site = config.analyticsTags.plausible.domain;
+    const domains: (string | null)[] = [null, location.hostname];
+    if (location.hostname.endsWith(`.${site}`)) domains.push(site);
+    for (const item of await store.getAll()) {
+      const { name } = item;
+      if (!name || !/^(?:_ga(?:_.+)?|_gid|_gat(?:_.+)?|_clck|_clsk|_gcl_\w+)$/.test(name)) continue;
+      // Some browsers expose a more specific path than lib.dom declares.
+      const path = 'path' in item && typeof item.path === 'string' && item.path ? item.path : '/';
+      await Promise.allSettled(domains.map(domain => store.delete({ name, domain, path })));
     }
   } catch { /* Browser settings may restrict cookie management. */ }
 }
