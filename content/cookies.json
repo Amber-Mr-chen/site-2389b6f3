@@ -8,12 +8,22 @@
     {
       "id": "cookies",
       "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "Sign-in and access to purchases use service cookies. Rejecting optional statistics does not block these features. These cookies let the service recognize an authenticated request and check which features your account can access. Blocking them can prevent sign-in or interrupt access to a paid plan. They are separate from optional audience statistics. You can remove cookies and local preferences through your browser settings. Clearing browser storage can sign you out and remove local drafts, but does not delete memorials already published or orders recorded by the service. Save any drafts you need before clearing site data."
     },
     {
       "id": "non-affiliation",
       "title": "Non-Affiliation",
       "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "measurement",
+      "title": "Basic counts",
+      "body": "On selected public pages we count views and actions without analytics cookies, visitor IDs or session IDs. We respect Do Not Track and Global Privacy Control. Browser counts contain only a fixed page category and event type, not inputs, photos, names, query strings or referring addresses. Our database also records transaction counts that may include plan and amount. Periodic cleanup targets measurement records older than 90 days; this does not erase purchase records."
+    },
+    {
+      "id": "preferences",
+      "title": "Privacy choices",
+      "body": "Optional statistics are off unless you agree in Privacy choices in the footer. You can decline and still use the site. We store your choice in this browser until you change it or clear site data. Withdrawal uses the browser Cookie Store API where available to clear accessible site analytics cookies and reloads the page; it cannot recall previous reports. Session replay is paused. A plan reminder you request is stored separately in this browser. Clearing site data removes local preferences and may sign you out. For deletion requests contact hello@onlinememorial.shop."
     }
   ],
   "schema": {

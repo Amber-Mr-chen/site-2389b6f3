@@ -14,7 +14,7 @@
     {
       "id": "what-we-collect",
       "title": "What we collect",
-      "body": "Everlight Memorial stores only what you enter and what a purchase needs. There is no advertising on this site, and we do not sell or share your information with data brokers.",
+      "body": "We process the information you provide to run the service, along with the limited measurement data described below. There is no advertising on this site, and we do not sell or share your information with data brokers.",
       "items": [
         {
           "title": "Memorial page content",
@@ -59,7 +59,17 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Photos saved with a memorial are part of the memorial, not temporary test files. They may remain available with the page until removed. Anyone with access to the page can see them and may save a copy. Contact hello@onlinememorial.shop to request removal. We cannot delete copies saved by others. Upload only images you have permission to share. A link can be forwarded even if the page is unlisted. When asking for removal, tell us which memorial and photo you mean without sending additional private files or a management link. Clearing your browser history does not remove a published photo from the service."
+    },
+    {
+      "id": "measurement",
+      "title": "Basic counts",
+      "body": "On selected public pages we count views and actions without analytics cookies, visitor IDs or session IDs. We respect Do Not Track and Global Privacy Control. Browser counts contain only a fixed page category and event type, not inputs, photos, names, query strings or referring addresses. Our database also records transaction counts that may include plan and amount. Periodic cleanup targets measurement records older than 90 days; this does not erase purchase records."
+    },
+    {
+      "id": "preferences",
+      "title": "Privacy choices",
+      "body": "Optional statistics are off unless you agree in Privacy choices in the footer. You can decline and still use the site. We store your choice in this browser until you change it or clear site data. Withdrawal uses the browser Cookie Store API where available to clear accessible site analytics cookies and reloads the page; it cannot recall previous reports. Session replay is paused. A plan reminder you request is stored separately in this browser. Clearing site data removes local preferences and may sign you out. For deletion requests contact hello@onlinememorial.shop."
     }
   ],
   "faq": [

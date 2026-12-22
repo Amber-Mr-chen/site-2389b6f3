@@ -1,11 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { count } from "../../lib/public-count";
 const KEY = "everlight-checkout-reminder-v1";
 type Reminder = { plan: "tribute" | "legacy"; shown: boolean };
-function report(name: string, plan: string) {
-  void fetch("/api/_site/events", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, path: "/pricing/", props: { plan, channel: "browser_reminder" } }), keepalive: true }).catch(() => {});
-}
+function report(name: string, _plan: string) { count(name); }
 export default function CheckoutRecovery() {
   const path = usePathname();
   const [consent, setConsent] = useState(false);

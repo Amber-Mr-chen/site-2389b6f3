@@ -4,6 +4,7 @@
 // ground, one warm amber accent). Exports SiteHeader and SiteFooter; every
 // page renders both.
 
+import PrivacyChoices from "./PrivacyChoices";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -145,6 +146,7 @@ export function SiteFooter({ config = siteConfig, language }: ChromeProps) {
         </p>
         <p><a href="mailto:hello@onlinememorial.shop?subject=Image%20complaint">Report an image concern</a> — include the page link and identify the photo.</p>
         <p>Operated by Everlight Memorial · onlinememorial.shop</p>
+        <PrivacyChoices />
         {siteConfig.footerNote ? <p>{siteConfig.footerNote}</p> : null}
       </div>
     </footer>
