@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import siteConfig from "@/lib/site-config.json";
 
 type Tags = { ga4?: string; gtm?: string; clarity?: string; cloudflare?: string; plausible?: { src: string; domain: string } };
 type Queue = ((...args: unknown[]) => void) & { q?: IArguments[] };
@@ -15,12 +16,12 @@ function load(src: string, initialize: (script: HTMLScriptElement) => void) {
   document.head.appendChild(script);
 }
 
-export default function ProductionAnalytics({ tags, requiresConsent }: { tags: Tags; requiresConsent: boolean }) {
+export default function ProductionAnalytics() {
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production" || navigator.doNotTrack === "1" ||
         (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return;
-    // No consent collector is configured. Fail closed if explicit consent is required.
-    if (requiresConsent) return;
+    const tags: Tags | undefined = siteConfig.analyticsTags;
+    if (!tags || siteConfig.runtimePrivacy.requiresConsent) return;
     const w = window as AnalyticsWindow;
     if (tags.ga4 || tags.gtm) {
       w.dataLayer ??= [];
@@ -41,12 +42,15 @@ export default function ProductionAnalytics({ tags, requiresConsent }: { tags: T
       w.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
     });
     if (tags.cloudflare) load("https://static.cloudflareinsights.com/beacon.min.js", script => {
-      script.dataset.cfBeacon = JSON.stringify({ token: tags.cloudflare });
+      script.setAttribute("data-cf-beacon", JSON.stringify({ token: tags.cloudflare }));
     });
     const plausible = tags.plausible;
-    if (plausible?.domain && URL.canParse(plausible.src) && new URL(plausible.src).protocol === "https:") load(plausible.src, script => {
-      script.dataset.domain = plausible.domain;
-    });
-  }, [tags, requiresConsent]);
+    if (!plausible?.domain) return;
+    try {
+      if (new URL(plausible.src).protocol === "https:") load(plausible.src, script => {
+        script.setAttribute("data-domain", plausible.domain);
+      });
+    } catch { /* Invalid optional URL. */ }
+  }, []);
   return null;
 }

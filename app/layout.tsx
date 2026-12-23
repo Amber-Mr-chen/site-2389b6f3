@@ -6,6 +6,7 @@
 import "./globals.css";
 
 import CheckoutRecovery from "@/components/site/CheckoutRecovery";
+import ProductionAnalytics from "@/components/site/ProductionAnalytics";
 import FunnelEvents from "@/components/site/FunnelEvents";
 
 export const metadata = {
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       {children}
+      <ProductionAnalytics />
       <FunnelEvents />
       <CheckoutRecovery />
     </>
