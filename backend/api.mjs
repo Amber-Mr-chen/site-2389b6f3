@@ -78,11 +78,17 @@ function waffo(env) {
   return new WaffoPancake({ merchantId: cfg.merchantId, privateKey: cfg.privateKey });
 }
 
-async function siteEvent(db, name, path, props, sid) {
+async function siteEvent(db, name, path, props = {}) {
+  // Counters never carry order, visitor or account references.
+  const fields = {};
+  if (["tribute", "legacy"].includes(props.plan)) fields.plan = props.plan;
+  if (["tribute", "legacy"].includes(props.tier)) fields.tier = props.tier;
+  if (Number.isFinite(props.amount_usd)) fields.amount_usd = props.amount_usd;
+  if (props.probe === 1) fields.probe = 1;
   const id = nano(REFUSED_EVENTS.has(name) ? "evs" : "evt", 8);
   await db.prepare(
     "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
-  ).bind(id, name, path, JSON.stringify(props || {}), nowIso(), sid || null).run();
+  ).bind(id, name, path, JSON.stringify(fields), nowIso(), null).run();
   return id;
 }
 
@@ -113,15 +119,17 @@ export async function handleApi(request, env, ctx) {
     // ---------- platform: site events ----------
     if (path === "/api/_site/events" && method === "POST") {
       const body = await readJson(request);
-      const name = String(body.name || "");
+      const name = typeof body?.name === "string" ? body.name : "";
       if (!/^[a-z][a-z0-9_]{2,39}$/.test(name)) return err(400, "invalid_event_name");
       // Server-only funnel events (checkout_started, purchase, …) are never accepted from the client.
       if (REFUSED_EVENTS.has(name)) return err(400, "refused_event_name");
-      const p = String(body.path || "/");
-      if (!p.startsWith("/") || p.length > 256) return err(400, "invalid_path");
-      const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
-      await rateLimit(db, "events", String(body.sid || "") || visitorKey(request), 240, 60);
-      const id = await siteEvent(db, name, p, props, String(body.sid || "").slice(0, 64));
+      if (request.headers.get("DNT") === "1" || request.headers.get("Sec-GPC") === "1") return json({ ok: true });
+      const p = body.path;
+      if (!["/pricing/", "/privacy/", "/terms/", "/cookies/", "/about/"].includes(p) ||
+          !["page_view", "paywall_shown", "cta_click", "checkout_reminder_shown", "checkout_reminder_saved", "checkout_reminder_resumed"].includes(name) ||
+          Object.keys(body).some(key => key !== "name" && key !== "path")) return err(400, "invalid_event");
+      await rateLimit(db, "events", "public", 2400, 60);
+      const id = await siteEvent(db, name, p);
       if (Math.random() < 0.02) {
         ctx?.waitUntil?.(db.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(
           new Date(Date.now() - 90 * 864e5).toISOString()).run());
@@ -334,8 +342,8 @@ export async function handleApi(request, env, ctx) {
         if (order && order.status !== "paid") {
           await markPaid(db, order, data.orderId || data.sessionId || null, data);
           await siteEvent(db, "purchase", "/pricing/", {
-            tier: order.tier, amount_usd: data.total != null ? Number(data.total) : order.amount_usd, ref: order.id,
-          }, order.account_email);
+            tier: order.tier, amount_usd: data.total != null ? Number(data.total) : order.amount_usd,
+          });
           // checkout_completed fires inside markPaid, so the webhook and the
           // /api/pay/return path each report it exactly once, with plan/tier.
         }
@@ -722,22 +730,6 @@ export async function handleApi(request, env, ctx) {
       }
       const body = await readJson(request);
       const draft = await cloudObituary(env, body);
-      // Funnel step "used after paying": a paying visitor just used the paid
-      // capability itself (client events cannot fabricate it — this sits behind
-      // the pass check above). Names like checkout_started are server-only.
-      // The step is recorded against the page the visitor is on (the Referer of
-      // the tool's own fetch), falling back to the writer page's path.
-      let pagePath = "/online-obituary-writer/";
-      try {
-        const ref = new URL(request.headers.get("referer") || "x://invalid");
-        if (ref.pathname.startsWith("/")) pagePath = ref.pathname;
-      } catch { /* no referer: keep the writer page */ }
-      await siteEvent(db, "paid_use", pagePath, {
-        feature: "cloud_draft",
-        plan: pass.tier,
-        drafts_used: cnt.count,
-        drafts_limit: cap,
-      }, session.user_email);
       return json(
         { draft, remaining: Math.max(0, cap - cnt.count), drafts_used: cnt.count, drafts_limit: cap },
         200,
@@ -769,11 +761,10 @@ async function markPaid(db, order, providerRef, data) {
   // order reaches markPaid before a payment provider confirms it.
   if (done.meta && done.meta.changes) {
     await siteEvent(db, "checkout_completed", "/pricing/", {
-      order_id: order.id,
       plan: order.tier,
       tier: order.tier,
       amount_usd: tier.price_usd,
-    }, order.account_email);
+    });
   }
 }
 
