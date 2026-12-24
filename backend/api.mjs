@@ -5,7 +5,7 @@ import {
   pbkdf2Hash, pbkdf2Verify, visitorKey, rateLimit, RateLimitError,
   wantsHtml, readJson, secureOrigin, parseImageSize,
 } from "./core.mjs";
-import { WaffoPancake, WebhookEventType } from "@waffo/pancake-ts";
+import { WaffoPancake, WebhookEventType, verifyWebhook } from "@waffo/pancake-ts";
 
 const TIERS = {
   tribute: { price_usd: 19, pass_days: 31 },
@@ -244,10 +244,14 @@ export async function handleApi(request, env, ctx) {
     // ---------- payments ----------
     if (path === "/api/pay/status") {
       const client = waffo(env);
-      const bound = Boolean(client && env.WOFFO_STORE_ID && env.WOFFO_PRODUCT_TRIBUTE && env.WOFFO_PRODUCT_LEGACY);
+      const bound = Boolean(client && env.WAFFO_STORE_ID && env.WAFFO_PRODUCT_TRIBUTE && env.WAFFO_PRODUCT_LEGACY);
       const cfg = payConfig(env);
       const mode = cfg ? cfg.mode : "test";
-      return json({ keysBound: bound, mode, provider: "waffo" });
+      return json({
+        keysBound: bound, mode, provider: "waffo",
+        project: env.SHIPSITE_PROJECT_ID || null,
+        products: { tribute: env.WAFFO_PRODUCT_TRIBUTE || null, legacy: env.WAFFO_PRODUCT_LEGACY || null },
+      });
     }
     if (path === "/api/pay/checkout") {
       const plan = url.searchParams.get("plan") || "";
@@ -267,8 +271,8 @@ export async function handleApi(request, env, ctx) {
         return err(401, "auth_required", "Sign in first — buying needs an account so your pass follows you.");
       }
       const client = waffo(env);
-      const productId = plan === "tribute" ? env.WOFFO_PRODUCT_TRIBUTE : env.WOFFO_PRODUCT_LEGACY;
-      if (!client || !productId || !env.WOFFO_STORE_ID) {
+      const productId = plan === "tribute" ? env.WAFFO_PRODUCT_TRIBUTE : env.WAFFO_PRODUCT_LEGACY;
+      if (!client || !productId || !env.WAFFO_STORE_ID) {
         await track("checkout_error", { reason: "payment_not_configured" });
         if (htmlPlease) return redirect("/pricing/?checkout=unavailable", 302);
         return err(503, "payment_not_configured");
@@ -327,7 +331,7 @@ export async function handleApi(request, env, ctx) {
       const raw = await request.text();
       let event;
       try {
-        event = await client.verifyWebhook(raw, request.headers.get("x-waffo-signature") || "");
+        event = await verifyWebhook(raw, request.headers.get("x-waffo-signature") || "");
       } catch {
         return err(400, "invalid_signature");
       }
@@ -339,10 +343,18 @@ export async function handleApi(request, env, ctx) {
         const order = ref
           ? await db.prepare("SELECT * FROM orders WHERE id = ?").bind(ref).first()
           : (data.orderId ? await db.prepare("SELECT * FROM orders WHERE provider_ref = ?").bind(data.orderId).first() : null);
-        if (order && order.status !== "paid") {
-          await markPaid(db, order, data.orderId || data.sessionId || null, data);
+        // Grant only when the verified callback's charged amount and currency
+        // match the order this checkout created; pending, mismatched or
+        // unverifiable orders stay ungranted.
+        const charged = Number(data.chargedAmount != null ? data.chargedAmount : data.amount);
+        const verified = !!order
+          && Number.isFinite(charged)
+          && Math.abs(charged - Number(order.amount_usd)) <= 0.01
+          && String(data.currency || "").toUpperCase() === "USD";
+        if (order && order.status !== "paid" && verified) {
+          await markPaid(db, order, data.orderId || data.sessionId || null, data, charged);
           await siteEvent(db, "purchase", "/pricing/", {
-            tier: order.tier, amount_usd: data.total != null ? Number(data.total) : order.amount_usd,
+            tier: order.tier, amount_usd: charged,
           });
           // checkout_completed fires inside markPaid, so the webhook and the
           // /api/pay/return path each report it exactly once, with plan/tier.
@@ -390,13 +402,13 @@ export async function handleApi(request, env, ctx) {
         return err(401, "auth_required");
       }
       const client = waffo(env);
-      if (!client || !env.WOFFO_STORE_ID) {
+      if (!client || !env.WAFFO_STORE_ID) {
         if (htmlPlease) return html(statusPage("Your passes", "Order history lives with the payment provider once the store is connected. Write to us and we will send your receipts."), 200);
         return err(503, "payment_not_configured");
       }
       try {
         const link = await client.auth.createCustomerPortalLink({
-          storeId: env.WOFFO_STORE_ID,
+          storeId: env.WAFFO_STORE_ID,
           buyerIdentity: session.user_sub || session.user_email,
         });
         return redirect(link.portalUrl, 302);
@@ -749,7 +761,7 @@ export async function handleApi(request, env, ctx) {
 }
 
 
-async function markPaid(db, order, providerRef, data) {
+async function markPaid(db, order, providerRef, data, paidAmount) {
   const tier = TIERS[order.tier] || TIERS.tribute;
   const done = await db.prepare(
     "UPDATE orders SET status = 'paid', provider_ref = ?, checkout_session = ?, paid_at = ?, valid_until = ?, updated_at = ? WHERE id = ? AND status != 'paid'"
@@ -763,7 +775,7 @@ async function markPaid(db, order, providerRef, data) {
     await siteEvent(db, "checkout_completed", "/pricing/", {
       plan: order.tier,
       tier: order.tier,
-      amount_usd: tier.price_usd,
+      amount_usd: Number.isFinite(paidAmount) ? paidAmount : tier.price_usd,
     });
   }
 }
