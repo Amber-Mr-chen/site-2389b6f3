@@ -1,0 +1,104 @@
+{
+  "standard": "Owner final image standard (orq_r1ewzhv2cx): every image is public-domain still-life photography, verifiable one by one — license CC0 or Public Domain Mark, checked on the source page listed in verifyAt. Nothing here is published; this set exists for isolated owner review.",
+  "generatedAt": "2026-12-24T23:08:07.454Z",
+  "source": "Openverse API (aggregator; license cc0/pdm only)",
+  "count": 8,
+  "images": [
+    {
+      "file": "pd-1-03557463.jpg",
+      "sha256": "188e24d175eadc62fb43336e6bb07ee53feaf1a249102891995eb3755b00bf79",
+      "bytes": 306514,
+      "title": "Still life flowers (1920s-1930s) Clarence",
+      "creator": "museumofnewzealand",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verifyAt": "https://www.rawpixel.com/image/13029651/still-life-with-flowers-1920s-1930s-clarence-ralph",
+      "imageUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTEyL2xyL21vbno3MjAzNzctaW1hZ2UuanBn.jpg",
+      "source": "rawpixel"
+    },
+    {
+      "file": "pd-2-4df11e0e.jpg",
+      "sha256": "5e6d5b99e6b06706a2023c366afeb7128d9062b80fc8afcb6efc51a9a19a49fd",
+      "bytes": 410212,
+      "title": "Bloemen (asters) op een vaas",
+      "creator": "rijksmuseum",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verifyAt": "https://www.rawpixel.com/image/13734496/bloemen-asters-een-vaas-1907-1935-immink",
+      "imageUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTAxL2xyL3JpamtzcnAtZi0yMDAxLTExLWltYWdlLmpwZw.jpg",
+      "source": "rawpixel"
+    },
+    {
+      "file": "pd-3-2c8fdc9c.jpg",
+      "sha256": "8b62274e990d7c5bd109b73c12fdfe3610c0e6a3326e33a58dda3e9bc56b808e",
+      "bytes": 298472,
+      "title": "Stilleven (c. 1907 - c",
+      "creator": "rijksmuseum",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verifyAt": "https://www.rawpixel.com/image/13733809/stilleven-c-1907-1935-anonymous",
+      "imageUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTAxL2xyL3JpamtzcnAtZi0yMDE0LTctMS0yMS1pbWFnZS5qcGc.jpg",
+      "source": "rawpixel"
+    },
+    {
+      "file": "pd-4-75b5744a.jpg",
+      "sha256": "3d99e05022ad7c1d663d3d27c9f14e3db6adf168e4bef876631100d39df00ff8",
+      "bytes": 329760,
+      "title": "Bloemstudie met twijgen en bladeren",
+      "creator": "rijksmuseum",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verifyAt": "https://www.rawpixel.com/image/13734736/photo-image-rose-flower-plant",
+      "imageUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTAxL2xyL3JpamtzcnAtZi0wMC00OTk5LTM3LWltYWdlLmpwZw.jpg",
+      "source": "rawpixel"
+    },
+    {
+      "file": "pd-5-b339f9b1.jpg",
+      "sha256": "2bb5b1493bf04791ffca3bce462eaf0a61b020442254c7d3b7ce9a30fa65a904",
+      "bytes": 250146,
+      "title": "Flower arrangements (circa 1920) Berry",
+      "creator": "museumofnewzealand",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verifyAt": "https://www.rawpixel.com/image/13029025/flower-arrangements-circa-1920-berry-and-co",
+      "imageUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTEyL2xyL21vbnozNjI0NzgtaW1hZ2UuanBn.jpg",
+      "source": "rawpixel"
+    },
+    {
+      "file": "pd-6-fc1eebcb.jpg",
+      "sha256": "5073ce4a16c46e836fd106693141cfeda5bb91f0260befbdf080bfaf88bb3f4e",
+      "bytes": 551354,
+      "title": "Untitled",
+      "creator": "Unknown",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verifyAt": "https://www.rawpixel.com/image/5954666/free-public-domain-cc0-photo",
+      "imageUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxNTY0OTEzLWltYWdlLWt3eXExMGxuLmpwZw.jpg",
+      "source": "rawpixel"
+    },
+    {
+      "file": "pd-7-2728e64b.jpg",
+      "sha256": "af6652a3182531130c5f729c0b9ae12617fe3b3e9e6eb0e17fd221c31abafba0",
+      "bytes": 460558,
+      "title": "Stilleven van fruit en bloemen",
+      "creator": "rijksmuseum",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verifyAt": "https://www.rawpixel.com/image/13734501/stilleven-van-fruit-bloemen-een-tapijt-1907-1935-immink",
+      "imageUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTAxL2xyL3JpamtzcnAtZi0yMDAxLTEwLWltYWdlLmpwZw.jpg",
+      "source": "rawpixel"
+    },
+    {
+      "file": "pd-8-62b294b6.jpg",
+      "sha256": "e706e439d11d260e95d2c2ecaf3da5b5f25b22f635b5a566628d04e74c982b2a",
+      "bytes": 176778,
+      "title": "Untitled",
+      "creator": "Unknown",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verifyAt": "https://www.rawpixel.com/image/5950881/free-public-domain-cc0-photo",
+      "imageUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxNjQyNTQ4LWltYWdlLWt3eXBlZTBiLmpwZw.jpg",
+      "source": "rawpixel"
+    }
+  ]
+}
