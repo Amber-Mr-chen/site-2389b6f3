@@ -7,6 +7,7 @@ import "./globals.css";
 
 import CheckoutRecovery from "@/components/site/CheckoutRecovery";
 import FunnelEvents from "@/components/site/FunnelEvents";
+import ProductionAnalytics from "@/components/site/ProductionAnalytics";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       {children}
+      <ProductionAnalytics />
       <FunnelEvents />
       <CheckoutRecovery />
     </>
