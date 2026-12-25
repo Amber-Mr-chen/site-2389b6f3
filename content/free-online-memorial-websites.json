@@ -152,6 +152,21 @@
       }
     },
     {
+      "id": "free-tier-terms",
+      "title": "What Everlight's free tier allows, next to typical free plans",
+      "body": "Free does not mean the same thing everywhere. The terms below are what you accept when you build on a free plan — read the photo limit and the archive window before you spend an evening on a page.",
+      "items": [
+        {
+          "title": "Everlight's free Remember tier",
+          "body": "It allows 10 photos, keeps your memorial page online permanently at no cost, and includes a moderated guestbook, so every condolence is checked before it appears beside your person's name."
+        },
+        {
+          "title": "What typical competitors allow",
+          "body": "A typical free plan allows a single photo and archives the page after 14 days. Individual sites differ — check the table above for each one's own figures — but a one-photo, two-week window is the common shape of a free memorial page."
+        }
+      ]
+    },
+    {
       "id": "methodology",
       "title": "How we made this comparison",
       "body": "We read each competitor's own home and pricing pages and copied the figures from them, without a sales spin in either direction. Nothing here is ranked: the right site is the one whose free plan fits your family's week.",
