@@ -150,23 +150,23 @@
     {
       "id": "how-to-create",
       "title": "How to create a memorial page: four steps to a shareable link",
-      "body": "If you are working out how to create a memorial page online, the builder at the top of this page is the whole process: choose a template, add what you know, publish, take the link. No account is needed, and anything you do not know yet can stay blank.",
+      "body": "If you are working out how to create a memorial page online, the builder at the top of this page is the whole process, and it is free with no account: gather what you have, pick a template, choose who can see the page, publish and share the link. Anything you do not know yet can stay blank. A [real finished example](/memorial-page-examples/) shows what the result looks like.",
       "steps": [
         {
-          "title": "Choose a template",
-          "body": "Pick one of the built templates. The layout — photos, life story, guestbook, candle wall — is already arranged, so you only fill in your person's details."
+          "title": "Gather what you have",
+          "body": "Name, dates, photographs and memories you have permission to share — a free page keeps up to 10 photos, and everything except the name is optional."
         },
         {
-          "title": "Add photos and the life story",
-          "body": "Upload only photos you have the right to use, and write the biography. The builder prompts you with plain questions — where they were born, what they loved — if the words will not come."
+          "title": "Pick a template and add photos and the life story",
+          "body": "Choose one of the built templates — photos, life story, guestbook and candle wall are already arranged — then upload your photos and write the life story, or draft it with the free writer."
         },
         {
-          "title": "Open the guestbook",
-          "body": "Turn on the moderated guestbook so family and friends can leave condolences. The family approves what appears, and nothing is posted to social media."
+          "title": "Choose public or link-only visibility",
+          "body": "Decide whether anyone can open the page or only people who hold the link. Link-only is not private: a forwarded link opens it too, so leave out home addresses and other sensitive information."
         },
         {
-          "title": "Publish and take the link",
-          "body": "One tap publishes the page and gives you a shareable visitor link. Keep the separate management link for yourself: it is what lets you edit the page later."
+          "title": "Publish and share the link",
+          "body": "One tap publishes and gives you a shareable visitor link; keep the separate management link to edit later. Turn on the moderated guestbook so condolences wait for the family's approval."
         }
       ]
     },
