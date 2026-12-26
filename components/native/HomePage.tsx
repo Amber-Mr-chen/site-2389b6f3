@@ -32,6 +32,7 @@ export default function HomePage({ route, content, config }: Props) {
             <Container><div className="hero-copy prose">
               <h1>{content.h1}</h1>
               <p className="lede">{withLinks(content.heroText)}</p>
+              {content.toolHint ? <p className="tool-hint">{withLinks(content.toolHint)}</p> : null}
             </div></Container>
             <div className="hero-tool">
               <MemorialBuilder t={t} offer={offer} id="builder-tool" />
@@ -48,7 +49,7 @@ export default function HomePage({ route, content, config }: Props) {
 
                     {section.items?.length ? (
                       <details className="reading-details"><summary>See the memorial page features</summary>
-                      <table className="draft-table">
+                      <div className="ss-scroll"><table className="draft-table">
                         <thead>
                           <tr><th scope="col">Part of the page</th><th scope="col">What it holds</th></tr>
                         </thead>
@@ -60,7 +61,7 @@ export default function HomePage({ route, content, config }: Props) {
                             </tr>
                           ))}
                         </tbody>
-                      </table></details>
+                      </table></div></details>
                     ) : null}
                 </Container>
               </section>
@@ -92,15 +93,54 @@ export default function HomePage({ route, content, config }: Props) {
               </section>
             );
           }
+          if (section.id === "start-building") {
+            return (
+              <section className="band band-warm" key={section.id} id={section.id}>
+                <Container>
+                  <h2>{section.title}</h2>
+                  <div className="prose"><Rich text={section.body} /></div>
+                  <p><a className="btn btn-primary" href="#builder-tool">Open the memorial builder</a></p>
+                </Container>
+              </section>
+            );
+          }
+          if (section.id === "common-questions") {
+            return (
+              <section className="band band-warm" key={section.id} id={section.id}>
+                <Container>
+                  <h2>{section.title}</h2>
+                  <div className="prose"><Rich text={section.body} /></div>
+                  {section.items?.length ? (
+                    <div>
+                      {section.items.map((item) => (
+                        <details key={item.title}><summary>{item.title}</summary><Rich text={item.body} /></details>
+                      ))}
+                    </div>
+                  ) : null}
+                </Container>
+              </section>
+            );
+          }
           return (
             <section className="band band-warm" key={section.id} id={section.id}>
               <Container>
                   <h2>{section.title}</h2>
                   <div className="prose"><Rich text={section.body} /></div>
 
+                  {section.steps?.length ? (
+                    <ol className="step-list ss-cards">
+                      {section.steps.map((step) => (
+                        <li key={step.title}>
+                          <h3>{step.title}</h3>
+                          <Rich text={step.body} />
+                        </li>
+                      ))}
+                    </ol>
+                  ) : null}
+
                   {section.items?.length ? (
                     <details className="reading-details"><summary>Compare free and paid features</summary>
-                    <table className="draft-table">
+                    <div className="ss-scroll"><table className="draft-table">
                       <thead>
                         <tr><th scope="col">What you get</th><th scope="col">What it means</th></tr>
                       </thead>
@@ -112,7 +152,7 @@ export default function HomePage({ route, content, config }: Props) {
                           </tr>
                         ))}
                       </tbody>
-                    </table></details>
+                    </table></div></details>
                   ) : null}
               </Container>
             </section>
