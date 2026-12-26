@@ -66,6 +66,7 @@ export default function CandlePage({ content, config }: Props) {
           <div className="hero-copy hero-copy-narrow">
             <h1>{content.h1}</h1>
             <p className="lede">{withLinks(content.heroText.split(". ")[0].replace(/\.?$/, "."))}</p>
+            {content.toolHint ? <p className="tool-hint">{withLinks(content.toolHint)}</p> : null}
           </div>
           <div><CandleLighter t={t} id="candle-tool" /></div>
         </section>
@@ -78,7 +79,7 @@ export default function CandlePage({ content, config }: Props) {
             </div>
           </div>
           {toolSection?.items?.length ? (
-            <table className="draft-table">
+            <div className="ss-scroll"><table className="draft-table">
               <thead>
                 <tr><th scope="col">What the candle gives you</th><th scope="col">How it works</th></tr>
               </thead>
@@ -90,7 +91,7 @@ export default function CandlePage({ content, config }: Props) {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           ) : null}
         </section>
 

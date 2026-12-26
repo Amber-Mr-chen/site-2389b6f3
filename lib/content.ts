@@ -71,6 +71,7 @@ export type PageContent = {
   eyebrow?: string;
   h1: string;
   heroText: string;
+  toolHint?: string;
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
@@ -182,11 +183,15 @@ export function sanitizePageContent(page: PageContent): PageContent {
     eyebrow: page.eyebrow ? sanitizeHeading(page.eyebrow) : page.eyebrow,
     h1: sanitizeHeading(page.h1),
     heroText: sanitizeProse(page.heroText),
+    toolHint: page.toolHint ? sanitizeProse(page.toolHint) : page.toolHint,
     sections: (page.sections ?? []).map((section) => ({
       ...section,
       image: undefined,
       title: sanitizeHeading(section.title) || "Overview",
-      body: section.body.split(/\n\n+/).map(sanitizeProse).filter(Boolean).join("\n\n"),
+      // A section without prose (e.g. an items-only FAQ block) must not throw
+      // here: a throw is swallowed by the content loader and silently blanks
+      // the whole page into the route fallback (seen on "/", 2026-12-26).
+      body: (section.body ?? "").split(/\n\n+/).map(sanitizeProse).filter(Boolean).join("\n\n"),
       items: section.items?.map((item) => ({ ...item, image: undefined, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
       steps: section.steps?.map((step) => ({ ...step, image: undefined, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
       table: section.table

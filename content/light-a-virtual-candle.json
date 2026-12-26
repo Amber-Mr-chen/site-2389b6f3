@@ -1,5 +1,6 @@
 {
   "title": "Light a Virtual Candle — Free Online Memorial Candle",
+  "toolHint": "Type a name to light a candle online: the record is saved on our server, the count for that name is truly accumulated, the wall is shareable, and a candle can grow into a memorial page for the same person.",
   "description": "Light a virtual candle for someone you are remembering. Free, no account needed. Your candle is recorded with their name and stays lit on the page.",
   "h1": "Light a Virtual Candle",
   "heroText": "Light a virtual candle for someone you are remembering — free and without an account: give the person's name and the candle stays lit on their page.",
@@ -56,8 +57,8 @@
     },
     {
       "id": "when-to-light",
-      "title": "When families light candles",
-      "body": "A virtual candle stands in for the candle you would light at home or at a grave. Families light one on the day of the funeral, on a birthday, on the anniversary of a death, or simply on an evening when the person is missed.\n\nOn a memorial website the candles gather in one place, so a candle lit by a cousin in another country burns on the same wall as one lit in the family's living room. It is a small gesture, but it is a shared one: visitors see they are not the only ones remembering.",
+      "title": "Online candlelight: when to light a candle",
+      "body": "A virtual candle stands in for the candle you would light at home or at a grave, and it is how light a candle online works in practice: type the name, and the flame appears. Families light one on the day of the funeral, on a birthday, on the anniversary of a death, or on the evening of a candlelight vigil online — each person holding their own small flame, joined on one wall.\n\nOn a memorial website the candles gather in one place, so a candle lit by a cousin in another country burns on the same wall as one lit in the family's living room. It is a small gesture, but it is a shared one: visitors see they are not the only ones remembering.",
       "image": {
         "src": "/images/votive-wall.png",
         "alt": "A wall of small lit votive candles glowing in the dark",
@@ -66,9 +67,19 @@
       }
     },
     {
+      "id": "why-still-lit",
+      "title": "Why the candle stays lit: the record lives on our server, and the count is real",
+      "body": "A candle lit on paper, or in a closed tab, goes out when the device does; virtual candlelight works differently. The record is saved on our server the moment you light it: the flame keeps burning after you close the page, and it is still lit when you come back next month, on a different phone.\n\nThe number next to the name is not an estimate or a decoration — it is truly accumulated, one candle per light, the same name counted candle by candle. That is why the wall keeps growing over the years instead of resetting."
+    },
+    {
+      "id": "across-borders",
+      "title": "Family and friends in different countries each light one, and the flames meet on the same wall",
+      "body": "Grieving families are often spread across time zones. With online candlelight, nobody has to wait up for someone else's evening: each person lights a candle from their own device, whenever the day of the funeral or the anniversary reaches them, and every one of those flames gathers on the same wall under the same name.\n\nShare the page's link in the family chat and the wall becomes the vigil: relatives in different countries see each other's candles arrive, read who lit them and when, and know the person is being remembered together even from far apart."
+    },
+    {
       "id": "candle-and-page",
-      "title": "A candle beside a full tribute",
-      "body": "A candle alone carries a name. A memorial page carries the story, dates, photos and guestbook around it.\n\nLighting a candle here costs nothing and takes a minute, so it is a good first step; you can build the full page whenever you are ready. To understand what an online memorial includes before you start, the plain-English guide to [what an online memorial is](/what-is-an-online-memorial/) walks through each part.",
+      "title": "After lighting: create a memorial page for this person",
+      "body": "A candle alone carries a name. A memorial page carries the story, dates, photos and guestbook around it.\n\nLighting a candle here costs nothing and takes a minute, so it is a good first step; you can [create a memorial page](/create-a-memorial-page/) for the same person whenever you are ready — the candle wall then lives on their page too. To understand what an online memorial includes before you start, the plain-English guide to [what an online memorial is](/what-is-an-online-memorial/) walks through each part.",
       "image": {
         "src": "/images/candle-hero.png",
         "alt": "Lit candles in close-up, glowing softly",

@@ -1,5 +1,6 @@
 {
   "title": "Everlight Memorial — Free Online Memorial Pages",
+  "toolHint": "Pick a template, upload photos, write the life story, open the guestbook, publish — and get a link you can share.",
   "description": "Create a free online memorial page in minutes: photos, life story, a candle wall and a moderated guestbook. No account needed.",
   "h1": "Create a Free Online Memorial Page",
   "heroText": "Create a place to remember someone. Before you start, gather their name, any dates you want to include, a few memories and photos you have permission to share. Dates, photos and a life story are optional.",
@@ -145,6 +146,63 @@
         "credit": "Julia M Cameron via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/a-family-having-a-picnic-8841182/"
       }
+    },
+    {
+      "id": "how-to-create",
+      "title": "How to create a memorial page: four steps to a shareable link",
+      "body": "If you are working out how to create a memorial page online, the builder at the top of this page is the whole process: choose a template, add what you know, publish, take the link. No account is needed, and anything you do not know yet can stay blank.",
+      "steps": [
+        {
+          "title": "Choose a template",
+          "body": "Pick one of the built templates. The layout — photos, life story, guestbook, candle wall — is already arranged, so you only fill in your person's details."
+        },
+        {
+          "title": "Add photos and the life story",
+          "body": "Upload only photos you have the right to use, and write the biography. The builder prompts you with plain questions — where they were born, what they loved — if the words will not come."
+        },
+        {
+          "title": "Open the guestbook",
+          "body": "Turn on the moderated guestbook so family and friends can leave condolences. The family approves what appears, and nothing is posted to social media."
+        },
+        {
+          "title": "Publish and take the link",
+          "body": "One tap publishes the page and gives you a shareable visitor link. Keep the separate management link for yourself: it is what lets you edit the page later."
+        }
+      ]
+    },
+    {
+      "id": "real-example",
+      "title": "A real example: what a finished memorial page looks like",
+      "body": "Words about a builder only go so far, so the [memorial page examples](/memorial-page-examples/) page shows a finished page: photo, life story, service details, guestbook and candle wall arranged together. To make a memorial page of your own you start from the same templates those examples were built on — the builder at the top of this page. The example families are fictional and marked as such, so you can look around freely before you build."
+    },
+    {
+      "id": "cost",
+      "title": "Online memorial cost, said plainly",
+      "body": "The page you build here is free, and it does not expire — no account, no trial that turns into a bill. When a family wants more, the paid plans are one-time payments, never subscriptions: Tribute is $19 once with 60 cloud obituary generations over 31 days, and Legacy is $49 once with 300 over 31 days. Nothing renews and nothing charges again, and each plan is refundable within 7 days of purchase if you are not satisfied. The [pricing page](/pricing/) lists every allowance in full."
+    },
+    {
+   "id": "common-questions",
+   "title": "Common questions: no photos, family in different cities, writing the life story",
+   "body": "Short answers to the three things families ask most before they make a memorial page. If yours is not here, the builder itself explains each step as you go.",
+   "items": [
+        {
+          "title": "We have no photos yet",
+          "body": "Photos are optional. A page can be published with a name and, if you know them, dates, and photos can be added afterwards by anyone holding the management link."
+        },
+        {
+          "title": "The family lives in different cities",
+          "body": "The page is built for exactly that. One person creates it and shares the visitor link; relatives open it from wherever they are, light candles on the same wall and leave guestbook entries the family moderates."
+        },
+        {
+          "title": "Nobody knows how to write the biography",
+          "body": "The builder asks short questions — name, dates, places, what they loved — and assembles a story from your answers, so you never face a blank page. Every sentence it drafts can be rewritten."
+        }
+      ]
+    },
+    {
+      "id": "start-building",
+      "title": "The last step: start with the tool above",
+      "body": "Everything above is context; the actual building happens in the tool at the top of this page. Scroll back up or use the button below to create a memorial page now — a name and optional dates are enough to publish, and photos, story and guestbook can be refined afterwards."
     }
   ],
   "faqImage": {
