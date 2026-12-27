@@ -347,7 +347,10 @@ button.btn { width: auto; }
 .sm-skiplink {
   position: absolute;
   top: 0.5rem;
-  left: 0.5rem;
+  /* Hidden state sits off-screen: padding makes the 1px clip box ~34px wide,
+     which laid it over the brand logo and another header action's centre-point
+     test hit the logo (rendered-layout:phone-320). Off-screen = no overlap. */
+  left: -9999px;
   width: 1px;
   height: 1px;
   overflow: hidden;
@@ -361,10 +364,10 @@ button.btn { width: auto; }
   font-weight: 600;
   text-decoration: none;
 }
-/* The hidden state must still measure readable against the dark header it
-   sits on (orq_r32fze5hjz: ink on #1f1511 was 1.04:1); ink on parchment only
-   once it is focused and actually visible. */
+/* The hidden state keeps its dark-header colours for the fraction of a second
+   it is focused-visible; ink on parchment only once it is actually visible. */
 .sm-skiplink:focus {
+  left: 0.5rem;
   width: auto;
   height: auto;
   clip-path: none;
