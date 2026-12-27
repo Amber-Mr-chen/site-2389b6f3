@@ -17,6 +17,11 @@
   ],
   "sections": [
     {
+      "id": "how-to-create-an-obituary",
+      "title": "How to create an obituary",
+      "body": "To create an obituary, first confirm the core facts — the full name, birth and death dates, age and community — with a family member or the person arranging the service. Gather the details you want to include: dates, family names, one or two specific memories, and any confirmed service or donation information. Then write the notice in the standard order: the opening announcement, the life story, and the confirmed arrangements last. Finally, have a family reviewer approve the text, and publish it to the newspaper — checking its word limit and deadline — and/or to a memorial page you can share."
+    },
+    {
       "id": "answer",
       "title": "Gather confirmed facts before you write",
       "body": "If you are wondering how to write an obituary, start with a fact sheet rather than polished sentences. An obituary announces a death, tells something of the person's life and gives readers any arrangements the family wishes to share. Confirm details with a family member or the person arranging the service; mark anything uncertain as 'to confirm' in your notes, not as a fact in the published notice.",
@@ -143,8 +148,12 @@
   ],
   "faq": [
     {
+      "question": "How do I create an obituary?",
+      "answer": "Confirm the core facts with the family, then gather the dates, family names and service details you want to include. Write the notice in the standard order — opening announcement, life story, confirmed arrangements last — and have a family reviewer approve it. Then publish it to the newspaper and/or a [memorial page](/create-a-memorial-page/). The [free obituary writer](/online-obituary-writer/) can turn your confirmed facts into an editable draft."
+    },
+    {
       "question": "How long should an obituary be?",
-      "answer": "For a newspaper, expect a charge per line and check the paper's limit before you write; most accept 200 words comfortably. Online there is no limit, and 200 to 400 words is enough to tell the story without padding. Write the full version first, then shorten it for print."
+      "answer": "Most printed obituaries run 100 to 250 words, and each newspaper sets its own word limit and charge, so check the paper's limit before you write. Online there is no limit, and 200 to 400 words is enough to tell the story without padding. Write the full version first, then shorten it for print."
     },
     {
       "question": "Who usually writes the obituary?",
