@@ -1,5 +1,5 @@
 {
-  "title": "Light a Virtual Candle — Free Online Memorial Candle",
+  "title": "Light a Virtual Candle Online — Free Online Candlelight",
   "toolHint": "Type a name to light a candle online: the record is saved on our server, the count for that name is truly accumulated, the wall is shareable, and a candle can grow into a memorial page for the same person.",
   "description": "Light a virtual candle for someone you are remembering. Free, no account needed. Your candle is recorded with their name and stays lit on the page.",
   "h1": "Light a Virtual Candle",
@@ -54,6 +54,11 @@
           "body": "The candle stays lit. Return on an anniversary or a hard evening and it is still burning where you left it, and you can share the page so others can add their own flames beside yours."
         }
       ]
+    },
+    {
+      "id": "what-online-candlelight-means",
+      "title": "Light a candle online: what online candlelight means",
+      "body": "Online candlelight is the same gesture made digital: instead of striking a match, you give the person's name and [light a candle online](#candle-tool), and a flame is recorded for that name on our server. Nothing about the ritual changes — you choose the moment, the name carries the memory, and family and friends can each add their own flames beside yours. It is free, needs no account, and the candle stays lit on this page so you can return to it whenever remembering feels right."
     },
     {
       "id": "when-to-light",
