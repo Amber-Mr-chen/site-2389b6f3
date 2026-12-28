@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { Container } from "@/components/Layout";
 
 export const metadata: Metadata = {
   title: "Still-life image review — isolated draft",
@@ -32,10 +33,11 @@ export default async function Page() {
     await readFile(path.join(process.cwd(), "public/preview/pd-still-life/manifest.json"), "utf8"),
   );
   return (
-    <main style={{ maxWidth: 1075, margin: "0 auto", padding: "2rem 1.25rem" }}>
-      <nav aria-label="Draft review">
-        <a href="/preview-lab/">Back to preview lab</a>
-      </nav>
+    <main>
+      <Container>
+        <nav aria-label="Draft review">
+          <a href="/preview-lab/">Back to preview lab</a>
+        </nav>
       <h1>Still-life image review — isolated draft</h1>
       <p>
         Isolated owner review set. Nothing here is published or wired into any production page: the
@@ -97,6 +99,7 @@ export default async function Page() {
           </tbody>
         </table>
       </div>
+      </Container>
     </main>
   );
 }
