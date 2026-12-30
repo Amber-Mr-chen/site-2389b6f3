@@ -77,7 +77,7 @@ function e(v) {
   return escapeHtml(String(v ?? ""));
 }
 
-function shell(title, body, status = 200) {
+function shell(title, body, status = 200, head = "") {
   return pageResponse(
     `<!doctype html>
 <html lang="en">
@@ -85,6 +85,7 @@ function shell(title, body, status = 200) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(title)}</title>
+${head}
 <style>${CSS}</style>
 </head>
 <body>
@@ -168,9 +169,16 @@ function gatePage(slug, wrong) {
   );
 }
 
-function memorialPage(slug, data) {
+function memorialPage(slug, data, siteOrigin) {
   const { row, photos, candleCount, candles, messages } = data;
   const fictional = ["margaret-ellis", "peter-lawton", "barney"].includes(slug);
+  // Indexing metadata: the page's own absolute URL as canonical and a one-sentence
+  // description that matches what the page actually shows (story, candles, guestbook).
+  const origin = String(siteOrigin || "").replace(/\/+$/, "");
+  const dates = row.birth_date && row.death_date ? ` (${row.birth_date}–${row.death_date})` : "";
+  const description = `Remember ${row.name}${dates}: read their story, light a candle, and leave a message for the family.`;
+  const head =
+    `<link rel="canonical" href="${e(`${origin}/m/${slug}/`)}">\n<meta name="description" content="${e(description)}">`;
   const portrait = fictional ? null : photos[0];
   const candleItems = candles
     .map(
@@ -297,6 +305,8 @@ ${messagesHtml}
   });
 })();
 </script>`,
+    200,
+    head,
   );
 }
 
@@ -306,7 +316,7 @@ async function renderMemorial(request, env, db, slug, url) {
   if (data.row.privacy === "password" && !cookieOk(request, data.row)) {
     return gatePage(slug, url.searchParams.get("wrong") === "1");
   }
-  return memorialPage(slug, data);
+  return memorialPage(slug, data, url.origin);
 }
 
 async function gatePassword(request, db, slug) {
@@ -540,7 +550,7 @@ export async function handleMemorialRoute(request, env) {
         url.pathname += "/";
         return new Response(null, { status: 308, headers: { location: url.href } });
       }
-      const response = memorialPage(example[1], examples[example[1]]);
+      const response = memorialPage(example[1], examples[example[1]], url.origin);
       return request.method === "HEAD" ? new Response(null, response) : response;
     }
     if (!db) return notFound();
