@@ -347,13 +347,12 @@ button.btn { width: auto; }
 .sm-skiplink {
   position: absolute;
   top: 0.5rem;
-  /* Hidden state sits off-screen: padding makes the 1px clip box ~34px wide,
-     which laid it over the brand logo and another header action's centre-point
-     test hit the logo (rendered-layout:phone-320). Off-screen = no overlap. */
+  /* Hidden state sits off-screen: left -9999px keeps it clear of the brand
+     logo and every header action's centre-point (rendered-layout:phone-320).
+     It keeps its full text box — no width/height/overflow shrinking — so the
+     link is never measured as clipped by its own box; clip-path alone hides
+     the paint. */
   left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
   z-index: 60;
