@@ -6,7 +6,7 @@ Requests: `orq_r1odmkg515`, `orq_r1ocsyjdt6`.
 
 The owner's final image standard supersedes the earlier vector-illustration and stock plans described below: site imagery may only be still-life photography whose license can be verified image by image (CC0 or Public Domain Mark). The reviewable isolated preview and asset list live at `/preview-lab/still-life/` (noindex), built from `public/preview/pd-still-life/manifest.json` — per-image sha256, byte size, license text link and a verify link to each source page. Nothing from that set is wired into a production page; publication waits for the owner's sample approval, exactly as the rule below states.
 
-The selected direction is solemn, photographic-quality original AI still life, without people, with the owner's requested larger candle flames. Do not source or generate alternatives. Do not create the visual preview before the final materials branch and manifest are identified. Owner review and explicit approval must precede publication; a passing build is not approval.
+Earlier requests (orq_r1odmkg515, orq_r1ocsyjdt6) selected solemn, photographic-quality original AI still life, without people, with larger candle flames, and held the preview until an identified final materials branch — that earlier direction is superseded by the owner's final standard above (orq_r16mbch62s / orq_r1ewzhv2cx), whose CC0/PDM verifiable still-life preview is already built. What still holds from those requests: owner review and explicit approval must precede publication; a passing build is not approval.
 
 ## Repository evidence checked in this repair
 
