@@ -18,6 +18,16 @@
       "id": "check-destination",
       "title": "Publish at a destination you can check",
       "body": "Publish the reviewed obituary at an existing destination you control or are authorized to use, such as a funeral home's obituary page or a memorial page. If you need a place for the tribute, [create a memorial page](/create-a-memorial-page/) and complete its publishing steps first. This QR tool does not publish, host or verify the destination.",
+      "table": {
+        "caption": "Check each of these before the address is encoded",
+        "columns": ["Check", "What confirms it"],
+        "rows": [
+          { "cells": ["Visitor view", "The page opens in a signed-out browser and shows the obituary itself — not an editor, a management screen or a draft"] },
+          { "cells": ["Complete address", "The full https:// address with its path, copied from the address bar, not a preview or management link"] },
+          { "cells": ["Family sign-off", "Names, dates, service details and the sharing reach agreed with the family"] },
+          { "cells": ["Fallback", "A readable web address is planned beside the printed code, so a failed scan still reaches the page"] }
+        ]
+      },
       "steps": [
         { "title": "Open the visitor page", "body": "Open the published page in a signed-out or private browser window. Check that visitors see the intended obituary rather than an editor, management screen or unfinished draft. Do not encode a private management link." },
         { "title": "Check access and copy the full URL", "body": "Confirm any destination access requirements with the family. Copy the complete published visitor address, including https:// and any required path or query, from the browser address bar. Avoid temporary preview links." }
